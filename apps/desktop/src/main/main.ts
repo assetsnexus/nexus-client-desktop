@@ -13,6 +13,7 @@ import { Readable } from 'node:stream';
 import { app, BrowserWindow, desktopCapturer, dialog, ipcMain, Menu, nativeImage, Notification, protocol, screen, session, shell, Tray } from 'electron';
 import {
   DESKTOP_APP_ID,
+  DESKTOP_ELECTRON_APP_ID,
   certificateFingerprints,
   connectionPatchFromEnv,
   createNodeFetch,
@@ -2269,9 +2270,10 @@ if (isDev && process.env.NEXUS_REMOTE_DEBUG) {
 
 app.whenReady().then(async () => {
   // Windows groups taskbar buttons by AppUserModelID and picks the taskbar icon
-  // from the matching shortcut. Without this the window icon set below is
-  // ignored on Windows and the app shows up as a generic Electron entry.
-  app.setAppUserModelId(DESKTOP_APP_ID);
+  // from the matching Start Menu / desktop shortcut. Must match electron-builder
+  // `appId` (DESKTOP_ELECTRON_APP_ID) — not the HTTP X-Anx-App id — or Windows
+  // ignores the window icon and shows a generic taskbar entry.
+  app.setAppUserModelId(DESKTOP_ELECTRON_APP_ID);
   // Predictable local paths for the structured log + the append-only client-tool
   // audit trail, so both are discoverable without digging through userData.
   logger.info('desktop starting', {

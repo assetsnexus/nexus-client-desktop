@@ -13,6 +13,16 @@
 /** Canonical client app identity sent as `X-Anx-App`. */
 export const DESKTOP_APP_ID = 'nexus-desktop';
 
+/**
+ * Electron / Windows shell identity (`app.setAppUserModelId`).
+ *
+ * Must match `appId` in `apps/desktop/electron-builder.yml` so NSIS Start Menu
+ * / desktop shortcuts (stamped with that id) and the running process share one
+ * AppUserModelID — otherwise Windows ignores the window icon and shows the
+ * generic taskbar entry. Distinct from `DESKTOP_APP_ID` (HTTP `X-Anx-App`).
+ */
+export const DESKTOP_ELECTRON_APP_ID = 'org.assetsnexus.nexus-desktop';
+
 /** Device type registered with `anx.device.register`. */
 export const DESKTOP_DEVICE_TYPE = 'desktop';
 

@@ -3,11 +3,21 @@ import {
   DEFAULT_PORTAL_URL,
   DEFAULT_REGION_URL,
   DESKTOP_APP_ID,
+  DESKTOP_ELECTRON_APP_ID,
   DESKTOP_DEVICE_TYPE,
   isLocalHostname,
   normalizeBaseUrl,
   resolveConnectionConfig,
 } from './config.js';
+
+describe('identity constants', () => {
+  it('keeps the HTTP app id distinct from the Electron / Windows shell id', () => {
+    expect(DESKTOP_APP_ID).toBe('nexus-desktop');
+    // Must match apps/desktop/electron-builder.yml `appId`.
+    expect(DESKTOP_ELECTRON_APP_ID).toBe('org.assetsnexus.nexus-desktop');
+    expect(DESKTOP_ELECTRON_APP_ID).not.toBe(DESKTOP_APP_ID);
+  });
+});
 
 describe('normalizeBaseUrl', () => {
   it('strips trailing slashes and keeps the origin', () => {

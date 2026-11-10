@@ -1,3 +1,5 @@
+# Must stay in sync with DESKTOP_ELECTRON_APP_ID in @nexus/node-core (Windows
+# AppUserModelID / setAppUserModelId). Not the same as DESKTOP_APP_ID (X-Anx-App).
 appId: org.assetsnexus.nexus-desktop
 productName: Nexus
 copyright: Copyright © AssetsNexus

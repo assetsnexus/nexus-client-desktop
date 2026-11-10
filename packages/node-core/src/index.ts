@@ -10,6 +10,7 @@ export {
   DEFAULT_PORTAL_URL,
   DEFAULT_REGION_URL,
   DESKTOP_APP_ID,
+  DESKTOP_ELECTRON_APP_ID,
   DESKTOP_DEVICE_TYPE,
   isLocalHostname,
   normalizeBaseUrl,
