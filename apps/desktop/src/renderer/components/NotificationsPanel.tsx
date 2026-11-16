@@ -95,6 +95,12 @@ export function NotificationsPanel({
   const [state, setState] = useState<InboxState | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [portalUrl, setPortalUrl] = useState<string | null>(null);
+  /**
+   * Active identity's user id. The shared action filter hides a consumed
+   * once-callback only when the outcome's `userId` matches, so passing the real
+   * id is what makes an in-place Approve disappear after it is handled.
+   */
+  const [userId, setUserId] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<{
     title: string;
     body?: string;
@@ -106,17 +112,27 @@ export function NotificationsPanel({
       createInboxService({
         bridge,
         getPortalUrl: () => portalUrl,
-        getUserId: () => null,
+        getUserId: () => userId,
       }),
-    [portalUrl],
+    [portalUrl, userId],
   );
+
+  // Resolve the portal origin and the active identity once; the service reads
+  // both through the closures above.
+  useEffect(() => {
+    void (async () => {
+      const [origin, auth] = await Promise.all([
+        portalOrigin(),
+        bridge.getAuthState().catch(() => null),
+      ]);
+      setPortalUrl(origin);
+      setUserId(auth && auth.status === 'signed_in' ? auth.identity.userId ?? null : null);
+    })();
+  }, []);
 
   useEffect(() => {
     const off = service.subscribe(setState);
-    void portalOrigin().then((origin) => {
-      setPortalUrl(origin);
-      void service.refresh();
-    });
+    void service.refresh();
     return () => {
       off();
     };

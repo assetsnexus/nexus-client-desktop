@@ -9,6 +9,7 @@
  * never shows raw keys.
  */
 
+import { APPROVALS_LOCALE_MESSAGES } from './locales-approvals.js';
 import { AUDIT_LOCALE_MESSAGES } from './locales-audit.js';
 import { CHAT_CACHE_LOCALE_MESSAGES } from './locales-chat-cache.js';
 import { NOTIFICATIONS_LOCALE_MESSAGES } from './locales-notifications.js';
@@ -200,9 +201,42 @@ const en = {
   'notifications.confirm.ok': 'Confirm',
   'notifications.confirm.cancel': 'Cancel',
 
+  // AI approvals surface. The English values live here (so `MessageKey` and
+  // `EN_MESSAGES` see them); the per-locale translations are merged from
+  // `locales-approvals.ts`.
+  'approvals.title': 'Approvals',
+  'approvals.refresh': 'Refresh',
+  'approvals.loading': 'Loading…',
+  'approvals.error': 'Could not load approvals.',
+  'approvals.empty': 'Nothing needs your decision.',
+  'approvals.pending.title': 'Permission requests',
+  'approvals.pending.empty': 'No pending permission requests.',
+  'approvals.pending.stillPending': 'This request is still pending approval.',
+  'approvals.pending.approve': 'Approve',
+  'approvals.pending.reject': 'Reject',
+  'approvals.pending.agent': 'Agent',
+  'approvals.pending.conversation': 'Conversation',
+  'approvals.pending.pack': 'Pack',
+  'approvals.pending.commands': 'Commands',
+  'approvals.pending.reason': 'Reason',
+  'approvals.pending.expires': 'Expires',
+  'approvals.grants.title': 'Permanent grants',
+  'approvals.grants.help':
+    'Permanent grants are not tied to one conversation. Review them in the portal.',
+  'approvals.grants.empty': 'No permanent grants.',
+  'approvals.grants.review': 'Review in portal',
+  'approvals.grants.reviewUnavailable':
+    'Set a portal URL in settings to review permanent grants.',
+  'approvals.grants.revoked': 'Revoked',
+  'approvals.approved': 'Approved — the agent can continue.',
+  'approvals.rejected': 'Request rejected.',
+  'approvals.actionFailed': 'Could not complete that action.',
+  'approvals.unavailable': 'Approvals need a signed-in session.',
+
   // Shell chrome
   'shell.tab.chat': 'Chat',
   'shell.tab.notifications': 'Notifications',
+  'shell.tab.approvals': 'Approvals',
   'shell.tab.storage': 'Storage',
   'shell.tab.calendar': 'Calendar',
   'shell.tab.meetings': 'Meetings',
@@ -2440,6 +2474,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
 // the audit UI is fully localised without restructuring this shared file. `en`
 // already declares the keys above; the other locales pick them up here.
 for (const locale of SUPPORTED_LOCALES) {
+  Object.assign(DICTIONARIES[locale], APPROVALS_LOCALE_MESSAGES[locale]);
   Object.assign(DICTIONARIES[locale], AUDIT_LOCALE_MESSAGES[locale]);
   Object.assign(DICTIONARIES[locale], CHAT_CACHE_LOCALE_MESSAGES[locale]);
   Object.assign(DICTIONARIES[locale], NOTIFICATIONS_LOCALE_MESSAGES[locale]);

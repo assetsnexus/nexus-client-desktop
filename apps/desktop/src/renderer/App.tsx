@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { bridge, type AuthState, type DesktopConnectionConfig, type SessionHydrationState, type SettingsSectionId, type StorageHubSectionId } from './bridge.js';
 import { LoginForm } from './components/LoginForm.js';
 import { ChatHost } from './components/ChatHost.js';
+import { ApprovalsPanel } from './components/ApprovalsPanel.js';
 import { NotificationsPanel } from './components/NotificationsPanel.js';
 import { SettingsPanel } from './components/SettingsPanel.js';
 import { StorageHubPanel } from './components/storage-hub/StorageHubPanel.js';
@@ -28,7 +29,7 @@ import { resolveShellView } from '../shared/auth-view.js';
 import anxLogo from './assets/anx-logo.svg';
 
 /** Shell tabs, in display order. */
-const views = ['chat', 'notifications', 'storage', 'calendar', 'meetings'] as const;
+const views = ['chat', 'notifications', 'approvals', 'storage', 'calendar', 'meetings'] as const;
 
 const shellStyle: CSSProperties = {
   height: '100vh',
@@ -299,6 +300,7 @@ export function App() {
   const tabLabels: Record<(typeof views)[number], MessageKey> = {
     chat: 'shell.tab.chat',
     notifications: 'shell.tab.notifications',
+    approvals: 'shell.tab.approvals',
     storage: 'shell.tab.storage',
     calendar: 'shell.tab.calendar',
     meetings: 'shell.tab.meetings',
@@ -458,6 +460,8 @@ export function App() {
                   }}
                   onUnreadChange={setUnreadNotifications}
                 />
+              ) : view === 'approvals' ? (
+                <ApprovalsPanel />
               ) : view === 'storage' ? (
                 <StorageHubPanel
                   initialSection={storageSection}
