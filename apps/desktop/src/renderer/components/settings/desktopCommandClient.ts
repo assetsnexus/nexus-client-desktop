@@ -13,6 +13,7 @@
  */
 
 import type { CommandClient } from '@nexus/chat-core';
+import { createIpcFetch } from '../../ipc-fetch.js';
 
 export type DesktopIdentity = {
   token: string;
@@ -27,7 +28,10 @@ export function createDesktopCommandClient(input: {
   identity: DesktopIdentity;
   fetchFn?: typeof fetch;
 }): CommandClient {
-  const fetchFn = input.fetchFn ?? fetch;
+  // Default to the IPC-backed fetch: the renderer's direct browser fetch to the
+  // region is blocked by the region's CORS policy and bypasses the main
+  // process's custom-CA trust. Callers can still pass an explicit `fetchFn`.
+  const fetchFn = input.fetchFn ?? createIpcFetch();
   const apiBaseUrl = input.apiBaseUrl.replace(/\/$/, '');
   const identity = input.identity;
 

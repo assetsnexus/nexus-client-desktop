@@ -170,18 +170,30 @@ export function App() {
     };
   }, []);
 
-  // Notification badge: seed the count at startup and refresh it on every push
-  // ping, so an unread arriving while the Inbox tab is closed still shows up. An
-  // older preload hides the badge rather than throwing.
+  // Notification badge: seed the count once signed in and refresh it on every
+  // push ping, so an unread arriving while the Inbox tab is closed still shows.
+  // An older preload hides the badge without throwing.
+  //
+  // Gated on `auth.status === 'signed_in'`: before the session is hydrated the
+  // region has no valid token, so an early `notifySummary()` would reject with
+  // "Invalid or expired token" and the main process would classify it as a
+  // session loss (tearing down a session that is about to be established).
   useEffect(() => {
     if (!hasBridgeMethod(bridge, 'notifySummary')) return;
+    if (auth.status !== 'signed_in') return;
     const refresh = () => {
-      void bridge.notifySummary().then((s) => setUnreadNotifications(s.unread));
+      // A token can still expire mid-session; the main process already tears
+      // the session down on that failure. Swallow the rejection so the badge
+      // does not surface an uncaught promise in the console.
+      void bridge
+        .notifySummary()
+        .then((s) => setUnreadNotifications(s.unread))
+        .catch(() => undefined);
     };
     refresh();
     const offPush = onBridge<{ notificationId: string | null }>(bridge, 'onNotifyPush', refresh);
     return () => offPush();
-  }, []);
+  }, [auth.status]);
 
   // Session hydration (Deliverable 2). Runs at startup and whenever the user hits
   // "Retry" on the offline screen. Main already decided; we just render the view.
@@ -480,7 +492,11 @@ export function App() {
                 <ChatHost auth={auth} connection={connection} wakeActivation={wakeActivation} />
               )
             ) : (
-              <LoginForm auth={auth} connection={connection} onAuthChange={refreshAuth} />
+              <LoginForm
+                auth={auth}
+                connection={connection}
+                onAuthChange={refreshAuth}
+              />
             )}
           </>
         )}

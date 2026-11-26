@@ -21,6 +21,7 @@
 import { request as httpRequest, type RequestOptions } from 'node:http';
 import { request as httpsRequest } from 'node:https';
 import { Agent as HttpsAgent } from 'node:https';
+import { rootCertificates } from 'node:tls';
 
 type FetchInit = {
   method?: string;
@@ -73,6 +74,20 @@ export type NodeFetchOptions = {
 };
 
 /**
+ * Merge a custom CA with Node's default Mozilla root store.
+ *
+ * An `https.Agent`'s `ca` option *replaces* the default roots, so supplying only
+ * a custom CA would make every publicly-trusted host fail with
+ * `UNABLE_TO_GET_ISSUER_CERT_LOCALLY`. Returning the default roots plus the
+ * custom CA keeps both the public sandbox node and a local/self-signed node
+ * reachable from the same client.
+ */
+export function mergeCaBundle(caPem?: string | null): string[] | undefined {
+  const ca = caPem?.trim();
+  return ca ? [...rootCertificates, ca] : undefined;
+}
+
+/**
  * Build a `fetch`-compatible function bound to a custom CA. Returns the global
  * `fetch` untouched when no custom trust is configured, so the common path keeps
  * Node's native implementation.
@@ -82,8 +97,10 @@ export function createNodeFetch(options: NodeFetchOptions = {}): typeof fetch {
   const insecure = options.allowInsecure === true;
   if (!ca && !insecure) return fetch;
 
+  const caBundle = mergeCaBundle(ca);
+
   const agent = new HttpsAgent({
-    ...(ca ? { ca } : {}),
+    ...(caBundle ? { ca: caBundle } : {}),
     rejectUnauthorized: !insecure,
     keepAlive: true,
     // Node reads the server's `Keep-Alive: timeout=N` hint and retires an idle

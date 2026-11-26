@@ -19,6 +19,7 @@
 import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { createRegionCommandClient } from '@nexus/chat-react';
 import { bridge } from '../bridge.js';
+import { createIpcFetch } from '../ipc-fetch.js';
 import { useI18n } from '../i18n/index.js';
 import {
   elevationHeadline,
@@ -173,7 +174,13 @@ export function ApprovalsPanel() {
         setSignedIn(true);
         setUserId(identity.userId);
         setOrgId(identity.orgId);
-        setClient(createRegionCommandClient({ apiBaseUrl: connection.regionUrl, identity }));
+        setClient(
+          createRegionCommandClient({
+            apiBaseUrl: connection.regionUrl,
+            identity,
+            fetchFn: createIpcFetch(),
+          }),
+        );
       } catch {
         if (!cancelled) {
           setSignedIn(false);

@@ -31,6 +31,7 @@ import { DEFAULT_DESKTOP_TOOLS, AUDIO_TOOLS, localCommandTools } from '../tools/
 import { resolveOrgLogoUrl } from '../../shared/org-logo.js';
 import { setToolAuditContext, resolveToolAuditContext } from '../tools/audit-context.js';
 import { createDesktopChatCacheAdapter } from '../chat-cache-adapter.js';
+import { createIpcFetch } from '../ipc-fetch.js';
 import { createIncomingWatcher, resolveSenderName } from '../notifications/incoming.js';
 import { createMessageSpeaker } from '../notifications/speak.js';
 import { resolveAppDefaultTts } from '../../shared/tts.js';
@@ -303,7 +304,11 @@ export function ChatHost({
     if (!apiBaseUrl) return;
     let cancelled = false;
     try {
-      const nextClient = createRegionCommandClient({ apiBaseUrl, identity });
+      const nextClient = createRegionCommandClient({
+        apiBaseUrl,
+        identity,
+        fetchFn: createIpcFetch(),
+      });
       const nextChat = createNexusChat({
         client: nextClient,
         features: { adminPanels: false },

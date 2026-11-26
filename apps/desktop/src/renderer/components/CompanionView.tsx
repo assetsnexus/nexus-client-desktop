@@ -67,6 +67,7 @@ import {
   DEFAULT_VOICE_MODE_SETTINGS,
   normalizeVoiceModeSettings,
 } from '../bridge.js';
+import { createIpcFetch } from '../ipc-fetch.js';
 import { CompanionComposer } from './CompanionComposer.js';
 import { resolveAppDefaultTts } from '../../shared/tts.js';
 import { companionCameraPose } from '../../shared/companion-camera.js';
@@ -662,7 +663,11 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
   useEffect(() => {
     if (!apiBaseUrl || !identity) return;
     let cancelled = false;
-    const client = createRegionCommandClient({ apiBaseUrl, identity });
+    const client = createRegionCommandClient({
+      apiBaseUrl,
+      identity,
+      fetchFn: createIpcFetch(),
+    });
     clientRef.current = client;
     const nextChat = createNexusChat({
       client,

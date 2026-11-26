@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { createServer as createHttpsServer, type Server } from 'node:https';
 import { createServer as createHttpServer } from 'node:http';
 import { generateKeyPairSync } from 'node:crypto';
-import { createNodeFetch } from './node-fetch.js';
+import { createNodeFetch, mergeCaBundle } from './node-fetch.js';
 
 const servers: Server[] = [];
 const CERT_A = '-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----';
@@ -21,6 +21,24 @@ function listen(server: Server): Promise<number> {
     });
   });
 }
+
+describe('mergeCaBundle', () => {
+  it('returns undefined when no custom CA is supplied', () => {
+    expect(mergeCaBundle()).toBeUndefined();
+    expect(mergeCaBundle(null)).toBeUndefined();
+    expect(mergeCaBundle('   ')).toBeUndefined();
+  });
+
+  it('appends the custom CA to the default Mozilla roots (never replaces them)', () => {
+    const bundle = mergeCaBundle(CERT_A);
+    expect(bundle).toBeDefined();
+    // The default roots must still be present so publicly-trusted hosts keep
+    // verifying when a custom CA is configured for a local region node.
+    expect(bundle!.length).toBeGreaterThan(1);
+    expect(bundle).toContain(CERT_A);
+    expect(bundle).toContain(bundle![0]);
+  });
+});
 
 describe('createNodeFetch', () => {
   it('returns the global fetch when no CA and no insecure flag', () => {

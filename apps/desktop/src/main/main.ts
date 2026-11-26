@@ -1742,6 +1742,19 @@ function registerIpc(): void {
   );
 
   ipcMain.handle(IPC.authState, () => getAuthManager().getState());
+  // Generic region command bridge for the renderer's chat/companion surfaces.
+  // The renderer's `createRegionCommandClient` would otherwise POST directly to
+  // the region from the browser origin, which the region's CORS policy blocks
+  // (and which bypasses the main process's custom-CA trust). Routing through
+  // the auth manager's sender keeps the session token in the main process and
+  // reuses the same session-loss handling as every other command.
+  ipcMain.handle(
+    IPC.commandSend,
+    async (_e, command: string, payload?: Record<string, unknown>) => {
+      const sender = await getAuthManager().createSender();
+      return sender.send(command, payload);
+    },
+  );
   ipcMain.handle(IPC.authLogin, (_e, req: LoginRequest) => getAuthManager().login(req));
   ipcMain.handle(IPC.authTwoFactor, (_e, req: TwoFactorRequest) =>
     getAuthManager().submitTwoFactor(req),

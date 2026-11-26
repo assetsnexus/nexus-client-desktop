@@ -64,6 +64,7 @@ const bridge: NexusBridge = {
   wakeSetQueue: (queue) => ipcRenderer.invoke(IPC.wakeSetQueue, queue),
   wakeSttStatus: () => ipcRenderer.invoke(IPC.wakeSttStatus),
   wakeTranscribeLocal: (input) => ipcRenderer.invoke(IPC.wakeTranscribeLocal, input),
+  sendCommand: (command, payload) => ipcRenderer.invoke(IPC.commandSend, command, payload),
   getAuthState: () => ipcRenderer.invoke(IPC.authState),
   login: (req) => ipcRenderer.invoke(IPC.authLogin, req),
   submitTwoFactor: (req) => ipcRenderer.invoke(IPC.authTwoFactor, req),

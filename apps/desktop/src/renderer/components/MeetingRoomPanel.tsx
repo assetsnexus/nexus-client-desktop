@@ -23,6 +23,7 @@ import {
 } from '@nexus/chat-react';
 import type { SceneRoom } from '@nexus/character-kit';
 import { bridge, type AuthState, type DesktopConnectionConfig } from '../bridge.js';
+import { createIpcFetch } from '../ipc-fetch.js';
 import { projectRoomSession } from '../meetings/room-session.js';
 import { attachCameraStream, detachCameraStream } from '../meetings/camera.js';
 import { createMeetingVoiceHost, voiceSurfaceView } from '../meetings/meeting-voice.js';
@@ -143,7 +144,11 @@ export function MeetingRoomPanel({
     if (!apiBaseUrl) return;
     let cancelled = false;
     try {
-      const client = createRegionCommandClient({ apiBaseUrl, identity });
+      const client = createRegionCommandClient({
+        apiBaseUrl,
+        identity,
+        fetchFn: createIpcFetch(),
+      });
       const chat = createNexusChat({
         client,
         features: { adminPanels: false },
@@ -224,7 +229,11 @@ export function MeetingRoomPanel({
     setNotice(null);
     // Rebuild the host against the current engines + capabilities.
     await voiceHostRef.current?.dispose();
-    const client = createRegionCommandClient({ apiBaseUrl, identity });
+    const client = createRegionCommandClient({
+      apiBaseUrl,
+      identity,
+      fetchFn: createIpcFetch(),
+    });
     const host = createMeetingVoiceHost({
       chat,
       client,
@@ -327,7 +336,11 @@ export function MeetingRoomPanel({
       const target = nextSession.participants.find((p) => p.id === participantId);
       if (!target) return;
 
-      const client = createRegionCommandClient({ apiBaseUrl, identity });
+      const client = createRegionCommandClient({
+        apiBaseUrl,
+        identity,
+        fetchFn: createIpcFetch(),
+      });
       void client
         .send('anx.communicate.rooms.participants.moderate', {
           roomId,

@@ -1858,6 +1858,23 @@ export type NexusBridge = {
     sampleRate: number;
     phrases?: string[];
   }): Promise<string | null>;
+  /**
+   * Send one region command through the main process (no CORS, custom-CA
+   * trust). Returns the normalized command result the shared client expects.
+   */
+  sendCommand(
+    command: string,
+    payload?: Record<string, unknown>,
+  ): Promise<{
+    ok: boolean;
+    data: unknown;
+    responseCode: number;
+    responseObject: unknown;
+    message?: string;
+    code?: string;
+    authorizationRequired?: boolean;
+    authRequestId?: string;
+  }>;
   getAuthState(): Promise<AuthState>;
   login(req: LoginRequest): Promise<AuthState>;
   submitTwoFactor(req: TwoFactorRequest): Promise<AuthState>;
@@ -2308,6 +2325,15 @@ export const IPC = {
   localModelsSetPolicy: 'nexus:local-models:set-policy',
   localModelsTest: 'nexus:local-models:test',
   authState: 'nexus:auth:state',
+  /**
+   * Generic region command bridge. The renderer's chat/companion surfaces use
+   * the shared `createRegionCommandClient`, which posts to `{region}/command`.
+   * In Electron that direct browser fetch is blocked by the region's CORS
+   * policy (and bypasses the main process's custom-CA trust), so the renderer
+   * routes commands through this channel instead. The main process owns the
+   * session token and the region transport.
+   */
+  commandSend: 'nexus:command:send',
   authLogin: 'nexus:auth:login',
   authTwoFactor: 'nexus:auth:two-factor',
   authSwitchTwoFactor: 'nexus:auth:switch-two-factor',
