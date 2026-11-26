@@ -29,6 +29,10 @@ import {
   settingsMuted,
   settingsRow,
 } from './settings-ui.js';
+import {
+  resolveAutoRegionNode,
+  type RegionNodePresets,
+} from '../../../shared/region-node-presets.js';
 
 export function ConnectionSection({
   connection,
@@ -46,6 +50,7 @@ export function ConnectionSection({
   const [customCaPem, setCustomCaPem] = useState(connection.customCaPem ?? '');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [detecting, setDetecting] = useState(false);
 
   const [runner, setRunner] = useState<LocalRunnerState | null>(null);
   const [runnerBusy, setRunnerBusy] = useState(false);
@@ -77,6 +82,20 @@ export function ConnectionSection({
     }
   }, [t]);
 
+  const presets: RegionNodePresets = {
+    primaryUrl: connection.regionPrimaryUrl ?? connection.regionUrl,
+    fallbackUrl: connection.regionFallbackUrl ?? '',
+  };
+
+  async function autoDetect() {
+    setDetecting(true);
+    try {
+      setRegionUrl(await resolveAutoRegionNode(presets));
+    } finally {
+      setDetecting(false);
+    }
+  }
+
   async function onSave() {
     setSaving(true);
     setSaved(false);
@@ -98,6 +117,22 @@ export function ConnectionSection({
     <>
       <SectionCard title={t('settings.connection')} help={t('settings.connection.help')}>
         <Field label={t('settings.connection.region')}>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
+            <button type="button" style={settingsGhostButton} onClick={() => setRegionUrl(presets.primaryUrl)}>
+              {t('login.server.sandbox')}
+            </button>
+            <button
+              type="button"
+              style={settingsGhostButton}
+              onClick={() => setRegionUrl(presets.fallbackUrl)}
+              disabled={!presets.fallbackUrl}
+            >
+              {t('login.server.local')}
+            </button>
+            <button type="button" style={settingsGhostButton} onClick={() => void autoDetect()} disabled={detecting}>
+              {detecting ? t('login.server.detecting') : t('login.server.auto')}
+            </button>
+          </div>
           <input style={settingsInput} value={regionUrl} onChange={(e) => setRegionUrl(e.target.value)} />
         </Field>
         <Field label={t('settings.connection.gateway')}>

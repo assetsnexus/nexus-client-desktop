@@ -72,6 +72,7 @@ export function loadDotenvFile(path: string): DotenvMap {
 
 export type ConnectionEnv = {
   regionUrl?: string | null;
+  regionFallbackUrl?: string | null;
   portalUrl?: string | null;
   gatewayUrl?: string | null;
   customCaPem?: string | null;
@@ -117,6 +118,7 @@ export function resolveEnvFilePath(options: {
  */
 export type ConnectionEnvPatch = {
   regionUrl?: string;
+  regionFallbackUrl?: string;
   portalUrl?: string;
   gatewayUrl?: string;
   customCaPem?: string;
@@ -148,6 +150,10 @@ export function connectionFromEnv(env: DotenvMap): ConnectionEnv {
   }
   return {
     regionUrl: pick('NEXUS_REGION_URL', 'ANX_REGION_URL'),
+    regionFallbackUrl: pick(
+      'NEXUS_REGION_FALLBACK_URL',
+      'ANX_REGION_FALLBACK_URL',
+    ),
     portalUrl: pick('NEXUS_PORTAL_URL', 'ANX_PORTAL_URL'),
     gatewayUrl: pick('NEXUS_GATEWAY_URL', 'ANX_GATEWAY_URL'),
     customCaPem,

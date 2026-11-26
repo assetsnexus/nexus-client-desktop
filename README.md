@@ -142,13 +142,14 @@ Package targets: `dmg`/`zip` (macOS, arm64 + x64), `nsis` installer + portable
 
 | Setting | Default |
 | --- | --- |
-| Region node | `https://1.west.eu.region.sandbox.assetsnexus.org` |
+| Region node | `NEXUS_REGION_URL` in `apps/desktop/.env` (placeholder when unset) |
+| Region fallback | `NEXUS_REGION_FALLBACK_URL` in `apps/desktop/.env` (optional) |
 | Gateway | same as the resolved region (gateways are not deployed yet) |
-| Portal | `https://portal.sandbox.assetsnexus.org` (the region may advertise its own) |
+| Portal | `NEXUS_PORTAL_URL` in `apps/desktop/.env` (placeholder when unset) |
 
 All three are overridable in **Settings → Connection**, and a custom CA (PEM) can be
 supplied for local/self-signed region nodes. Copy `apps/desktop/.env.example` to
-`apps/desktop/.env` to point the client at a locally-running region node.
+`apps/desktop/.env` and fill in the real hosts — the real URLs never land in git.
 
 ## Repository layout
 

@@ -235,6 +235,7 @@ const regionNote: CSSProperties = {
   color: '#8b98a6',
 };
 
+
 /** Warning/info card shown when a country has no active region. */
 const notice = (tone: 'warn' | 'info'): CSSProperties => ({
   display: 'flex',
@@ -265,6 +266,12 @@ const sandboxNotice: CSSProperties = {
 
 /** Canonical marketing/portal targets for the login footer links. */
 const ASSETSNEXUS_URL = 'https://assetsnexus.org';
+/**
+ * Static registration target for the "Create one" link. Points at the public
+ * sandbox portal for now; switch to the connected region's portal once the
+ * portal URL is reliably reachable from the login screen.
+ */
+const REGISTER_URL = 'https://portal.sandbox.assetsnexus.org/register';
 
 type LinkPhase = 'idle' | 'starting' | 'pending' | 'denied' | 'expired' | 'error';
 
@@ -306,6 +313,7 @@ export function LoginForm({
   /** True when the catalog could not be loaded at all (region unreachable). */
   const [catalogFailed, setCatalogFailed] = useState(false);
 
+
   // Cross-device ("sign in with the Nexus app") state.
   const [linkPhase, setLinkPhase] = useState<LinkPhase>('idle');
   const [link, setLink] = useState<DeviceLinkSessionStart | null>(null);
@@ -331,6 +339,7 @@ export function LoginForm({
    */
   const isSandbox = shouldShowSandboxBadge({ regionEnvironment, buildEnvironment: null });
   const termsUrl = sandboxTermsUrl(portalUrl);
+
 
   const selectedCountry = useMemo(
     () => countries.find((c) => c.code === countryCode) ?? null,
@@ -751,6 +760,7 @@ export function LoginForm({
     </>
   );
 
+
   const renderPasswordForm = () => {
     const sentTo = twoFactor ? auth.hint?.sentTo ?? null : null;
     const methods = twoFactor ? auth.methods : [];
@@ -996,13 +1006,13 @@ export function LoginForm({
               ? renderPasswordForm()
               : identifierForm(mode)}
 
-        {!twoFactor && mode === 'password' && portalUrl ? (
+        {!twoFactor && mode === 'password' ? (
           <p style={{ ...linkRow, width: 380 }}>
             <span>{t('login.register.prompt')}</span>
             <button
               type="button"
               style={linkBtn}
-              onClick={() => void bridge.openExternal(`${portalUrl.replace(/\/+$/, '')}/register`)}
+              onClick={() => void bridge.openExternal(REGISTER_URL)}
             >
               {t('login.register.link')}
             </button>

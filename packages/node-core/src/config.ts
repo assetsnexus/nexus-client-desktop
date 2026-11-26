@@ -26,8 +26,12 @@ export const DESKTOP_ELECTRON_APP_ID = 'org.assetsnexus.nexus-desktop';
 /** Device type registered with `anx.device.register`. */
 export const DESKTOP_DEVICE_TYPE = 'desktop';
 
-/** Sandbox region node default. */
-export const DEFAULT_REGION_URL = 'https://1.west.eu.region.sandbox.assetsnexus.org';
+/**
+ * Placeholder region default. The real host is build/run-time configuration:
+ * set `NEXUS_REGION_URL` in the gitignored `.env` (or the shell) so no internal
+ * host name lands in git. Shipping builds without a `.env` fall back here.
+ */
+export const DEFAULT_REGION_URL = 'https://region.example.invalid';
 
 /** Sandbox portal default (fallback; the region may advertise its own). */
 export const DEFAULT_PORTAL_URL = 'https://portal.sandbox.assetsnexus.org';
@@ -40,6 +44,17 @@ export type DesktopConnectionConfig = {
   gatewayUrl?: string | null;
   /** Region node base URL. */
   regionUrl: string;
+  /**
+   * Primary region-node URL (the default preset). Both this and
+   * {@link regionFallbackUrl} point at the *same* region node — they are just
+   * alternative addresses. Defaults to {@link regionUrl} when unset.
+   */
+  regionPrimaryUrl?: string | null;
+  /**
+   * Fallback region-node URL (the alternative preset). Defaults to
+   * {@link regionPrimaryUrl} when unset.
+   */
+  regionFallbackUrl?: string | null;
   /** Optional portal URL for redirects; falls back to {@link DEFAULT_PORTAL_URL}. */
   portalUrl?: string | null;
   /** Custom CA bundle contents (PEM) for local/self-signed region nodes. */
@@ -53,6 +68,8 @@ export type DesktopConnectionConfig = {
 export type ResolvedConnectionConfig = {
   gatewayUrl: string;
   regionUrl: string;
+  regionPrimaryUrl: string;
+  regionFallbackUrl: string;
   portalUrl: string;
   customCaPem: string | null;
   appId: string;
@@ -90,11 +107,19 @@ export function resolveConnectionConfig(
   input: Partial<DesktopConnectionConfig> = {},
 ): ResolvedConnectionConfig {
   const regionUrl = normalizeBaseUrl(input.regionUrl?.trim() || DEFAULT_REGION_URL);
+  const regionPrimaryUrl = normalizeBaseUrl(
+    input.regionPrimaryUrl?.trim() || regionUrl,
+  );
+  const regionFallbackUrl = normalizeBaseUrl(
+    input.regionFallbackUrl?.trim() || regionPrimaryUrl,
+  );
   const gatewayUrl = normalizeBaseUrl(input.gatewayUrl?.trim() || regionUrl);
   const portalUrl = normalizeBaseUrl(input.portalUrl?.trim() || DEFAULT_PORTAL_URL);
   return {
     gatewayUrl,
     regionUrl,
+    regionPrimaryUrl,
+    regionFallbackUrl,
     portalUrl,
     customCaPem: input.customCaPem?.trim() ? input.customCaPem : null,
     appId: input.appId?.trim() || DESKTOP_APP_ID,
