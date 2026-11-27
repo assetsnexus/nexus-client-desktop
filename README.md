@@ -127,8 +127,17 @@ builds with no sibling checkouts:
 ```bash
 git clone https://github.com/assetsnexus/nexus-client-desktop.git
 cd nexus-client-desktop
-npm install
-npm run dev          # Electron + renderer dev server
+npm ci                # reproducible install from package-lock.json
+npm run dev           # Electron + renderer dev server
+```
+
+Use `npm ci` for a clean clone. `npm install` also works, but it may rewrite
+`package-lock.json` on a different OS (platform-specific optional deps), which
+then blocks a later `git pull` with "local changes would be overwritten". If
+that happens, discard the local lockfile and pull:
+
+```bash
+git checkout -- package-lock.json && git pull
 ```
 
 ```bash
