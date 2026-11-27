@@ -51,13 +51,20 @@ function rewrite(packageJsonPath) {
     for (const name of Object.keys(deps)) {
       if (!name.startsWith('@nexus/')) continue;
       const value = deps[name];
-      if (typeof value !== 'string' || !value.startsWith('github:')) continue;
+      if (typeof value !== 'string') continue;
+      const isGithub = value.startsWith('github:');
+      const isFile = value.startsWith('file:');
+      if (!isGithub && !isFile) continue;
       const packageName = name.slice('@nexus/'.length);
       const absolute = findPackageDir(packageName);
       if (!absolute) {
-        console.warn(
-          `${relative(root, packageJsonPath)}: no local checkout for ${name} (left as ${value})`,
-        );
+        // The desktop's own workspace packages (`file:../../packages/*`) are not
+        // in the SDK checkouts; leave them alone without noise.
+        if (isGithub) {
+          console.warn(
+            `${relative(root, packageJsonPath)}: no local checkout for ${name} (left as ${value})`,
+          );
+        }
         continue;
       }
       const rel = relative(dirname(packageJsonPath), absolute).split('\\').join('/');
