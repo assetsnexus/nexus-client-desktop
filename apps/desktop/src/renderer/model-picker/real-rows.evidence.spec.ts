@@ -112,9 +112,9 @@ describe('real region rows through the picker', () => {
     expect(priced).toBeTruthy();
     const html = renderRow(priced!);
     expect(html).toContain('nexus-chat-model-col-price');
-    // Badge = OUT rate (token_out 5 millicents => $50.0/M), not the input rate.
-    expect(html).toContain('>$50.0/M<');
-    expect(html).not.toContain('>$10.0/M<');
+    // The row shows both token rates; the OUT badge must carry the out rate.
+    expect(html).toContain('Out</span> $50.0/M');
+    expect(html).toContain('In</span> $10.0/M');
     expect(html).toContain('In: $10.00/M tokens');
     expect(html).toContain('Out: $50.00/M tokens');
     expect(pricingTooltipText(priced!)).toContain('In: $10.00/M tokens');

@@ -63,9 +63,6 @@ export default defineConfig({
     alias,
     dedupe: ['three', 'react', 'react-dom'],
   },
-  optimizeDeps: {
-    esbuildOptions: { target: 'esnext' },
-  },
   build: {
     target: 'esnext',
     outDir: resolve(__dirname, 'dist/renderer'),

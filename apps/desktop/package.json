@@ -14,6 +14,7 @@
     "url": "https://github.com/assetsnexus/nexus-client-desktop.git"
   },
   "main": "dist-electron/main.cjs",
+  "desktopName": "nexus-desktop.desktop",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "npm run build:main && npm run build:renderer",
@@ -52,11 +53,11 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.170.0",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.3.0",
     "bonjour-service": "^1.4.4",
-    "electron": "33.4.11",
-    "electron-builder": "^25.1.8",
-    "esbuild": "^0.21.5",
+    "electron": "45.5.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
     "jsdom": "^25.0.1",
     "onnxruntime-web": "^1.30.0",
     "react": "^19.0.0",
@@ -64,7 +65,7 @@
     "three": "^0.170.0",
     "three-vrm-lip-sync": "^0.1.0",
     "typescript": "^5.6.3",
-    "vite": "^5.4.11",
-    "vitest": "^2.1.4"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }

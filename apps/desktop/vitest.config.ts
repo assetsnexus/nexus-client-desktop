@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config';
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // Mirror `vite.config.ts`: the VRM/cluster/notification peers are consumed from
@@ -40,16 +41,22 @@ export default defineConfig({
   // "Cannot read properties of null (reading 'useState')". Dedupe to one copy.
   resolve: {
     // Subpath aliases must precede the broad `@nexus/character-kit` alias (Vite
-    // matches aliases by prefix, in order).
-    alias: {
-      '@nexus/character-react': characterReact,
-      '@nexus/character-kit/asset-cache': characterKitAssetCache,
-      '@nexus/character-kit/presence-moods': characterKitPresenceMoods,
-      '@nexus/character-kit': characterKit,
-      '@nexus/cluster-scene-react': clusterSceneReact,
-      '@nexus/scene-client': sceneClient,
-      '@nexus/notifications-core': notificationsCore,
-    },
+    // matches aliases by prefix, in order). Only applied when the sibling SDK
+    // checkouts exist; a clean clone uses the vendored dist.
+    alias: (() => {
+      const alias: Record<string, string> = {};
+      const add = (key: string, path: string) => {
+        if (existsSync(path)) alias[key] = path;
+      };
+      add('@nexus/character-react', characterReact);
+      add('@nexus/character-kit/asset-cache', characterKitAssetCache);
+      add('@nexus/character-kit/presence-moods', characterKitPresenceMoods);
+      add('@nexus/character-kit', characterKit);
+      add('@nexus/cluster-scene-react', clusterSceneReact);
+      add('@nexus/scene-client', sceneClient);
+      add('@nexus/notifications-core', notificationsCore);
+      return alias;
+    })(),
     dedupe: ['react', 'react-dom'],
   },
   // The app itself is built with the automatic JSX runtime (vite react plugin);

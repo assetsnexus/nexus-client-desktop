@@ -196,9 +196,9 @@ describe('row presentation fixes', () => {
       costCurrency: 'USD',
     });
     const html = renderRows([m]);
-    // Badge value = out ($15.0/M compact), not in ($3.00/M).
-    expect(html).toContain('>$15.0/M<');
-    expect(html).not.toContain('>$3.00/M<');
+    // The row shows both token rates; the OUT badge must carry the out rate.
+    expect(html).toContain('Out</span> $15.0/M');
+    expect(html).toContain('In</span> $3.00/M');
     // Tooltip still lists in / out / cached.
     expect(html).toContain('In: $3.00/M tokens');
     expect(html).toContain('Out: $15.00/M tokens');

@@ -25,7 +25,7 @@ function makeMultiIdentityDirectory(options: {
   });
   const directory = createWakeAgentDirectory({
     // Never used on the fan-out path; present so the type is satisfied.
-    getSender: async () => ({ send }),
+    getSender: async () => ({ send: send as never }),
     listIdentities: () => options.identities,
     getClientOptions: () => ({ baseUrl: 'https://region.example.com' }),
     activeKey: () => options.activeKey ?? null,
@@ -224,7 +224,7 @@ describe('createWakeAgentDirectory (multi-membership fan-out)', () => {
         : { employees: [{ employeeId: 'own', name: 'Owned' }] },
     );
     const directory = createWakeAgentDirectory({
-      getSender: async () => ({ send }),
+      getSender: async () => ({ send: send as never }),
       listIdentities: () => [],
     });
     expect((await directory.list()).map((r) => r.contactId).sort()).toEqual(['own', 'pub']);

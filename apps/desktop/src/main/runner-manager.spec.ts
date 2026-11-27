@@ -22,10 +22,19 @@ afterEach(() => {
   for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true });
 });
 
-function manager(sender = vi.fn(async () => ({ responseCode: 200, responseObject: { wrappers: [] } }))) {
+function manager(
+  sender: ReturnType<typeof vi.fn> = vi.fn(async () => ({
+    responseCode: 200,
+    responseObject: { wrappers: [] },
+  })),
+) {
   const settingsPath = tempSettings();
   const secureStore = createMemorySecureStore();
-  const m = createRunnerManager({ secureStore, getSender: async () => ({ send: sender }), settingsPath });
+  const m = createRunnerManager({
+    secureStore,
+    getSender: async () => ({ send: sender as never }),
+    settingsPath,
+  });
   return { m, sender, secureStore, settingsPath };
 }
 
