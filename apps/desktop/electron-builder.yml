@@ -24,6 +24,12 @@ files:
 # @nexus/commands-client dep are already inlined into dist-electron by esbuild.
 asar: true
 
+# No native Node modules are packaged (the main bundle is fully esbuild-bundled
+# and the renderer is Vite-bundled). Skipping electron-builder's rebuild also
+# avoids re-running the workspace `prepare` scripts, which need devDeps (`tsc`)
+# that a production install omits.
+npmRebuild: false
+
 # The native helper must live outside the asar archive to be executable.
 asarUnpack:
   - dist-native/**
