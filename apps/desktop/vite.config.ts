@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const repoRoot = resolve(__dirname, '..', '..', '..');
@@ -37,21 +38,29 @@ const notificationsCore = resolve(
 /**
  * Renderer build. Mirrors `chat-react/vite.webview.config.ts` aliasing so the
  * VRM / cluster chunks resolve from source instead of published dist.
+ *
+ * The aliases are only applied when the sibling SDK checkouts exist (local SDK
+ * development). A clean clone has no siblings, so it falls back to the vendored
+ * `vendor/@nexus/*` dist through normal node_modules resolution.
  */
+const alias: Record<string, string> = {};
+const addAlias = (key: string, path: string) => {
+  if (existsSync(path)) alias[key] = path;
+};
+addAlias('@nexus/character-react', characterReact);
+addAlias('@nexus/character-kit/asset-cache', characterKitAssetCache);
+addAlias('@nexus/character-kit/presence-moods', characterKitPresenceMoods);
+addAlias('@nexus/character-kit', characterKit);
+addAlias('@nexus/cluster-scene-react', clusterSceneReact);
+addAlias('@nexus/scene-client', sceneClient);
+addAlias('@nexus/notifications-core', notificationsCore);
+
 export default defineConfig({
   plugins: [react()],
   root: resolve(__dirname, 'src/renderer'),
   base: './',
   resolve: {
-    alias: {
-      '@nexus/character-react': characterReact,
-      '@nexus/character-kit/asset-cache': characterKitAssetCache,
-      '@nexus/character-kit/presence-moods': characterKitPresenceMoods,
-      '@nexus/character-kit': characterKit,
-      '@nexus/cluster-scene-react': clusterSceneReact,
-      '@nexus/scene-client': sceneClient,
-      '@nexus/notifications-core': notificationsCore,
-    },
+    alias,
     dedupe: ['three', 'react', 'react-dom'],
   },
   optimizeDeps: {
