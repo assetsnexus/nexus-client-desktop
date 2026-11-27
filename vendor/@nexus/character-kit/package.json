@@ -1,0 +1,35 @@
+{
+  "name": "@nexus/character-kit",
+  "version": "0.1.2",
+  "description": "Framework-agnostic VRM character controller with emotions, VRMA gestures, lip-sync, and OpenAI tool schemas",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./asset-cache": {
+      "types": "./dist/asset-cache.d.ts",
+      "import": "./dist/asset-cache.js"
+    },
+    "./presence-moods": {
+      "types": "./dist/presence-moods.d.ts",
+      "import": "./dist/presence-moods.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "peerDependencies": {
+    "three": ">=0.160.0"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.4.2",
+    "@pixiv/three-vrm-animation": "^3.4.2",
+    "three-vrm-lip-sync": "^0.1.0"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "@nexus/cluster-scene-react",
+  "version": "0.1.0",
+  "description": "Cluster list + scene room viewer React widgets (scene-client + character-react)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./list": {
+      "types": "./dist/list.d.ts",
+      "import": "./dist/list.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "dependencies": {
+    "@nexus/scene-client": "*"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "@nexus/character-react": "*",
+    "@nexus/character-kit": "*",
+    "@nexus/robots-kit": "*",
+    "@nexus/scene-kit": "*"
+  }
+}

@@ -5,6 +5,11 @@ release/
 *.log
 .DS_Store
 
+# Vendored SDK builds are committed so a clean clone builds without sibling
+# checkouts. Re-include their dist/ (the broad `dist/` rule above ignores it).
+!vendor/@nexus/*/dist/
+!vendor/@nexus/*/dist/**
+
 # Local dev overrides — never commit a real .env (it may hold a CA or tokens).
 # Commit `.env.example` instead.
 .env

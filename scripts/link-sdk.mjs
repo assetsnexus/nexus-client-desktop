@@ -54,7 +54,8 @@ function rewrite(packageJsonPath) {
       if (typeof value !== 'string') continue;
       const isGithub = value.startsWith('github:');
       const isFile = value.startsWith('file:');
-      if (!isGithub && !isFile) continue;
+      const isWorkspace = value === '*' || value === 'workspace:*';
+      if (!isGithub && !isFile && !isWorkspace) continue;
       const packageName = name.slice('@nexus/'.length);
       const absolute = findPackageDir(packageName);
       if (!absolute) {

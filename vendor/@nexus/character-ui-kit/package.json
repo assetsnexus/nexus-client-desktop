@@ -1,0 +1,26 @@
+{
+  "name": "@nexus/character-ui-kit",
+  "version": "0.1.0",
+  "description": "Reusable debug/config surfaces for @nexus/character-kit: motion feed, gesture tester, status motions, ambient presence hook",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./styles.css"
+  },
+  "files": [
+    "dist",
+    "styles.css",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@nexus/character-kit": "*",
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}

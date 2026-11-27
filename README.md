@@ -120,29 +120,12 @@ directly. If SmartScreen warns about an unknown publisher, choose **More info** 
 
 ### From source
 
-Requires **Node.js >= 18** (and **pnpm** for the VR SDK build). The desktop app
-consumes the shared Nexus libraries (`@nexus/chat-*`, `@nexus/character-*`, …)
-from sibling checkouts, so clone the two SDK repos next to this one at their
-current stable tags:
+Requires **Node.js >= 18**. The shared Nexus libraries are vendored under
+`vendor/@nexus/` (built from the current stable SDK tags), so a clean clone
+builds with no sibling checkouts:
 
 ```bash
-mkdir nexus-workspace && cd nexus-workspace
-git clone --branch sdk-v0.5.21 https://github.com/assetsnexus/nexus-clients-lib.git anx-npm-modules
-mkdir -p anx-libs
-git clone --branch v0.1.2 https://github.com/assetsnexus/nexus-collaboration-vr.git anx-libs/nexus-collaboration-vr
 git clone https://github.com/assetsnexus/nexus-client-desktop.git
-```
-
-Build the SDK packages once (the desktop imports their `dist/`):
-
-```bash
-cd anx-npm-modules && npm install && npm run build && cd ..
-cd anx-libs/nexus-collaboration-vr && pnpm install && pnpm run build && cd ../..
-```
-
-Then build and package the desktop app:
-
-```bash
 cd nexus-client-desktop
 npm install
 npm run dev          # Electron + renderer dev server
@@ -190,13 +173,13 @@ with an env file:
 NEXUS_ENV_FILE=/abs/path/to/.env /opt/Nexus/nexus-desktop
 ```
 
-#### Using SDK checkouts from another location
+#### Working on the SDK locally
 
-If the SDK repos are not in the default sibling layout, point the `@nexus/*`
-entries at them and reinstall:
+The vendored `vendor/@nexus/*` packages are the current stable SDK builds. To
+use local `anx-npm-modules` / `anx-libs` checkouts instead:
 
 ```bash
-node scripts/link-sdk.mjs /path/to/workspace-root   # rewrites file: paths to that root
+node scripts/link-sdk.mjs /path/to/workspace-root   # rewrites @nexus/* to local file: paths
 npm install
 ```
 

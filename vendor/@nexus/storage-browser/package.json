@@ -1,0 +1,28 @@
+{
+  "name": "@nexus/storage-browser",
+  "version": "0.1.2",
+  "description": "Headless Nexus storage client + explorer/mount model (buckets, capability fallbacks, mount plan) shared by the desktop app, the mobile app, the nexus CLI and the mount daemon",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@nexus/files-core": "*"
+  }
+}

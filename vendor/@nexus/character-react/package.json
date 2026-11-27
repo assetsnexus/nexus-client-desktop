@@ -1,0 +1,26 @@
+{
+  "name": "@nexus/character-react",
+  "version": "0.1.1",
+  "description": "React bindings for @nexus/character-kit (CompanionHost, SceneRoom, avatar studio)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "three": ">=0.160.0",
+    "@nexus/character-kit": "*",
+    "@nexus/character-ui-kit": "*"
+  }
+}

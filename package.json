@@ -6,7 +6,8 @@
   "license": "SEE LICENSE IN LICENSE.md",
   "workspaces": [
     "packages/*",
-    "apps/*"
+    "apps/*",
+    "vendor/@nexus/*"
   ],
   "engines": {
     "node": ">=18"

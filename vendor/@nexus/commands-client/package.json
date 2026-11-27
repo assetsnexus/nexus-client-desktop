@@ -1,0 +1,43 @@
+{
+  "name": "@nexus/commands-client",
+  "version": "0.4.6",
+  "description": "Nexus commands client: envelope, routed region transport, health ping, SCA/2FA, elevation, OAuth PKCE, region discovery",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js",
+      "require": "./dist/testing/index.cjs"
+    },
+    "./app-kit": {
+      "types": "./dist/app-kit.d.ts",
+      "import": "./dist/app-kit.js",
+      "require": "./dist/app-kit.cjs"
+    }
+  },
+  "bin": {
+    "nexus-commands-codegen": "./bin/codegen.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
