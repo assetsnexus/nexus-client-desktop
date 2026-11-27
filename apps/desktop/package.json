@@ -11,7 +11,7 @@
   "homepage": "https://assetsnexus.org",
   "repository": {
     "type": "git",
-    "url": "https://github.com/assetsnexus/nexus-desktop.git"
+    "url": "https://github.com/assetsnexus/nexus-client-desktop.git"
   },
   "main": "dist-electron/main.cjs",
   "scripts": {
@@ -25,7 +25,8 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.renderer.json --noEmit"
   },
-  "dependencies": {
+  "dependencies": {},
+  "devDependencies": {
     "@nexus/asset-agent-discovery": "file:../../packages/asset-agent-discovery",
     "@nexus/calendar-client": "file:../../packages/calendar-client",
     "@nexus/character-kit": "github:assetsnexus/nexus-collaboration-vr#v0.1.2&path:/packages/character-kit",
@@ -48,22 +49,20 @@
     "@nexus/wake-word": "github:assetsnexus/nexus-clients-lib#sdk-v0.5.21&path:/packages/wake-word",
     "@pixiv/three-vrm": "^3.5.5",
     "@pixiv/three-vrm-animation": "^3.5.5",
-    "bonjour-service": "^1.4.4",
-    "onnxruntime-web": "^1.30.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "three": "^0.170.0",
-    "three-vrm-lip-sync": "^0.1.0"
-  },
-  "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.170.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "bonjour-service": "^1.4.4",
     "electron": "33.4.11",
     "electron-builder": "^25.1.8",
     "esbuild": "^0.21.5",
     "jsdom": "^25.0.1",
+    "onnxruntime-web": "^1.30.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.170.0",
+    "three-vrm-lip-sync": "^0.1.0",
     "typescript": "^5.6.3",
     "vite": "^5.4.11",
     "vitest": "^2.1.4"

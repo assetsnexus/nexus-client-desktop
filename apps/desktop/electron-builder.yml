@@ -13,6 +13,12 @@ files:
   - dist/renderer/**/*
   - dist-native/**/*
   - package.json
+  # Every `@nexus/*` dependency is bundled into dist-electron (esbuild) or
+  # dist/renderer (Vite). The workspace `file:` packages are symlinks to
+  # ../../packages/*, which electron-builder rejects as "must be under the app
+  # directory" when it walks the production dependency tree. Exclude them so
+  # packaging does not follow those symlinks.
+  - "!node_modules/@nexus/**"
 
 # Electron is bundled by electron-builder; @nexus/node-core and its
 # @nexus/commands-client dep are already inlined into dist-electron by esbuild.

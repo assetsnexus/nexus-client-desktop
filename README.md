@@ -138,6 +138,39 @@ npm run package      # electron-builder targets for the current OS
 Package targets: `dmg`/`zip` (macOS, arm64 + x64), `nsis` installer + portable
 `.exe` (Windows), `AppImage`/`deb`/`rpm` (Linux).
 
+Artifacts land in `apps/desktop/release/`. Install the one for your OS:
+
+```bash
+# Linux — Debian/Ubuntu (installs to /opt/Nexus + a desktop entry)
+sudo dpkg -i apps/desktop/release/nexus-desktop_*_amd64.deb
+
+# Linux — Fedora/RHEL
+sudo rpm -i apps/desktop/release/nexus-desktop-*.rpm
+
+# Linux — portable AppImage (no install)
+chmod +x apps/desktop/release/Nexus-*.AppImage
+./apps/desktop/release/Nexus-*.AppImage
+
+# macOS — open the dmg and drag Nexus to Applications
+open apps/desktop/release/Nexus-*.dmg
+
+# Windows — run the NSIS installer
+#   apps\desktop\release\Nexus Setup *.exe
+```
+
+`npm run package` builds for the **current OS only** (cross-building a Windows
+installer on Linux needs extra tooling). The native `nexus-mount` helper is
+optional: without Rust/libfuse the app still packages and falls back to the
+pure-JS mirror daemon.
+
+A packaged build reads connection settings from **Settings → Connection** on
+first run. To point it at a local region node without touching the UI, launch it
+with an env file:
+
+```bash
+NEXUS_ENV_FILE=/abs/path/to/.env /opt/Nexus/nexus-desktop
+```
+
 #### Working on the SDK locally
 
 To use local `anx-npm-modules` / `anx-libs` checkouts instead of the tagged
