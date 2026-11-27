@@ -73,6 +73,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'Developer',
     'settings.loading': 'Loading…',
     'settings.general.help': 'Choose the interface language for this app.',
+    'settings.autostart.title': 'Startup',
+    'settings.autostart.enabled': 'Start Nexus when I sign in',
+    'settings.autostart.help':
+      'Open Nexus automatically when you sign in, so new messages and approvals reach you without launching it.',
+    'settings.autostart.unsupported':
+      'Automatic start isn’t available on this system. Add Nexus to your startup apps manually.',
+    'settings.autostart.info': 'How to enable it manually',
+    'settings.autostart.infoBody':
+      'Windows: Settings → Apps → Startup. macOS: System Settings → General → Login Items. Linux: add Nexus to your desktop environment’s autostart applications.',
     'settings.companion.help': 'How the 3D agent companion looks and where it appears on screen.',
     'settings.voice.help':
       'How you talk with agents: turn-based speech or a live voice call, and what a new message does to speech that is playing.',
@@ -405,6 +414,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'Entwickler',
     'settings.loading': 'Wird geladen…',
     'settings.general.help': 'Wählen Sie die Oberflächensprache für diese App.',
+    'settings.autostart.title': 'Autostart',
+    'settings.autostart.enabled': 'Nexus bei der Anmeldung starten',
+    'settings.autostart.help':
+      'Nexus beim Anmelden automatisch öffnen, damit neue Nachrichten und Freigaben dich ohne Start erreichen.',
+    'settings.autostart.unsupported':
+      'Automatischer Start ist auf diesem System nicht verfügbar. Füge Nexus manuell zu deinen Start-Apps hinzu.',
+    'settings.autostart.info': 'Manuell aktivieren',
+    'settings.autostart.infoBody':
+      'Windows: Einstellungen → Apps → Autostart. macOS: Systemeinstellungen → Allgemein → Anmeldeobjekte. Linux: Nexus zu den Autostart-Anwendungen deiner Desktop-Umgebung hinzufügen.',
     'settings.companion.help':
       'Wie der 3D-Begleiter aussieht und wo er auf dem Bildschirm erscheint.',
     'settings.agents.help':
@@ -769,6 +787,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'Desarrollador',
     'settings.loading': 'Cargando…',
     'settings.general.help': 'Elige el idioma de la interfaz de esta app.',
+    'settings.autostart.title': 'Inicio automático',
+    'settings.autostart.enabled': 'Iniciar Nexus al iniciar sesión',
+    'settings.autostart.help':
+      'Abre Nexus automáticamente al iniciar sesión para recibir mensajes y aprobaciones sin lanzarlo.',
+    'settings.autostart.unsupported':
+      'El inicio automático no está disponible en este sistema. Añade Nexus manualmente a tus aplicaciones de inicio.',
+    'settings.autostart.info': 'Cómo activarlo manualmente',
+    'settings.autostart.infoBody':
+      'Windows: Configuración → Aplicaciones → Inicio. macOS: Ajustes del Sistema → General → Ítems de inicio. Linux: añade Nexus a las aplicaciones de inicio de tu entorno de escritorio.',
     'settings.companion.help':
       'Cómo se ve el compañero agente en 3D y dónde aparece en la pantalla.',
     'settings.agents.help':
@@ -1133,6 +1160,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'Développeur',
     'settings.loading': 'Chargement…',
     'settings.general.help': 'Choisissez la langue de l’interface de cette application.',
+    'settings.autostart.title': 'Démarrage',
+    'settings.autostart.enabled': 'Lancer Nexus à la connexion',
+    'settings.autostart.help':
+      'Ouvrez Nexus automatiquement à la connexion pour recevoir messages et approbations sans le lancer.',
+    'settings.autostart.unsupported':
+      'Le démarrage automatique n’est pas disponible sur ce système. Ajoutez Nexus manuellement à vos applications de démarrage.',
+    'settings.autostart.info': 'Comment l’activer manuellement',
+    'settings.autostart.infoBody':
+      'Windows : Paramètres → Applications → Démarrage. macOS : Réglages Système → Général → Ouverture à la connexion. Linux : ajoutez Nexus aux applications de démarrage de votre environnement de bureau.',
     'settings.companion.help':
       'L’apparence du compagnon agent en 3D et son emplacement à l’écran.',
     'settings.agents.help':
@@ -1499,6 +1535,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'Разработчик',
     'settings.loading': 'Загрузка…',
     'settings.general.help': 'Выберите язык интерфейса для этого приложения.',
+    'settings.autostart.title': 'Автозапуск',
+    'settings.autostart.enabled': 'Запускать Nexus при входе',
+    'settings.autostart.help':
+      'Открывайте Nexus автоматически при входе, чтобы сообщения и запросы на подтверждение приходили без запуска приложения.',
+    'settings.autostart.unsupported':
+      'Автозапуск недоступен в этой системе. Добавьте Nexus в приложения автозапуска вручную.',
+    'settings.autostart.info': 'Как включить вручную',
+    'settings.autostart.infoBody':
+      'Windows: Параметры → Приложения → Автозагрузка. macOS: Системные настройки → Основные → Объекты входа. Linux: добавьте Nexus в автозапуск вашего рабочего окружения.',
     'settings.companion.help':
       'Как выглядит 3D-компаньон агента и где он появляется на экране.',
     'settings.agents.help':
@@ -1864,6 +1909,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'Розробник',
     'settings.loading': 'Завантаження…',
     'settings.general.help': 'Виберіть мову інтерфейсу цього застосунку.',
+    'settings.autostart.title': 'Автозапуск',
+    'settings.autostart.enabled': 'Запускати Nexus під час входу',
+    'settings.autostart.help':
+      'Відкривайте Nexus автоматично під час входу, щоб повідомлення й запити на підтвердження надходили без запуску застосунку.',
+    'settings.autostart.unsupported':
+      'Автозапуск недоступний у цій системі. Додайте Nexus до програм автозапуску вручну.',
+    'settings.autostart.info': 'Як увімкнути вручну',
+    'settings.autostart.infoBody':
+      'Windows: Параметри → Програми → Автозапуск. macOS: Системні налаштування → Загальні → Об’єкти входу. Linux: додайте Nexus до автозапуску вашого робочого середовища.',
     'settings.companion.help':
       'Як виглядає 3D-компаньйон агента та де він з’являється на екрані.',
     'settings.agents.help':
@@ -2230,6 +2284,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'Arendaja',
     'settings.loading': 'Laadimine…',
     'settings.general.help': 'Valige selle rakenduse liidese keel.',
+    'settings.autostart.title': 'Automaatkäivitus',
+    'settings.autostart.enabled': 'Käivita Nexus sisselogimisel',
+    'settings.autostart.help':
+      'Ava Nexus sisselogimisel automaatselt, et uued sõnumid ja kinnitused jõuaksid sinuni ilma rakendust avamata.',
+    'settings.autostart.unsupported':
+      'Automaatkäivitus pole selles süsteemis saadaval. Lisa Nexus käsitsi oma käivitusrakenduste hulka.',
+    'settings.autostart.info': 'Kuidas käsitsi lubada',
+    'settings.autostart.infoBody':
+      'Windows: Sätted → Rakendused → Käivitus. macOS: Süsteemisätted → Üldine → Sisselogimisüksused. Linux: lisa Nexus oma töölauakeskkonna automaatkäivituse rakenduste hulka.',
     'settings.companion.help':
       'Kuidas 3D-agendikaaslane välja näeb ja kuhu ekraanil ilmub.',
     'settings.agents.help':
@@ -2595,6 +2658,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'Sviluppatore',
     'settings.loading': 'Caricamento…',
     'settings.general.help': 'Scegli la lingua dell’interfaccia per questa app.',
+    'settings.autostart.title': 'Avvio automatico',
+    'settings.autostart.enabled': 'Avvia Nexus all’accesso',
+    'settings.autostart.help':
+      'Apri Nexus automaticamente all’accesso, così messaggi e approvazioni arrivano senza avviarlo.',
+    'settings.autostart.unsupported':
+      'L’avvio automatico non è disponibile su questo sistema. Aggiungi Nexus manualmente alle app di avvio.',
+    'settings.autostart.info': 'Come abilitarlo manualmente',
+    'settings.autostart.infoBody':
+      'Windows: Impostazioni → App → Avvio. macOS: Impostazioni di Sistema → Generali → Elementi login. Linux: aggiungi Nexus alle applicazioni di avvio del tuo ambiente desktop.',
     'settings.companion.help':
       'L’aspetto del compagno agente 3D e dove appare sullo schermo.',
     'settings.agents.help':
@@ -2959,6 +3031,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'Programador',
     'settings.loading': 'A carregar…',
     'settings.general.help': 'Escolha o idioma da interface desta aplicação.',
+    'settings.autostart.title': 'Início automático',
+    'settings.autostart.enabled': 'Iniciar o Nexus ao entrar',
+    'settings.autostart.help':
+      'Abra o Nexus automaticamente ao entrar, para receber mensagens e aprovações sem o iniciar.',
+    'settings.autostart.unsupported':
+      'O início automático não está disponível neste sistema. Adicione o Nexus manualmente às suas aplicações de início.',
+    'settings.autostart.info': 'Como ativar manualmente',
+    'settings.autostart.infoBody':
+      'Windows: Definições → Aplicações → Arranque. macOS: Definições do Sistema → Geral → Itens de início de sessão. Linux: adicione o Nexus às aplicações de arranque do seu ambiente de trabalho.',
     'settings.companion.help':
       'O aspeto do companheiro agente 3D e onde aparece no ecrã.',
     'settings.agents.help':
@@ -3323,6 +3404,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'Ontwikkelaar',
     'settings.loading': 'Laden…',
     'settings.general.help': 'Kies de interfacetaal voor deze app.',
+    'settings.autostart.title': 'Opstarten',
+    'settings.autostart.enabled': 'Nexus starten bij aanmelden',
+    'settings.autostart.help':
+      'Open Nexus automatisch bij het aanmelden, zodat berichten en goedkeuringen je bereiken zonder de app te starten.',
+    'settings.autostart.unsupported':
+      'Automatisch starten is niet beschikbaar op dit systeem. Voeg Nexus handmatig toe aan je opstartapps.',
+    'settings.autostart.info': 'Handmatig inschakelen',
+    'settings.autostart.infoBody':
+      'Windows: Instellingen → Apps → Opstarten. macOS: Systeeminstellingen → Algemeen → Inlogitems. Linux: voeg Nexus toe aan de autostart-apps van je bureaubladomgeving.',
     'settings.companion.help':
       'Hoe de 3D-agentmetgezel eruitziet en waar die op het scherm verschijnt.',
     'settings.agents.help':
@@ -3688,6 +3778,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'Programista',
     'settings.loading': 'Ładowanie…',
     'settings.general.help': 'Wybierz język interfejsu tej aplikacji.',
+    'settings.autostart.title': 'Autostart',
+    'settings.autostart.enabled': 'Uruchamiaj Nexus przy logowaniu',
+    'settings.autostart.help':
+      'Otwieraj Nexus automatycznie przy logowaniu, aby wiadomości i zatwierdzenia docierały bez uruchamiania aplikacji.',
+    'settings.autostart.unsupported':
+      'Automatyczne uruchamianie nie jest dostępne w tym systemie. Dodaj Nexus ręcznie do aplikacji startowych.',
+    'settings.autostart.info': 'Jak włączyć ręcznie',
+    'settings.autostart.infoBody':
+      'Windows: Ustawienia → Aplikacje → Uruchamianie. macOS: Ustawienia systemowe → Ogólne → Elementy logowania. Linux: dodaj Nexus do aplikacji autostartu swojego środowiska graficznego.',
     'settings.companion.help':
       'Jak wygląda towarzysz agenta 3D i gdzie pojawia się na ekranie.',
     'settings.agents.help':
@@ -4053,6 +4152,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'Geliştirici',
     'settings.loading': 'Yükleniyor…',
     'settings.general.help': 'Bu uygulamanın arayüz dilini seçin.',
+    'settings.autostart.title': 'Başlangıç',
+    'settings.autostart.enabled': 'Oturum açtığımda Nexus’u başlat',
+    'settings.autostart.help':
+      'Oturum açtığınızda Nexus’u otomatik açın; mesajlar ve onaylar uygulamayı başlatmadan size ulaşsın.',
+    'settings.autostart.unsupported':
+      'Bu sistemde otomatik başlatma kullanılamıyor. Nexus’u başlangıç uygulamalarınıza elle ekleyin.',
+    'settings.autostart.info': 'Elle nasıl etkinleştirilir',
+    'settings.autostart.infoBody':
+      'Windows: Ayarlar → Uygulamalar → Başlangıç. macOS: Sistem Ayarları → Genel → Oturum Açma Öğeleri. Linux: Nexus’u masaüstü ortamınızın otomatik başlatma uygulamalarına ekleyin.',
     'settings.companion.help':
       '3D ajan yol arkadaşının görünümü ve ekranda nerede görüneceği.',
     'settings.agents.help':
@@ -4419,6 +4527,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'المطوّر',
     'settings.loading': 'جارٍ التحميل…',
     'settings.general.help': 'اختر لغة واجهة هذا التطبيق.',
+    'settings.autostart.title': 'بدء التشغيل',
+    'settings.autostart.enabled': 'تشغيل Nexus عند تسجيل الدخول',
+    'settings.autostart.help':
+      'افتح Nexus تلقائيًا عند تسجيل الدخول حتى تصلك الرسائل والموافقات دون تشغيل التطبيق.',
+    'settings.autostart.unsupported':
+      'بدء التشغيل التلقائي غير متاح على هذا النظام. أضف Nexus يدويًا إلى تطبيقات بدء التشغيل.',
+    'settings.autostart.info': 'كيفية التمكين يدويًا',
+    'settings.autostart.infoBody':
+      'Windows: الإعدادات ← التطبيقات ← بدء التشغيل. macOS: إعدادات النظام ← عام ← عناصر تسجيل الدخول. Linux: أضف Nexus إلى تطبيقات بدء التشغيل في بيئة سطح المكتب.',
     'settings.companion.help': 'كيف يبدو رفيق الوكيل ثلاثي الأبعاد وأين يظهر على الشاشة.',
     'settings.agents.help':
       'تجاوز الصورة الرمزية والصوت واسم التنبيه وسلوك الرفيق لوكيل واحد.',
@@ -4779,6 +4896,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': 'डेवलपर',
     'settings.loading': 'लोड हो रहा है…',
     'settings.general.help': 'इस ऐप के इंटरफ़ेस की भाषा चुनें।',
+    'settings.autostart.title': 'स्टार्टअप',
+    'settings.autostart.enabled': 'साइन इन करने पर Nexus शुरू करें',
+    'settings.autostart.help':
+      'साइन इन करने पर Nexus अपने आप खोलें, ताकि संदेश और अनुमोदन ऐप शुरू किए बिना आप तक पहुँचें।',
+    'settings.autostart.unsupported':
+      'इस सिस्टम पर स्वचालित स्टार्ट उपलब्ध नहीं है। Nexus को मैन्युअल रूप से अपने स्टार्टअप ऐप्स में जोड़ें।',
+    'settings.autostart.info': 'मैन्युअल रूप से कैसे सक्षम करें',
+    'settings.autostart.infoBody':
+      'Windows: सेटिंग्स → ऐप्स → स्टार्टअप. macOS: सिस्टम सेटिंग्स → सामान्य → लॉगिन आइटम. Linux: Nexus को अपने डेस्कटॉप वातावरण के ऑटोस्टार्ट ऐप्स में जोड़ें।',
     'settings.companion.help':
       '3D एजेंट साथी कैसा दिखता है और स्क्रीन पर कहाँ दिखाई देता है।',
     'settings.agents.help':
@@ -5142,6 +5268,13 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': '开发者',
     'settings.loading': '正在加载…',
     'settings.general.help': '选择此应用的界面语言。',
+    'settings.autostart.title': '启动',
+    'settings.autostart.enabled': '登录时启动 Nexus',
+    'settings.autostart.help': '登录时自动打开 Nexus，无需手动启动即可收到消息和审批。',
+    'settings.autostart.unsupported': '此系统不支持自动启动。请手动将 Nexus 添加到启动应用。',
+    'settings.autostart.info': '如何手动启用',
+    'settings.autostart.infoBody':
+      'Windows：设置 → 应用 → 启动。macOS：系统设置 → 通用 → 登录项。Linux：将 Nexus 添加到桌面环境的自启动应用。',
     'settings.companion.help': '3D 智能体伙伴的外观以及它在屏幕上的出现位置。',
     'settings.agents.help': '为单个智能体覆盖头像、语音、唤醒昵称和伙伴行为。',
     'settings.wake.help': '用说出的词语唤醒智能体，并选择唤醒时执行的操作。',
@@ -5482,6 +5615,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': '開発者',
     'settings.loading': '読み込み中…',
     'settings.general.help': 'このアプリのインターフェース言語を選択します。',
+    'settings.autostart.title': 'スタートアップ',
+    'settings.autostart.enabled': 'サインイン時に Nexus を起動',
+    'settings.autostart.help':
+      'サインイン時に Nexus を自動で開き、アプリを起動しなくてもメッセージや承認が届くようにします。',
+    'settings.autostart.unsupported':
+      'このシステムでは自動起動を利用できません。Nexus をスタートアップアプリに手動で追加してください。',
+    'settings.autostart.info': '手動で有効にする方法',
+    'settings.autostart.infoBody':
+      'Windows: 設定 → アプリ → スタートアップ。macOS: システム設定 → 一般 → ログイン項目。Linux: デスクトップ環境の自動起動アプリに Nexus を追加します。',
     'settings.companion.help': '3D エージェントコンパニオンの見た目と画面での表示位置。',
     'settings.agents.help':
       '1 つのエージェントについてアバター、音声、ウェイクのニックネーム、コンパニオンの動作を上書きします。',
@@ -5843,6 +5985,15 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.nav.developer': '개발자',
     'settings.loading': '불러오는 중…',
     'settings.general.help': '이 앱의 인터페이스 언어를 선택하세요.',
+    'settings.autostart.title': '시작 프로그램',
+    'settings.autostart.enabled': '로그인할 때 Nexus 시작',
+    'settings.autostart.help':
+      '로그인할 때 Nexus를 자동으로 열어 앱을 실행하지 않아도 메시지와 승인이 도착하게 합니다.',
+    'settings.autostart.unsupported':
+      '이 시스템에서는 자동 시작을 사용할 수 없습니다. Nexus를 시작 프로그램에 수동으로 추가하세요.',
+    'settings.autostart.info': '수동으로 사용하는 방법',
+    'settings.autostart.infoBody':
+      'Windows: 설정 → 앱 → 시작 프로그램. macOS: 시스템 설정 → 일반 → 로그인 항목. Linux: 데스크톱 환경의 자동 시작 앱에 Nexus를 추가하세요.',
     'settings.companion.help': '3D 에이전트 컴패니언의 모습과 화면에서 나타나는 위치.',
     'settings.agents.help':
       '단일 에이전트의 아바타, 음성, 웨이크 별칭, 컴패니언 동작을 재정의합니다.',

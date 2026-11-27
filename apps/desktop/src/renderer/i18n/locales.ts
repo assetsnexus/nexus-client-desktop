@@ -554,6 +554,15 @@ const en = {
   'settings.nav.developer': 'Developer',
   'settings.loading': 'Loading…',
   'settings.general.help': 'Choose the interface language for this app.',
+  'settings.autostart.title': 'Startup',
+  'settings.autostart.enabled': 'Start Nexus when I sign in',
+  'settings.autostart.help':
+    'Open Nexus automatically when you sign in, so new messages and approvals reach you without launching it.',
+  'settings.autostart.unsupported':
+    'Automatic start isn’t available on this system. Add Nexus to your startup apps manually.',
+  'settings.autostart.info': 'How to enable it manually',
+  'settings.autostart.infoBody':
+    'Windows: Settings → Apps → Startup. macOS: System Settings → General → Login Items. Linux: add Nexus to your desktop environment’s autostart applications.',
   'settings.companion.help': 'How the 3D agent companion looks and where it appears on screen.',
   'settings.voice.help':
     'How you talk with agents: turn-based speech or a live voice call, and what a new message does to speech that is playing.',

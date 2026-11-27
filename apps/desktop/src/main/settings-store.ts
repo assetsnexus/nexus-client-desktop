@@ -60,6 +60,8 @@ export type UiSettings = {
   voiceModes: VoiceModeSettings;
   /** Audio device preferences; re-validated on every read. */
   audio: AudioSettings;
+  /** Start the app at sign-in; applied by main on boot and on change. */
+  autostart: boolean;
 };
 
 export { DEFAULT_NOTIFICATION_SETTINGS };
@@ -115,6 +117,8 @@ export function createSettingsStore(filePath?: string): SettingsStore {
       appDefaultTts: normalizeAppDefaultTts(ui.appDefaultTts ?? DEFAULT_APP_DEFAULT_TTS),
       voiceModes: normalizeVoiceModeSettings(ui.voiceModes ?? DEFAULT_VOICE_MODE_SETTINGS),
       audio: normalizeAudioSettings(ui.audio ?? DEFAULT_AUDIO_SETTINGS),
+      // On by default: a messenger-style app should be reachable after sign-in.
+      autostart: typeof ui.autostart === 'boolean' ? ui.autostart : true,
     };
   };
 

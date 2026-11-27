@@ -333,6 +333,26 @@ export type UiSettings = {
   voiceModes: VoiceModeSettings;
   /** Audio device preferences: primary/allowed speakers + primary/wake microphones. */
   audio: AudioSettings;
+  /**
+   * Start the app automatically when the user signs in to this computer. Applied
+   * by the main process on boot and whenever it changes; the renderer shows the
+   * effective OS state from `getAutostartStatus()`. On by default.
+   */
+  autostart: boolean;
+};
+
+/**
+ * Whether this OS lets the app register itself to start at sign-in, and the
+ * effective registration state. `supported: false` means the user must add the
+ * app to their startup items manually (the settings UI shows how).
+ */
+export type AutostartStatus = {
+  supported: boolean;
+  enabled: boolean;
+  /** `process.platform` (`darwin` / `win32` / `linux` / …) for OS-specific copy. */
+  platform: string;
+  /** Why autostart is unavailable, when `supported` is false. */
+  reason?: string | null;
 };
 
 /**
@@ -1795,6 +1815,10 @@ export type NexusBridge = {
   /** Non-secret UI preferences (locale, notifications). */
   getUiSettings(): Promise<UiSettings>;
   setUiSettings(patch: Partial<UiSettings>): Promise<UiSettings>;
+  /** Whether the app can start at sign-in on this OS, and the effective state. */
+  getAutostartStatus(): Promise<AutostartStatus>;
+  /** Register/unregister the app to start at sign-in; returns the new status. */
+  setAutostart(enabled: boolean): Promise<AutostartStatus>;
   /** Current user-approved TLS certificate pins (region/gateway). */
   certTrustList(): Promise<CertificateTrustEntry[]>;
   /** Revoke a pin; omit `fingerprint` to revoke every pin for that host. */
@@ -2304,6 +2328,8 @@ export const IPC = {
   certTrustRespond: 'nexus:cert-trust:respond',
   uiSettingsGet: 'nexus:ui-settings:get',
   uiSettingsSet: 'nexus:ui-settings:set',
+  autostartGet: 'nexus:autostart:get',
+  autostartSet: 'nexus:autostart:set',
   notifyIncoming: 'nexus:notify:incoming',
   notifyActivated: 'nexus:notify:activated',
   /**

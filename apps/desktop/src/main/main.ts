@@ -37,6 +37,7 @@ import {
   type SessionLike,
 } from './ipc-guard.js';
 import { createSettingsStore } from './settings-store.js';
+import { getAutostartStatus, setAutostart, type AutostartDeps } from './autostart.js';
 import { SafeStorageStore } from './secure-store.js';
 import { createAuthManager } from './auth-manager.js';
 import { readRegionEnvironment } from './region-environment.js';
@@ -245,6 +246,21 @@ function resolveWindowIcon(): string | undefined {
 }
 
 const settings = createSettingsStore();
+
+/**
+ * Real OS bindings for start-at-sign-in. `app.getPath` is read lazily so this is
+ * safe to call before/after ready.
+ */
+const autostartDeps = (): AutostartDeps => ({
+  platform: process.platform,
+  isPackaged: app.isPackaged,
+  execPath: app.getPath('exe'),
+  homeDir: app.getPath('home'),
+  xdgConfigHome: process.env.XDG_CONFIG_HOME ?? null,
+  appName: 'Nexus',
+  setLoginItemSettings: (opts) => app.setLoginItemSettings(opts),
+  getLoginItemSettings: () => app.getLoginItemSettings(),
+});
 
 /**
  * User-approved TLS certificate pins ("trust this certificate") + the prompt
@@ -1599,6 +1615,15 @@ function registerIpc(): void {
     return next;
   });
 
+  ipcMain.handle(IPC.autostartGet, () => getAutostartStatus(autostartDeps()));
+  ipcMain.handle(IPC.autostartSet, (_e, enabled: boolean) => {
+    const next = setAutostart(autostartDeps(), enabled === true);
+    // Persist the intent even when the OS refused, so the next boot retries and
+    // the settings file reflects what the user asked for.
+    settings.setUiSettings({ autostart: enabled === true });
+    return next;
+  });
+
   // TLS certificate trust. `list`/`revoke` are the Settings surface; `respond`
   // settles the prompt raised by the verify proc. Trusting or revoking re-pins
   // the session so Chromium re-runs verification on the next request.
@@ -2337,6 +2362,15 @@ app.whenReady().then(async () => {
     retention: auditStore.getRetention(),
   });
   applyEnvConnectionOverrides();
+  // Keep the OS start-at-sign-in registration in sync with the persisted intent
+  // (on by default). A dev build reports `supported: false` and is skipped.
+  try {
+    setAutostart(autostartDeps(), settings.getUiSettings().autostart);
+  } catch (err) {
+    logger.warn('autostart apply failed', {
+      message: err instanceof Error ? err.message : String(err),
+    });
+  }
   // Serve locally-stored avatar models over `nexus-avatar:` (Deliverable 2).
   // `protocol.handle` must run after the app is ready; the scheme privileges were
   // registered at module load (see `registerSchemesAsPrivileged`).

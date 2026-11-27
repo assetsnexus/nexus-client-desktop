@@ -16,6 +16,15 @@ describe('createSettingsStore — ui settings', () => {
     const ui = store.getUiSettings();
     expect(ui.loginCountry).toBeNull();
     expect(ui.notifications).toEqual(DEFAULT_NOTIFICATION_SETTINGS);
+    // Messenger-style: start at sign-in unless the user turns it off.
+    expect(ui.autostart).toBe(true);
+  });
+
+  it('persists an autostart opt-out', () => {
+    const path = tempFile();
+    const store = createSettingsStore(path);
+    expect(store.setUiSettings({ autostart: false }).autostart).toBe(false);
+    expect(createSettingsStore(path).getUiSettings().autostart).toBe(false);
   });
 
   it('defaults companion placement to bottom-right without stealing focus', () => {
