@@ -32,6 +32,7 @@ import {
 } from '@nexus/chat-core';
 import { useI18n } from '../../i18n/index.js';
 import { summarizeTtsCapabilities, ttsVoiceSelectMode } from '../../../shared/tts.js';
+import { setVoiceUsageContext } from '../../voice/usage-context.js';
 import { Field, settingsGhostButton, settingsHint, settingsInput } from './settings-ui.js';
 
 /** Short sample read aloud by the test button (long enough to judge a voice). */
@@ -151,6 +152,13 @@ export function TtsVoicePicker({
     stopAudio();
     setTesting(true);
     setTestError(null);
+    // A settings preview has no agent; keep it out of the per-agent track.
+    setVoiceUsageContext({
+      agentId: null,
+      agentName: null,
+      conversationId: null,
+      source: 'settings',
+    });
     try {
       const result = await createAndPollTts(
         client,

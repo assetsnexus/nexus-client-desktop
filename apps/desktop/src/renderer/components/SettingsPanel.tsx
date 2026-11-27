@@ -29,6 +29,7 @@ import { NotificationsSection } from './settings/NotificationsSection.js';
 import { PrivacySection } from './settings/PrivacySection.js';
 import { SecuritySection } from './settings/SecuritySection.js';
 import { VoiceSection } from './settings/VoiceSection.js';
+import { VoiceUsageSection } from './settings/VoiceUsageSection.js';
 import {
   DEFAULT_SETTINGS_SECTION,
   SETTINGS_NAV,
@@ -217,6 +218,7 @@ export function SettingsPanel({
               {active === 'notifications' ? <NotificationsSection /> : null}
               {active === 'companion' ? <CompanionSection /> : null}
               {active === 'voice' ? <VoiceSection /> : null}
+              {active === 'voiceUsage' ? <VoiceUsageSection /> : null}
               {active === 'agents' ? <AgentsSection /> : null}
               {active === 'wake' ? <WakeSettingsPanel /> : null}
               {active === 'localAi' ? <LocalAiSection /> : null}

@@ -27,6 +27,8 @@ import { createIpcFetch } from '../ipc-fetch.js';
 import { projectRoomSession } from '../meetings/room-session.js';
 import { attachCameraStream, detachCameraStream } from '../meetings/camera.js';
 import { createMeetingVoiceHost, voiceSurfaceView } from '../meetings/meeting-voice.js';
+import { instrumentVoiceCommandClient } from '../voice/usage-instrument.js';
+import { setVoiceUsageContext } from '../voice/usage-context.js';
 import { MeetingScenePanel } from './MeetingScenePanel.js';
 import type { MeetingRoomRow, MeetingVoiceAvailability } from '../../shared/ipc.js';
 
@@ -144,11 +146,13 @@ export function MeetingRoomPanel({
     if (!apiBaseUrl) return;
     let cancelled = false;
     try {
-      const client = createRegionCommandClient({
-        apiBaseUrl,
-        identity,
-        fetchFn: createIpcFetch(),
-      });
+      const client = instrumentVoiceCommandClient(
+        createRegionCommandClient({
+          apiBaseUrl,
+          identity,
+          fetchFn: createIpcFetch(),
+        }),
+      );
       const chat = createNexusChat({
         client,
         features: { adminPanels: false },
@@ -229,11 +233,20 @@ export function MeetingRoomPanel({
     setNotice(null);
     // Rebuild the host against the current engines + capabilities.
     await voiceHostRef.current?.dispose();
-    const client = createRegionCommandClient({
-      apiBaseUrl,
-      identity,
-      fetchFn: createIpcFetch(),
+    // Attribute the meeting's STT/TTS calls to the agent being called.
+    setVoiceUsageContext({
+      agentId: agent.id,
+      agentName: agent.displayName ?? null,
+      conversationId: null,
+      source: 'meeting',
     });
+    const client = instrumentVoiceCommandClient(
+      createRegionCommandClient({
+        apiBaseUrl,
+        identity,
+        fetchFn: createIpcFetch(),
+      }),
+    );
     const host = createMeetingVoiceHost({
       chat,
       client,

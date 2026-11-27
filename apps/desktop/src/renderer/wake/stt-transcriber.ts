@@ -23,6 +23,7 @@ import type { Transcriber } from '@nexus/voice-capture';
 import { rankSttModels } from './transcribe.js';
 import { bridge } from '../bridge.js';
 import { dictationTranscribesInCloud } from '../../shared/wake.js';
+import { recordLocalStt } from '../voice/usage-instrument.js';
 
 /** Phrases to bias the local decoder toward (agent names, aliases). */
 export type PhraseSource = () => string[];
@@ -38,15 +39,21 @@ type CloudDeps = {
  * user's speech to a remote host.
  */
 export function createLocalTranscriber(phrases: PhraseSource): Transcriber {
+  // The engine label is resolved once by `status()` (the picker always probes
+  // before transcribing); keep it so a usage row can name the on-device model.
+  let lastLabel: string | null = null;
+  let lastModelId: string | null = null;
   return {
     id: 'local',
     leavesDevice: false,
     async status() {
       try {
         const status = await bridge.wakeSttStatus();
+        lastLabel = status.modelLabel || status.backend || 'On-device';
+        lastModelId = status.modelId ?? null;
         return {
           ready: status.ready,
-          label: status.modelLabel || status.backend || 'On-device',
+          label: lastLabel,
           reason: status.reason,
         };
       } catch {
@@ -58,28 +65,88 @@ export function createLocalTranscriber(phrases: PhraseSource): Transcriber {
       // directly by the dictation controller, so this Blob path is only used when
       // a caller hands us a blob (e.g. the audio-batch fallback).
       if (!input.pcm || !input.sampleRate) {
-        return transcribeBlobLocally(input.blob, phrases());
+        return transcribeBlobLocally(input.blob, phrases(), () => ({ lastLabel, lastModelId }));
       }
-      const text = await bridge.wakeTranscribeLocal({
-        pcm: input.pcm,
-        sampleRate: input.sampleRate,
-        phrases: phrases(),
-      });
-      return text?.trim() ? text.trim() : null;
+      const startedAt = Date.now();
+      try {
+        const text = await bridge.wakeTranscribeLocal({
+          pcm: input.pcm,
+          sampleRate: input.sampleRate,
+          phrases: phrases(),
+        });
+        recordLocalStt({
+          modelId: lastModelId,
+          modelLabel: lastLabel,
+          startedAt,
+          durationMs: Date.now() - startedAt,
+          audioMs: audioDurationMs(input.pcm.length, input.sampleRate),
+          inputBytes: input.pcm.length * 4,
+          status: 'ok',
+        });
+        return text?.trim() ? text.trim() : null;
+      } catch (err) {
+        recordLocalStt({
+          modelId: lastModelId,
+          modelLabel: lastLabel,
+          startedAt,
+          durationMs: Date.now() - startedAt,
+          audioMs: audioDurationMs(input.pcm.length, input.sampleRate),
+          inputBytes: input.pcm.length * 4,
+          status: 'error',
+          errorMessage: err instanceof Error ? err.message : 'Local transcription failed',
+        });
+        throw err;
+      }
     },
   };
 }
 
+/** PCM sample count → audio duration in ms (mono float32). */
+function audioDurationMs(samples: number, sampleRate: number): number | null {
+  if (!Number.isFinite(samples) || !Number.isFinite(sampleRate) || sampleRate <= 0) return null;
+  return Math.round((samples / sampleRate) * 1000);
+}
+
 /** Decode a WAV/WebM blob to PCM and run the local engine (fallback path). */
-async function transcribeBlobLocally(blob: Blob, phrases: string[]): Promise<string | null> {
+async function transcribeBlobLocally(
+  blob: Blob,
+  phrases: string[],
+  label: () => { lastLabel: string | null; lastModelId: string | null },
+): Promise<string | null> {
   const pcm = await decodeBlobToPcm(blob);
   if (!pcm) return null;
-  const text = await bridge.wakeTranscribeLocal({
-    pcm: pcm.samples,
-    sampleRate: pcm.sampleRate,
-    phrases,
-  });
-  return text?.trim() ? text.trim() : null;
+  const startedAt = Date.now();
+  try {
+    const text = await bridge.wakeTranscribeLocal({
+      pcm: pcm.samples,
+      sampleRate: pcm.sampleRate,
+      phrases,
+    });
+    const { lastLabel, lastModelId } = label();
+    recordLocalStt({
+      modelId: lastModelId,
+      modelLabel: lastLabel,
+      startedAt,
+      durationMs: Date.now() - startedAt,
+      audioMs: audioDurationMs(pcm.samples.length, pcm.sampleRate),
+      inputBytes: pcm.samples.length * 4,
+      status: 'ok',
+    });
+    return text?.trim() ? text.trim() : null;
+  } catch (err) {
+    const { lastLabel, lastModelId } = label();
+    recordLocalStt({
+      modelId: lastModelId,
+      modelLabel: lastLabel,
+      startedAt,
+      durationMs: Date.now() - startedAt,
+      audioMs: audioDurationMs(pcm.samples.length, pcm.sampleRate),
+      inputBytes: pcm.samples.length * 4,
+      status: 'error',
+      errorMessage: err instanceof Error ? err.message : 'Local transcription failed',
+    });
+    throw err;
+  }
 }
 
 /** Decode an audio Blob to mono PCM via Web Audio (best-effort). */

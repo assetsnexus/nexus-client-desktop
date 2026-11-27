@@ -5,6 +5,7 @@ import {
   createRegionCommandClient,
   findChatContact,
   blobToInlineAudio,
+  voiceActivityStore,
   type ActivityEvent,
   type ActivityEventData,
   type ChatIdentitySession,
@@ -35,6 +36,9 @@ import { createIpcFetch } from '../ipc-fetch.js';
 import { createIncomingWatcher, resolveSenderName } from '../notifications/incoming.js';
 import { createMessageSpeaker } from '../notifications/speak.js';
 import { resolveAppDefaultTts } from '../../shared/tts.js';
+import { DEFAULT_TTS_CHUNKING, type TtsChunkingSettings } from '../../shared/tts.js';
+import { DEFAULT_SPEECH_CHUNKING_CONFIG, type SpeechChunkingConfig } from '@nexus/chat-core';
+import { voiceUsageLedger } from '../voice/usage-ledger.js';
 import { resolveCompanionLabelOrNull } from '../../shared/companion-label.js';
 import { createWakeChatRouter } from '../wake/router.js';
 import { bindWakeThread, resolveWakeSendConversationId } from '../wake/thread-binding.js';
@@ -44,6 +48,8 @@ import { createCloudTranscriber, resolveWakeTranscriber } from '../wake/stt-tran
 import { drainWakePreRoll } from '../wake/pre-roll.js';
 import { startWakeTurnRecording } from '../wake/turn-recorder.js';
 import { setWakeCapturing, wakeDirector } from '../wake/director-host.js';
+import { instrumentVoiceCommandClient } from '../voice/usage-instrument.js';
+import { setVoiceUsageContext, withVoiceUsageContext } from '../voice/usage-context.js';
 import { WakeOverlay } from './WakeOverlay.js';
 import { WakeQueueBanner } from './WakeQueueBanner.js';
 import {
@@ -76,6 +82,7 @@ export function ChatHost({
   const [chat, setChat] = useState<NexusChat | null>(null);
   const [client, setClient] = useState<ReturnType<typeof createRegionCommandClient> | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [conversationId, setConversationId] = useState<string | null>(null);
   const [tools, setTools] = useState<ToolsConfig | null>(null);
   /**
    * Every stored identity for the active account, so the chat sidebar can fan
@@ -213,6 +220,38 @@ export function ChatHost({
    * is resolved through the same live session the chat uses.
    */
   const messageSpeakerRef = useRef<ReturnType<typeof createMessageSpeaker> | null>(null);
+  /**
+   * App-default TTS for agents with no voice of their own. The composer's
+   * auto-speak rail needs the same fallback the notification speaker and the
+   * voice layout use, or it resolves no model and stays silent.
+   */
+  const [speakFallback, setSpeakFallback] = useState<ReturnType<typeof resolveAppDefaultTts>>(null);
+  const [voiceChunking, setVoiceChunking] = useState<TtsChunkingSettings>(DEFAULT_TTS_CHUNKING);
+  useEffect(() => {
+    const read = () => {
+      void bridge
+        .getUiSettings()
+        .then((ui) => {
+          setSpeakFallback(resolveAppDefaultTts(ui?.appDefaultTts ?? null));
+          setVoiceChunking(ui?.appDefaultTts?.chunking ?? DEFAULT_TTS_CHUNKING);
+        })
+        .catch(() => undefined);
+    };
+    read();
+    // Settings live in another window; re-read when this window regains focus.
+    window.addEventListener('focus', read);
+    return () => window.removeEventListener('focus', read);
+  }, []);
+  const chunkingConfig = useMemo<SpeechChunkingConfig>(
+    () => ({
+      ...DEFAULT_SPEECH_CHUNKING_CONFIG,
+      enabled: voiceChunking.enabled,
+      parallel: voiceChunking.parallel,
+      minChunkChars: voiceChunking.minChunkChars,
+      highlight: voiceChunking.highlight,
+    }),
+    [voiceChunking],
+  );
   useEffect(() => {
     if (!chat) return;
     const speaker = createMessageSpeaker({
@@ -222,33 +261,89 @@ export function ChatHost({
         const settings = await bridge.getUiSettings().catch(() => null);
         return resolveAppDefaultTts(settings?.appDefaultTts ?? null);
       },
-      createSpeakTurn: ({        agentId,
+      createSpeakTurn: ({
+        agentId,
         fallbackModelId,
         fallbackVoiceId,
         fallbackVoiceSampleRef,
         fallbackVoiceSampleTranscript,
-      }) =>
-        typeof chat.createSpeakTurn === 'function'
-          ? chat.createSpeakTurn({
-              agentId,
-              fallbackModelId,
-              fallbackVoiceId,
-              fallbackVoiceSampleRef,
-              fallbackVoiceSampleTranscript,
-            })
-          : { speak: async () => undefined, cancel: () => undefined },
+      }) => {
+        if (typeof chat.createSpeakTurn !== 'function') {
+          return { speak: async () => undefined, cancel: () => undefined };
+        }
+        const controller = chat.createSpeakTurn({
+          agentId,
+          fallbackModelId,
+          fallbackVoiceId,
+          fallbackVoiceSampleRef,
+          fallbackVoiceSampleTranscript,
+        });
+        // A notification may speak for an agent that is not the focused panel, so
+        // attribute the TTS call explicitly instead of inheriting the chat context.
+        const contact = agentId
+          ? chat
+              .getState()
+              .contacts.find((c) => c.id === agentId || c.agentId === agentId)
+          : null;
+        return {
+          speak: (text: string) =>
+            withVoiceUsageContext(
+              {
+                agentId,
+                agentName: contact?.name ?? null,
+                conversationId: null,
+                source: 'notification',
+              },
+              () => controller.speak(text),
+            ),
+          cancel: () => controller.cancel(),
+        };
+      },
     });
     messageSpeakerRef.current = speaker;
     // Speaking is only for an unattended window, so regaining focus (the user is
     // back) stops the current utterance and drops the queue.
     const onFocus = () => speaker.cancel();
     window.addEventListener('focus', onFocus);
+    // The notification speaker is a separate rail from the in-app auto-voice
+    // queue, but it must obey the same per-conversation controls: turning
+    // auto-voice off (or a stop click in the list / another window) stops the
+    // utterance that is playing here too.
+    const unsubscribeVoice = voiceActivityStore.subscribe((event) => {
+      if (event.type === 'cancel-speech') {
+        speaker.cancel();
+        return;
+      }
+      if (event.type === 'auto-voice-toggle' && !event.enabled) {
+        speaker.cancel();
+      }
+    });
     return () => {
       window.removeEventListener('focus', onFocus);
+      unsubscribeVoice();
       speaker.reset();
       messageSpeakerRef.current = null;
     };
   }, [chat]);
+
+  // Per-conversation speech spend (client-side ledger) merged into the chat cost
+  // chip alongside LLM turns. BYOK: provider COGS is tracked, not billed.
+  const [voiceCostMinor, setVoiceCostMinor] = useState(0);
+  useEffect(() => {
+    const compute = () => {
+      let total = 0;
+      for (const entry of voiceUsageLedger.getEntries()) {
+        if (entry.conversationId !== conversationId) continue;
+        if (entry.location === 'local') continue;
+        if (entry.costCents && entry.costCents > 0) total += entry.costCents;
+        else if (entry.providerCost && entry.providerCost > 0) total += entry.providerCost * 100;
+        else if (entry.anxFeeCredits && entry.anxFeeCredits > 0) total += entry.anxFeeCredits;
+      }
+      setVoiceCostMinor(total);
+    };
+    compute();
+    return voiceUsageLedger.subscribe(compute);
+  }, [conversationId]);
 
   // Keep the client-tool audit correlation fresh. Every tool call forwarded to
   // main carries the agent + conversation of the active panel, so the audit UI
@@ -266,6 +361,9 @@ export function ChatHost({
   // for the current agent at any time (not just during a live call).
   useEffect(() => {
     if (!chat) return;
+    // Only re-attribute when the focused agent/thread actually changes, so an
+    // unrelated chat-state tick cannot overwrite a wake/meeting context.
+    let lastKey: string | null = null;
     const sync = (state: ReturnType<NexusChat['getState']>) => {
       const panel = state.panels[state.activePanelIndex];
       // `panel.contactId` can be a VE id / alias rather than the contact's own
@@ -275,16 +373,19 @@ export function ChatHost({
         setActiveContact(null);
         return;
       }
+      const title = resolveCompanionLabelOrNull(panel?.displayTitle, panel?.agentName, contact.name);
+      const conversationId = panel?.conversationId ?? state.conversationId ?? null;
+      setConversationId(conversationId);
       setActiveContact({
         contactId: contact.id,
         // Prefer the region-resolved panel label (`displayTitle`/`agentName`) and
         // fall back to the contact's already region-resolved `name`; an id shape
         // is dropped by the shared label rule so a raw id never rides the popout.
-        title: resolveCompanionLabelOrNull(panel?.displayTitle, panel?.agentName, contact.name),
+        title,
         avatarUrl: contact.avatarUrl ?? null,
         agentId: contact.agentId ?? null,
         virtualEmployeeId: contact.virtualEmployeeId ?? null,
-        conversationId: panel?.conversationId ?? state.conversationId ?? null,
+        conversationId,
         // A panel bound to a group room carries the room id; the companion uses
         // it to render every agent of the room in one shared scene.
         roomId: panel?.roomId ?? null,
@@ -296,6 +397,16 @@ export function ChatHost({
         ),
         isAgent: true,
       });
+      const key = `${contact.id}|${conversationId ?? ''}`;
+      if (key !== lastKey) {
+        lastKey = key;
+        setVoiceUsageContext({
+          agentId: contact.agentId ?? contact.id,
+          agentName: title,
+          conversationId,
+          source: 'chat',
+        });
+      }
     };
     sync(chat.getState());
     return chat.subscribe(sync);
@@ -304,11 +415,13 @@ export function ChatHost({
     if (!apiBaseUrl) return;
     let cancelled = false;
     try {
-      const nextClient = createRegionCommandClient({
-        apiBaseUrl,
-        identity,
-        fetchFn: createIpcFetch(),
-      });
+      const nextClient = instrumentVoiceCommandClient(
+        createRegionCommandClient({
+          apiBaseUrl,
+          identity,
+          fetchFn: createIpcFetch(),
+        }),
+      );
       const nextChat = createNexusChat({
         client: nextClient,
         features: { adminPanels: false },
@@ -369,10 +482,12 @@ export function ChatHost({
         })
         .then((result) => {
           // Main already gated this on the unattended-window rule + the opt-in
-          // setting; speak the preview it will have shown on the card.
-          if (result?.speak && data.preview) {
-            messageSpeakerRef.current?.speak(data.preview, contact?.agentId ?? agentId);
-          }
+          // setting; speak the preview it will have shown on the card. The
+          // per-conversation auto-voice toggle still wins: a user who turned it
+          // off for this thread does not want the notification rail to read it.
+          if (!result?.speak || !data.preview) return;
+          if (!voiceActivityStore.getState(conversationId).autoVoice) return;
+          messageSpeakerRef.current?.speak(data.preview, contact?.agentId ?? agentId);
         })
         .catch(() => undefined);
     },
@@ -411,9 +526,16 @@ export function ChatHost({
             title: senderName,
           })
           .then((result) => {
-            if (result?.speak && message.content) {
-              messageSpeakerRef.current?.speak(message.content, contact?.agentId ?? null);
+            if (!result?.speak || !message.content) return;
+            // The OS-notification speaker is a separate rail from the in-app
+            // auto-voice toggle, but it must still respect it: a user who turned
+            // auto-voice off for this conversation does not want the same reply
+            // read aloud by the notification rail either.
+            const conversationId = panel?.conversationId ?? state.conversationId ?? null;
+            if (conversationId && !voiceActivityStore.getState(conversationId).autoVoice) {
+              return;
             }
+            messageSpeakerRef.current?.speak(message.content, contact?.agentId ?? null);
           })
           .catch(() => undefined);
       }
@@ -620,6 +742,13 @@ export function ChatHost({
         // mirrored companion composer submits through `send`, which must target
         // this same thread even when the chat store has since moved on.
         if (conversationId) conversationIdRef.current = conversationId;
+        // Attribute the wake's dictation (local or cloud) to the agent it woke.
+        setVoiceUsageContext({
+          agentId: target.agentId ?? target.contactId,
+          agentName,
+          conversationId,
+          source: 'wake',
+        });
         if (mode === 'companion') {
           // A wake-driven companion is the wake's *dictation* surface: this
           // renderer owns the shared mic graph, batch recorder and local GPU STT,
@@ -1055,6 +1184,9 @@ export function ChatHost({
         tools={registeredTools}
         onInboxEvent={reportInboxNotification}
         voiceInterruptPolicy={voiceModes.interruptOnSend}
+        speakFallback={speakFallback}
+        chunkingConfig={chunkingConfig}
+        voiceCostMinor={voiceCostMinor}
         slots={{
           // Mirror the companion affordance into the chat header, immediately
           // left of the built-in Config button, instead of floating it over the

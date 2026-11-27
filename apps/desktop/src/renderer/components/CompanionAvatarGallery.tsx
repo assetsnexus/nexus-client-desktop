@@ -87,6 +87,12 @@ export type CompanionAvatarGalleryProps = {
   resolved: ResolvedCompanionAvatar | null;
   /** Apply a tile (persists the selection as presence + local pref). */
   onChoose: (choice: CompanionAvatarChoice) => void;
+  /**
+   * Clear this agent's avatar selection (drop the per-agent mapping + local
+   * pref) so it falls back to the client default / profile image. Rendered as a
+   * "Clear avatar" button only while a custom (local library) model is in use.
+   */
+  onClear?: () => void;
   onClose: () => void;
   /**
    * Ask the shell window to open its Settings surface (the agent ↔ avatar
@@ -109,6 +115,7 @@ export function CompanionAvatarGallery({
   choices,
   resolved,
   onChoose,
+  onClear,
   onClose,
   onOpenSettings,
   onLibraryChange,
@@ -160,7 +167,16 @@ export function CompanionAvatarGallery({
     }
   }, [onLibraryChange]);
 
+  /**
+   * The client default is a *selectable* tile in the list (see
+   * `buildAvatarChoices`), not a separate "set default" action: picking it means
+   * "this agent follows the client default" (no per-agent mapping). Which model
+   * is the default is configured in Settings → Companion.
+   */
   const libraryCount = local?.avatars.length ?? 0;
+  // A custom (local library) model is in use — offer a one-click way back to the
+  // client default / profile image without hunting for the right tile.
+  const canClear = Boolean(resolved?.choice.local) && Boolean(onClear);
 
   return (
     <div style={panel} role="dialog" aria-label="Avatar gallery">
@@ -174,6 +190,17 @@ export function CompanionAvatarGallery({
 
       {hasLocalLibrary ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+          {canClear ? (
+            <button
+              type="button"
+              style={btn}
+              disabled={busy}
+              onClick={() => onClear?.()}
+              title="Clear this agent's avatar and use the app's default model"
+            >
+              Clear avatar
+            </button>
+          ) : null}
           <button
             type="button"
             style={btn}
@@ -240,11 +267,13 @@ export function CompanionAvatarGallery({
                       {choice.label}
                     </span>
                     <span style={muted}>
-                      {choice.kind === 'vrm'
-                        ? choice.local
-                          ? '3D model · local library'
-                          : '3D model (VRM)'
-                        : 'profile image'}
+                      {choice.isClientDefault
+                        ? 'client default · follows the default model'
+                        : choice.kind === 'vrm'
+                          ? choice.local
+                            ? '3D model · local library'
+                            : '3D model (VRM)'
+                          : 'profile image'}
                       {active ? ' · in use' : ''}
                     </span>
                   </span>

@@ -48,6 +48,19 @@ export function workspaceDetailPath(workspaceId: string, surface: PortalConsoleS
 }
 
 /**
+ * Portal detail page for one subscription. The org console keeps its own
+ * central-subscription route (`/b2b/subscriptions/central/:id`); the user
+ * console uses `/user/subscriptions/d/:id`.
+ */
+export function subscriptionDetailPath(
+  subscriptionId: string,
+  surface: PortalConsoleSurface,
+): string {
+  const id = encodeURIComponent(subscriptionId);
+  return surface === 'org' ? `/b2b/subscriptions/central/${id}` : `/user/subscriptions/d/${id}`;
+}
+
+/**
  * Join a portal origin and an app-relative path. Trailing slashes are trimmed
  * from the origin and a missing leading slash is added to the path, so callers
  * can pass either form without producing `//` or a relative URL.

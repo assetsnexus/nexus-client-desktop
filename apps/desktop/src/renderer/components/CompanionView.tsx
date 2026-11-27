@@ -18,6 +18,8 @@ import {
   readAutoVoice,
   writeAutoVoice,
   readPresenceFromProfile,
+  useVoiceActivity,
+  voiceActivityStore,
   type ChatContact,
   type ChatTurn,
   type CompanionState,
@@ -68,8 +70,11 @@ import {
   normalizeVoiceModeSettings,
 } from '../bridge.js';
 import { createIpcFetch } from '../ipc-fetch.js';
+import { instrumentVoiceCommandClient } from '../voice/usage-instrument.js';
+import { setVoiceUsageContext } from '../voice/usage-context.js';
 import { CompanionComposer } from './CompanionComposer.js';
 import { resolveAppDefaultTts } from '../../shared/tts.js';
+import { DEFAULT_SPEECH_CHUNKING_CONFIG, type SpeechChunkingConfig } from '@nexus/chat-core';
 import { companionCameraPose } from '../../shared/companion-camera.js';
 import { bindCompanionThread } from '../companion/thread-binding.js';
 import { showsDictationStrip } from '../../shared/companion-strip.js';
@@ -177,6 +182,15 @@ const voiceBadge: CSSProperties = {
 // is the one the companion opens with.
 const presenceStore = createPresenceStore('nexus-chat-react');
 const avatarStore = createCompanionAvatarStore('nexus-desktop');
+
+/**
+ * The app's shipped default avatar (same CDN sample as
+ * `@nexus/character-kit` `DEFAULT_SAMPLE_VRM` / chat-react `FALLBACK_VOICE_VRM`).
+ * Kept local so the renderer does not pull Three.js in through the kit just for a
+ * URL string.
+ */
+const SHIPPED_DEFAULT_VRM =
+  'https://cdn.jsdelivr.net/gh/pixiv/three-vrm@dev/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm';
 
 /** Bottom-left WASD hint shown only when the mounted stage is walkable. */
 const locomotionHint: CSSProperties = {
@@ -301,6 +315,17 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
     active: false,
     status: 'idle',
   });
+  /**
+   * Live speak-controller state from `VoiceLayout`: whether the agent is
+   * speaking right now and the text being spoken. Drives the companion's
+   * speaking indicator + subtitle strip.
+   */
+  const [speakState, setSpeakState] = useState<{
+    speaking: boolean;
+    text: string | null;
+    turnId: string | null;
+    phase: string;
+  }>({ speaking: false, text: null, turnId: null, phase: 'idle' });
   const [onTop, setOnTop] = useState(launch.alwaysOnTop === true);
   /**
    * Wake present state. When a wake resolves here in dictation mode the companion
@@ -338,6 +363,38 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
    * to this companion's agent occupant.
    */
   const [roomHost, setRoomHost] = useState<CompanionStageHost | null>(null);
+  /**
+   * Latest room host for the long-lived `onPlaybackStream` callback. The
+   * callback is created once per render, but the room host arrives asynchronously
+   * from `onRoomReady`; a ref keeps lip-sync pointed at the live host without
+   * rebuilding the callback (and re-rendering `VoiceLayout`) on every change.
+   */
+  const roomHostRef = useRef<CompanionStageHost | null>(null);
+  roomHostRef.current = roomHost;
+  /**
+   * Stable playback-stream handler for `VoiceLayout`. Re-creating it on every
+   * render would rebuild the speak controller (and its lip-sync subscription)
+   * each time, so keep the identity stable and read the live host via the ref.
+   */
+  const handlePlaybackStream = useCallback(
+    (
+      stream: MediaStream | null,
+      ctx: { audioContext: AudioContext | null },
+    ) => {
+      if (stream && ctx.audioContext) {
+        void roomHostRef.current?.speakWithLipSync?.(stream, ctx.audioContext);
+      } else {
+        roomHostRef.current?.stopLipSync?.();
+      }
+    },
+    [],
+  );
+  const handleSpeakState = useCallback(
+    (state: { speaking: boolean; text: string | null; turnId: string | null; phase: string }) => {
+      setSpeakState(state);
+    },
+    [],
+  );
   const [galleryOpen, setGalleryOpen] = useState(false);
   // Scene right-click menu: the reducer owns open/close, the anchor feeds the
   // card's clamped position. Keeping both here (rather than inside the menu) lets
@@ -356,6 +413,12 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
   // This device's own avatar library + per-agent mapping (Deliverable 2).
   const [localAvatars, setLocalAvatars] = useState<LocalAvatarsConfig | null>(null);
   /**
+   * Bumped when the local presence is cleared, so `basePresence` re-reads the
+   * region profile instead of the stale stored selection (its memo deps do not
+   * otherwise change on a clear).
+   */
+  const [presenceResetKey, setPresenceResetKey] = useState(0);
+  /**
    * Live avatar-stage snapshot, kept in a ref so the dev debug handle can read it
    * without depending on values declared further down the component (which would
    * be a TDZ error). Written below, after `resolved` / `carouselPictures`.
@@ -373,14 +436,24 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
   const [appDefaultTts, setAppDefaultTts] = useState<AppDefaultTtsSettings | null>(null);
   // Voice-mode settings: interruption-on-send + the shared auto-voice toggle.
   const [voiceModes, setVoiceModes] = useState<VoiceModeSettings>(DEFAULT_VOICE_MODE_SETTINGS);
-  const [autoVoice, setAutoVoice] = useState(() => readAutoVoice(false));
+  // Auto-voice is per conversation and event-driven: the shared store keeps
+  // every window (main chat, companion, conversation list) in sync and persists
+  // the flag per conversation. Until the window binds to a conversation we fall
+  // back to the global preference so a cold companion still honours the toggle.
+  const [fallbackAutoVoice, setFallbackAutoVoice] = useState(() => readAutoVoice(false));
+  const voiceActivity = useVoiceActivity(boundConversationId);
+  const autoVoice = boundConversationId ? voiceActivity.autoVoice : fallbackAutoVoice;
   const toggleAutoVoice = useCallback(() => {
-    setAutoVoice((prev) => {
+    if (boundConversationId) {
+      voiceActivityStore.setAutoVoice(boundConversationId, !voiceActivity.autoVoice);
+      return;
+    }
+    setFallbackAutoVoice((prev) => {
       const next = !prev;
       writeAutoVoice(next);
       return next;
     });
-  }, []);
+  }, [boundConversationId, voiceActivity.autoVoice]);
   const forcedDebug = useMemo(() => new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('companionDebug') === '1', []);
   /**
    * Detached tool windows (Deliverable 3). Each context-menu tool ("Motion feed",
@@ -419,6 +492,17 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
    * its voice-mode pre-flight) can resolve a model even when the agent has no
    * contact override — the exact case that produced the "Agent not found" 404.
    */
+  const chunkingConfig = useMemo<SpeechChunkingConfig>(
+    () => ({
+      ...DEFAULT_SPEECH_CHUNKING_CONFIG,
+      enabled: appDefaultTts?.chunking?.enabled ?? true,
+      parallel: appDefaultTts?.chunking?.parallel ?? true,
+      minChunkChars: appDefaultTts?.chunking?.minChunkChars ?? 160,
+      highlight: appDefaultTts?.chunking?.highlight ?? true,
+    }),
+    [appDefaultTts],
+  );
+
   const speakFallback = useMemo(() => {
     const resolved = resolveAppDefaultTts(appDefaultTts);
     if (!resolved?.modelId) return null;
@@ -663,12 +747,21 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
   useEffect(() => {
     if (!apiBaseUrl || !identity) return;
     let cancelled = false;
-    const client = createRegionCommandClient({
-      apiBaseUrl,
-      identity,
-      fetchFn: createIpcFetch(),
-    });
+    const client = instrumentVoiceCommandClient(
+      createRegionCommandClient({
+        apiBaseUrl,
+        identity,
+        fetchFn: createIpcFetch(),
+      }),
+    );
     clientRef.current = client;
+    // The companion window is bound to one agent; attribute its STT/TTS calls.
+    setVoiceUsageContext({
+      agentId: launch.agentId ?? launch.contactId,
+      agentName: resolveCompanionLabel(launch.title),
+      conversationId: launch.conversationId ?? null,
+      source: 'chat',
+    });
     const nextChat = createNexusChat({
       client,
       features: { adminPanels: false },
@@ -822,7 +915,8 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
     const fromContact = contact ? readPresenceFromProfile(contact) : null;
     const stored = presenceStore.get(launch.contactId) || null;
     return stored ?? fromContact ?? null;
-  }, [contact, launch.contactId]);
+    // `presenceResetKey` forces a re-read after a "Clear avatar".
+  }, [contact, launch.contactId, presenceResetKey]);
 
   /**
    * The agent's own multi-picture set (Deliverable 5). The region exposes
@@ -956,6 +1050,50 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
     },
     [applyAvatarPref],
   );
+
+  /**
+   * Clear this agent's avatar selection and revert to the **app's shipped
+   * default** avatar (the sample VRM), not the agent's own configured VRM or the
+   * first local-library tile. Drops the per-agent mapping and the local pref,
+   * pins the shipped default in presence, and selects it so the stage does not
+   * fall through to `xeni`/the first library model.
+   */
+  const clearAvatar = useCallback(() => {
+    const pref: CompanionAvatarPref = { mode: 'vrm', choiceId: 'presence:vrm' };
+    setAvatarPref(pref);
+    avatarStore.set(launch.contactId, pref);
+    presenceStore.set(
+      launch.contactId,
+      selectionToPresence(basePresence, {
+        choice: { id: 'presence:vrm', kind: 'vrm', label: 'App default', url: SHIPPED_DEFAULT_VRM },
+        vrmUrl: SHIPPED_DEFAULT_VRM,
+        vrmAssetId: null,
+        vrmValidationStatus: null,
+        imageUrl: null,
+      }),
+    );
+    setPresenceResetKey((key) => key + 1);
+    // Drop the mapping optimistically so the stage reverts immediately, instead
+    // of waiting for the IPC round-trip below.
+    setLocalAvatars((prev) => {
+      if (!prev || !(launch.contactId in prev.contactMappings)) return prev;
+      const contactMappings = { ...prev.contactMappings };
+      delete contactMappings[launch.contactId];
+      return { ...prev, contactMappings };
+    });
+    if (hasBridgeMethod(bridge, 'localAvatarsSetMapping')) {
+      void callBridge<LocalAvatarsConfig | null>(
+        bridge,
+        'localAvatarsSetMapping',
+        null,
+        launch.contactId,
+        null,
+      ).then((config) => {
+        if (config) setLocalAvatars(config);
+      });
+    }
+    setGalleryOpen(false);
+  }, [basePresence, launch.contactId]);
 
   /**
    * The avatar button: flip between the 3D stage and the agent's profile
@@ -1281,6 +1419,12 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
           <span aria-hidden>{voiceStatus.active ? '🎙' : '🔈'}</span>
           {voiceStatus.active ? 'voice live' : 'voice mode'}
         </span>
+        {speakState.speaking || voiceActivity.speaking ? (
+          <span style={voiceBadge} title="The agent is speaking right now">
+            <span aria-hidden>🔊</span>
+            speaking
+          </span>
+        ) : null}
         {launch.roomId ? (
           <span style={voiceBadge} title="This room shows every agent together in one shared scene">
             <span aria-hidden>👥</span>
@@ -1350,6 +1494,7 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
           choices={choices}
           resolved={resolved}
           onChoose={chooseAvatar}
+          onClear={clearAvatar}
           onClose={() => setGalleryOpen(false)}
           onOpenSettings={() => void callBridge<boolean>(bridge, 'openSettings', false)}
           onLibraryChange={setLocalAvatars}
@@ -1399,6 +1544,7 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
               key={contact.id}
               chat={chat}
               contact={contact}
+              conversationId={boundConversationId}
               turns={turns}
               streaming={streaming}
               presence={selectionPresence}
@@ -1453,11 +1599,23 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
               hideWakeIndicator
               captureEnabled={sttPrimary}
               speakFallback={speakFallback}
+              chunkingConfig={chunkingConfig}
+              // The main chat owns auto-speak (one TTS/playback source). This
+              // window mirrors its audio muted for the avatar lip-sync instead of
+              // starting a second queue, so the reply is never spoken twice.
+              autoSpeak={false}
+              mirrorPlayback
               onOpenVoiceSettings={() => void callBridge<boolean>(bridge, 'openSettings', false, 'voice')}
               onAvatarHost={(host: CompanionStageHost | null) => setAvatarHost(host)}
               onVoiceState={(state: { active: boolean; muted: boolean; status: string; errorMessage: string | null }) =>
                 setVoiceStatus({ active: state.active, status: state.status })
               }
+              // Drive the room avatar's mouth from the TTS/WebRTC audio stream.
+              // Scoped to the bound agent by VoiceLayout, so a second agent's
+              // stream never animates the wrong face.
+              onPlaybackStream={handlePlaybackStream}
+              // Live speaking indicator + subtitle text for the companion window.
+              onSpeakState={handleSpeakState}
             />
           )}
         </div>

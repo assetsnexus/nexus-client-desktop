@@ -133,6 +133,12 @@ export type CompanionAvatarChoice = {
    * with the selection.
    */
   validationStatus?: string | null;
+  /**
+   * True for the synthetic "Client default" tile: picking it means "this agent
+   * follows the client default" (no per-agent mapping), not "pin this model".
+   * It mirrors the empty option in Settings → Agents.
+   */
+  isClientDefault?: boolean;
 };
 
 /** The subset of a catalog row the gallery reads (matches the region public view). */
@@ -249,19 +255,34 @@ export function buildAvatarChoices(input: {
     });
   }
 
+  // The client default is a *selectable* option, not a separate "set default"
+  // action: picking it means "this agent follows the client default" (no
+  // per-agent mapping), exactly like the empty option in Settings → Agents.
+  // Offered whenever a default model is configured; without one the profile
+  // image is the fallback and already has its own tile. Pushed directly (not
+  // via `pushVrm`) so the default model's own library tile — which carries the
+  // Remove action — still appears below it.
+  const defaultRecord = defaultLocalAvatar(input.localAvatars ?? null);
+  if (defaultRecord) {
+    choices.push({
+      id: 'client-default',
+      kind: 'vrm',
+      label: `Client default · ${defaultRecord.label}`,
+      url: localAvatarUrl(defaultRecord),
+      local: false,
+      isClientDefault: true,
+    });
+  }
+
   // The agent's *mapped* library avatar leads the 3D tiles, so the model the
   // user deliberately pinned to this agent is the one that wins the fallback
-  // order (and the one the gallery highlights when nothing is stored). When the
-  // agent has no model of its own (no mapping, no configured VRM), the user's
-  // configured **library default** leads instead — that is the whole point of the
-  // default: an agent without a model renders as a real 3D avatar rather than
-  // falling back to a profile picture. The other library entries follow.
+  // order (and the one the gallery highlights when nothing is stored). The
+  // client default is represented by the synthetic tile above, so it is no
+  // longer promoted/labelled here.
   const local = input.localAvatars ?? null;
   const mapped = mappedLocalAvatar(local, input.contact?.id);
   const configuredVrm = readPresenceString(input.presence, 'vrmUrl');
-  const agentVrm = configuredVrm && !isLocalLibraryUrl(configuredVrm) ? configuredVrm : null;
-  const fallbackDefault = mapped || agentVrm ? null : defaultLocalAvatar(local);
-  const leadRecord = mapped ?? fallbackDefault;
+  const leadRecord = mapped;
   const localRecords: LocalAvatarRecord[] = (local?.avatars ?? []).slice();
   if (leadRecord) {
     localRecords.sort((a, b) => (a.id === leadRecord.id ? -1 : b.id === leadRecord.id ? 1 : 0));
@@ -270,12 +291,7 @@ export function buildAvatarChoices(input: {
     pushVrm({
       id: `local:${record.id}`,
       kind: 'vrm',
-      label:
-        record.id === mapped?.id
-          ? `${record.label} (this agent)`
-          : record.id === fallbackDefault?.id
-            ? `${record.label} (default)`
-            : record.label,
+      label: record.id === mapped?.id ? `${record.label} (this agent)` : record.label,
       url: localAvatarUrl(record),
       local: true,
       localAvatarId: record.id,
@@ -499,7 +515,8 @@ export type CompanionAvatarPref = {
 
 export type CompanionAvatarStore = {
   get(contactId: string): CompanionAvatarPref | null;
-  set(contactId: string, pref: CompanionAvatarPref): void;
+  /** Persist a pref, or clear it with `null` (back to the client default). */
+  set(contactId: string, pref: CompanionAvatarPref | null): void;
 };
 
 function parsePref(raw: unknown): CompanionAvatarPref | null {
@@ -533,7 +550,8 @@ export function createCompanionAvatarStore(storageKeyPrefix: string): CompanionA
     set(contactId, pref) {
       if (typeof localStorage === 'undefined') return;
       try {
-        localStorage.setItem(keyFor(contactId), JSON.stringify(pref));
+        if (!pref) localStorage.removeItem(keyFor(contactId));
+        else localStorage.setItem(keyFor(contactId), JSON.stringify(pref));
       } catch {
         // quota / private mode
       }

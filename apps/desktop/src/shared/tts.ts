@@ -82,6 +82,29 @@ export function ttsModelSupportsVoiceSample(
 }
 
 /**
+ * Speech chunking for auto-voice. Long replies are cut into paragraphs/sentences
+ * and synthesised as they stream, instead of waiting for the whole reply and one
+ * long audio file.
+ */
+export type TtsChunkingSettings = {
+  /** Cut the reply into chunks (default on). */
+  enabled: boolean;
+  /** Synthesize the next chunk while the current one plays (default on). */
+  parallel: boolean;
+  /** Minimum characters before a sentence cut while streaming. */
+  minChunkChars: number;
+  /** Show the spoken-chunk progress strip in the chat. */
+  highlight: boolean;
+};
+
+export const DEFAULT_TTS_CHUNKING: TtsChunkingSettings = {
+  enabled: true,
+  parallel: true,
+  minChunkChars: 160,
+  highlight: true,
+};
+
+/**
  * The app default TTS choice. `modelId`/`voiceId` are null until the user picks;
  * `enabled` gates whether the auto-voice/speak paths may use it at all.
  */
@@ -103,6 +126,8 @@ export type AppDefaultTtsSettings = {
   voiceSampleRef: { bucketId: string; objectKey: string } | null;
   /** Transcript of {@link voiceSampleRef}; improves clone quality when present. */
   voiceSampleTranscript: string | null;
+  /** How long replies are chunked for speech. */
+  chunking: TtsChunkingSettings;
 };
 
 export const DEFAULT_APP_DEFAULT_TTS: AppDefaultTtsSettings = {
@@ -111,6 +136,7 @@ export const DEFAULT_APP_DEFAULT_TTS: AppDefaultTtsSettings = {
   voiceId: null,
   voiceSampleRef: null,
   voiceSampleTranscript: null,
+  chunking: DEFAULT_TTS_CHUNKING,
 };
 
 /** Non-empty trimmed string, or null. */
@@ -151,6 +177,22 @@ export function normalizeAppDefaultTts(raw: unknown): AppDefaultTtsSettings {
     voiceId: modelId ? clean(value.voiceId) : null,
     voiceSampleRef,
     voiceSampleTranscript: voiceSampleRef ? clean(value.voiceSampleTranscript) : null,
+    chunking: normalizeTtsChunking(value.chunking),
+  };
+}
+
+/** Coerce a persisted/patched chunking block, clamping the minimum length. */
+export function normalizeTtsChunking(raw: unknown): TtsChunkingSettings {
+  const value = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const min = Number(value.minChunkChars);
+  return {
+    enabled: value.enabled !== false,
+    parallel: value.parallel !== false,
+    minChunkChars:
+      Number.isFinite(min) && min > 0
+        ? Math.min(2000, Math.max(40, Math.round(min)))
+        : DEFAULT_TTS_CHUNKING.minChunkChars,
+    highlight: value.highlight !== false,
   };
 }
 

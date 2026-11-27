@@ -18,7 +18,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@nexus/chat-core": "file:../../../anx-npm-modules/packages/chat-core",
+    "@nexus/chat-core": "github:assetsnexus/nexus-clients-lib#sdk-v0.5.21&path:/packages/chat-core",
     "@nexus/client-tools": "file:../../packages/client-tools",
     "@nexus/node-core": "file:../../packages/node-core",
     "@clack/prompts": "^0.7.0"

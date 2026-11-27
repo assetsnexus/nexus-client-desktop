@@ -14,6 +14,7 @@
 
 import type { CommandClient } from '@nexus/chat-core';
 import { createIpcFetch } from '../../ipc-fetch.js';
+import { instrumentVoiceCommandClient } from '../../voice/usage-instrument.js';
 
 export type DesktopIdentity = {
   token: string;
@@ -35,7 +36,7 @@ export function createDesktopCommandClient(input: {
   const apiBaseUrl = input.apiBaseUrl.replace(/\/$/, '');
   const identity = input.identity;
 
-  return {
+  return instrumentVoiceCommandClient({
     async send(command: string, payload?: Record<string, unknown>) {
       const requestId =
         typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -76,5 +77,5 @@ export function createDesktopCommandClient(input: {
         authRequestId: json.authRequestId,
       };
     },
-  };
+  });
 }

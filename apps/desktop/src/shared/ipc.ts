@@ -261,6 +261,7 @@ export type SettingsSectionId =
   | 'agents'
   | 'wake'
   | 'voice'
+  | 'voiceUsage'
   | 'privacy'
   | 'localAi'
   | 'integrations'
@@ -1565,6 +1566,17 @@ export type StoragePreviewBytes =
   | { ok: true; base64: string; contentType: string; sizeBytes: number }
   | { ok: false; error?: string; tooLarge?: boolean };
 
+/**
+ * Bytes for a public asset (avatar / VRM / picture) fetched by the main process.
+ *
+ * The renderer cannot fetch a cross-origin region URL directly (the region's
+ * CORS policy blocks it), so the character kit's asset cache asks main to fetch
+ * it and returns the bytes as base64. `http(s)` only.
+ */
+export type AssetFetchResult =
+  | { ok: true; status: number; contentType: string; base64: string }
+  | { ok: false; status: number; error: string };
+
 /** Result of saving one file to a user-chosen path via the native dialog. */
 export type StorageSaveResult = {
   saved: boolean;
@@ -2028,6 +2040,11 @@ export type NexusBridge = {
   /** Fetch real bytes for an inline image/PDF preview (bounded; streams in main). */
   storagePreviewBytes(fileId: string, identityKey?: string): Promise<StoragePreviewBytes>;
   /**
+   * Fetch a public asset (avatar/VRM/picture) in the main process, bypassing the
+   * renderer's CORS policy and reusing the custom-CA trust. `http(s)` only.
+   */
+  fetchAsset(url: string): Promise<AssetFetchResult>;
+  /**
    * Absolute OS path for a dropped `File`. Electron 32+ removed the `file.path`
    * property; `webUtils.getPathForFile` (preload-only) is the supported API and
    * is exposed here because the sandboxed renderer cannot reach `webUtils`.
@@ -2399,6 +2416,7 @@ export const IPC = {
   storageStartDrag: 'nexus:storage:start-drag',
   storageReleaseDrag: 'nexus:storage:release-drag',
   storagePreviewBytes: 'nexus:storage:preview-bytes',
+  fetchAsset: 'nexus:fetch-asset',
   syncGetState: 'nexus:sync:get-state',
   syncListRemoteFolders: 'nexus:sync:list-remote-folders',
   syncAddBinding: 'nexus:sync:add-binding',

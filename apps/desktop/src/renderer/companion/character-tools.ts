@@ -99,6 +99,14 @@ export type CompanionStageHost = CharacterToolHostLike & {
   getGazeDebugState?: () => Record<string, unknown> | null;
   /** Per-bone angle (deg) off rest, keyed by VRM bone name, for live gesture audits. */
   getBonePoseDeg?: () => Record<string, number> | null;
+  /**
+   * Drive the avatar's mouth from a TTS/WebRTC audio stream. Present on the
+   * scene host and the flat companion host; optional so a host without a rig
+   * still satisfies the type.
+   */
+  speakWithLipSync?: (stream: MediaStream, ctx?: AudioContext) => Promise<void>;
+  /** Stop lip-sync and release the analyser. */
+  stopLipSync?: () => void;
 };
 
 export type ToolResultLike = {

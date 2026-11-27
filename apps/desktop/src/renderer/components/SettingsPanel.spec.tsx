@@ -95,6 +95,13 @@ vi.mock('./settings/VoiceSection.js', () => ({
     return null;
   },
 }));
+vi.mock('./settings/VoiceUsageSection.js', () => ({
+  VoiceUsageSection: () => {
+    h.current = 'VoiceUsageSection';
+    h.rendered.push('VoiceUsageSection');
+    return null;
+  },
+}));
 vi.mock('./settings/SecuritySection.js', () => ({
   SecuritySection: () => {
     h.current = 'SecuritySection';

@@ -6,6 +6,16 @@ import { CompanionToolView } from './components/CompanionToolView.js';
 import { ErrorBoundary } from './components/ErrorBoundary.js';
 import { parseCompanionHash, parseCompanionToolHash } from '../shared/companion.js';
 import { I18nProvider } from './i18n/index.js';
+import { createAssetFetch } from './asset-fetch.js';
+
+// Register the main-process asset fetch for the character kit's avatar/VRM/
+// picture cache. The renderer cannot fetch a cross-origin region URL directly
+// (CORS), so main fetches it with the app's custom-CA trust. Dynamic import keeps
+// the 3D kit out of the main bundle; it resolves the same module instance the
+// avatar canvas later imports.
+void import('@nexus/character-kit')
+  .then(({ setAvatarAssetFetch }) => setAvatarAssetFetch(createAssetFetch()))
+  .catch(() => undefined);
 
 // Phase 7a: a companion window loads the same renderer with a `#companion?…`
 // hash. Deliverable 3 adds `#companion-tool?…` for the detached context-menu

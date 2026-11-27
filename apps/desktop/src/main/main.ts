@@ -1525,6 +1525,22 @@ async function createWindow(): Promise<void> {
   });
 
   await mainWindow.loadURL(resolveRendererUrl());
+  // DevTools' Autofill panel calls the browser-only `Autofill` domain, which
+  // Electron's page target does not implement, logging two harmless
+  // "Autofill.enable / Autofill.setAddresses wasn't found" errors. Disable the
+  // DevTools `autofill` experiment so the panel (and its protocol calls) never
+  // load. Best-effort: an older/newer DevTools frontend without the global is
+  // simply left as-is.
+  const win = mainWindow;
+  win.webContents.on('devtools-opened', () => {
+    const devtools = win.webContents.devToolsWebContents;
+    if (!devtools) return;
+    void devtools
+      .executeJavaScript(
+        `try { globalThis.Root?.Runtime?.experiments?.setEnabled?.('autofill', false); } catch {}`,
+      )
+      .catch(() => undefined);
+  });
   if (isDev && process.env.NEXUS_OPEN_DEVTOOLS === '1') {
     mainWindow.webContents.openDevTools({ mode: 'detach' });
   }
@@ -1755,6 +1771,31 @@ function registerIpc(): void {
       return sender.send(command, payload);
     },
   );
+  // Public asset bytes (avatar / VRM / picture) for the character kit's cache.
+  // The renderer cannot fetch a cross-origin region URL directly (CORS), so main
+  // fetches it with the same custom-CA trust every other region call uses.
+  ipcMain.handle(IPC.fetchAsset, async (_e, url: unknown) => {
+    const target = typeof url === 'string' ? url.trim() : '';
+    if (!/^https?:\/\//i.test(target)) {
+      return { ok: false, status: 0, error: 'Only http(s) asset URLs are supported' };
+    }
+    try {
+      const res = await regionFetch()(target, { redirect: 'follow' });
+      const buf = Buffer.from(await res.arrayBuffer());
+      return {
+        ok: res.ok,
+        status: res.status,
+        contentType: res.headers.get('content-type') || 'application/octet-stream',
+        base64: buf.toString('base64'),
+      };
+    } catch (err) {
+      return {
+        ok: false,
+        status: 0,
+        error: err instanceof Error ? err.message : 'Asset fetch failed',
+      };
+    }
+  });
   ipcMain.handle(IPC.authLogin, (_e, req: LoginRequest) => getAuthManager().login(req));
   ipcMain.handle(IPC.authTwoFactor, (_e, req: TwoFactorRequest) =>
     getAuthManager().submitTwoFactor(req),

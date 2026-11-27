@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createSettingsStore, DEFAULT_NOTIFICATION_SETTINGS } from './settings-store.js';
 import { DEFAULT_COMPANION_CAMERA } from '../shared/companion-camera.js';
+import { DEFAULT_TTS_CHUNKING } from '../shared/tts.js';
 
 function tempFile(): string {
   return join(mkdtempSync(join(tmpdir(), 'nexus-settings-')), 'settings.json');
@@ -166,6 +167,7 @@ describe('createSettingsStore — ui settings', () => {
       voiceId: null,
       voiceSampleRef: null,
       voiceSampleTranscript: null,
+      chunking: DEFAULT_TTS_CHUNKING,
     });
   });
 
@@ -178,6 +180,7 @@ describe('createSettingsStore — ui settings', () => {
         voiceId: 'ref-42',
         voiceSampleRef: null,
         voiceSampleTranscript: null,
+        chunking: DEFAULT_TTS_CHUNKING,
       },
     });
     expect(next.appDefaultTts).toEqual({
@@ -186,6 +189,7 @@ describe('createSettingsStore — ui settings', () => {
       voiceId: 'ref-42',
       voiceSampleRef: null,
       voiceSampleTranscript: null,
+      chunking: DEFAULT_TTS_CHUNKING,
     });
     expect(createSettingsStore(path).getUiSettings().appDefaultTts).toEqual({
       enabled: true,
@@ -193,6 +197,7 @@ describe('createSettingsStore — ui settings', () => {
       voiceId: 'ref-42',
       voiceSampleRef: null,
       voiceSampleTranscript: null,
+      chunking: DEFAULT_TTS_CHUNKING,
     });
   });
 
@@ -205,6 +210,7 @@ describe('createSettingsStore — ui settings', () => {
         voiceId: null,
         voiceSampleRef: { bucketId: 'ws', objectKey: 'a.wav' },
         voiceSampleTranscript: 'words',
+        chunking: DEFAULT_TTS_CHUNKING,
       },
     });
     expect(next.appDefaultTts).toEqual({
@@ -213,6 +219,7 @@ describe('createSettingsStore — ui settings', () => {
       voiceId: null,
       voiceSampleRef: { bucketId: 'ws', objectKey: 'a.wav' },
       voiceSampleTranscript: 'words',
+      chunking: DEFAULT_TTS_CHUNKING,
     });
   });
 
@@ -226,6 +233,7 @@ describe('createSettingsStore — ui settings', () => {
           voiceId: 'orphan',
           voiceSampleRef: null,
           voiceSampleTranscript: null,
+          chunking: DEFAULT_TTS_CHUNKING,
         },
       }).appDefaultTts,
     ).toEqual({
@@ -234,6 +242,7 @@ describe('createSettingsStore — ui settings', () => {
       voiceId: null,
       voiceSampleRef: null,
       voiceSampleTranscript: null,
+      chunking: DEFAULT_TTS_CHUNKING,
     });
     // A disabled block still keeps model + voice so re-enabling restores them.
     const path = tempFile();
@@ -245,6 +254,7 @@ describe('createSettingsStore — ui settings', () => {
           voiceId: 'v',
           voiceSampleRef: null,
           voiceSampleTranscript: null,
+          chunking: DEFAULT_TTS_CHUNKING,
         },
       }).appDefaultTts,
     ).toEqual({
@@ -253,6 +263,7 @@ describe('createSettingsStore — ui settings', () => {
       voiceId: 'v',
       voiceSampleRef: null,
       voiceSampleTranscript: null,
+      chunking: DEFAULT_TTS_CHUNKING,
     });
   });
 
@@ -269,6 +280,7 @@ describe('createSettingsStore — ui settings', () => {
       voiceId: null,
       voiceSampleRef: null,
       voiceSampleTranscript: null,
+      chunking: DEFAULT_TTS_CHUNKING,
     });
   });
 });

@@ -73,8 +73,8 @@ running the parts of the stack that belong on *your* machine.
 **Sign in — sandbox badge, four sign-in methods, country → region routing**
 ![Sign-in screen](docs/screenshots/login.png)
 
-**Chat — conversations list, agents, and the shared Nexus Chat stack**
-![Conversations list](docs/screenshots/desktop_conversations_list.png)
+**Chat — per-agent model picker, live conversation, and the companion window**
+![Chat with model picker and companion](docs/screenshots/anx-desktop-chat-model-picker.png)
 
 **Storage mounts — project a bucket folder as a local directory (FUSE helper or mirror daemon)**
 ![Bucket mounts](docs/screenshots/anx-desktop-storage-bucket-mounts.png)
@@ -120,9 +120,9 @@ directly. If SmartScreen warns about an unknown publisher, choose **More info** 
 
 ### From source
 
-Requires **Node.js >= 18**. This repo resolves its shared Nexus libraries from
-sibling repositories (`../anx-npm-modules`, `../anx-libs`), so check those out next
-to this one before installing.
+Requires **Node.js >= 18**. The shared Nexus libraries (`@nexus/chat-*`,
+`@nexus/character-*`, …) install from pinned GitHub tags, so no sibling
+checkouts are needed:
 
 ```bash
 npm install
@@ -137,6 +137,18 @@ npm run package      # electron-builder targets for the current OS
 
 Package targets: `dmg`/`zip` (macOS, arm64 + x64), `nsis` installer + portable
 `.exe` (Windows), `AppImage`/`deb`/`rpm` (Linux).
+
+#### Working on the SDK locally
+
+To use local `anx-npm-modules` / `anx-libs` checkouts instead of the tagged
+releases, point the `@nexus/*` entries at them and reinstall:
+
+```bash
+node scripts/link-sdk.mjs /path/to/workspace-root   # rewrites github: → file:
+npm install
+```
+
+Revert `apps/desktop/package.json` and `apps/cli/package.json` before committing.
 
 ## Connection defaults
 

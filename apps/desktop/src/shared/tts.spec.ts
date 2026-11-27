@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_APP_DEFAULT_TTS,
+  DEFAULT_TTS_CHUNKING,
   normalizeAppDefaultTts,
+  normalizeTtsChunking,
   resolveAppDefaultTts,
   summarizeTtsCapabilities,
   ttsModelSupportsVoiceSample,
@@ -107,6 +109,7 @@ describe('normalizeAppDefaultTts', () => {
       voiceId: 'v',
       voiceSampleRef: null,
       voiceSampleTranscript: null,
+      chunking: DEFAULT_TTS_CHUNKING,
     });
     // A voice with no model is dropped rather than persisted as an orphan.
     expect(normalizeAppDefaultTts({ enabled: true, voiceId: 'v' })).toEqual({
@@ -115,6 +118,7 @@ describe('normalizeAppDefaultTts', () => {
       voiceId: null,
       voiceSampleRef: null,
       voiceSampleTranscript: null,
+      chunking: DEFAULT_TTS_CHUNKING,
     });
   });
 
@@ -125,6 +129,7 @@ describe('normalizeAppDefaultTts', () => {
       voiceId: null,
       voiceSampleRef: null,
       voiceSampleTranscript: null,
+      chunking: DEFAULT_TTS_CHUNKING,
     });
   });
 
@@ -142,6 +147,7 @@ describe('normalizeAppDefaultTts', () => {
       voiceId: null,
       voiceSampleRef: { bucketId: 'ws', objectKey: 'a.wav' },
       voiceSampleTranscript: 'sample words',
+      chunking: DEFAULT_TTS_CHUNKING,
     });
     // Half a ref cannot resolve an object, so it is dropped entirely.
     expect(
@@ -155,6 +161,16 @@ describe('normalizeAppDefaultTts', () => {
         voiceSampleTranscript: 'words',
       }),
     ).toMatchObject({ voiceSampleRef: null, voiceSampleTranscript: null });
+  });
+});
+
+describe('normalizeTtsChunking', () => {
+  it('defaults on and clamps the minimum length', () => {
+    expect(normalizeTtsChunking(null)).toEqual(DEFAULT_TTS_CHUNKING);
+    expect(
+      normalizeTtsChunking({ enabled: false, parallel: false, highlight: false, minChunkChars: 5 }),
+    ).toEqual({ enabled: false, parallel: false, highlight: false, minChunkChars: 40 });
+    expect(normalizeTtsChunking({ minChunkChars: 99999 }).minChunkChars).toBe(2000);
   });
 });
 

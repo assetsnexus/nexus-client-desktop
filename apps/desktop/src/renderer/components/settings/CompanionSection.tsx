@@ -57,7 +57,7 @@ import { useI18n, type MessageKey } from '../../i18n/index.js';
 import { useSettingsNav } from './sections.js';
 import { createDesktopCommandClient, type DesktopIdentity } from './desktopCommandClient.js';
 import { TtsVoicePicker, TtsVoiceSampleField } from './TtsVoicePicker.js';
-import { ttsModelSupportsVoiceSample } from '../../../shared/tts.js';
+import { normalizeAppDefaultTts, ttsModelSupportsVoiceSample } from '../../../shared/tts.js';
 import {
   CheckboxField,
   Field,
@@ -109,7 +109,7 @@ export function CompanionSection() {
       setAvatar(normalizeCompanionAvatarSettings(ui?.companionAvatar));
       setDebug(ui.companionDebug);
       setPlacement(ui.companionPlacement);
-      setTts(ui.appDefaultTts);
+      setTts(normalizeAppDefaultTts(ui.appDefaultTts));
     });
     void bridge.localAvatarsList().then(setAvatars).catch(() => setAvatars(null));
     // The app-default voice is chosen from the models the entitlement exposes,
@@ -604,6 +604,73 @@ export function CompanionSection() {
               onTranscriptChange={(text) => void patchTts({ voiceSampleTranscript: text || null })}
               onClear={() => void patchTts({ voiceSampleRef: null, voiceSampleTranscript: null })}
             />
+            {/* Speech chunking: speak long replies as they stream instead of
+                waiting for the whole reply and one long audio file. */}
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 8,
+                borderTop: '1px solid #222b34',
+                paddingTop: 10,
+              }}
+            >
+              <span style={{ color: '#e8eef4', fontSize: 13, fontWeight: 600 }}>
+                {t('settings.companion.tts.chunking')}
+              </span>
+              <Hint>{t('settings.companion.tts.chunking.help')}</Hint>
+              <CheckboxField
+                checked={tts.chunking.enabled}
+                disabled={!tts.enabled}
+                onChange={(v) =>
+                  void patchTts({ chunking: { ...tts.chunking, enabled: v } })
+                }
+                label={t('settings.companion.tts.chunking.enabled')}
+                hint={t('settings.companion.tts.chunking.enabled.help')}
+              />
+              <CheckboxField
+                checked={tts.chunking.parallel}
+                disabled={!tts.enabled || !tts.chunking.enabled}
+                onChange={(v) =>
+                  void patchTts({ chunking: { ...tts.chunking, parallel: v } })
+                }
+                label={t('settings.companion.tts.chunking.parallel')}
+                hint={t('settings.companion.tts.chunking.parallel.help')}
+              />
+              <Field
+                label={t('settings.companion.tts.chunking.minChars')}
+                hint={t('settings.companion.tts.chunking.minChars.help')}
+              >
+                <input
+                  type="number"
+                  min={40}
+                  max={2000}
+                  step={20}
+                  style={settingsInput}
+                  value={tts.chunking.minChunkChars}
+                  disabled={!tts.enabled || !tts.chunking.enabled}
+                  onChange={(e) => {
+                    const n = Number(e.target.value);
+                    if (!Number.isFinite(n)) return;
+                    void patchTts({
+                      chunking: {
+                        ...tts.chunking,
+                        minChunkChars: Math.min(2000, Math.max(40, Math.round(n))),
+                      },
+                    });
+                  }}
+                />
+              </Field>
+              <CheckboxField
+                checked={tts.chunking.highlight}
+                disabled={!tts.enabled || !tts.chunking.enabled}
+                onChange={(v) =>
+                  void patchTts({ chunking: { ...tts.chunking, highlight: v } })
+                }
+                label={t('settings.companion.tts.chunking.highlight')}
+                hint={t('settings.companion.tts.chunking.highlight.help')}
+              />
+            </div>
             {!client ? <Hint>{t('settings.companion.tts.signIn')}</Hint> : null}
           </>
         ) : (

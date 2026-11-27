@@ -46,6 +46,12 @@ export const SETTINGS_NAV: readonly SettingsNavEntry[] = [
     icon: '🗣️',
     helpKey: 'settings.voice.help',
   },
+  {
+    id: 'voiceUsage',
+    labelKey: 'settings.nav.voiceUsage',
+    icon: '📊',
+    helpKey: 'settings.voiceUsage.help',
+  },
   { id: 'agents', labelKey: 'settings.nav.agents', icon: '🤖', helpKey: 'settings.agents.help' },
   { id: 'wake', labelKey: 'settings.nav.wake', icon: '🎙️', helpKey: 'settings.wake.help' },
   { id: 'localAi', labelKey: 'settings.nav.localAi', icon: '🧠', helpKey: 'settings.localAi.help' },

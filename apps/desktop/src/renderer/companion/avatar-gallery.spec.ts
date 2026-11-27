@@ -101,35 +101,45 @@ describe('companion avatar gallery — choices', () => {
     expect(buildAvatarChoices({ contact: null })).toEqual([]);
   });
 
-  it('leads with the library default when an agent has no model of its own', () => {
+  it('offers the client default as a selectable tile when a default model is set', () => {
     const library = {
       avatars: [record('aria', 'Aria'), record('kira', 'Kira')],
       contactMappings: {},
       defaultAvatarId: 'kira',
     };
     const choices = buildAvatarChoices({ contact, localAvatars: library });
-    // The default model is the first 3D tile (and labelled as the default), so an
-    // agent with no VRM still resolves to a real 3D avatar rather than the image.
+    // The synthetic tile leads the 3D tiles and means "follow the client
+    // default" (no per-agent mapping). The default model's own library tile is
+    // still offered below it (it carries the Remove action).
     const vrm = choices.filter((c) => c.kind === 'vrm');
-    expect(vrm[0]).toMatchObject({ local: true, localAvatarId: 'kira', label: 'Kira (default)' });
+    expect(vrm[0]).toMatchObject({
+      id: 'client-default',
+      isClientDefault: true,
+      label: 'Client default · Kira',
+    });
+    expect(vrm.some((c) => c.id === 'local:kira')).toBe(true);
     expect(resolveAvatarSelection(choices, null)?.choice.kind).toBe('vrm');
+    expect(resolveAvatarSelection(choices, null)?.choice.id).toBe('client-default');
   });
 
-  it('prefers an agent-specific mapping over the library default', () => {
+  it('prefers an agent-specific mapping over the client default', () => {
     const library = {
       avatars: [record('aria', 'Aria'), record('kira', 'Kira')],
       contactMappings: { [contact.id]: 'aria' },
       defaultAvatarId: 'kira',
     };
     const choices = buildAvatarChoices({ contact, localAvatars: library });
-    // The image still leads (a profile picture exists); the *first 3D tile* is
-    // the agent's own mapping, not the library default.
+    // The synthetic client-default tile still leads, but the agent's own mapping
+    // is the first *library* tile (and the one a stored pref resolves to).
     const vrm = choices.filter((c) => c.kind === 'vrm');
-    expect(vrm[0]).toMatchObject({ localAvatarId: 'aria', label: 'Aria (this agent)' });
-    expect(vrm[1]).toMatchObject({ localAvatarId: 'kira', label: 'Kira' });
+    expect(vrm[0]).toMatchObject({ id: 'client-default', isClientDefault: true });
+    expect(vrm.find((c) => c.localAvatarId === 'aria')).toMatchObject({
+      label: 'Aria (this agent)',
+    });
+    expect(vrm.find((c) => c.localAvatarId === 'kira')).toMatchObject({ label: 'Kira' });
   });
 
-  it('does not apply the default when the agent already has its own VRM', () => {
+  it('does not label the default model as the fallback when the agent has its own VRM', () => {
     const library = {
       avatars: [record('kira', 'Kira')],
       contactMappings: {},
@@ -141,10 +151,10 @@ describe('companion avatar gallery — choices', () => {
       localAvatars: library,
     });
     // The library entry is still offered (it is a selectable model), but it is
-    // *not* promoted or labelled as the fallback default — the agent's own VRM
-    // keeps that role, so nothing here claims "Kira (default)".
+    // *not* promoted or labelled as the fallback default — the synthetic
+    // client-default tile owns that role now.
     const vrm = choices.filter((c) => c.kind === 'vrm');
-    expect(vrm.map((c) => c.id)).toEqual(['local:kira', 'presence:vrm']);
+    expect(vrm.map((c) => c.id)).toEqual(['client-default', 'local:kira', 'presence:vrm']);
     expect(vrm.some((c) => /\(default\)$/.test(c.label))).toBe(false);
   });
 
@@ -253,6 +263,14 @@ describe('companion avatar gallery — pref store', () => {
     expect(store.get('ve-2')).toBeNull();
     localStorage.setItem('test:companion-avatar:v1:ve-3', '{"mode":"nope"}');
     expect(store.get('ve-3')).toBeNull();
+  });
+
+  it('clears a stored pref when set to null (Clear avatar)', () => {
+    const store = createCompanionAvatarStore('test');
+    store.set('ve-1', { mode: 'vrm', choiceId: 'local:kira' });
+    expect(store.get('ve-1')).toEqual({ mode: 'vrm', choiceId: 'local:kira' });
+    store.set('ve-1', null);
+    expect(store.get('ve-1')).toBeNull();
   });
 });
 

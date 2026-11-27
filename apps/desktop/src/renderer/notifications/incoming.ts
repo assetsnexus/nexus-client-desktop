@@ -100,16 +100,30 @@ export type IncomingWatcher = {
  */
 export function createIncomingWatcher(): IncomingWatcher {
   const seen: SeenMessageIds = new Set<string>();
+  /**
+   * Content hashes of assistant messages already spoken in this session.
+   *
+   * A history reload can replace the message list with fresh ids (or a
+   * different id scheme), which would make the id-based `seen` set miss a
+   * message that was already spoken — and the notification rail would read the
+   * last reply aloud again minutes later. Hashing the content makes the guard
+   * survive id churn: the same utterance is never spoken twice in one session.
+   */
+  const spoken = new Set<string>();
   let conversationId: string | null = null;
   let baselineReady = false;
 
   const absorb = (messages: ReadonlyArray<ObservableMessage>): void => {
-    for (const message of messages) if (message.id) seen.add(message.id);
+    for (const message of messages) {
+      if (message.id) seen.add(message.id);
+      if (message.role === 'assistant' && message.content?.trim()) {
+        spoken.add(contentHash(message.content));
+      }
+    }
   };
 
   return {
-    observe(state) {
-      // A different conversation is a fresh baseline: never carry `seen` across.
+    observe(state: WatchState): ObservableMessage[] {
       if (state.conversationId !== conversationId) {
         conversationId = state.conversationId;
         seen.clear();
@@ -117,20 +131,39 @@ export function createIncomingWatcher(): IncomingWatcher {
       }
       if (state.historyLoading || !baselineReady) {
         absorb(state.messages);
-        // Only settle the baseline once history is no longer loading.
+        // Only report idle once the baseline is established.
         if (!state.historyLoading) baselineReady = true;
         return [];
       }
-      return selectIncomingMessages({
+      const incoming = selectIncomingMessages({
         messages: state.messages,
         streaming: state.streaming,
         seen,
       });
+      // Drop anything whose content was already spoken in this session, even if
+      // its id changed across a history reload.
+      return incoming.filter((message) => {
+        const hash = contentHash(message.content);
+        if (spoken.has(hash)) return false;
+        spoken.add(hash);
+        return true;
+      });
     },
     reset() {
       seen.clear();
+      spoken.clear();
       conversationId = null;
       baselineReady = false;
     },
   };
+}
+
+/** Stable, cheap content fingerprint for the "already spoken" guard. */
+function contentHash(content: string): string {
+  const text = content.trim();
+  let hash = 5381;
+  for (let i = 0; i < text.length; i += 1) {
+    hash = ((hash << 5) + hash + text.charCodeAt(i)) | 0;
+  }
+  return `${text.length}:${hash}`;
 }

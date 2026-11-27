@@ -4,6 +4,7 @@ import {
   dataRoomDetailPath,
   dataRoomsListPath,
   portalSurfaceFor,
+  subscriptionDetailPath,
   workspaceDetailPath,
   workspacesListPath,
 } from './portal-links.js';
@@ -40,6 +41,13 @@ describe('portal detail paths', () => {
   it('encodes the workspace id in the path', () => {
     expect(workspaceDetailPath('ws-1', 'user')).toBe('/user/workspaces/ws-1');
     expect(workspaceDetailPath('ws 1', 'org')).toBe('/b2b/workspaces/ws%201');
+  });
+
+  it('builds the user and org subscription detail routes', () => {
+    expect(subscriptionDetailPath('sub-1', 'user')).toBe('/user/subscriptions/d/sub-1');
+    expect(subscriptionDetailPath('sub/1', 'org')).toBe(
+      '/b2b/subscriptions/central/sub%2F1',
+    );
   });
 });
 
