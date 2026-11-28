@@ -67,6 +67,17 @@ import type { AppDefaultTtsSettings } from './tts.js';
 
 export type { RegionEnvironment } from './sandbox-environment.js';
 
+/**
+ * Short display identity of the connected region (public `anx.region.node.info`).
+ * The header shows `regionName`/`regionSlug` with the full URL on the tooltip.
+ */
+export type RegionNodeInfo = {
+  instanceId: string | null;
+  regionName: string | null;
+  regionSlug: string | null;
+  publicUrl: string | null;
+};
+
 /** Re-exported so renderer sections import the TTS contract from the bridge. */
 export {
   DEFAULT_APP_DEFAULT_TTS,
@@ -302,6 +313,11 @@ export type UiSettings = {
   /** Tray "Nexus apps" visibility (allow/deny mode + custom entries). */
   trayApps: TrayAppSettings;
   /**
+   * What the tray icon badge counts. Each source is independent; the badge shows
+   * the sum of the enabled sources (notifications + unread chat + approvals).
+   */
+  trayBadge: TrayBadgeSettings;
+  /**
    * Companion 3D debug surfaces (motion feed / gesture tester / status motions /
    * walkable scene). All off by default; a developer can also force them on with
    * `?companionDebug=1` in the companion window URL.
@@ -339,6 +355,11 @@ export type UiSettings = {
    * effective OS state from `getAutostartStatus()`. On by default.
    */
   autostart: boolean;
+  /**
+   * Optional agent to open in a pinned companion window on a sign-in launch
+   * (instead of showing the main window). Null = start in the tray.
+   */
+  autostartCompanion: AutostartCompanionSettings | null;
 };
 
 /**
@@ -354,6 +375,75 @@ export type AutostartStatus = {
   /** Why autostart is unavailable, when `supported` is false. */
   reason?: string | null;
 };
+
+/**
+ * Optional agent to open in a pinned companion window on a sign-in launch.
+ * `pingOnStart` sends a "Client PC just started" message to that agent (with an
+ * optional forced TTS reply) so the companion visibly comes alive on boot.
+ */
+export type AutostartCompanionSettings = {
+  contactId: string;
+  virtualEmployeeId: string | null;
+  agentId: string | null;
+  title: string | null;
+  avatarUrl: string | null;
+  /** Send a "Client PC just started" message to the agent on boot. */
+  pingOnStart: boolean;
+  /** Force the agent's reply to be spoken (auto TTS) for the boot ping. */
+  forceTts: boolean;
+};
+
+/** Coerce a persisted/patched autostart-companion block; null when no agent. */
+export function normalizeAutostartCompanion(raw: unknown): AutostartCompanionSettings | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  const contactId = typeof r.contactId === 'string' ? r.contactId.trim() : '';
+  if (!contactId) return null;
+  const str = (v: unknown): string | null =>
+    typeof v === 'string' && v.trim() ? v.trim() : null;
+  return {
+    contactId,
+    virtualEmployeeId: str(r.virtualEmployeeId),
+    agentId: str(r.agentId),
+    title: str(r.title),
+    avatarUrl: str(r.avatarUrl),
+    pingOnStart: r.pingOnStart === true,
+    forceTts: r.forceTts === true,
+  };
+}
+
+/**
+ * What the tray icon badge counts. Each source is independent; the badge shows
+ * the sum of the enabled sources.
+ */
+export type TrayBadgeSettings = {
+  /** Unread notifications from the region inbox. */
+  notifications: boolean;
+  /** Unread chat messages across conversations. */
+  chat: boolean;
+  /** Pending approvals (elevations / command grants). */
+  approvals: boolean;
+};
+
+export const DEFAULT_TRAY_BADGE_SETTINGS: TrayBadgeSettings = {
+  notifications: true,
+  chat: false,
+  approvals: false,
+};
+
+/** Coerce a persisted/patched tray-badge block to valid booleans. */
+export function normalizeTrayBadgeSettings(raw: unknown): TrayBadgeSettings {
+  const value = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const bool = (key: keyof TrayBadgeSettings): boolean =>
+    typeof value[key] === 'boolean'
+      ? (value[key] as boolean)
+      : DEFAULT_TRAY_BADGE_SETTINGS[key];
+  return {
+    notifications: bool('notifications'),
+    chat: bool('chat'),
+    approvals: bool('approvals'),
+  };
+}
 
 /**
  * Companion avatar behaviour settings (user-facing).
@@ -1857,6 +1947,15 @@ export type NexusBridge = {
   notifyZenScheduleRemove(scheduleId: string): Promise<ZenState>;
   /** A push ping arrived in main: refresh the open inbox / unread badge. */
   onNotifyPush(listener: (ping: { notificationId: string | null }) => void): () => void;
+  // Tray badge (count of unread notifications / chat / approvals).
+  /** Report the renderer's unread chat + pending approvals counts for the badge. */
+  reportTrayCounts(counts: { chat?: number; approvals?: number }): Promise<void>;
+  /** Main asks the renderer to composite the tray icon with a count badge. */
+  onTrayBadgeCount(
+    listener: (payload: { count: number; baseIconDataUrl: string | null }) => void,
+  ): () => void;
+  /** Renderer returns the composited tray icon (PNG data URL) to main. */
+  setTrayBadgeImage(dataUrl: string): Promise<void>;
   // Wake words (on-device detection + agent mapping).
   wakeGetSettings(): Promise<WakeSettings>;
   wakeSetSettings(next: WakeSettings): Promise<WakeSettings>;
@@ -1928,6 +2027,8 @@ export type NexusBridge = {
    * blocks login.
    */
   authRegionEnvironment(): Promise<RegionEnvironment | null>;
+  /** Short region name/slug for the header (public `anx.region.node.info`). */
+  authRegionInfo(): Promise<RegionNodeInfo | null>;
   /** Passwordless (email / SMS / voice) code sign-in, step 1. */
   authStartPasswordless(input: { channel: PasswordlessChannel; identifier: string }): Promise<AuthState>;
   /** Passwordless code sign-in, step 2. */
@@ -2346,6 +2447,9 @@ export const IPC = {
    */
   notifyList: 'nexus:notify:list',
   notifySummary: 'nexus:notify:summary',
+  reportTrayCounts: 'nexus:tray:report-counts',
+  trayBadgeCount: 'nexus:tray:badge-count',
+  setTrayBadgeImage: 'nexus:tray:set-badge-image',
   notifyGet: 'nexus:notify:get',
   notifyMarkRead: 'nexus:notify:mark-read',
   notifyMarkUnread: 'nexus:notify:mark-unread',
@@ -2389,6 +2493,7 @@ export const IPC = {
   authListCountries: 'nexus:auth:list-countries',
   authListRegions: 'nexus:auth:list-regions',
   authRegionEnvironment: 'nexus:auth:region-environment',
+  authRegionInfo: 'nexus:auth:region-info',
   authPasswordlessStart: 'nexus:auth:passwordless-start',
   authPasswordlessVerify: 'nexus:auth:passwordless-verify',
   authPasswordlessResend: 'nexus:auth:passwordless-resend',

@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { app } from 'electron';
 import { resolveConnectionConfig, type DesktopConnectionConfig } from '@nexus/node-core';
-import { DEFAULT_NOTIFICATION_SETTINGS, normalizeCompanionDebugSettings, normalizeCompanionAvatarSettings, DEFAULT_COMPANION_AVATAR_SETTINGS, normalizeCompanionPlacementSettings, DEFAULT_COMPANION_PLACEMENT_SETTINGS, normalizeContactOverrides, normalizeVoiceModeSettings, DEFAULT_VOICE_MODE_SETTINGS, type NotificationSettings, type CompanionDebugSettings, type CompanionAvatarSettings, type CompanionPlacementSettings, type ContactOverrides, type VoiceModeSettings } from '../shared/ipc.js';
+import { DEFAULT_NOTIFICATION_SETTINGS, normalizeCompanionDebugSettings, normalizeCompanionAvatarSettings, DEFAULT_COMPANION_AVATAR_SETTINGS, normalizeCompanionPlacementSettings, DEFAULT_COMPANION_PLACEMENT_SETTINGS, normalizeContactOverrides, normalizeVoiceModeSettings, DEFAULT_VOICE_MODE_SETTINGS, normalizeTrayBadgeSettings, normalizeAutostartCompanion, type NotificationSettings, type CompanionDebugSettings, type CompanionAvatarSettings, type CompanionPlacementSettings, type ContactOverrides, type VoiceModeSettings, type TrayBadgeSettings, type AutostartCompanionSettings } from '../shared/ipc.js';
 import {
   DEFAULT_APP_DEFAULT_TTS,
   normalizeAppDefaultTts,
@@ -43,6 +43,8 @@ export type UiSettings = {
   appLock: AppLockSettings;
   /** Tray "Nexus apps" visibility (allow/deny + custom entries). */
   trayApps: TrayAppSettings;
+  /** What the tray icon badge counts; re-validated on every read. */
+  trayBadge: TrayBadgeSettings;
   /** Companion 3D debug surfaces; re-validated on every read. */
   companionDebug: CompanionDebugSettings;
   /** Companion avatar behaviour (click nod); re-validated on every read. */
@@ -62,6 +64,8 @@ export type UiSettings = {
   audio: AudioSettings;
   /** Start the app at sign-in; applied by main on boot and on change. */
   autostart: boolean;
+  /** Optional agent to open in a pinned companion on a sign-in launch. */
+  autostartCompanion: AutostartCompanionSettings | null;
 };
 
 export { DEFAULT_NOTIFICATION_SETTINGS };
@@ -106,6 +110,7 @@ export function createSettingsStore(filePath?: string): SettingsStore {
       // Re-validated on every read so a hand-edited file cannot inject a
       // non-http(s) custom URL into the tray.
       trayApps: normalizeTrayAppSettings(ui.trayApps ?? DEFAULT_TRAY_APP_SETTINGS),
+      trayBadge: normalizeTrayBadgeSettings(ui.trayBadge),
       companionDebug: normalizeCompanionDebugSettings(ui.companionDebug),
       companionAvatar: normalizeCompanionAvatarSettings(
         ui.companionAvatar ?? DEFAULT_COMPANION_AVATAR_SETTINGS,
@@ -119,6 +124,7 @@ export function createSettingsStore(filePath?: string): SettingsStore {
       audio: normalizeAudioSettings(ui.audio ?? DEFAULT_AUDIO_SETTINGS),
       // On by default: a messenger-style app should be reachable after sign-in.
       autostart: typeof ui.autostart === 'boolean' ? ui.autostart : true,
+      autostartCompanion: normalizeAutostartCompanion(ui.autostartCompanion),
     };
   };
 

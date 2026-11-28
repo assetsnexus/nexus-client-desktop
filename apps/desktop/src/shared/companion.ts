@@ -183,6 +183,14 @@ export type CompanionLaunch = {
   roomTitle?: string | null;
   /** Auto-start the live voice session on open (default true). */
   autoStart?: boolean;
+  /**
+   * Send a "Client PC just started" message to the agent once the thread is
+   * bound (used by the autostart-companion setting so the companion comes alive
+   * on boot).
+   */
+  pingOnStart?: boolean;
+  /** Force the boot ping's reply to be spoken (auto TTS). */
+  forceTts?: boolean;
   /** Stage layout; defaults to `fullscreen`. */
   mode?: CompanionMode;
   /**
@@ -249,6 +257,8 @@ export function buildCompanionHash(launch: CompanionLaunch): string {
   const roomTitle = resolveCompanionLabelOrNull(launch.roomTitle);
   if (roomTitle) params.set('roomTitle', roomTitle);
   if (launch.autoStart === false) params.set('autoStart', '0');
+  if (launch.pingOnStart === true) params.set('ping', '1');
+  if (launch.forceTts === true) params.set('forceTts', '1');
   if (launch.mode === 'split') params.set('mode', 'split');
   if (launch.alwaysOnTop === true) params.set('onTop', '1');
   return `#${COMPANION_HASH_PREFIX}?${params.toString()}`;
@@ -280,6 +290,8 @@ export function parseCompanionHash(hash: string): CompanionLaunch | null {
     // raw room id into the caption.
     roomTitle: isUsableCompanionLabel(params.get('roomTitle')) ? clean(params.get('roomTitle')) : null,
     autoStart: params.get('autoStart') !== '0',
+    pingOnStart: params.get('ping') === '1',
+    forceTts: params.get('forceTts') === '1',
     mode: params.get('mode') === 'split' ? 'split' : 'fullscreen',
     alwaysOnTop: params.get('onTop') === '1',
   };

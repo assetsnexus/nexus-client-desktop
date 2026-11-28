@@ -108,6 +108,8 @@ export function setAutostart(deps: AutostartDeps, enabled: boolean): AutostartSt
     try {
       deps.setLoginItemSettings({
         openAtLogin: enabled,
+        // `args` is Windows-only; macOS starts hidden via
+        // `wasOpenedAtLogin` (checked in main), so it is not passed here.
         ...(deps.platform === 'win32' ? { path: deps.execPath, args: ['--hidden'] } : {}),
       });
       return { supported: true, enabled, platform: deps.platform };

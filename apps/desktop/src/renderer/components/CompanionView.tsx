@@ -837,6 +837,16 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
         if (cancelled) return;
         if (binding.conversationId) setBoundConversationId(binding.conversationId);
         setConversationError(null);
+        // Autostart companion: announce the boot once the thread is bound, so the
+        // companion visibly comes alive (and can reply with TTS if configured).
+        if (launch.pingOnStart && binding.conversationId) {
+          void nextChat
+            .sendMessage('Client PC just started', {
+              conversationId: binding.conversationId,
+              ...(launch.forceTts ? { voiceMode: true as const } : {}),
+            })
+            .catch(() => undefined);
+        }
         // A binding that could not load the thread's turns leaves the stage
         // intact; the composer is still bound to a real conversation.
       } catch (err) {

@@ -28,6 +28,8 @@ describe('buildCompanionHash / parseCompanionHash', () => {
       roomId: 'room-7',
       roomTitle: 'Writers',
       autoStart: true,
+      pingOnStart: false,
+      forceTts: false,
       mode: 'split' as const,
       alwaysOnTop: true,
     };
@@ -68,9 +70,19 @@ describe('buildCompanionHash / parseCompanionHash', () => {
       roomId: null,
       roomTitle: null,
       autoStart: true,
+      pingOnStart: false,
+      forceTts: false,
       mode: 'fullscreen',
       alwaysOnTop: false,
     });
+  });
+
+  it('round-trips the autostart boot ping flags', () => {
+    const parsed = parseCompanionHash(
+      buildCompanionHash({ contactId: 've-1', pingOnStart: true, forceTts: true }),
+    );
+    expect(parsed?.pingOnStart).toBe(true);
+    expect(parsed?.forceTts).toBe(true);
   });
 
   it('round-trips the split mode', () => {

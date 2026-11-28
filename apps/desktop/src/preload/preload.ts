@@ -33,6 +33,14 @@ const bridge: NexusBridge = {
   // Notification inbox (region `anx.notification.*`).
   notifyList: (input) => ipcRenderer.invoke(IPC.notifyList, input),
   notifySummary: () => ipcRenderer.invoke(IPC.notifySummary),
+  reportTrayCounts: (counts) => ipcRenderer.invoke(IPC.reportTrayCounts, counts),
+  setTrayBadgeImage: (dataUrl) => ipcRenderer.invoke(IPC.setTrayBadgeImage, dataUrl),
+  onTrayBadgeCount: (handler) => {
+    const listener = (_e: unknown, payload: { count: number; baseIconDataUrl: string | null }) =>
+      handler(payload);
+    ipcRenderer.on(IPC.trayBadgeCount, listener);
+    return () => ipcRenderer.removeListener(IPC.trayBadgeCount, listener);
+  },
   notifyGet: (notificationId) => ipcRenderer.invoke(IPC.notifyGet, notificationId),
   notifyMarkRead: (notificationId) => ipcRenderer.invoke(IPC.notifyMarkRead, notificationId),
   notifyMarkUnread: (notificationId) => ipcRenderer.invoke(IPC.notifyMarkUnread, notificationId),
@@ -74,6 +82,7 @@ const bridge: NexusBridge = {
   authListCountries: () => ipcRenderer.invoke(IPC.authListCountries),
   authListRegions: () => ipcRenderer.invoke(IPC.authListRegions),
   authRegionEnvironment: () => ipcRenderer.invoke(IPC.authRegionEnvironment),
+  authRegionInfo: () => ipcRenderer.invoke(IPC.authRegionInfo),
   authStartPasswordless: (input) => ipcRenderer.invoke(IPC.authPasswordlessStart, input),
   authVerifyPasswordless: (input) => ipcRenderer.invoke(IPC.authPasswordlessVerify, input),
   authResendPasswordless: (input) => ipcRenderer.invoke(IPC.authPasswordlessResend, input),

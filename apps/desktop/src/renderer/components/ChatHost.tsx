@@ -1213,6 +1213,10 @@ export function ChatHost({
           if (m.type === 'openExternal' && typeof m.url === 'string') {
             void bridge.openExternal(m.url);
           }
+          // Unread chat total (all conversations) drives the tray badge.
+          if (m.type === 'unread' && typeof (m as { count?: unknown }).count === 'number') {
+            void bridge.reportTrayCounts({ chat: (m as { count: number }).count });
+          }
           if (m.type === 'voiceState') {
             // Track the live voice session so the host can offer the popout.
             if (m.active && m.contactId) {

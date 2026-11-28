@@ -18,6 +18,8 @@ import { onBridge, hasBridgeMethod } from './bridge-compat.js';
 import { WakeBottomBar } from './components/WakeBottomBar.js';
 import { useWakeHost } from './wake/director-host.js';
 import { useRegionEnvironment } from './sandbox/use-region-environment.js';
+import { useRegionInfo } from './sandbox/use-region-info.js';
+import { compositeTrayBadge } from './tray-badge.js';
 import { sandboxBadgeStyle } from './sandbox/badge-style.js';
 import {
   SANDBOX_BADGE_DESCRIPTION,
@@ -82,6 +84,20 @@ export function App() {
    * guessing.
    */
   const regionEnv = useRegionEnvironment();
+  // Short region name for the header (falls back to the host).
+  const regionInfo = useRegionInfo();
+
+  // Tray badge: main sends the base icon + count; draw the numbered badge here
+  // (tray icons cannot render text natively) and hand the PNG back.
+  useEffect(() => {
+    if (typeof bridge.onTrayBadgeCount !== 'function') return;
+    return bridge.onTrayBadgeCount(({ count, baseIconDataUrl }) => {
+      if (!baseIconDataUrl) return;
+      void compositeTrayBadge(baseIconDataUrl, count)
+        .then((dataUrl) => bridge.setTrayBadgeImage(dataUrl))
+        .catch(() => undefined);
+    });
+  }, []);
   const [auth, setAuth] = useState<AuthState>({ status: 'signed_out' });
   const [connection, setConnection] = useState<DesktopConnectionConfig | null>(null);
   const [showSettings, setShowSettings] = useState(false);
@@ -378,9 +394,18 @@ export function App() {
           </div>
         ) : null}
         {connection ? (
-          <span style={{ color: '#6b7784', fontSize: 12 }} title={connection.regionUrl}>
-            {new URL(connection.regionUrl).host}
-          </span>
+          <button
+            type="button"
+            style={{ ...btnStyle, border: 'none', background: 'transparent', color: '#6b7784', fontSize: 12, padding: '4px 6px' }}
+            title={connection.regionUrl}
+            aria-label={`Region: ${connection.regionUrl}. Open connection settings.`}
+            onClick={() => {
+              setSettingsSection('connection');
+              setShowSettings(true);
+            }}
+          >
+            {regionInfo?.regionName || regionInfo?.regionSlug || new URL(connection.regionUrl).host}
+          </button>
         ) : null}
         {signedIn ? (
           <button

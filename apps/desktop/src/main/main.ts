@@ -6,7 +6,7 @@
  * sandboxed renderer consumes through the preload bridge.
  */
 
-import { existsSync, createReadStream, statSync } from 'node:fs';
+import { existsSync, createReadStream, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { hostname } from 'node:os';
 import { Readable } from 'node:stream';
@@ -41,6 +41,7 @@ import { getAutostartStatus, setAutostart, type AutostartDeps } from './autostar
 import { SafeStorageStore } from './secure-store.js';
 import { createAuthManager } from './auth-manager.js';
 import { readRegionEnvironment } from './region-environment.js';
+import { readRegionNodeInfo } from './region-info.js';
 import { probeBackend, probeLocalModels } from './local-models.js';
 import { createLocalModelsStore } from './local-models-store.js';
 import { createToolsStore } from './tools-store.js';
@@ -149,6 +150,12 @@ import {
 // directory both the dev renderer URL and the packaged preload path resolve against.
 const __dirname_ = __dirname;
 const isDev = !app.isPackaged;
+/**
+ * `--hidden` is written into the autostart entry (and the Windows login item) so
+ * a sign-in launch starts in the tray instead of stealing focus. A manual launch
+ * has no flag and shows the window normally.
+ */
+const startHiddenFlag = process.argv.includes('--hidden');
 
 /**
  * Register the `nexus-avatar:` scheme as privileged **before** the app is ready.
@@ -832,6 +839,8 @@ async function handleNotificationPush(ping: { notificationId: string | null }): 
     // Only raise when the user is away; a focused window shows the inbox badge.
     { force: false },
   );
+  // A new notification changes the unread count; refresh the tray badge.
+  void refreshTrayNotifications();
 }
 
 /**
@@ -852,6 +861,35 @@ function openCompanionWindow(launch: CompanionLaunch) {
     showMainWindow();
   }
   return result;
+}
+
+/**
+ * On a sign-in launch (`--hidden`), open the configured agent in a pinned
+ * companion instead of showing the main window. The boot ping (if enabled) is
+ * sent by the companion itself once its thread is bound, so it can create/find
+ * the conversation through the normal chat rail.
+ */
+function maybeOpenAutostartCompanion(): void {
+  if (!startHiddenFlag) return;
+  const cfg = settings.getUiSettings().autostartCompanion;
+  if (!cfg) return;
+  try {
+    openCompanionWindow({
+      contactId: cfg.contactId,
+      virtualEmployeeId: cfg.virtualEmployeeId,
+      agentId: cfg.agentId,
+      title: cfg.title,
+      avatarUrl: cfg.avatarUrl,
+      autoStart: true,
+      pingOnStart: cfg.pingOnStart,
+      forceTts: cfg.forceTts,
+      bringMainToFront: false,
+    });
+  } catch (err) {
+    logger.warn('autostart companion open failed', {
+      message: err instanceof Error ? err.message : String(err),
+    });
+  }
 }
 
 let tray: Tray | null = null;
@@ -1014,6 +1052,107 @@ function createTray(): void {
     if (mainWindow?.isVisible() && mainWindow.isFocused()) mainWindow.hide();
     else showMainWindow();
   });
+}
+
+/**
+ * Tray badge: the count shown on the tray icon / tooltip.
+ *
+ * Sources are independent and the badge is their sum, per `UiSettings.trayBadge`:
+ * unread notifications (read here from the region inbox), unread chat messages
+ * and pending approvals (reported by the renderer, which owns those stores).
+ */
+const trayCounts = { notifications: 0, chat: 0, approvals: 0 };
+
+function trayBadgeTotal(): number {
+  const cfg = settings.getUiSettings().trayBadge;
+  let total = 0;
+  if (cfg.notifications) total += trayCounts.notifications;
+  if (cfg.chat) total += trayCounts.chat;
+  if (cfg.approvals) total += trayCounts.approvals;
+  return Math.max(0, total);
+}
+
+/** Base tray icon as a data URL, so the renderer can composite a count badge. */
+function trayIconDataUrl(): string | null {
+  const icon = resolveWindowIcon();
+  if (!icon) return null;
+  try {
+    return `data:image/png;base64,${readFileSync(icon).toString('base64')}`;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Apply the current badge count: OS badge + tooltip (all platforms), the macOS
+ * tray title, and ask the renderer to composite a numbered icon (Linux/Windows
+ * tray icons cannot render text natively).
+ */
+function applyTrayBadge(): void {
+  const count = trayBadgeTotal();
+  try {
+    app.setBadgeCount(count);
+  } catch {
+    /* not supported on this desktop */
+  }
+  if (tray) {
+    try {
+      tray.setToolTip(count > 0 ? `Nexus · ${count} unread` : 'Nexus');
+      if (process.platform === 'darwin') tray.setTitle(count > 0 ? String(count) : '');
+    } catch {
+      /* tray gone */
+    }
+  }
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send(IPC.trayBadgeCount, {
+      count,
+      baseIconDataUrl: trayIconDataUrl(),
+    });
+  }
+}
+
+/** Re-read the region inbox unread count and refresh the badge. */
+async function refreshTrayNotifications(): Promise<void> {
+  try {
+    const summary = await notificationInbox.unreadSummary();
+    trayCounts.notifications = Math.max(0, Number(summary.unread) || 0);
+  } catch {
+    // A signed-out / offline read must not clear a real count; leave it as-is.
+    return;
+  }
+  applyTrayBadge();
+}
+
+let trayApprovalsTimer: NodeJS.Timeout | null = null;
+
+/** Re-read the pending approvals count (only while that badge source is on). */
+async function refreshTrayApprovals(): Promise<void> {
+  if (!settings.getUiSettings().trayBadge.approvals) return;
+  try {
+    const sender = await getAuthManager().createSender();
+    const res = await sender.send('anx.ai-agents.elevations.list-pending', { limit: 100 });
+    if (res.responseCode < 200 || res.responseCode >= 300) return;
+    const body = (res.responseObject ?? {}) as Record<string, unknown>;
+    const items = Array.isArray(body.items) ? body.items : [];
+    trayCounts.approvals = items.length;
+  } catch {
+    return;
+  }
+  applyTrayBadge();
+}
+
+/** Poll pending approvals while signed in (60s; the badge is not realtime-critical). */
+function startTrayApprovalsPoll(): void {
+  if (trayApprovalsTimer) return;
+  void refreshTrayApprovals();
+  trayApprovalsTimer = setInterval(() => void refreshTrayApprovals(), 60_000);
+  trayApprovalsTimer.unref?.();
+}
+
+function stopTrayApprovalsPoll(): void {
+  if (!trayApprovalsTimer) return;
+  clearInterval(trayApprovalsTimer);
+  trayApprovalsTimer = null;
 }
 
 /**
@@ -1340,6 +1479,7 @@ function getAuthManager(): ReturnType<typeof createAuthManager> {
         void refreshTrayMenu();
         // Start the device push subscription now that we have a token+device.
         void notificationPush.start();
+        startTrayApprovalsPoll();
       },
       // Device removed in the portal (or token revoked): lose ALL access at once
       // — money-grade teardown of storage, sync schedules and mounts.
@@ -1378,6 +1518,11 @@ async function handleSessionLost(loss: { reason: string; deviceRevoked: boolean;
   try {
     notificationPush.stop();
     notificationInbox.invalidate();
+    stopTrayApprovalsPoll();
+    trayCounts.notifications = 0;
+    trayCounts.chat = 0;
+    trayCounts.approvals = 0;
+    applyTrayBadge();
   } catch {
     /* best-effort */
   }
@@ -1471,7 +1616,7 @@ const trustedRendererUrls = (): readonly string[] => [resolveRendererUrl()];
 /** Validates the sender of every `ipcMain.handle` before its body runs. */
 const senderGuard = createSenderGuard(trustedRendererUrls);
 
-async function createWindow(): Promise<void> {
+async function createWindow(show = true): Promise<void> {
   mainWindow = new BrowserWindow({
     width: 1180,
     height: 780,
@@ -1479,6 +1624,9 @@ async function createWindow(): Promise<void> {
     minHeight: 600,
     backgroundColor: '#0f1419',
     title: 'Nexus',
+    // A sign-in launch (`--hidden`) starts in the tray: the window exists and the
+    // renderer runs (so notifications/agents keep working) but it is not shown.
+    show,
     webPreferences: {
       // Emitted to dist-electron/preload/preload.cjs (a subfolder of __dirname_),
       // not a sibling — joining `../preload` would look outside dist-electron and
@@ -1541,6 +1689,9 @@ async function createWindow(): Promise<void> {
   });
 
   await mainWindow.loadURL(resolveRendererUrl());
+  // The renderer composites the numbered tray icon; push the current badge once
+  // it has loaded (a send before load is dropped).
+  mainWindow.webContents.on('did-finish-load', () => applyTrayBadge());
   // DevTools' Autofill panel calls the browser-only `Autofill` domain, which
   // Electron's page target does not implement, logging two harmless
   // "Autofill.enable / Autofill.setAddresses wasn't found" errors. Disable the
@@ -1694,7 +1845,30 @@ function registerIpc(): void {
   ipcMain.handle(IPC.notifyList, (_e, input?: NotificationListInput) =>
     notificationInbox.list(input && typeof input === 'object' ? input : {}),
   );
-  ipcMain.handle(IPC.notifySummary, () => notificationInbox.unreadSummary());
+  ipcMain.handle(IPC.notifySummary, async () => {
+    const summary = await notificationInbox.unreadSummary();
+    // The renderer refreshes this on sign-in and on every push, so it is also
+    // the natural place to keep the tray badge in sync.
+    trayCounts.notifications = Math.max(0, Number(summary.unread) || 0);
+    applyTrayBadge();
+    return summary;
+  });
+  // Tray badge: the renderer owns the chat-unread and approvals stores, so it
+  // reports those counts here; notifications are read from the region inbox.
+  ipcMain.handle(IPC.reportTrayCounts, (_e, counts: { chat?: number; approvals?: number }) => {
+    if (typeof counts?.chat === 'number') trayCounts.chat = Math.max(0, counts.chat);
+    if (typeof counts?.approvals === 'number') trayCounts.approvals = Math.max(0, counts.approvals);
+    applyTrayBadge();
+  });
+  ipcMain.handle(IPC.setTrayBadgeImage, (_e, dataUrl: string) => {
+    const raw = typeof dataUrl === 'string' ? dataUrl.trim() : '';
+    if (!raw.startsWith('data:image/') || !tray) return;
+    try {
+      tray.setImage(nativeImage.createFromDataURL(raw));
+    } catch {
+      /* keep the previous icon */
+    }
+  });
   ipcMain.handle(IPC.notifyGet, (_e, id: string) => {
     const notificationId = typeof id === 'string' ? id.trim() : '';
     if (!notificationId) return { notification: null };
@@ -1864,6 +2038,7 @@ function registerIpc(): void {
   // Sandbox badge: the same public command the portal uses, best-effort so an
   // unreachable region never blocks the login screen (fails closed to null).
   ipcMain.handle(IPC.authRegionEnvironment, () => readRegionEnvironment(authClientOptions()));
+  ipcMain.handle(IPC.authRegionInfo, () => readRegionNodeInfo(authClientOptions()));
   ipcMain.handle(IPC.authPasswordlessStart, (_e, input) =>
     getAuthManager().startPasswordless(input),
   );
@@ -2417,7 +2592,14 @@ app.whenReady().then(async () => {
   // Re-mount sessions that opted into surviving a restart (stale `mounted`
   // records are first normalized to `stopped` by the daemon).
   void mountDaemon.resumePersisted();
-  await createWindow();
+  // macOS login items cannot carry args, so a login launch is detected from
+  // `wasOpenedAtLogin`; Linux/Windows use the `--hidden` flag in the entry.
+  const startHidden =
+    startHiddenFlag ||
+    (process.platform === 'darwin' && app.getLoginItemSettings().wasOpenedAtLogin === true);
+  await createWindow(!startHidden);
+  // A sign-in launch may open a pinned companion instead of the main window.
+  maybeOpenAutostartCompanion();
   // A monitor unplugged while companions are open would leave any window parked on
   // it unreachable; pull the fully off-screen ones back onto a connected display.
   // Wiring this *inside* `whenReady` is required: `screen` is a ready-only module
@@ -2428,6 +2610,7 @@ app.whenReady().then(async () => {
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) void createWindow();
+    else showMainWindow();
   });
 });
 
