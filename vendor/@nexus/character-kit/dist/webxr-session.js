@@ -118,4 +118,3 @@ export function phoneVrErrorMessage(code) {
             return 'VR could not start.';
     }
 }
-//# sourceMappingURL=webxr-session.js.map

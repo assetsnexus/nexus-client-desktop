@@ -27,4 +27,3 @@ export declare function parseGestureFaceToken(token: string): GestureFaceToken |
 export declare const FACE_FADE_IN_MS = 220;
 export declare const FACE_FADE_REST_MS = 480;
 export declare const FACE_FADE_MOOD_MS = 360;
-//# sourceMappingURL=face-score.d.ts.map

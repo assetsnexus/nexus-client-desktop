@@ -128,4 +128,3 @@ Idle fidgets are automatic. Use character_set_mood / [mood:…] to steer. Do not
         parts.push(opts.ttsGuide);
     return parts.join('\n\n');
 }
-//# sourceMappingURL=skill.js.map

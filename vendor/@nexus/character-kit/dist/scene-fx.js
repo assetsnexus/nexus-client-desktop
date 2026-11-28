@@ -273,4 +273,3 @@ export class SceneObjectLayer {
         host.appendChild(this.tooltip);
     }
 }
-//# sourceMappingURL=scene-fx.js.map

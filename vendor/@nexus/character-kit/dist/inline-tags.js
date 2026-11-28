@@ -736,4 +736,3 @@ export function defaultInlineCatalog() {
         clothes: ['none', 'default'],
     };
 }
-//# sourceMappingURL=inline-tags.js.map

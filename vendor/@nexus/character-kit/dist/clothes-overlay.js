@@ -167,4 +167,3 @@ export class ClothesOverlayCache {
         return { url, vrm, slots, items };
     }
 }
-//# sourceMappingURL=clothes-overlay.js.map

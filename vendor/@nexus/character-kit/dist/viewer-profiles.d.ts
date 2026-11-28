@@ -54,4 +54,3 @@ export declare function resolveActiveViewer(settings: PhoneVrSettingsV1): {
     };
     fovDeg: number;
 };
-//# sourceMappingURL=viewer-profiles.d.ts.map

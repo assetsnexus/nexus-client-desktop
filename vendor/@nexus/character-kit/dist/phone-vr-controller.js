@@ -338,4 +338,3 @@ export class PhoneVrController {
         this.host.onStatus?.(this.getStatus());
     }
 }
-//# sourceMappingURL=phone-vr-controller.js.map

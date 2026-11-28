@@ -36,4 +36,3 @@ export declare function finalizeClothesSkinBind(obj: THREE.Object3D, _root?: THR
 /** No-op: attached bindMode follows the parented mesh automatically. */
 export declare function refreshClothesSkinBind(_obj: THREE.Object3D): void;
 export declare function applyClothesPieceTransform(obj: THREE.Object3D, raw?: Partial<ClothesPieceTransform> | null): void;
-//# sourceMappingURL=clothes.d.ts.map

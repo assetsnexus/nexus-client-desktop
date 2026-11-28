@@ -15,4 +15,3 @@ export declare function retuneMoodFacePulse(state: MoodFacePulseState, restInten
  * Usually near `restIntensity`, slowly up and back; never a hard 0/1.
  */
 export declare function stepMoodFacePulse(state: MoodFacePulseState, dt: number, restIntensity: number, rng?: () => number): number;
-//# sourceMappingURL=face-pulse.d.ts.map

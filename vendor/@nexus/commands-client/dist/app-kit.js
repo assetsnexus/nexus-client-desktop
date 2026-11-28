@@ -469,5 +469,3 @@ function createClientConfigStore(opts) {
 }
 
 export { MCP_PROTOCOL_VERSION, NEXUS_BROWSER_ALLOW_PREFIXES, NEXUS_BROWSER_DENY_EXACT, NEXUS_BROWSER_DENY_PREFIXES, blocksApproval, canonicalJson, catalogHash, createAppManifest, createBrowserCommandAllowlist, createClientConfigStore, createCustomBrain, createFallbackChat, createMcpServer, diffAppManifest, disabledNativeCommands, exposedTools, grantedCommandsFromList, isToolExposed, mcpErrorResult, mcpJsonResult, mergeConfig, missingPermissions, pendingRequirements, requirementAction };
-//# sourceMappingURL=app-kit.js.map
-//# sourceMappingURL=app-kit.js.map

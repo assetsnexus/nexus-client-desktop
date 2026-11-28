@@ -262,4 +262,3 @@ export function parseTeleportArgs(args) {
         message: 'character_teleport requires objectId or x/z',
     };
 }
-//# sourceMappingURL=scene-registry.js.map

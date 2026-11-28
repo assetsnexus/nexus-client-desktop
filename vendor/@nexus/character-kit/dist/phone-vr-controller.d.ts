@@ -72,4 +72,3 @@ export declare class PhoneVrController {
     private statusMessage;
     private emit;
 }
-//# sourceMappingURL=phone-vr-controller.d.ts.map

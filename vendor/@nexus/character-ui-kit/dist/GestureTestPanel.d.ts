@@ -13,4 +13,3 @@ export type GestureTestPanelProps = {
  * Ported from the reference `GestureTestPopup`, docked instead of draggable.
  */
 export declare function GestureTestPanel({ open, getCatalog, playingId, onPlay, onClose, }: GestureTestPanelProps): import("react").JSX.Element | null;
-//# sourceMappingURL=GestureTestPanel.d.ts.map

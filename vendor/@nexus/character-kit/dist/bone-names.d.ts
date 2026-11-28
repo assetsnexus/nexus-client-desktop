@@ -53,4 +53,3 @@ export declare function resolveBoneToken(raw: string): string;
  * normalized rig back onto the VRoid convention.
  */
 export declare function vroidBoneNodeName(bone: string): string | null;
-//# sourceMappingURL=bone-names.d.ts.map

@@ -71,4 +71,3 @@ export function applyStandInTransform(mesh, obj, pos = obj.position) {
     mesh.visible = true;
     mesh.renderOrder = -20;
 }
-//# sourceMappingURL=scene-fx-markers.js.map

@@ -178,4 +178,3 @@ export function createCompanionSceneHost(room, occupantId = COMPANION_SCENE_AVAT
         }),
     };
 }
-//# sourceMappingURL=CompanionSceneCanvas.js.map

@@ -201,4 +201,3 @@ export function createPoseGuard(opts = {}) {
         },
     };
 }
-//# sourceMappingURL=animation-guard.js.map

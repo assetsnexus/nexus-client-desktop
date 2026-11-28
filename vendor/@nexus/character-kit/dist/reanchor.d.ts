@@ -5,4 +5,3 @@ import type { VRM } from '@pixiv/three-vrm';
  * sink the avatar (AIRI reAnchorRootPositionTrack / three-vrm#1643).
  */
 export declare function reAnchorRootPositionTrack(clip: AnimationClip, vrm: VRM): void;
-//# sourceMappingURL=reanchor.d.ts.map

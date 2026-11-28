@@ -3665,4 +3665,3 @@ function parseToolFaceLayers(raw) {
 function overlayIdentityKey(pieces) {
     return pieces.map((p) => `${p.sourceId}::${p.itemId}`).join('|');
 }
-//# sourceMappingURL=controller.js.map

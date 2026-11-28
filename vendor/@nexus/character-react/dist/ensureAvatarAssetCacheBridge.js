@@ -56,4 +56,3 @@ export function ensureAvatarAssetCacheBridge() {
     w.__ANX_AVATAR_CACHE_BRIDGE_INSTALLED__ = true;
     installed = true;
 }
-//# sourceMappingURL=ensureAvatarAssetCacheBridge.js.map

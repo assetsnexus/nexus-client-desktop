@@ -1076,4 +1076,3 @@ export class CharacterGaze {
         return out.set(0, 1.4, 0);
     }
 }
-//# sourceMappingURL=gaze.js.map

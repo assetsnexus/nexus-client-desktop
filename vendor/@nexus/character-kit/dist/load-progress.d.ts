@@ -5,4 +5,3 @@ export type AvatarAssetLoadProgress = {
 };
 export type AvatarAssetLoadProgressListener = (progress: AvatarAssetLoadProgress) => void;
 export declare function emptyAvatarAssetLoadProgress(): AvatarAssetLoadProgress;
-//# sourceMappingURL=load-progress.d.ts.map

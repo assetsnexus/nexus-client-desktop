@@ -1441,4 +1441,3 @@ function aggregateLoadRatio(ratios) {
     return min;
 }
 export { layoutSpawnSlots, facingYawRad } from './spawn-slots.js';
-//# sourceMappingURL=scene-room.js.map

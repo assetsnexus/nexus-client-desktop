@@ -79,4 +79,3 @@ describe('flattenMotionFeedRows', () => {
         assert.deepEqual(series.map((r) => (r.kind === 'series' ? r.groupId : null)), [2, 1]);
     });
 });
-//# sourceMappingURL=motion-feed-rows.test.js.map

@@ -404,4 +404,3 @@ export function restorePresenceMoods(snapshot) {
         });
     }
 }
-//# sourceMappingURL=embodiment-profile.js.map

@@ -19,4 +19,3 @@ export function namedNodeDepth(node) {
     }
     return depth;
 }
-//# sourceMappingURL=clothes-graft-tree.js.map

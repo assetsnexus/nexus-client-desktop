@@ -83,4 +83,3 @@ export function compactClothesTransform(t) {
         out.rotateZ = t.rotateZ;
     return out;
 }
-//# sourceMappingURL=clothes-transform.js.map

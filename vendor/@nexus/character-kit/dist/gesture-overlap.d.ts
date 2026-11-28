@@ -45,4 +45,3 @@ export declare function shouldDropQueued(incomingId: string, queued: ReadonlyArr
  * be chained after, so those skip instead of queue forever.
  */
 export declare function decideGestureOverlap(incoming: PlayingGestureSpec, playing: readonly PlayingGestureSpec[]): GestureOverlapKind;
-//# sourceMappingURL=gesture-overlap.d.ts.map

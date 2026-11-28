@@ -130,4 +130,3 @@ export function withStatusMotion(config, state, next) {
     };
 }
 export { STATUS_MOTION_STATES };
-//# sourceMappingURL=gesture-routines.js.map

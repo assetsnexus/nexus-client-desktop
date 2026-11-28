@@ -210,4 +210,3 @@ export function resolvePresenceMood(id) {
     const coerced = coercePresenceMoodId(id);
     return coerced ? PRESENCE_MOODS[coerced] : null;
 }
-//# sourceMappingURL=presence-moods.js.map

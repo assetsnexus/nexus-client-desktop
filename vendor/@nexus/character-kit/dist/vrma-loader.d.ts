@@ -10,4 +10,3 @@ export type LoadVrmAnimationsOptions = FetchCachedOptions & {
  */
 export declare function loadVrmAnimations(url: string, loader?: GLTFLoader, opts?: LoadVrmAnimationsOptions): Promise<VRMAnimation[]>;
 export declare function clearVrmAnimationCache(): void;
-//# sourceMappingURL=vrma-loader.d.ts.map

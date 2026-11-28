@@ -13,4 +13,3 @@ export declare function splitTrailingSceneTarget(token: string): {
     body: string;
     target?: string;
 };
-//# sourceMappingURL=scene-ref.d.ts.map

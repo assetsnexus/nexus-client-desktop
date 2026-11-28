@@ -217,4 +217,3 @@ export class RestPoseReturn {
         return this.blends.length > 0;
     }
 }
-//# sourceMappingURL=idle-rest-tracks.js.map

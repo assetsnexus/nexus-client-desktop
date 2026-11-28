@@ -40,4 +40,3 @@ export declare function groupMotionFeedEvents(events: CharacterActionEvent[]): M
  * otherwise a single event row. Preserves newest-first group order.
  */
 export declare function flattenMotionFeedRows(groups: MotionFeedGroup[]): MotionFeedRow[];
-//# sourceMappingURL=motion-feed-rows.d.ts.map

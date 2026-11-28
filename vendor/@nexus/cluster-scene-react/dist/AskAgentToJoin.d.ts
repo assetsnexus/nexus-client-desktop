@@ -14,4 +14,3 @@ export type AskAgentToJoinProps = {
     }) => Promise<void>;
 };
 export declare function AskAgentToJoin({ roomId, inviteParticipant, addRoomParticipant, }: AskAgentToJoinProps): import("react").JSX.Element;
-//# sourceMappingURL=AskAgentToJoin.d.ts.map

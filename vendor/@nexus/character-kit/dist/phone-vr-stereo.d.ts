@@ -30,4 +30,3 @@ export declare class PhoneVrStereoRenderer {
     render(scene: THREE.Scene, camera: THREE.Camera): void;
     dispose(): void;
 }
-//# sourceMappingURL=phone-vr-stereo.d.ts.map

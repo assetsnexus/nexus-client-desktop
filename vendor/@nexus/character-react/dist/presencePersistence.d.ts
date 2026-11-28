@@ -20,4 +20,3 @@ export declare function writePresenceIntoProfilePatch(presence: ParticipantPrese
     agent?: boolean;
 }): Record<string, unknown>;
 export {};
-//# sourceMappingURL=presencePersistence.d.ts.map

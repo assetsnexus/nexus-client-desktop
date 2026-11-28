@@ -3013,5 +3013,3 @@ function createTestClient(handlers) {
 }
 
 export { createInMemoryTransport, createTestClient, fixtureAccepted, fixtureAcceptedLegacy202, fixtureDataAccessApproval, fixtureLongRunning, fixtureOk, fixturePermissionElevation, fixtureRateLimited, fixtureSca, fixtureTaskView };
-//# sourceMappingURL=index.js.map
-//# sourceMappingURL=index.js.map

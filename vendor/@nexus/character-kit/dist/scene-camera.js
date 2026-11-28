@@ -29,4 +29,3 @@ export function cameraYawTowardTarget(cameraX, cameraZ, targetX, targetZ) {
         return 0;
     return Math.atan2(dx, dz);
 }
-//# sourceMappingURL=scene-camera.js.map

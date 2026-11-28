@@ -15,4 +15,3 @@ export type CachedAvatarImageProps = {
  * and other non-persistable URLs render as-is with no store.
  */
 export declare function CachedAvatarImage({ src, assetId, alt, className, style, fallback, }: CachedAvatarImageProps): import("react").JSX.Element;
-//# sourceMappingURL=CachedAvatarImage.d.ts.map

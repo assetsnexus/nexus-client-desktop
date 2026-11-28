@@ -282,4 +282,3 @@ export function contextFallbackNotice(state, reason) {
         ? `3D avatar unavailable — ${detail}. Other windows keep working.`
         : '3D avatar unavailable on this display. Other windows keep working.';
 }
-//# sourceMappingURL=renderer-resilience.js.map

@@ -579,4 +579,3 @@ export declare class CharacterController {
     dispose(): void;
 }
 export {};
-//# sourceMappingURL=controller.d.ts.map

@@ -235,4 +235,3 @@ export type FetchRewrittenManifestOptions = {
 };
 /** Fetch manifest and rewrite `/assets/vrma/...` (or relative) URLs to sit beside the manifest. */
 export declare function fetchRewrittenManifest(manifestUrl: string, opts?: FetchRewrittenManifestOptions): Promise<GestureManifest>;
-//# sourceMappingURL=companion-host.d.ts.map

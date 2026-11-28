@@ -190,4 +190,3 @@ export declare class RendererStatusSource {
 }
 /** One-line, user-safe notice for a non-ready context. */
 export declare function contextFallbackNotice(state: ContextState, reason: string | null): string;
-//# sourceMappingURL=renderer-resilience.d.ts.map

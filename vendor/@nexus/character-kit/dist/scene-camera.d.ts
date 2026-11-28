@@ -25,4 +25,3 @@ export declare function cameraPoseFacingAvatar(opts: {
     distance?: number;
 }): FacingCameraPose;
 export declare function cameraYawTowardTarget(cameraX: number, cameraZ: number, targetX: number, targetZ: number): number;
-//# sourceMappingURL=scene-camera.d.ts.map

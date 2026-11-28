@@ -30,4 +30,3 @@ export function ClusterList({ listClusters, onSelect, selectedId, initialFilters
                             fontWeight: selectedId === c.id ? 600 : 400,
                         }, children: [c.name ?? c.id, c.description ? (_jsx("span", { style: { display: 'block', fontSize: 12, opacity: 0.75 }, children: c.description })) : null] }) }, c.id))) }), !loading && !items.length ? _jsx("p", { children: "No clusters found." }) : null] }));
 }
-//# sourceMappingURL=ClusterList.js.map

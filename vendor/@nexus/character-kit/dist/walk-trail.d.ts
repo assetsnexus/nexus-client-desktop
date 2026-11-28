@@ -39,4 +39,3 @@ export declare class WalkTrail {
     dispose(): void;
     private rebuild;
 }
-//# sourceMappingURL=walk-trail.d.ts.map

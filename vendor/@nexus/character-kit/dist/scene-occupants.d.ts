@@ -64,4 +64,3 @@ export declare function normalizeOccupants<T extends {
     id: string;
     slotIndex: number;
 }>(occupants: T[]): T[];
-//# sourceMappingURL=scene-occupants.d.ts.map

@@ -4,4 +4,3 @@ export type SceneGraphRef = {
         spec?: object;
     } | null | undefined;
 };
-//# sourceMappingURL=scene-graph-ref.d.ts.map

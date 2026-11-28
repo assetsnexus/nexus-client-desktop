@@ -479,4 +479,3 @@ export declare class CharacterGaze {
     private headWorld;
 }
 export {};
-//# sourceMappingURL=gaze.d.ts.map

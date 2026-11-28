@@ -36,4 +36,3 @@ function clampCenter(n) {
         return 1;
     return Math.min(1.45, Math.max(0.5, n));
 }
-//# sourceMappingURL=idle-pulse.js.map

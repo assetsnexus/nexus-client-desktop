@@ -6,4 +6,3 @@ export declare function useLipSyncPlayback(hostOrRoom: LipSyncHost, avatarId?: s
     audioContextRef: import("react").MutableRefObject<AudioContext | null>;
 };
 export {};
-//# sourceMappingURL=useLipSyncPlayback.d.ts.map

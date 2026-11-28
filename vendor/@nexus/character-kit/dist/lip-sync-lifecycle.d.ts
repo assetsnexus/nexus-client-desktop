@@ -23,4 +23,3 @@ export type LipSyncContextOwner = {
  * @returns true when the audio context was closed.
  */
 export declare function releaseLipSync(lip: LipSyncContextOwner | null | undefined, ownsContext: boolean): boolean;
-//# sourceMappingURL=lip-sync-lifecycle.d.ts.map

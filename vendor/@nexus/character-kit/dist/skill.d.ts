@@ -37,4 +37,3 @@ export declare function buildCharacterSkillPrompt(opts: {
     ttsEnabled?: boolean;
     ttsGuide?: string;
 }): string;
-//# sourceMappingURL=skill.d.ts.map

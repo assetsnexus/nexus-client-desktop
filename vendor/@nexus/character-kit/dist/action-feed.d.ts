@@ -51,4 +51,3 @@ export declare function summarizeToolCall(name: string, args?: Record<string, un
     label: string;
     detail?: string;
 } | null;
-//# sourceMappingURL=action-feed.d.ts.map

@@ -121,4 +121,3 @@ export declare function applyGestureAliasesToText(text: string, gestureAliases: 
 /** Test/reset helper: restore catalog defaults after a seeded override. */
 export declare function snapshotPresenceMoods(): Record<string, PresenceMoodDef>;
 export declare function restorePresenceMoods(snapshot: Record<string, PresenceMoodDef>): void;
-//# sourceMappingURL=embodiment-profile.d.ts.map

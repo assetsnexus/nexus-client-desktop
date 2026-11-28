@@ -235,4 +235,3 @@ function formatFaceCue(step) {
             : Math.round(step.intensity * 100);
     return pct === undefined ? step.emotion : `${step.emotion}=${pct}`;
 }
-//# sourceMappingURL=action-feed.js.map

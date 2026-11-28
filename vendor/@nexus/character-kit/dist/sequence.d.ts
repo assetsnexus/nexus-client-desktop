@@ -30,4 +30,3 @@ export interface SequenceStep {
     approachFrom?: 'front' | 'left' | 'right' | 'back' | 'top' | 'from';
 }
 export declare function resolveSequenceOp(op: string): SequenceOp | null;
-//# sourceMappingURL=sequence.d.ts.map

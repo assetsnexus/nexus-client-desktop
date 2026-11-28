@@ -54,4 +54,3 @@ export function placeSeatUnderHips(seat, vrm) {
     seat.position.set(_hips.x, Math.max(half, top - half), _hips.z);
     return true;
 }
-//# sourceMappingURL=seat-prop.js.map

@@ -30,4 +30,3 @@ export function vrmSceneIsRenderable(root) {
     });
     return meshCount > 0;
 }
-//# sourceMappingURL=vrm-ready.js.map

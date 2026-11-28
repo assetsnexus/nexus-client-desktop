@@ -16,4 +16,3 @@ export { MotionFeedPanel } from './MotionFeedPanel.js';
 export { GestureTestPanel } from './GestureTestPanel.js';
 export { StatusMotionsConfig } from './StatusMotionsConfig.js';
 export { useAgentStatusMotions, } from './useAgentStatusMotions.js';
-//# sourceMappingURL=index.js.map

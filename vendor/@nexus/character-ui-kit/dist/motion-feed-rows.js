@@ -60,4 +60,3 @@ export function flattenMotionFeedRows(groups) {
     }
     return rows;
 }
-//# sourceMappingURL=motion-feed-rows.js.map

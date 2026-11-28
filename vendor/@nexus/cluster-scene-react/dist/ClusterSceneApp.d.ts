@@ -26,4 +26,3 @@ export type ClusterSceneAppProps = {
     onVrShellRequest?: (action: 'lockLandscape' | 'unlockOrientation') => void;
 };
 export declare function ClusterSceneApp({ listClusters, resolveRoomId, resolveOccupants, sceneClient, createSceneClient, inviteParticipant, addRoomParticipant, gestureManifestUrl, robotSceneLayer, sceneGraph, chatWidget, listFilters, initialClusterId, phoneVrEnabled, onVrShellRequest, }: ClusterSceneAppProps): import("react").JSX.Element;
-//# sourceMappingURL=ClusterSceneApp.d.ts.map

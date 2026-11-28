@@ -198,4 +198,3 @@ export function describeClothesState(opts) {
         groups: groupClothesByCategory(opts.native),
     };
 }
-//# sourceMappingURL=clothes-parse.js.map

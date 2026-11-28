@@ -41,4 +41,3 @@ export declare class ClothesOverlayCache {
     private load;
 }
 export {};
-//# sourceMappingURL=clothes-overlay.d.ts.map

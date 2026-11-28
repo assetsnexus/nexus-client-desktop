@@ -87,4 +87,3 @@ export function installNativeAvatarCacheFallback(transport) {
         return;
     setAvatarAssetCacheBackend(createNativeAvatarCacheBackend(transport));
 }
-//# sourceMappingURL=native-avatar-cache.js.map

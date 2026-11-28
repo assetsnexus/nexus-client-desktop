@@ -79,4 +79,3 @@ describe('withStatusMotion', () => {
         assert.deepEqual(next.statusMotions.writing.gestures, cfg.statusMotions.writing.gestures);
     });
 });
-//# sourceMappingURL=gesture-routines.test.js.map

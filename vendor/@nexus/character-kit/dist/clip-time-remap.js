@@ -53,4 +53,3 @@ export function shortenVSignClip(clip) {
         name: V_SIGN_SHORT_ID,
     });
 }
-//# sourceMappingURL=clip-time-remap.js.map

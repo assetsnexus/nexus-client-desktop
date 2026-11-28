@@ -197,6 +197,11 @@ npm install
 Revert `apps/desktop/package.json`, `apps/cli/package.json` and
 `packages/node-core/package.json` before committing.
 
+When you refresh the vendored builds, copy each package's `dist`, delete the
+`.map` files, then run `node scripts/strip-vendor-maps.mjs` so the bundles do not
+keep pointing at the deleted maps (Vite otherwise logs an ENOENT source-map error
+on every dev reload).
+
 ## Connection defaults
 
 | Setting | Default |

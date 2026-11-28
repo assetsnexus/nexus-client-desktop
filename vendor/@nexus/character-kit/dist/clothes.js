@@ -240,4 +240,3 @@ export function applyClothesPieceTransform(obj, raw) {
     obj.scale.set(sx, sy, sz);
     applyMirrorShading(obj, isOddAxisMirror(t.mirrorX, t.mirrorY, t.mirrorZ));
 }
-//# sourceMappingURL=clothes.js.map

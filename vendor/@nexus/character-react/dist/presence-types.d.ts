@@ -28,4 +28,3 @@ export type ParticipantPresenceV1 = {
     };
 };
 export declare function emptyPresence(): ParticipantPresenceV1;
-//# sourceMappingURL=presence-types.d.ts.map

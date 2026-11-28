@@ -167,4 +167,3 @@ export class WalkTrail {
         this.geometry.computeBoundingSphere();
     }
 }
-//# sourceMappingURL=walk-trail.js.map

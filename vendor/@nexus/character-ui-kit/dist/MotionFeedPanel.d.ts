@@ -14,4 +14,3 @@ export type MotionFeedPanelProps = {
  * it can sit in a host-defined slot (dev panel, settings drawer, side rail).
  */
 export declare function MotionFeedPanel({ open, events, onClose, onClear, onOpenGestureTest, }: MotionFeedPanelProps): import("react").JSX.Element | null;
-//# sourceMappingURL=MotionFeedPanel.d.ts.map

@@ -48,4 +48,3 @@ export declare class SceneObjectLayer {
     dispose(): void;
     private ensureTooltip;
 }
-//# sourceMappingURL=scene-fx.d.ts.map

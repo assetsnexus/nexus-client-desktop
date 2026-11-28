@@ -97,4 +97,3 @@ export function presenceToCompanionProps(p) {
         embodiment: p.embodiment ?? null,
     };
 }
-//# sourceMappingURL=CompanionCanvas.js.map

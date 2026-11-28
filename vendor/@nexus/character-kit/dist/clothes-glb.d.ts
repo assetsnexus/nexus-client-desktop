@@ -16,4 +16,3 @@ export declare function listClothesFromGltfJson(json: GltfJson): ClothesItem[];
 export declare function readGlbJson(data: ArrayBuffer): GltfJson | null;
 export declare function listClothesFromVrmBuffer(data: ArrayBuffer): ClothesItem[];
 export {};
-//# sourceMappingURL=clothes-glb.d.ts.map

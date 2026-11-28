@@ -137,4 +137,3 @@ export function resolveActiveViewer(settings) {
         fovDeg: profile.fovDeg,
     };
 }
-//# sourceMappingURL=viewer-profiles.js.map

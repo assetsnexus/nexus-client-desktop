@@ -72,4 +72,3 @@ export declare function orientationDeltaSignificant(a: {
     pitch: number;
     roll: number;
 }, epsRad?: number): boolean;
-//# sourceMappingURL=phone-vr-math.d.ts.map

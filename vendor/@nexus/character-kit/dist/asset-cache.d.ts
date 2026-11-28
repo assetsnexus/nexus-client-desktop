@@ -99,4 +99,3 @@ export declare function fetchCachedPictureObjectUrl(url: string, opts?: FetchCac
  */
 export declare function loadCachedGltf(loader: GLTFLoader, url: string, onProgress?: (ratio: number) => void, opts?: FetchCachedOptions): Promise<GLTF>;
 export declare function preloadCharacterAssets(urls: string[], opts?: FetchCachedOptions): Promise<void>;
-//# sourceMappingURL=asset-cache.d.ts.map

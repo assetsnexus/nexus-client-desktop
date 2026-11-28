@@ -179,4 +179,3 @@ export function pickStatusGesture(gestures, last) {
     const use = pool.length ? pool : ids;
     return use[Math.floor(Math.random() * use.length)];
 }
-//# sourceMappingURL=agent-status-gestures.js.map

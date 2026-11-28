@@ -28,4 +28,3 @@ export declare function listPresenceMoods(): PresenceMoodDef[];
  */
 export declare function coercePresenceMoodId(id: string | null | undefined): PresenceMoodId | null;
 export declare function resolvePresenceMood(id: string): PresenceMoodDef | null;
-//# sourceMappingURL=presence-moods.d.ts.map

@@ -55,4 +55,3 @@ export function listClothesFromVrmBuffer(data) {
         return [];
     return listClothesFromGltfJson(json);
 }
-//# sourceMappingURL=clothes-glb.js.map

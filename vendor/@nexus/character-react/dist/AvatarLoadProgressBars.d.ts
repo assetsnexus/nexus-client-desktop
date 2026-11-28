@@ -9,4 +9,3 @@ export type AvatarLoadProgressBarsProps = {
  * Thin top-of-view progress: model bar always while loading; gestures bar only when motions load.
  */
 export declare function AvatarLoadProgressBars({ progress, className, style }: AvatarLoadProgressBarsProps): import("react").JSX.Element | null;
-//# sourceMappingURL=AvatarLoadProgressBars.d.ts.map

@@ -5,4 +5,3 @@ import type { Object3D } from 'three';
  * and rejecting the whole file left the stand-in up forever.
  */
 export declare function vrmSceneIsRenderable(root: Object3D): boolean;
-//# sourceMappingURL=vrm-ready.d.ts.map

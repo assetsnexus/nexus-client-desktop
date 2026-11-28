@@ -66,4 +66,3 @@ export function SceneRoomCanvas({ occupants, gestureManifestUrl, className, styl
             ...(style?.height === undefined ? {} : { height: style.height }),
         }, children: [_jsx("canvas", { ref: canvasRef, className: className, style: canvasStyle, "aria-label": "3D scene room" }), _jsx(AvatarLoadProgressBars, { progress: loadProgress }), phoneVrEnabled ? (_jsx("div", { style: { position: 'absolute', left: 8, top: 36, zIndex: 3 }, children: _jsx(PhoneVrPanel, { room: room, scopeKey: phoneVrScopeKey, onShellRequest: shellRequest }) })) : null] }));
 }
-//# sourceMappingURL=SceneRoomCanvas.js.map

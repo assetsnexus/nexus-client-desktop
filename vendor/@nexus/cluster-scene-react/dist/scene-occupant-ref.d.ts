@@ -13,4 +13,3 @@ export type SceneRoomOccupant = {
     z?: number;
     facing?: number;
 };
-//# sourceMappingURL=scene-occupant-ref.d.ts.map

@@ -221,4 +221,3 @@ for (const [part, mapped] of Object.entries(VROID_LIMB)) {
 export function vroidBoneNodeName(bone) {
     return BONE_TO_VROID.get(boneToken(bone)) ?? null;
 }
-//# sourceMappingURL=bone-names.js.map

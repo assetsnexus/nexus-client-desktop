@@ -164,4 +164,3 @@ export class PhoneVrStereoRenderer {
         this.mesh.geometry.dispose();
     }
 }
-//# sourceMappingURL=phone-vr-stereo.js.map

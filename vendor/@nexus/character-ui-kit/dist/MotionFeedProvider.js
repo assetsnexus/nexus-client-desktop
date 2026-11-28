@@ -35,4 +35,3 @@ export function useMotionFeed() {
 export function useCharacterHost() {
     return useContext(MotionFeedContext)?.host ?? null;
 }
-//# sourceMappingURL=MotionFeedProvider.js.map

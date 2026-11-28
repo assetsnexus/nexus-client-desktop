@@ -53,4 +53,3 @@ export declare function serializeStatusMotions(motions: StatusMotionMap): Record
 export declare function motionsForState(state: string, motions: StatusMotionMap): StatusMotionConfig;
 /** Random clip from the pool; avoids repeating the last id when several are configured. */
 export declare function pickStatusGesture(gestures: string[], last?: string | null): string | null;
-//# sourceMappingURL=agent-status-gestures.d.ts.map

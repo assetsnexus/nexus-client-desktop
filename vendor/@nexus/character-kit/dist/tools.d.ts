@@ -21,4 +21,3 @@ export declare function resolveCharacterToolName(name: string): string;
 export declare function isCharacterSkillTool(name: string): boolean;
 export declare function isImmediateCharacterTool(name: string): boolean;
 export declare function isDeferredCharacterTool(name: string): boolean;
-//# sourceMappingURL=tools.d.ts.map

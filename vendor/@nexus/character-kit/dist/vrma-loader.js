@@ -33,4 +33,3 @@ export function loadVrmAnimations(url, loader = createVrmaLoader(), opts = {}) {
 export function clearVrmAnimationCache() {
     inflight.clear();
 }
-//# sourceMappingURL=vrma-loader.js.map

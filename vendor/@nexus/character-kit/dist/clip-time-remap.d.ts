@@ -21,4 +21,3 @@ export declare function compressClipHold(clip: THREE.AnimationClip, opts: {
 }): THREE.AnimationClip;
 /** ~⅓ wall-clock length: same raise, ~1s hold, original lower. */
 export declare function shortenVSignClip(clip: THREE.AnimationClip): THREE.AnimationClip;
-//# sourceMappingURL=clip-time-remap.d.ts.map

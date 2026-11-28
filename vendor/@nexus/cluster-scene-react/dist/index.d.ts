@@ -5,4 +5,3 @@ export { AskAgentToJoin, type AskAgentToJoinProps } from './AskAgentToJoin.js';
 export { ClusterSceneApp, type ClusterSceneAppProps } from './ClusterSceneApp.js';
 export type { SceneRoomOccupant } from './scene-occupant-ref.js';
 export type { SceneGraphRef } from './scene-graph-ref.js';
-//# sourceMappingURL=index.d.ts.map

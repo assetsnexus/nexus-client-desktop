@@ -33,4 +33,3 @@ export function resolveSequenceOp(op) {
     const n = resolveCharacterToolName(op);
     return SEQUENCE_OP_MAP[op] ?? SEQUENCE_OP_MAP[n] ?? null;
 }
-//# sourceMappingURL=sequence.js.map

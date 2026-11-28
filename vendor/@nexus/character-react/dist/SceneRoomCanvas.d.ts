@@ -13,4 +13,3 @@ export type SceneRoomCanvasProps = {
     onVrShellRequest?: (action: 'lockLandscape' | 'unlockOrientation') => void;
 };
 export declare function SceneRoomCanvas({ occupants, gestureManifestUrl, className, style, roomOptions, onRoomReady, phoneVrEnabled, phoneVrScopeKey, onPhoneVrStatus, onVrShellRequest, }: SceneRoomCanvasProps): import("react").JSX.Element;
-//# sourceMappingURL=SceneRoomCanvas.d.ts.map

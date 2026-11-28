@@ -55,4 +55,3 @@ export declare class SceneEventLog {
     private push;
 }
 export declare function formatSceneDigest(events: CompactSceneEvent[], faces?: Record<string, string>): string;
-//# sourceMappingURL=scene-events.d.ts.map

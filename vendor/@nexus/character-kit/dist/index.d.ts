@@ -91,4 +91,3 @@ export type { VrReferenceSpaceId, ImmersiveVrSessionInit, VrSupportStatus, Phone
 export { PhoneVrStereoRenderer } from './phone-vr-stereo.js';
 export { PhoneVrController } from './phone-vr-controller.js';
 export type { PhoneVrMode, PhoneVrStatus, PhoneVrHost } from './phone-vr-controller.js';
-//# sourceMappingURL=index.d.ts.map

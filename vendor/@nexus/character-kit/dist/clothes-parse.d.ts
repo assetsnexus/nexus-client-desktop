@@ -63,4 +63,3 @@ export declare function describeClothesState(opts: {
     native: ClothesItem[];
     groups: ClothesGroup[];
 };
-//# sourceMappingURL=clothes-parse.d.ts.map

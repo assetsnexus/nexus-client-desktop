@@ -90,4 +90,3 @@ export function decideGestureOverlap(incoming, playing) {
         return 'skip';
     return 'queue';
 }
-//# sourceMappingURL=gesture-overlap.js.map

@@ -17,4 +17,3 @@ export declare function applyStandInTransform(mesh: THREE.Object3D, obj: SceneOb
     y: number;
     z: number;
 }): void;
-//# sourceMappingURL=scene-fx-markers.d.ts.map

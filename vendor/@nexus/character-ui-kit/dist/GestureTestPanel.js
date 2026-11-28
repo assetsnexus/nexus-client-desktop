@@ -95,4 +95,3 @@ export function GestureTestPanel({ open, getCatalog, playingId = null, onPlay, o
                                 return (_jsxs("tr", { className: active ? 'status-playing' : undefined, "data-status": active ? 'playing' : undefined, children: [_jsx("td", { children: _jsx("button", { type: "button", className: "secondary gesture-test-play", disabled: runningAll, onClick: () => onPlay(g.id, loop), children: "Play" }) }), _jsx("td", { title: g.description || g.id, children: g.id }), _jsx("td", { className: "muted", children: formatClipDuration(g.durationMs, g.loop) }), _jsx("td", { className: "muted", children: kind })] }, g.id));
                             }) })] }) }))] }));
 }
-//# sourceMappingURL=GestureTestPanel.js.map

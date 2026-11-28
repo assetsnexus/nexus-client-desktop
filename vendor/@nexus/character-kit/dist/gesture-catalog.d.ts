@@ -38,4 +38,3 @@ export declare function catalogLayer(loop: boolean, overlay: boolean): 'overlay'
  * human-readable mismatches (empty when the clip matches).
  */
 export declare function diffCatalogEntry(expected: GestureCatalogEntry, actual: Pick<LoadedGestureInfo, 'id' | 'loop' | 'overlay' | 'durationMs'>): string[];
-//# sourceMappingURL=gesture-catalog.d.ts.map

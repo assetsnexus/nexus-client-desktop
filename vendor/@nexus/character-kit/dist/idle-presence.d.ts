@@ -81,4 +81,3 @@ export declare class IdlePresenceDirector {
     private clearTimer;
     private clearKickTimer;
 }
-//# sourceMappingURL=idle-presence.d.ts.map

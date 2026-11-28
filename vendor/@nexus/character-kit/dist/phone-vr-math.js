@@ -116,4 +116,3 @@ export function orientationDeltaSignificant(a, b, epsRad = 0.002) {
         Math.abs(a.pitch - b.pitch) > epsRad ||
         Math.abs(a.roll - b.roll) > epsRad);
 }
-//# sourceMappingURL=phone-vr-math.js.map

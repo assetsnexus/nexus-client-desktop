@@ -106,4 +106,3 @@ export function AvatarStudio({ value, onChange, onPreviewGesture, onUploadVrm, }
                             }
                         } })] }), _jsxs("label", { style: { display: 'flex', gap: 8, alignItems: 'center' }, children: [_jsx("input", { type: "checkbox", checked: merged.settings?.lip_sync_enabled !== false, onChange: (e) => patchSettings({ lip_sync_enabled: e.target.checked }) }), _jsx("span", { children: "Lip-sync enabled" })] }), _jsxs("div", { style: { display: 'flex', gap: 8, alignItems: 'center' }, children: [_jsx("input", { value: previewGestureId, onChange: (e) => setPreviewGestureId(e.target.value), placeholder: "gesture id", "aria-label": "Preview gesture id" }), _jsx("button", { type: "button", onClick: () => onPreviewGesture?.(previewGestureId), children: "Preview routine / gesture" })] })] }));
 }
-//# sourceMappingURL=AvatarStudio.js.map

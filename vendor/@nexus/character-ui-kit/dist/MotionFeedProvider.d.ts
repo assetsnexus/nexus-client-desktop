@@ -28,4 +28,3 @@ export declare function MotionFeedProvider({ host, children, }: {
 export declare function useMotionFeed(): MotionFeedApi;
 /** Host handle only — for panels that don't need the event buffer. */
 export declare function useCharacterHost(): MotionFeedHost | null;
-//# sourceMappingURL=MotionFeedProvider.d.ts.map

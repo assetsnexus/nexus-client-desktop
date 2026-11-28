@@ -137,4 +137,3 @@ export function PhoneVrPanel({ room, scopeKey = 'default', onShellRequest, class
                     setHoldingExit(false);
                 }, children: "Hold exit" })) : null] }));
 }
-//# sourceMappingURL=PhoneVrPanel.js.map

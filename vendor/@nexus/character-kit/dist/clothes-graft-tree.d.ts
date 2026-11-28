@@ -6,4 +6,3 @@ export declare function nearestMappedAncestorName(node: {
 export declare function namedNodeDepth(node: {
     parent: unknown;
 }): number;
-//# sourceMappingURL=clothes-graft-tree.d.ts.map

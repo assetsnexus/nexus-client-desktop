@@ -20,4 +20,3 @@ export type ClusterListProps = {
     initialFilters?: ClusterListFilters;
 };
 export declare function ClusterList({ listClusters, onSelect, selectedId, initialFilters, }: ClusterListProps): import("react").JSX.Element;
-//# sourceMappingURL=ClusterList.d.ts.map

@@ -374,4 +374,3 @@ export async function preloadCharacterAssets(urls, opts = {}) {
     const unique = [...new Set(urls.map((u) => u.trim()).filter(Boolean))];
     await Promise.all(unique.map((url) => fetchCachedArrayBuffer(url, { ...opts, onProgress: undefined }).catch(() => undefined)));
 }
-//# sourceMappingURL=asset-cache.js.map

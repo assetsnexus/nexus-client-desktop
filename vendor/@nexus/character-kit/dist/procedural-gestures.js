@@ -1198,4 +1198,3 @@ export function buildProceduralGestureClips(vrm) {
 export function relaxedFrame() {
     return relaxedOffsets();
 }
-//# sourceMappingURL=procedural-gestures.js.map

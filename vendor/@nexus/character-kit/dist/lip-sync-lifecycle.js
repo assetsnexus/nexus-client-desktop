@@ -38,4 +38,3 @@ export function releaseLipSync(lip, ownsContext) {
     }
     return true;
 }
-//# sourceMappingURL=lip-sync-lifecycle.js.map

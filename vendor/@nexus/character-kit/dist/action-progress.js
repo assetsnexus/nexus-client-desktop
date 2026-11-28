@@ -21,4 +21,3 @@ export function actionTimedProgress(ev, now) {
     const ratio = Math.min(1, Math.max(0, (now - ev.at) / dur));
     return { ratio, canceled: false };
 }
-//# sourceMappingURL=action-progress.js.map

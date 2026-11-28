@@ -8,4 +8,3 @@ export type StatusMotionsConfigProps = {
  * writing / etc. Ported from the reference `StatusMotionsConfig`.
  */
 export declare function StatusMotionsConfig({ motions, onChange }: StatusMotionsConfigProps): import("react").JSX.Element;
-//# sourceMappingURL=StatusMotionsConfig.d.ts.map

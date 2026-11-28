@@ -6,4 +6,3 @@ export type ClusterListCommandClient = {
 export declare function listClustersFromCommand(client: ClusterListCommandClient, filters?: ClusterListFilters): Promise<{
     items: ClusterSummary[];
 }>;
-//# sourceMappingURL=listClustersCommand.d.ts.map

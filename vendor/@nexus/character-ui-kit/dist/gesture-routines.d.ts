@@ -47,4 +47,3 @@ export declare function withStatusMotion(config: GestureRoutineConfig, state: St
     intervalMs: number;
 }>): GestureRoutineConfig;
 export { STATUS_MOTION_STATES, type StatusMotionMap, type StatusMotionState };
-//# sourceMappingURL=gesture-routines.d.ts.map

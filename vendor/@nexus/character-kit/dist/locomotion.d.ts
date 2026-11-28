@@ -164,4 +164,3 @@ export declare class LocomotionState {
      */
     tick(dt: number, cameraYaw?: number): LocomotionTickResult;
 }
-//# sourceMappingURL=locomotion.d.ts.map

@@ -49,4 +49,3 @@ export declare class FaceBlendController {
     private commit;
     private ensure;
 }
-//# sourceMappingURL=face-blend.d.ts.map

@@ -71,4 +71,3 @@ export function normalizeOccupants(occupants) {
         .map((row) => ({ ...row, id: String(row.id) }))
         .sort((a, b) => a.slotIndex - b.slotIndex || a.id.localeCompare(b.id));
 }
-//# sourceMappingURL=scene-occupants.js.map

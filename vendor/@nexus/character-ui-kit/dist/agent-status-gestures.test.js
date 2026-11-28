@@ -85,4 +85,3 @@ describe('motionsForState / pickStatusGesture', () => {
         assert.equal(pickStatusGesture([' nod ', 'nod', '']), 'nod');
     });
 });
-//# sourceMappingURL=agent-status-gestures.test.js.map

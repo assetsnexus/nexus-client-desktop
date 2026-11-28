@@ -89,4 +89,3 @@ export declare class RestPoseReturn {
     /** After mixer, before gaze. Returns true while still blending. */
     update(dt: number): boolean;
 }
-//# sourceMappingURL=idle-rest-tracks.d.ts.map

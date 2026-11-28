@@ -14,4 +14,3 @@ export { readLocalPresenceDraft, writeLocalPresenceDraft, readPresenceFromProfil
 // `@nexus/character-react` get them without a new dependency. Those hosts must
 // also `import '@nexus/character-ui-kit/style.css'` for the panel styling.
 export { MotionFeedProvider, MotionFeedPanel, GestureTestPanel, StatusMotionsConfig, useMotionFeed, useCharacterHost, useAgentStatusMotions, groupMotionFeedEvents, flattenMotionFeedRows, parseStatusMotions, serializeStatusMotions, parseGestureRoutineConfig, serializeGestureRoutineConfig, allConfiguredGestureIds, DEFAULT_STATUS_MOTIONS, STATUS_MOTION_STATES, STATUS_MOTION_GESTURE_CHOICES, } from '@nexus/character-ui-kit';
-//# sourceMappingURL=index.js.map

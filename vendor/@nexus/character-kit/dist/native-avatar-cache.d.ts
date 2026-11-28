@@ -42,4 +42,3 @@ export declare function createNativeAvatarCacheBackend(transport: NativeAvatarCa
  * Safe to call multiple times — no-ops when Cache API exists or a backend is already set.
  */
 export declare function installNativeAvatarCacheFallback(transport: NativeAvatarCacheTransport): void;
-//# sourceMappingURL=native-avatar-cache.d.ts.map

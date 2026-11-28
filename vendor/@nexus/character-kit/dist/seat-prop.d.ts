@@ -12,4 +12,3 @@ export declare function createSeatMesh(): THREE.Mesh;
 export declare function disposeSeatMesh(mesh: THREE.Mesh | null): void;
 /** Place a cube so its top sits just under the hips. Floats if the sit clip does. */
 export declare function placeSeatUnderHips(seat: THREE.Object3D, vrm: VRM): boolean;
-//# sourceMappingURL=seat-prop.d.ts.map

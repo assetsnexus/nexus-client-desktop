@@ -66,4 +66,3 @@ export function writePresenceIntoProfilePatch(presence, opts) {
         presence: p,
     };
 }
-//# sourceMappingURL=presencePersistence.js.map

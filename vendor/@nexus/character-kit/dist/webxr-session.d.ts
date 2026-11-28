@@ -44,4 +44,3 @@ export type PhoneVrErrorCode = 'insecure_context' | 'motion_permission_denied' |
 /** The window never acquired a WebGL context, so stereo/immersive VR has no renderer. */
  | 'no_render_context';
 export declare function phoneVrErrorMessage(code: PhoneVrErrorCode): string;
-//# sourceMappingURL=webxr-session.d.ts.map

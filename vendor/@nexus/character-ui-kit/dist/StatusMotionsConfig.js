@@ -25,4 +25,3 @@ export function StatusMotionsConfig({ motions, onChange }) {
                 return (_jsxs("fieldset", { className: "status-motions-state", children: [_jsx("legend", { children: state }), _jsx("div", { className: "status-motions-chips", children: STATUS_MOTION_GESTURE_CHOICES.map((id) => (_jsxs("label", { className: "chat-avatar-toggle", children: [_jsx("input", { type: "checkbox", checked: cfg.gestures.includes(id), onChange: (e) => toggleGesture(state, id, e.target.checked) }), id] }, id))) }), _jsxs("label", { children: ["Rotate every (ms)", _jsx("input", { type: "number", min: 1200, max: 20000, step: 100, value: cfg.intervalMs, onChange: (e) => patch(state, { intervalMs: Number(e.target.value) || cfg.intervalMs }) })] })] }, state));
             })] }));
 }
-//# sourceMappingURL=StatusMotionsConfig.js.map

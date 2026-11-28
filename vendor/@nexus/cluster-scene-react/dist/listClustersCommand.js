@@ -61,4 +61,3 @@ export async function listClustersFromCommand(client, filters = {}) {
     const items = asClusters(data.items ?? data.clusters ?? data.rows ?? (Array.isArray(result) ? result : []));
     return { items };
 }
-//# sourceMappingURL=listClustersCommand.js.map

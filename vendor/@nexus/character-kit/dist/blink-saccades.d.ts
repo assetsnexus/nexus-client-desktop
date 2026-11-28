@@ -25,4 +25,3 @@ export declare class IdleEyeSaccades {
     /** Snap eyes back to camera / explicit look-at (conversation). */
     snapTo(baseTarget: Object3D): void;
 }
-//# sourceMappingURL=blink-saccades.d.ts.map

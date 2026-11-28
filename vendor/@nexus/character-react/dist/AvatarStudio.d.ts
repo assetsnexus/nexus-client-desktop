@@ -18,4 +18,3 @@ export type AvatarStudioProps = {
     scopeKey?: string;
 };
 export declare function AvatarStudio({ value, onChange, onPreviewGesture, onUploadVrm, }: AvatarStudioProps): import("react").JSX.Element;
-//# sourceMappingURL=AvatarStudio.d.ts.map

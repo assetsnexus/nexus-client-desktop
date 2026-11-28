@@ -13,4 +13,3 @@ export type PhoneVrPanelProps = {
  * Enter → landscape stereo + head tracking; config persists in localStorage.
  */
 export declare function PhoneVrPanel({ room, scopeKey, onShellRequest, className, style, }: PhoneVrPanelProps): import("react").JSX.Element;
-//# sourceMappingURL=PhoneVrPanel.d.ts.map

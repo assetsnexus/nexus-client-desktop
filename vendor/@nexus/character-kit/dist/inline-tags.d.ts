@@ -75,4 +75,3 @@ export declare function parseInlineTags(content: string, catalog: InlineTagCatal
     enabled?: boolean;
 }): ParsedInlineTags;
 export declare function defaultInlineCatalog(): InlineTagCatalog;
-//# sourceMappingURL=inline-tags.d.ts.map

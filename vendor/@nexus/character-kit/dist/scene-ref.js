@@ -97,4 +97,3 @@ export function splitTrailingSceneTarget(token) {
         return { body: raw };
     return { body: head, target: suffix };
 }
-//# sourceMappingURL=scene-ref.js.map

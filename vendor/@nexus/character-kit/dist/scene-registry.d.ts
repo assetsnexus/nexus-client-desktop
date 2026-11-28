@@ -114,4 +114,3 @@ export declare function parseTeleportArgs(args: Record<string, unknown>): {
     ok: false;
     message: string;
 };
-//# sourceMappingURL=scene-registry.d.ts.map

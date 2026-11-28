@@ -5198,5 +5198,3 @@ exports.takeOAuthState = takeOAuthState;
 exports.tokenError = tokenError;
 exports.verifyAttestation = verifyAttestation;
 exports.writeOAuthState = writeOAuthState;
-//# sourceMappingURL=index.cjs.map
-//# sourceMappingURL=index.cjs.map

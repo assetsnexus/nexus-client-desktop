@@ -70,4 +70,3 @@ export class IdleEyeSaccades {
         this.nextSaccadeAfter = 2 + Math.random() * 2;
     }
 }
-//# sourceMappingURL=blink-saccades.js.map

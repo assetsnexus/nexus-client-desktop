@@ -142,4 +142,3 @@ export function releaseOverlayGrafts(host, joints, bones) {
         bone.parent?.remove(bone);
     }
 }
-//# sourceMappingURL=clothes-graft.js.map

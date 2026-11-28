@@ -54,4 +54,3 @@ export { eyeOffsetLocalX, eyeWorldPosition, barrelScale, undistortRadius, distor
 export { canStartImmersiveVr, immersiveVrSessionInit, normalizeVrReferenceSpace, startImmersiveVrSession, stopImmersiveVrSession, vrSupportMessage, phoneVrErrorMessage, } from './webxr-session.js';
 export { PhoneVrStereoRenderer } from './phone-vr-stereo.js';
 export { PhoneVrController } from './phone-vr-controller.js';
-//# sourceMappingURL=index.js.map

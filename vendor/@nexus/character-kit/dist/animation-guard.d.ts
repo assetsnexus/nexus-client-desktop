@@ -156,4 +156,3 @@ export declare function createPoseGuard(opts?: {
     observe(nowMs: number, verdict: StuckVerdict): boolean;
     reset(): void;
 };
-//# sourceMappingURL=animation-guard.d.ts.map

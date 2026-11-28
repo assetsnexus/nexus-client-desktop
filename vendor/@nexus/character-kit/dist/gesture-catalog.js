@@ -72,4 +72,3 @@ export function diffCatalogEntry(expected, actual) {
     }
     return problems;
 }
-//# sourceMappingURL=gesture-catalog.js.map

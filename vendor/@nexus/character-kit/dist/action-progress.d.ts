@@ -13,4 +13,3 @@ export type TimedActionSnapshot = {
  * OP-column fill for one-shot gestures / waits. Null when the op has no fixed length.
  */
 export declare function actionTimedProgress(ev: TimedActionSnapshot, now: number): ActionTimedProgress | null;
-//# sourceMappingURL=action-progress.d.ts.map

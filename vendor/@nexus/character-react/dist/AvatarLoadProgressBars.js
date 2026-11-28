@@ -49,4 +49,3 @@ export function AvatarLoadProgressBars({ progress, className, style }) {
             ...style,
         }, children: [_jsx("style", { children: `@keyframes nexus-avatar-load-indeterminate{0%{left:0}50%{left:72%}100%{left:0}}` }), showModel ? _jsx(Bar, { ratio: progress.model, label: "Model" }) : null, showGestures ? _jsx(Bar, { ratio: progress.gestures, label: "Motions" }) : null] }));
 }
-//# sourceMappingURL=AvatarLoadProgressBars.js.map

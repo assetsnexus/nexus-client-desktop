@@ -111,4 +111,3 @@ export declare function CompanionSceneCanvas({ presence, className, style, roomO
  * chat surface and tool pack expect. Pure fan-out; no Three.js here.
  */
 export declare function createCompanionSceneHost(room: SceneRoom, occupantId?: string): CompanionSceneHost;
-//# sourceMappingURL=CompanionSceneCanvas.d.ts.map

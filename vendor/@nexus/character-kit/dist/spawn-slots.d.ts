@@ -20,4 +20,3 @@ export declare function layoutSpawnSlots(count: number, spacing?: number): Spawn
  * Gaze converts this to rig yaw via restForwardYaw — do not add π here.
  */
 export declare function facingYawRad(fromX: number, fromZ: number, toX: number, toZ: number): number;
-//# sourceMappingURL=spawn-slots.d.ts.map

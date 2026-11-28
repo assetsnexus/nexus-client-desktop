@@ -16,4 +16,3 @@ export { MotionFeedPanel, type MotionFeedPanelProps } from './MotionFeedPanel.js
 export { GestureTestPanel, type GestureTestPanelProps } from './GestureTestPanel.js';
 export { StatusMotionsConfig, type StatusMotionsConfigProps } from './StatusMotionsConfig.js';
 export { useAgentStatusMotions, type UseAgentStatusMotionsArgs, type StatusMotionPlayableHost, } from './useAgentStatusMotions.js';
-//# sourceMappingURL=index.d.ts.map

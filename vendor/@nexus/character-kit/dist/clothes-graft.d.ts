@@ -18,4 +18,3 @@ export declare function graftMissingClothesBones(mesh: THREE.SkinnedMesh, host: 
  */
 export declare function installOverlaySpringBones(manager: VRMSpringBoneManager | undefined, donor: VRM, graftedNames: Set<string>, boneIndex: Map<string, THREE.Bone>): VRMSpringBoneJoint[];
 export declare function releaseOverlayGrafts(host: VRM | null, joints: VRMSpringBoneJoint[], bones: THREE.Bone[]): void;
-//# sourceMappingURL=clothes-graft.d.ts.map

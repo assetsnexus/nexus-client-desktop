@@ -104,4 +104,3 @@ export interface ChatCompletionTool {
         parameters: Record<string, unknown>;
     };
 }
-//# sourceMappingURL=types.d.ts.map

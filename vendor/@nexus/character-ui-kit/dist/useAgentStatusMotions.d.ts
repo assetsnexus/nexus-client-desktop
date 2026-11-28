@@ -42,4 +42,3 @@ export type UseAgentStatusMotionsArgs = {
  */
 export declare function useAgentStatusMotions({ host, agentStatus, motions, enabled, focusedSlug, onMood, emotionMood, defaultMood, }: UseAgentStatusMotionsArgs): void;
 export {};
-//# sourceMappingURL=useAgentStatusMotions.d.ts.map

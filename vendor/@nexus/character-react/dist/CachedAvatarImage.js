@@ -49,4 +49,3 @@ export function CachedAvatarImage({ src, assetId, alt = '', className, style, fa
         return _jsx(_Fragment, { children: fallback });
     return (_jsx("img", { src: displaySrc, alt: alt, className: className, style: style, onError: () => setBroken(true) }));
 }
-//# sourceMappingURL=CachedAvatarImage.js.map

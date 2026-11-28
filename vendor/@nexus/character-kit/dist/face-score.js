@@ -77,4 +77,3 @@ export function parseGestureFaceToken(token) {
 export const FACE_FADE_IN_MS = 220;
 export const FACE_FADE_REST_MS = 480;
 export const FACE_FADE_MOOD_MS = 360;
-//# sourceMappingURL=face-score.js.map

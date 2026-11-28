@@ -191,4 +191,3 @@ export function formatSceneDigest(events, faces = {}) {
         lines.push(`- faces: ${faceBits.join(', ')}`);
     return lines.join('\n');
 }
-//# sourceMappingURL=scene-events.js.map

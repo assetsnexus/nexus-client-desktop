@@ -81,4 +81,3 @@ export function formatClipDuration(durationMs, loop = false) {
     const text = s.toFixed(s >= 2 ? 1 : 2).replace(/0+$/, '').replace(/\.$/, '');
     return `${text}s`;
 }
-//# sourceMappingURL=gesture-variants.js.map

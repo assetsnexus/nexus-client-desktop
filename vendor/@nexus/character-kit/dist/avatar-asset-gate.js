@@ -71,4 +71,3 @@ export function mayAutoDownloadAvatarAsset(asset) {
     }
     return { allow: false, reason: `unverified:${asset.validationStatus}` };
 }
-//# sourceMappingURL=avatar-asset-gate.js.map

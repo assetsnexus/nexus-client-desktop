@@ -23,4 +23,3 @@ export type ClusterRoomViewerProps = {
     onRoomReady?: (room: SceneRoom | null) => void;
 };
 export declare function ClusterRoomViewer({ roomId, sceneClient: sceneClientProp, createSceneClient, occupants, gestureManifestUrl, robotSceneLayer, sceneGraph, phoneVrEnabled, onVrShellRequest, onRoomReady, }: ClusterRoomViewerProps): import("react").JSX.Element;
-//# sourceMappingURL=ClusterRoomViewer.d.ts.map

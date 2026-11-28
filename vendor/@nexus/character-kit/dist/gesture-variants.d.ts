@@ -20,4 +20,3 @@ export declare function clipPlaybackDurationMs(durationSec: number, opts?: {
 }): number | null;
 /** Compact length for catalogs: `loop`, `—`, `450ms`, `1.2s`. */
 export declare function formatClipDuration(durationMs: number | null, loop?: boolean): string;
-//# sourceMappingURL=gesture-variants.d.ts.map

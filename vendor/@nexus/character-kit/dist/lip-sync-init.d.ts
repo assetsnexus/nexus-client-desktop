@@ -12,4 +12,3 @@ export declare function enqueueAudioWorkletInit<T>(fn: () => Promise<T>): Promis
 export declare function ensureAudioContextRunning(ctx: AudioContext): Promise<void>;
 /** Start the AudioWorklet backing thread so AudioWorkletNode can be constructed. */
 export declare function ensureAudioWorkletReady(ctx: AudioContext): Promise<void>;
-//# sourceMappingURL=lip-sync-init.d.ts.map

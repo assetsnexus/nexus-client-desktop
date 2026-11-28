@@ -494,5 +494,3 @@ exports.mergeConfig = mergeConfig;
 exports.missingPermissions = missingPermissions;
 exports.pendingRequirements = pendingRequirements;
 exports.requirementAction = requirementAction;
-//# sourceMappingURL=app-kit.cjs.map
-//# sourceMappingURL=app-kit.cjs.map

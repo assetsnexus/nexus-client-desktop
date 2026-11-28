@@ -32,4 +32,3 @@ export function useLipSyncPlayback(hostOrRoom, avatarId) {
     }, [hostOrRoom, avatarId]);
     return { speakWithLipSync, stopLipSync, audioContextRef };
 }
-//# sourceMappingURL=useLipSyncPlayback.js.map

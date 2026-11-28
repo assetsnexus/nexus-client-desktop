@@ -29,4 +29,3 @@ export type CompanionCanvasProps = {
 export declare function CompanionCanvas({ vrmUrl, gestureManifestUrl, mood, clothes, lipSyncEnabled, embodiment, embodimentFace, className, style, hostOptions, onHostReady, validationStatus, previewUnverified, onRendererStatus, }: CompanionCanvasProps): import("react").JSX.Element;
 /** Map ParticipantPresenceV1 into CompanionCanvas props. */
 export declare function presenceToCompanionProps(p: ParticipantPresenceV1): Pick<CompanionCanvasProps, 'vrmUrl' | 'gestureManifestUrl' | 'mood' | 'clothes' | 'lipSyncEnabled' | 'validationStatus' | 'embodiment'>;
-//# sourceMappingURL=CompanionCanvas.d.ts.map

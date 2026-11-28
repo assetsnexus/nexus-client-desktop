@@ -323,4 +323,3 @@ export declare class SceneRoom {
 }
 export { layoutSpawnSlots, facingYawRad } from './spawn-slots.js';
 export type { SpawnSlot } from './spawn-slots.js';
-//# sourceMappingURL=scene-room.d.ts.map

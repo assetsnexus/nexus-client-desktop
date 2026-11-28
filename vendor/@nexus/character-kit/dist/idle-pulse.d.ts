@@ -13,4 +13,3 @@ export declare function retuneIdleScalePulse(state: IdleScalePulseState, rng?: (
  * Typical swing is about ±4–8%.
  */
 export declare function stepIdleTimeScalePulse(state: IdleScalePulseState, dt: number, center: number, rng?: () => number): number;
-//# sourceMappingURL=idle-pulse.d.ts.map

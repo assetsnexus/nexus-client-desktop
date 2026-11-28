@@ -39,4 +39,3 @@ function MotionOpCell({ event, now }) {
     const fillPct = timed ? `${(timed.ratio * 100).toFixed(2)}%` : null;
     return (_jsxs("td", { className: timed || canceledUntimed ? 'motion-debug-op has-bar' : 'motion-debug-op', children: [timed ? (_jsxs("span", { className: "motion-debug-op-bar", "aria-hidden": "true", children: [_jsx("span", { className: "motion-debug-op-fill", style: { width: fillPct } }), timed.canceled ? (_jsx("span", { className: "motion-debug-op-cancel", style: { left: fillPct } })) : null] })) : canceledUntimed ? (_jsx("span", { className: "motion-debug-op-bar motion-debug-op-bar-full-cancel", "aria-hidden": "true" })) : null, _jsx("span", { className: "motion-debug-op-text", children: event.op })] }));
 }
-//# sourceMappingURL=MotionFeedPanel.js.map

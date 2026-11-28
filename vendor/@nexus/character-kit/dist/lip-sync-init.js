@@ -47,4 +47,3 @@ export async function ensureAudioWorkletReady(ctx) {
         URL.revokeObjectURL(url);
     }
 }
-//# sourceMappingURL=lip-sync-init.js.map

@@ -45,4 +45,3 @@ export declare function isPlatformDefaultAvatarAsset(url: string): boolean;
  * `previewUnverified`).
  */
 export declare function mayAutoDownloadAvatarAsset(asset: AvatarAssetDescriptor): AutoDownloadDecision;
-//# sourceMappingURL=avatar-asset-gate.d.ts.map

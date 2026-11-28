@@ -1099,5 +1099,3 @@ function createNotificationListener(opts = {}) {
 }
 
 export { CHAT_ENTITY_REFERENCE_TYPES, KNOWN_ROUTE_GAPS, KNOWN_ROUTE_GAP_COUNT, NOTIFICATION_COMMANDS, NOTIFICATION_EVENT_KEYS, NOTIFICATION_ROUTE_RULES, actionTarget, alignConsoleRoot, auditCatalog, buildNotificationAskContext, classifyInbox, collectParamValues, createNotificationListener, createNotificationsClient, explain, explainNotification, extractNotificationObject, formatAskFragment, isHttpsUrl, isInternalAppPath, isSafeId, keyMatches, matchesNotificationFilter, readCategoryKey, readEventKey, readTags, readTypes, resolveNotificationTarget, visibleActions };
-//# sourceMappingURL=index.js.map
-//# sourceMappingURL=index.js.map

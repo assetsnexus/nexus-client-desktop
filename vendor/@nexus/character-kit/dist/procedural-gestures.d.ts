@@ -70,4 +70,3 @@ export declare function buildProceduralGestureClips(vrm: VRM): Array<{
 /** @deprecated absolute euler rest — use applyRelaxedRestPose */
 export declare function relaxedFrame(): BoneEuler[];
 export {};
-//# sourceMappingURL=procedural-gestures.d.ts.map

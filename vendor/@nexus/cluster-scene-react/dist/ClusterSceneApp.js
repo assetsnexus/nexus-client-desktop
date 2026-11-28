@@ -46,4 +46,3 @@ export function ClusterSceneApp({ listClusters, resolveRoomId, resolveOccupants,
                             zIndex: 2,
                         }, children: chatWidget })) : null] })] }));
 }
-//# sourceMappingURL=ClusterSceneApp.js.map

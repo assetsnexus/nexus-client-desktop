@@ -33,4 +33,3 @@ export function AskAgentToJoin({ roomId, inviteParticipant, addRoomParticipant, 
     }
     return (_jsxs("form", { onSubmit: submit, style: { display: 'grid', gap: 8 }, children: [_jsxs("label", { style: { display: 'grid', gap: 4 }, children: [_jsx("span", { children: "Agent id" }), _jsx("input", { value: agentId, onChange: (e) => setAgentId(e.target.value), placeholder: "agent-uuid" })] }), _jsx("button", { type: "submit", disabled: busy || !agentId.trim(), children: busy ? 'Inviting…' : 'Ask agent to join room' }), message ? _jsx("p", { children: message }) : null] }));
 }
-//# sourceMappingURL=AskAgentToJoin.js.map

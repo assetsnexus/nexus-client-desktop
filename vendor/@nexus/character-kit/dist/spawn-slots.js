@@ -36,4 +36,3 @@ export function facingYawRad(fromX, fromZ, toX, toZ) {
         return 0;
     return Math.atan2(dx, dz);
 }
-//# sourceMappingURL=spawn-slots.js.map

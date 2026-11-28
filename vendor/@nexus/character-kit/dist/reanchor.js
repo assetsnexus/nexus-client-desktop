@@ -28,4 +28,3 @@ export function reAnchorRootPositionTrack(clip, vrm) {
         }
     }
 }
-//# sourceMappingURL=reanchor.js.map

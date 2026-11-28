@@ -731,4 +731,3 @@ export async function fetchRewrittenManifest(manifestUrl, opts = {}) {
     void preloadCharacterAssets(allowedUrls, { previewUnverified: opts.previewUnverified });
     return { ...rewritten, gestures };
 }
-//# sourceMappingURL=companion-host.js.map

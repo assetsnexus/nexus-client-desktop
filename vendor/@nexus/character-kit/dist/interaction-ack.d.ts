@@ -65,4 +65,3 @@ export declare class InteractionAck {
     private onClick;
     private onWheel;
 }
-//# sourceMappingURL=interaction-ack.d.ts.map
