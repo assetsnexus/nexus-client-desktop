@@ -26,8 +26,12 @@ function str(value: unknown): string | null {
 
 /** Derive `sandbox` from a node's public URL / instance id, else null. */
 export function environmentFromNodeText(...parts: Array<string | null>): 'sandbox' | null {
-  const text = parts.filter(Boolean).join(' ').toLowerCase();
-  return /(^|[.\-/])sandbox([.\-/]|$)/.test(text) ? 'sandbox' : null;
+  // A word-boundary match so `1.1.west.eu.region.sandbox` (instanceId, which ends
+  // in `.sandbox`) and `foo.sandbox.example.org` both count, while
+  // `sandboxing` / `notasandbox` do not.
+  return parts.some((part) => typeof part === 'string' && /\bsandbox\b/i.test(part))
+    ? 'sandbox'
+    : null;
 }
 
 export async function readRegionNodeInfo(
