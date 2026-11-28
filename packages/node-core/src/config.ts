@@ -27,11 +27,12 @@ export const DESKTOP_ELECTRON_APP_ID = 'org.assetsnexus.nexus-desktop';
 export const DESKTOP_DEVICE_TYPE = 'desktop';
 
 /**
- * Placeholder region default. The real host is build/run-time configuration:
- * set `NEXUS_REGION_URL` in the gitignored `.env` (or the shell) so no internal
- * host name lands in git. Shipping builds without a `.env` fall back here.
+ * Sandbox region default. The real host is build/run-time configuration:
+ * `NEXUS_REGION_URL` in the gitignored `.env` (or the shell) overrides it, so
+ * a self-hosted or local region can be used without rebuilding. Shipping
+ * builds without a `.env` fall back to the public sandbox region.
  */
-export const DEFAULT_REGION_URL = 'https://region.example.invalid';
+export const DEFAULT_REGION_URL = 'https://1.west.eu.region.sandbox.assetsnexus.org';
 
 /** Sandbox portal default (fallback; the region may advertise its own). */
 export const DEFAULT_PORTAL_URL = 'https://portal.sandbox.assetsnexus.org';
