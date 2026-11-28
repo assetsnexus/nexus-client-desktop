@@ -147,7 +147,9 @@ npm run package      # electron-builder targets for the current OS
 ```
 
 Package targets: `dmg`/`zip` (macOS, arm64 + x64), `nsis` installer + portable
-`.exe` (Windows), `AppImage`/`deb`/`rpm` (Linux).
+`.exe` (Windows), `AppImage`/`deb` (Linux). The `rpm` target is opt-in via
+`npm run package:rpm` because it needs the system `rpmbuild` binary
+(`sudo apt-get install rpm`).
 
 Artifacts land in `apps/desktop/release/`. Install the one for your OS:
 
@@ -155,7 +157,7 @@ Artifacts land in `apps/desktop/release/`. Install the one for your OS:
 # Linux — Debian/Ubuntu (installs to /opt/Nexus + a desktop entry)
 sudo dpkg -i apps/desktop/release/nexus-desktop_*_amd64.deb
 
-# Linux — Fedora/RHEL
+# Linux — Fedora/RHEL (only after `npm run package:rpm`)
 sudo rpm -i apps/desktop/release/nexus-desktop-*.rpm
 
 # Linux — portable AppImage (no install)
