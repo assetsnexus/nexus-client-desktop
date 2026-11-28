@@ -16,6 +16,7 @@
     "dev": "npm run dev --workspace apps/desktop",
     "build": "npm run build --workspace apps/desktop",
     "package": "npm run package --workspace apps/desktop",
+    "package:rpm": "npm run package:rpm --workspace apps/desktop",
     "test": "npm run test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
