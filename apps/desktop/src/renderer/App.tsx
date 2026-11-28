@@ -322,8 +322,12 @@ export function App() {
 
   // Sandbox badge in the signed-in chrome. The region answer is authoritative;
   // unknown/null fails closed (no badge), so a production instance is never
-  // mislabelled.
-  const isSandbox = shouldShowSandboxBadge({ regionEnvironment: regionEnv, buildEnvironment: null });
+  // mislabelled. The node's own public URL / instance id is also consulted: a
+  // sandbox host can run with `ANX_ENVIRONMENT` unset and still report
+  // `production` from `anx.config.environment`, which would hide the badge.
+  const isSandbox =
+    regionInfo?.environment === 'sandbox' ||
+    shouldShowSandboxBadge({ regionEnvironment: regionEnv, buildEnvironment: null });
 
   const tabLabels: Record<(typeof views)[number], MessageKey> = {
     chat: 'shell.tab.chat',

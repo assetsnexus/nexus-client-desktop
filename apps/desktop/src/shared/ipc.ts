@@ -76,6 +76,8 @@ export type RegionNodeInfo = {
   regionName: string | null;
   regionSlug: string | null;
   publicUrl: string | null;
+  /** 'sandbox' when the node's public URL / instance id carries a sandbox marker. */
+  environment: 'sandbox' | null;
 };
 
 /** Re-exported so renderer sections import the TTS contract from the bridge. */

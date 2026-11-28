@@ -67,7 +67,20 @@ export class SafeStorageStore implements SecureStore {
     if (stored == null) return null;
     if (!data.encrypted) return stored;
     try {
-      return safeStorage.decryptString(Buffer.from(stored, 'base64'));
+      const { result, shouldReEncrypt } = await safeStorage.decryptStringAsync(
+        Buffer.from(stored, 'base64'),
+      );
+      // The OS key rotated (or a stronger key is available): re-encrypt so the
+      // next read does not keep asking for an upgrade.
+      if (shouldReEncrypt) {
+        try {
+          data.values[key] = (await safeStorage.encryptStringAsync(result)).toString('base64');
+          this.write();
+        } catch {
+          /* keep the readable value even if the re-encrypt write fails */
+        }
+      }
+      return result;
     } catch {
       return null;
     }
@@ -76,7 +89,7 @@ export class SafeStorageStore implements SecureStore {
   async set(key: string, value: string): Promise<void> {
     const data = this.read();
     if (data.encrypted) {
-      data.values[key] = safeStorage.encryptString(value).toString('base64');
+      data.values[key] = (await safeStorage.encryptStringAsync(value)).toString('base64');
     } else {
       data.values[key] = value;
     }
