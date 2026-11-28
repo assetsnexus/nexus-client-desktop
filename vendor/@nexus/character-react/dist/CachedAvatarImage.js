@@ -7,12 +7,14 @@ import { fetchCachedPictureObjectUrl, shouldPersistAssetUrl, } from '@nexus/char
  * and other non-persistable URLs render as-is with no store.
  */
 export function CachedAvatarImage({ src, assetId, alt = '', className, style, fallback = null, }) {
+    const [broken, setBroken] = useState(false);
     const [displaySrc, setDisplaySrc] = useState(() => {
         if (!src)
             return null;
         return shouldPersistAssetUrl(src) ? null : src;
     });
     useEffect(() => {
+        setBroken(false);
         if (!src) {
             setDisplaySrc(null);
             return;
@@ -43,8 +45,8 @@ export function CachedAvatarImage({ src, assetId, alt = '', className, style, fa
                 URL.revokeObjectURL(objectUrl);
         };
     }, [src, assetId]);
-    if (!displaySrc)
+    if (!displaySrc || broken)
         return _jsx(_Fragment, { children: fallback });
-    return _jsx("img", { src: displaySrc, alt: alt, className: className, style: style });
+    return (_jsx("img", { src: displaySrc, alt: alt, className: className, style: style, onError: () => setBroken(true) }));
 }
 //# sourceMappingURL=CachedAvatarImage.js.map

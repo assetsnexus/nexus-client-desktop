@@ -18,6 +18,7 @@
  */
 
 import {
+  absolutizeAvatarUrl,
   mergeParticipantPresenceV1,
   type ParticipantPresenceV1,
 } from '@nexus/chat-core';
@@ -213,9 +214,21 @@ export function buildAvatarChoices(input: {
   assets?: CompanionAvatarAsset[] | null;
   /** This device's local avatar library + per-agent mapping (Deliverable 2). */
   localAvatars?: LocalAvatarsConfig | null;
+  /**
+   * Region/gateway base used to absolutize relative display URLs.
+   *
+   * The region hands the browser `/ai-agents/ve/:id/avatar?exp&sig` for profile
+   * pictures (and `/public-files/...` for catalog rows). The chat contact list
+   * absolutizes `avatarUrl` against this base, but `profilePictures[]` is read
+   * straight from the VE row, so without this the companion's `<img>` resolves
+   * the path against the renderer origin and shows a broken image.
+   */
+  publicFilesBaseUrl?: string | null;
 }): CompanionAvatarChoice[] {
   const choices: CompanionAvatarChoice[] = [];
   const seenVrmUrls = new Set<string>();
+  const base = input.publicFilesBaseUrl ?? null;
+  const absolute = (url: string): string => absolutizeAvatarUrl(url, base) || url;
 
   const pushVrm = (choice: CompanionAvatarChoice) => {
     if (!choice.url || choice.url.startsWith('blob:') || choice.url.startsWith('data:')) return;
@@ -230,7 +243,7 @@ export function buildAvatarChoices(input: {
       kind: 'image',
       // Prefer the picture's own label / face key, else a plain caption.
       label: picture.label || (picture.face ? `Picture · ${picture.face}` : 'Profile picture'),
-      url: picture.url,
+      url: absolute(picture.url),
       pictureIndex: index,
       pictureFace: picture.face ?? null,
     });
@@ -251,7 +264,7 @@ export function buildAvatarChoices(input: {
       id: `image:${input.contact.id}`,
       kind: 'image',
       label: 'Profile image',
-      url: input.contact.avatarUrl,
+      url: absolute(input.contact.avatarUrl),
     });
   }
 
@@ -319,7 +332,7 @@ export function buildAvatarChoices(input: {
         id: `image:${asset.id}`,
         kind: 'image',
         label: asset.name || 'Profile image',
-        url: asset.url,
+        url: absolute(asset.url),
       });
       continue;
     }

@@ -95,6 +95,27 @@ describe('companion avatar gallery — choices', () => {
     expect(choices.some((c) => c.kind === 'vrm')).toBe(false);
   });
 
+  it('absolutizes relative profile-picture URLs against the region base', () => {
+    // The region hands the browser `/ai-agents/ve/:id/avatar?exp&sig`; without
+    // the base the companion's <img> resolves it against the renderer origin and
+    // shows a broken image.
+    const choices = buildAvatarChoices({
+      contact: {
+        id: 've-1',
+        name: 'Aria',
+        profilePictures: [
+          { url: '/ai-agents/ve/ve-1/avatar?exp=1&sig=x', primary: true },
+          { url: 'https://cdn/extra.png', face: 'happy' },
+        ],
+      },
+      publicFilesBaseUrl: 'https://region.test/',
+    });
+    expect(choices.map((c) => c.url)).toEqual([
+      'https://region.test/ai-agents/ve/ve-1/avatar?exp=1&sig=x',
+      'https://cdn/extra.png',
+    ]);
+  });
+
   it('returns just the image when there is no model, and nothing without any avatar', () => {
     expect(buildAvatarChoices({ contact }).map((c) => c.kind)).toEqual(['image']);
     expect(buildAvatarChoices({ contact: { id: 'x', name: 'X' } })).toEqual([]);

@@ -999,8 +999,9 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
         presence: basePresence,
         assets,
         localAvatars,
+        publicFilesBaseUrl: apiBaseUrl,
       }),
-    [contact, profilePictures, basePresence, assets, localAvatars],
+    [contact, profilePictures, basePresence, assets, localAvatars, apiBaseUrl],
   );
   // The mounted stage: honors the stored 3D⇄picture mode, falling back to the
   // library-mapped model when the user has not toggled yet (the D2 default).
