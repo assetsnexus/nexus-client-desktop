@@ -83,18 +83,18 @@ function MicGlyph({ muted }: { muted: boolean }) {
   );
 }
 
-export function MicToggleBar() {
+export function MicToggleBar({ metering = false }: { metering?: boolean }) {
   const snapshot = useAudioSnapshot();
   const muted = snapshot.inputMuted;
   const [waveform, setWaveform] = useState<Waveform>(() => emptyWaveform());
   const handleRef = useRef<MicLevelHandle | null>(null);
 
-  // Meter the primary input while the bar is mounted and not muted. The wake
-  // director may also hold a stream; a second analyser stream is harmless and
-  // keeps the meter live even when wake listening is off.
+  // Meter the primary input only while wake detection (or a capture) is actually
+  // running. Opening a stream just to draw a flat line would keep the microphone
+  // live with wake words off — the meter must never be the reason the mic is on.
   useEffect(() => {
     let cancelled = false;
-    if (muted) {
+    if (muted || !metering) {
       setWaveform(emptyWaveform());
       return;
     }
@@ -116,7 +116,7 @@ export function MicToggleBar() {
       handleRef.current?.stop();
       handleRef.current = null;
     };
-  }, [muted, snapshot.settings.input.primaryInputId]);
+  }, [muted, metering, snapshot.settings.input.primaryInputId]);
 
   const toggle = () => {
     const next = !muted;

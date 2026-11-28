@@ -20,7 +20,7 @@ import { createSttPhraseHub, type SttPhraseHub } from './stt-detector.js';
 import { createWakeMic } from './mic.js';
 import { audioWakeInputIds, isInputMuted } from '../audio/use-audio-store.js';
 import { createWakeDirector, type WakeDirector } from './director.js';
-import { primeWakePreRoll } from './pre-roll.js';
+import { primeWakePreRoll, stopWakePreRoll } from './pre-roll.js';
 
 /** React subscribers fed by the director's `onStateChange`. */
 const listeners = new Set<() => void>();
@@ -135,11 +135,28 @@ export function useWakeHost(): void {
     if (started) return;
     started = true;
     void wakeDirector().start();
-    // Fill the pre-roll buffer from the same shared stream, so a capture that
-    // starts on the wake trigger can prepend the audio just before it (the
-    // user is already mid-sentence when the phrase fires).
-    void primeWakePreRoll().catch(() => undefined);
   }, []);
+  // The pre-roll shares the detectors' microphone stream, but it holds its own
+  // ref-count. Prime it only while wake is genuinely listening and release it
+  // when listening stops, so the app never keeps the microphone open with wake
+  // words disabled (or with no armed wake word).
+  const listening = useWakeState().listening;
+  useEffect(() => {
+    syncPreRoll(listening);
+  }, [listening]);
+}
+
+/**
+ * Keep the pre-roll buffer armed exactly while wake detection is live. The
+ * buffer is only useful to prepend audio to a capture that starts on a wake, so
+ * holding the mic open otherwise is pure privacy cost.
+ */
+let preRollArmed = false;
+function syncPreRoll(listening: boolean): void {
+  if (listening === preRollArmed) return;
+  preRollArmed = listening;
+  if (listening) void primeWakePreRoll().catch(() => undefined);
+  else stopWakePreRoll();
 }
 
 /** Re-read settings and reconcile (called by the settings UI after a save). */

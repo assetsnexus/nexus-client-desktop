@@ -19,6 +19,12 @@ export const WAKE_PRE_ROLL_MS = 800;
 
 let buffer: PreRollBuffer | null = null;
 let release: (() => void) | null = null;
+/**
+ * Bumped on every stop so an in-flight `acquire` that resolves *after* a stop
+ * releases its stream instead of re-arming the microphone. Without this a quick
+ * enable→disable toggle could leave the mic open with wake words off.
+ */
+let generation = 0;
 
 function ensureBuffer(): PreRollBuffer {
   if (!buffer) buffer = createPreRollBuffer({ ms: WAKE_PRE_ROLL_MS, sampleRate: 16_000 });
@@ -31,16 +37,23 @@ function ensureBuffer(): PreRollBuffer {
  */
 export async function primeWakePreRoll(): Promise<void> {
   if (release) return;
+  const gen = ++generation;
   const preRoll = ensureBuffer();
   const handle = await micGraph().acquire({
     frameSamples: 512,
     onFrame: (frame) => preRoll.push(frame),
   });
+  // A stop happened while we were acquiring: do not keep the stream open.
+  if (gen !== generation) {
+    handle.release();
+    return;
+  }
   release = () => handle.release();
 }
 
 /** Stop filling the pre-roll and drop its audio. */
 export function stopWakePreRoll(): void {
+  generation++;
   release?.();
   release = null;
   buffer?.clear();
