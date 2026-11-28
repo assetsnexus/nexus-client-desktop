@@ -1008,8 +1008,17 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
   const resolved = useMemo(() => {
     const withMapping: CompanionAvatarPref | null =
       avatarPref ?? (effectiveChoiceId ? { mode: 'vrm', choiceId: effectiveChoiceId } : null);
-    return resolveCompanionStage(choices, withMapping);
-  }, [choices, avatarPref, effectiveChoiceId]);
+    // The presence doc remembers the rotated picture index alongside the VRM
+    // overwrite; use it when the local avatar pref has none (e.g. a fresh local
+    // store that still carries the presence).
+    const withPicture =
+      withMapping &&
+      withMapping.pictureIndex == null &&
+      typeof basePresence?.profilePictureIndex === 'number'
+        ? { ...withMapping, pictureIndex: basePresence.profilePictureIndex }
+        : withMapping;
+    return resolveCompanionStage(choices, withPicture);
+  }, [choices, avatarPref, effectiveChoiceId, basePresence]);
   const selectionPresence = useMemo(
     () => selectionToPresence(basePresence, resolved),
     [basePresence, resolved],
@@ -1589,7 +1598,17 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
                   <CachedAvatarImage
                     src={resolved.imageUrl}
                     alt={agentName}
-                    style={{ maxHeight: '100%', maxWidth: '100%', borderRadius: 12 }}
+                    // The avatar-only stage forces `width/height: 100%` on its
+                    // child, so `object-fit: contain` is what keeps the picture's
+                    // aspect ratio when the window is resized.
+                    style={{
+                      maxHeight: '100%',
+                      maxWidth: '100%',
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'contain',
+                      borderRadius: 12,
+                    }}
                     fallback={'🎙️'}
                   />
                 ) : undefined

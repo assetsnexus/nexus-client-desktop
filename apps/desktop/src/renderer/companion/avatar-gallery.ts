@@ -347,6 +347,23 @@ export function buildAvatarChoices(input: {
     });
   }
 
+  // Give every image choice a carousel index so the companion can rotate through
+  // *all* pictures the user can see for the agent — the profile-picture set (by
+  // face), the single canonical picture, and catalog portraits — not only the
+  // multi-picture set. Profile pictures keep their region index; the rest get the
+  // next free indices, so a stored index stays stable across reloads.
+  let nextPictureIndex = 0;
+  for (const choice of choices) {
+    if (choice.kind === 'image' && typeof choice.pictureIndex === 'number') {
+      nextPictureIndex = Math.max(nextPictureIndex, choice.pictureIndex + 1);
+    }
+  }
+  for (const choice of choices) {
+    if (choice.kind === 'image' && typeof choice.pictureIndex !== 'number') {
+      choice.pictureIndex = nextPictureIndex++;
+    }
+  }
+
   return choices;
 }
 
@@ -458,6 +475,12 @@ export function selectionToPresence(
       vrmUrl: null,
       vrmAssetId: null,
       vrmValidationStatus: null,
+      // Remember the rotated picture in the same per-contact presence doc as the
+      // VRM overwrite, so reopening the companion restores it.
+      profilePictureIndex:
+        resolved && typeof resolved.choice.pictureIndex === 'number'
+          ? resolved.choice.pictureIndex
+          : null,
     });
   }
   return mergeParticipantPresenceV1(base, {
@@ -468,10 +491,10 @@ export function selectionToPresence(
 }
 
 /**
- * The agent's own picture choices, in carousel order (primary first). Catalog
- * portraits (no `pictureIndex`) are excluded: the carousel rotates the agent's
- * *own* pictures, not unrelated catalog art. Empty when the agent has ≤1 picture
- * or only a single canonical `avatarUrl` tile.
+ * Every picture the user can see for the agent, in carousel order: the agent's
+ * own profile-picture set (primary first), the single canonical picture, and
+ * catalog portraits. `buildAvatarChoices` assigns each a stable `pictureIndex`,
+ * so the carousel can rotate through all of them.
  */
 export function pictureChoices(choices: readonly CompanionAvatarChoice[]): CompanionAvatarChoice[] {
   return choices.filter((c) => c.kind === 'image' && typeof c.pictureIndex === 'number');

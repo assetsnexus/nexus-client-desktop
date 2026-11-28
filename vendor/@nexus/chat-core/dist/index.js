@@ -8229,6 +8229,11 @@ function parseParticipantPresenceV1(raw) {
     const st = asValidationStatus(raw.vrmValidationStatus);
     if (st !== void 0) doc.vrmValidationStatus = st;
   }
+  if (typeof raw.profilePictureIndex === "number" && Number.isInteger(raw.profilePictureIndex)) {
+    doc.profilePictureIndex = raw.profilePictureIndex;
+  } else if (raw.profilePictureIndex === null) {
+    doc.profilePictureIndex = null;
+  }
   if (typeof raw.gestureManifestUrl === "string" || raw.gestureManifestUrl === null) {
     doc.gestureManifestUrl = raw.gestureManifestUrl;
   }
@@ -8271,6 +8276,7 @@ function mergeParticipantPresenceV1(base, patch) {
     vrmUrl: b.vrmUrl !== void 0 ? b.vrmUrl : a.vrmUrl,
     vrmAssetId: b.vrmAssetId !== void 0 ? b.vrmAssetId : a.vrmAssetId,
     vrmValidationStatus: b.vrmValidationStatus !== void 0 ? b.vrmValidationStatus : a.vrmValidationStatus,
+    profilePictureIndex: b.profilePictureIndex !== void 0 ? b.profilePictureIndex : a.profilePictureIndex,
     gestureManifestUrl: b.gestureManifestUrl !== void 0 ? b.gestureManifestUrl : a.gestureManifestUrl,
     gestureManifestAssetId: b.gestureManifestAssetId !== void 0 ? b.gestureManifestAssetId : a.gestureManifestAssetId,
     gestureManifestValidationStatus: b.gestureManifestValidationStatus !== void 0 ? b.gestureManifestValidationStatus : a.gestureManifestValidationStatus,

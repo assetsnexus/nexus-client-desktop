@@ -73,7 +73,13 @@ describe('companion avatar gallery — choices', () => {
     ];
     const choices = buildAvatarChoices({ contact: null, assets });
     expect(choices).toEqual([
-      { id: 'image:p1', kind: 'image', label: 'Portrait', url: 'https://cdn/portrait.png' },
+      {
+        id: 'image:p1',
+        kind: 'image',
+        label: 'Portrait',
+        url: 'https://cdn/portrait.png',
+        pictureIndex: 0,
+      },
     ]);
   });
 
@@ -356,16 +362,39 @@ describe('multi-picture carousel choices', () => {
   it('keeps the single canonical tile when profilePictures is absent', () => {
     const choices = buildAvatarChoices({ contact: { id: 've-1', name: 'Aria', avatarUrl: 'https://cdn/a.png' } });
     expect(choices).toEqual([
-      { id: 'image:ve-1', kind: 'image', label: 'Profile image', url: 'https://cdn/a.png' },
+      {
+        id: 'image:ve-1',
+        kind: 'image',
+        label: 'Profile image',
+        url: 'https://cdn/a.png',
+        pictureIndex: 0,
+      },
     ]);
   });
 
-  it('pictureChoices only returns the agent own pictures, not catalog portraits', () => {
+  it('pictureChoices includes the agent pictures and catalog portraits', () => {
     const choices = buildAvatarChoices({
       contact: multi,
       assets: [asset({ id: 'portrait', kind: 'picture', url: 'https://cdn/portrait.png' })],
     });
+    // Profile pictures keep their region indices; the catalog portrait gets the
+    // next free index so the carousel can rotate through every visible picture.
+    expect(pictureChoices(choices).map((c) => c.pictureIndex)).toEqual([0, 1, 2]);
+    expect(pictureChoices(choices).map((c) => c.url)).toEqual([
+      'https://cdn/primary.png',
+      'https://cdn/alt.png',
+      'https://cdn/portrait.png',
+    ]);
+  });
+
+  it('gives a single canonical picture and a catalog portrait carousel indices', () => {
+    const choices = buildAvatarChoices({
+      contact: { id: 've-1', name: 'Aria', avatarUrl: 'https://cdn/a.png' },
+      assets: [asset({ id: 'portrait', kind: 'picture', url: 'https://cdn/portrait.png' })],
+    });
     expect(pictureChoices(choices).map((c) => c.pictureIndex)).toEqual([0, 1]);
+    expect(cyclePictureIndex(choices, 0)).toBe(1);
+    expect(cyclePictureIndex(choices, 1)).toBe(0);
   });
 
   it('resolveCarouselChoice clamps out-of-range indices and returns null for <2 pictures', () => {

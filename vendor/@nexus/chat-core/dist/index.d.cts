@@ -4214,6 +4214,12 @@ type ParticipantPresenceV1 = {
     /** Catalog row id when `vrmUrl` came from anx.inference.avatar-assets. */
     vrmAssetId?: string | null;
     vrmValidationStatus?: AvatarValidationStatus | null;
+    /**
+     * Selected entry in the agent's multi-picture carousel, remembered per contact
+     * alongside the VRM overwrite so reopening a companion shows the picture the
+     * user rotated to last. Tolerant: absent means "use the primary picture".
+     */
+    profilePictureIndex?: number | null;
     gestureManifestUrl?: string | null;
     gestureManifestAssetId?: string | null;
     gestureManifestValidationStatus?: AvatarValidationStatus | null;

@@ -5520,7 +5520,7 @@ function Af({
     {
       src: t.avatarUrl,
       alt: "",
-      style: { maxHeight: "100%", borderRadius: 12 },
+      style: { maxHeight: "100%", width: "100%", height: "100%", objectFit: "contain", borderRadius: 12 },
       fallback: "🎙️"
     }
   ) : "🎙️") }), Je = ne.status === "live" || ne.status === "paused" || ne.status === "connecting", Oe = [...n].reverse().find(($) => {
