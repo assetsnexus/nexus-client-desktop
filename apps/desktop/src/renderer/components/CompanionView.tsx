@@ -1548,6 +1548,7 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
               // cold open.
               key={contact.id}
               chat={chat}
+              client={clientRef.current}
               contact={contact}
               conversationId={boundConversationId}
               turns={turns}
