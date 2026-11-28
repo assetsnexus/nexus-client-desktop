@@ -69,6 +69,7 @@ import {
   DEFAULT_VOICE_MODE_SETTINGS,
   normalizeVoiceModeSettings,
 } from '../bridge.js';
+import { useDesktopTheme } from '../theme/use-desktop-theme.js';
 import { createIpcFetch } from '../ipc-fetch.js';
 import { instrumentVoiceCommandClient } from '../voice/usage-instrument.js';
 import { setVoiceUsageContext } from '../voice/usage-context.js';
@@ -288,6 +289,7 @@ function unwrapAssets(result: unknown): CompanionAvatarAsset[] {
  * via the URL hash, and the token is read from the main process as usual.
  */
 export function CompanionView({ launch }: { launch: CompanionLaunch }) {
+  useDesktopTheme();
   const [auth, setAuth] = useState<AuthState>({ status: 'signed_out' });
   const [connection, setConnection] = useState<DesktopConnectionConfig | null>(null);
   const [chat, setChat] = useState<NexusChat | null>(null);

@@ -37,6 +37,7 @@ import {
   type CompanionToolSnapshot,
   type CompanionToolSync,
 } from '../bridge.js';
+import { useDesktopTheme } from '../theme/use-desktop-theme.js';
 import { companionToolLabel, isReportableCompanionLabel } from '../../shared/companion.js';
 
 const shell: CSSProperties = {
@@ -84,6 +85,7 @@ function toolTitle(tool: string): string {
  * companion-tool relay rather than a local session.
  */
 export function CompanionToolView({ route }: { route: CompanionToolRoute }) {
+  useDesktopTheme();
   const { tool, contactId } = route;
   /**
    * The agent's human name for the header — never the raw `contactId` (that was
