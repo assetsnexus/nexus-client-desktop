@@ -34,7 +34,7 @@ export function SubmitPhraseEditor({
             “{p}”
             <button
               type="button"
-              style={{ border: 'none', background: 'transparent', color: '#f2a1a1', cursor: 'pointer', fontSize: 12 }}
+              style={{ border: 'none', background: 'transparent', color: 'var(--nx-error, #f2a1a1)', cursor: 'pointer', fontSize: 12 }}
               disabled={busy}
               onClick={() => onChange(phrases.filter((x) => x !== p))}
             >
@@ -42,7 +42,7 @@ export function SubmitPhraseEditor({
             </button>
           </span>
         ))}
-        {!phrases.length ? <span style={{ color: '#6b7784' }}>None</span> : null}
+        {!phrases.length ? <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>None</span> : null}
       </div>
       <div style={{ display: 'flex', gap: 6 }}>
         <input

@@ -15,8 +15,10 @@ import {
   type AutostartCompanionSettings,
   type AutostartStatus,
   type TrayBadgeSettings,
+  type UiThemeMode,
   type WakeAgentRow,
 } from '../../bridge.js';
+import { announceThemeMode } from '../../theme/apply.js';
 import {
   CheckboxField,
   Field,
@@ -32,6 +34,7 @@ export function GeneralSection() {
   const [busy, setBusy] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
   const [trayBadge, setTrayBadge] = useState<TrayBadgeSettings | null>(null);
+  const [theme, setTheme] = useState<UiThemeMode>('dark');
   const [autostartCompanion, setAutostartCompanion] =
     useState<AutostartCompanionSettings | null>(null);
   const [agents, setAgents] = useState<WakeAgentRow[]>([]);
@@ -51,6 +54,7 @@ export function GeneralSection() {
       .then((ui) => {
         setTrayBadge(ui.trayBadge);
         setAutostartCompanion(ui.autostartCompanion);
+        setTheme(ui.theme);
       })
       .catch(() => undefined);
     void bridge.wakeListAgents().then(setAgents).catch(() => setAgents([]));
@@ -74,6 +78,18 @@ export function GeneralSection() {
     },
     [trayBadge],
   );
+
+  const selectTheme = useCallback(async (next: UiThemeMode) => {
+    setTheme(next);
+    // Apply immediately (no wait for the round-trip), then persist.
+    announceThemeMode(next);
+    try {
+      const saved = await bridge.setUiSettings({ theme: next });
+      setTheme(saved.theme);
+    } catch {
+      /* keep the applied theme; the next read reconciles */
+    }
+  }, []);
 
   const patchCompanion = useCallback(
     async (next: Partial<AutostartCompanionSettings>) => {
@@ -111,6 +127,42 @@ export function GeneralSection() {
 
   return (
     <>
+      <SectionCard
+        title="Appearance"
+        help="Light for bright rooms, dark for low light. System follows this computer's OS setting."
+      >
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }} role="group" aria-label="Colour theme">
+          {(['light', 'dark', 'system'] as UiThemeMode[]).map((mode) => {
+            const active = theme === mode;
+            const label = mode === 'light' ? 'Light' : mode === 'dark' ? 'Dark' : 'System';
+            return (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={active}
+                onClick={() => void selectTheme(mode)}
+                style={{
+                  padding: '8px 16px',
+                  borderRadius: 8,
+                  cursor: 'pointer',
+                  fontSize: 13,
+                  fontWeight: 600,
+                  border: active
+                    ? '1px solid var(--nx-accent-border, #3f6cb0)'
+                    : '1px solid var(--nx-border-strong, #3a4654)',
+                  background: active
+                    ? 'var(--nx-accent, #2f5c9e)'
+                    : 'var(--nx-surface-raised, #1c2430)',
+                  color: active ? 'var(--nx-on-accent, #fff)' : 'var(--nx-text, #e8eef4)',
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+      </SectionCard>
+
       <SectionCard title={t('settings.language')} help={t('settings.language.help')}>
         <LanguageSelector variant="field" />
       </SectionCard>

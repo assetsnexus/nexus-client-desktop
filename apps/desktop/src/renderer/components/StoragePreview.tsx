@@ -13,13 +13,13 @@ import type { PreviewState } from '../storage/use-storage-preview.js';
 
 const frame: CSSProperties = {
   marginTop: 8,
-  border: '1px solid #2a333d',
+  border: '1px solid var(--nx-border, #2a333d)',
   borderRadius: 8,
-  background: '#0b1015',
+  background: 'var(--nx-bg-deep, #0b1015)',
   padding: 10,
 };
 
-const note: CSSProperties = { color: '#8a97a5', fontSize: 12, margin: 0 };
+const note: CSSProperties = { color: 'var(--nx-text-secondary, #8a97a5)', fontSize: 12, margin: 0 };
 
 export type StoragePreviewProps = {
   state: PreviewState;
@@ -69,9 +69,9 @@ export function StoragePreview({ state, onRetry, maxHeight = 320 }: StoragePrevi
               marginTop: 6,
               padding: '4px 10px',
               borderRadius: 8,
-              border: '1px solid #3a4654',
-              background: '#1c2430',
-              color: '#e8eef4',
+              border: '1px solid var(--nx-border-strong, #3a4654)',
+              background: 'var(--nx-surface-raised, #1c2430)',
+              color: 'var(--nx-text, #e8eef4)',
               cursor: 'pointer',
               fontSize: 12,
             }}

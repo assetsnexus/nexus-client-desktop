@@ -8,7 +8,7 @@ const wrap: CSSProperties = {
   height: '100%',
   display: 'flex',
   flexDirection: 'column',
-  background: '#0f1419',
+  background: 'var(--nx-bg, #0f1419)',
 };
 
 const head: CSSProperties = {
@@ -16,17 +16,17 @@ const head: CSSProperties = {
   alignItems: 'center',
   gap: 10,
   padding: '10px 14px',
-  borderBottom: '1px solid #2a333d',
-  background: '#12171c',
+  borderBottom: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-surface-alt, #12171c)',
   flexShrink: 0,
 };
 
 const btn: CSSProperties = {
   padding: '5px 10px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 12,
 };
@@ -77,15 +77,15 @@ export function MeetingsPanel({ onOpenRoom }: { onOpenRoom: (roomId: string) => 
       <header style={head}>
         <strong style={{ fontSize: 13 }}>Upcoming meetings</strong>
         <span style={{ flex: 1 }} />
-        {busy ? <span style={{ fontSize: 11, color: '#6b7784' }}>Loading…</span> : null}
+        {busy ? <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>Loading…</span> : null}
         <button type="button" style={btn} onClick={() => void load()}>
           Refresh
         </button>
       </header>
-      {error ? <p style={{ padding: '8px 14px', color: '#f2a1a1', fontSize: 12 }}>{error}</p> : null}
+      {error ? <p style={{ padding: '8px 14px', color: 'var(--nx-error, #f2a1a1)', fontSize: 12 }}>{error}</p> : null}
       <div style={{ flex: 1, minHeight: 0, overflow: 'auto', padding: 14, display: 'grid', gap: 8 }}>
         {rows.length === 0 && !busy ? (
-          <p style={{ color: '#9aa7b5', fontSize: 13 }}>No upcoming meetings.</p>
+          <p style={{ color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 13 }}>No upcoming meetings.</p>
         ) : null}
         {rows.map((row) => (
           <MeetingCard key={row.id} card={toMeetingCard(row)} onOpen={() => void open(row)} />

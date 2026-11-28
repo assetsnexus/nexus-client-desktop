@@ -22,8 +22,8 @@ export async function renderQrSvg(
     margin: 1,
     width: opts.size ?? 220,
     color: {
-      dark: opts.dark ?? '#0f1419',
-      light: opts.light ?? '#e8eef4',
+      dark: opts.dark ?? 'var(--nx-bg, #0f1419)',
+      light: opts.light ?? 'var(--nx-text, #e8eef4)',
     },
   });
 }

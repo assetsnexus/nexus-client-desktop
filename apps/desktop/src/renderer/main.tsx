@@ -7,6 +7,7 @@ import { ErrorBoundary } from './components/ErrorBoundary.js';
 import { parseCompanionHash, parseCompanionToolHash } from '../shared/companion.js';
 import { I18nProvider } from './i18n/index.js';
 import { createAssetFetch } from './asset-fetch.js';
+import './theme/theme.css';
 
 // Register the main-process asset fetch for the character kit's avatar/VRM/
 // picture cache. The renderer cannot fetch a cross-origin region URL directly

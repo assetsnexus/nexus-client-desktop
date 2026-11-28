@@ -20,6 +20,7 @@ import { useWakeHost } from './wake/director-host.js';
 import { useRegionEnvironment } from './sandbox/use-region-environment.js';
 import { useRegionInfo } from './sandbox/use-region-info.js';
 import { compositeTrayBadge } from './tray-badge.js';
+import { useDesktopTheme } from './theme/use-desktop-theme.js';
 import { sandboxBadgeStyle } from './sandbox/badge-style.js';
 import {
   SANDBOX_BADGE_DESCRIPTION,
@@ -28,7 +29,8 @@ import {
 } from '../shared/sandbox-environment.js';
 import { lockGateVisible } from '../shared/app-lock.js';
 import { resolveShellView } from '../shared/auth-view.js';
-import anxLogo from './assets/anx-logo.svg';
+import nexusLogoOnLight from './assets/nexus-logo-on-light.png';
+import nexusLogoOnDark from './assets/nexus-logo-on-dark.png';
 
 /** Shell tabs, in display order. */
 const views = ['chat', 'notifications', 'approvals', 'storage', 'calendar', 'meetings'] as const;
@@ -37,9 +39,9 @@ const shellStyle: CSSProperties = {
   height: '100vh',
   display: 'flex',
   flexDirection: 'column',
-  background: '#0f1419',
-  color: '#e8eef4',
-  fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text, #e8eef4)',
+  fontFamily: 'var(--nx-font, system-ui, -apple-system, Segoe UI, Roboto, sans-serif)',
 };
 
 const topBarStyle: CSSProperties = {
@@ -47,28 +49,28 @@ const topBarStyle: CSSProperties = {
   alignItems: 'center',
   gap: 12,
   padding: '10px 14px',
-  borderBottom: '1px solid #2a333d',
-  background: '#12171c',
+  borderBottom: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-surface-alt, #12171c)',
+  color: 'var(--nx-text, #e8eef4)',
   flexShrink: 0,
 };
 
 const btnStyle: CSSProperties = {
   padding: '6px 12px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 13,
 };
 
-/** Brand mark: the ANX Borromean-rings tile, shared with anx-app. */
-const brandMark: CSSProperties = {
-  width: 30,
-  height: 30,
-  borderRadius: 8,
-  flexShrink: 0,
+/** The Xchange Nexus wordmark in the header (light/dark variants). */
+const brandWordmark: CSSProperties = {
+  height: 24,
+  width: 'auto',
   display: 'block',
+  flexShrink: 0,
 };
 
 /**
@@ -86,6 +88,8 @@ export function App() {
   const regionEnv = useRegionEnvironment();
   // Short region name for the header (falls back to the host).
   const regionInfo = useRegionInfo();
+  // Apply the persisted colour theme (`light` | `dark` | `system`).
+  useDesktopTheme();
 
   // Tray badge: main sends the base icon + count; draw the numbered badge here
   // (tray icons cannot render text natively) and hand the PNG back.
@@ -341,10 +345,29 @@ export function App() {
   return (
     <div style={shellStyle}>
       <header style={topBarStyle}>
-        <img src={anxLogo} alt="" aria-hidden style={brandMark} />
+        <img
+          src={nexusLogoOnLight}
+          alt="Xchange Nexus"
+          className="nx-logo-light"
+          style={brandWordmark}
+        />
+        <img
+          src={nexusLogoOnDark}
+          alt="Xchange Nexus"
+          className="nx-logo-dark"
+          style={brandWordmark}
+        />
         <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15 }}>
-          <strong style={{ fontSize: 14 }}>AssetsNexus.org</strong>
-          <span style={{ color: '#6b7784', fontSize: 10 }}>v{version}</span>
+          <strong style={{ fontSize: 13, color: 'var(--nx-text, #e8eef4)' }}>Xchange Nexus</strong>
+          <a
+            href="https://omnibot.ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: 'var(--nx-accent-soft, #7fb2ff)', fontSize: 10, textDecoration: 'none' }}
+            title="OmniBot.OS — the agent and inference side of Nexus"
+          >
+            OmniBot.OS · v{version}
+          </a>
         </div>
         {signedIn && isSandbox ? (
           <span
@@ -357,7 +380,7 @@ export function App() {
         ) : null}
         <span style={{ flex: 1 }} />
         {signedIn ? (
-          <div style={{ display: 'flex', gap: 0, borderRadius: 8, overflow: 'hidden', border: '1px solid #3a4654' }}>
+          <div style={{ display: 'flex', gap: 0, borderRadius: 8, overflow: 'hidden', border: '1px solid var(--nx-border-strong, #3a4654)' }}>
             {views.map((tab) => (
               <button
                 key={tab}
@@ -374,7 +397,7 @@ export function App() {
                   ...btnStyle,
                   border: 'none',
                   borderRadius: 0,
-                  background: view === tab && !showSettings && !openRoomId ? '#243244' : '#1c2430',
+                  background: view === tab && !showSettings && !openRoomId ? 'var(--nx-surface-raised, #243244)' : 'var(--nx-surface-raised, #1c2430)',
                 }}
               >
                 {t(tabLabels[tab])}
@@ -384,8 +407,8 @@ export function App() {
                       marginLeft: 6,
                       padding: '1px 6px',
                       borderRadius: 999,
-                      background: '#4c8bf5',
-                      color: '#0b0f14',
+                      background: 'var(--nx-info, #4c8bf5)',
+                      color: 'var(--nx-bg-deep, #0b0f14)',
                       fontSize: 11,
                       fontWeight: 600,
                     }}
@@ -400,7 +423,7 @@ export function App() {
         {connection ? (
           <button
             type="button"
-            style={{ ...btnStyle, border: 'none', background: 'transparent', color: '#6b7784', fontSize: 12, padding: '4px 6px' }}
+            style={{ ...btnStyle, border: 'none', background: 'transparent', color: 'var(--nx-text-muted, #6b7784)', fontSize: 12, padding: '4px 6px' }}
             title={connection.regionUrl}
             aria-label={`Region: ${connection.regionUrl}. Open connection settings.`}
             onClick={() => {
@@ -441,11 +464,11 @@ export function App() {
 
       <main style={{ flex: 1, minHeight: 0, position: 'relative' }}>
         {shellView === 'starting' ? (
-          <p style={{ padding: 24, color: '#9aa7b5' }}>{t('shell.starting')}</p>
+          <p style={{ padding: 24, color: 'var(--nx-text-secondary, #9aa7b5)' }}>{t('shell.starting')}</p>
         ) : shellView === 'offline_retry' ? (
           <div style={{ padding: 24, maxWidth: 460, display: 'flex', flexDirection: 'column', gap: 12 }}>
             <strong style={{ fontSize: 16 }}>{t('shell.offline.title')}</strong>
-            <p style={{ margin: 0, color: '#9aa7b5', fontSize: 13 }}>
+            <p style={{ margin: 0, color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 13 }}>
               {hydration?.message ?? t('shell.offline.message')}
             </p>
             <div style={{ display: 'flex', gap: 10 }}>

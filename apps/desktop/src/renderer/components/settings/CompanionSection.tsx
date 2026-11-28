@@ -492,7 +492,7 @@ export function CompanionSection() {
               <div style={{ display: 'flex', gap: 10 }}>
                 <Field
                   label={t('settings.companion.size.width')}
-                  rowStyle={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1, fontSize: 12, color: '#9aa7b5' }}
+                  rowStyle={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1, fontSize: 12, color: 'var(--nx-text-secondary, #9aa7b5)' }}
                 >
                   <input
                     type="number"
@@ -511,7 +511,7 @@ export function CompanionSection() {
                 </Field>
                 <Field
                   label={t('settings.companion.size.height')}
-                  rowStyle={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1, fontSize: 12, color: '#9aa7b5' }}
+                  rowStyle={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1, fontSize: 12, color: 'var(--nx-text-secondary, #9aa7b5)' }}
                 >
                   <input
                     type="number"
@@ -611,11 +611,11 @@ export function CompanionSection() {
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 8,
-                borderTop: '1px solid #222b34',
+                borderTop: '1px solid var(--nx-border-soft, #222b34)',
                 paddingTop: 10,
               }}
             >
-              <span style={{ color: '#e8eef4', fontSize: 13, fontWeight: 600 }}>
+              <span style={{ color: 'var(--nx-text, #e8eef4)', fontSize: 13, fontWeight: 600 }}>
                 {t('settings.companion.tts.chunking')}
               </span>
               <Hint>{t('settings.companion.tts.chunking.help')}</Hint>

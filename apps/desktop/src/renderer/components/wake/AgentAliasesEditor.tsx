@@ -52,14 +52,14 @@ function AliasRow({
         borderTop: '1px solid #1f2833',
       }}
     >
-      <span style={{ minWidth: 120, fontSize: 12, color: '#e8eef4' }}>{label}</span>
+      <span style={{ minWidth: 120, fontSize: 12, color: 'var(--nx-text, #e8eef4)' }}>{label}</span>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', flex: 1, minWidth: 140 }}>
         {aliases.map((a) => (
           <span key={a} style={chip}>
             “{a}”
             <button
               type="button"
-              style={{ border: 'none', background: 'transparent', color: '#f2a1a1', cursor: 'pointer', fontSize: 12 }}
+              style={{ border: 'none', background: 'transparent', color: 'var(--nx-error, #f2a1a1)', cursor: 'pointer', fontSize: 12 }}
               disabled={busy}
               onClick={() => onChange(aliases.filter((x) => x !== a))}
             >
@@ -67,7 +67,7 @@ function AliasRow({
             </button>
           </span>
         ))}
-        {!aliases.length ? <span style={{ fontSize: 11, color: '#6b7784' }}>No nicknames</span> : null}
+        {!aliases.length ? <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>No nicknames</span> : null}
       </div>
       <div style={{ display: 'flex', gap: 6 }}>
         <input
@@ -114,13 +114,13 @@ export function AgentAliasesEditor({
   return (
     <div style={card}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <strong style={{ fontSize: 12, color: '#e8eef4' }}>Agent nicknames</strong>
+        <strong style={{ fontSize: 12, color: 'var(--nx-text, #e8eef4)' }}>Agent nicknames</strong>
         <span style={{ flex: 1 }} />
         {!enabled ? (
-          <span style={{ fontSize: 11, color: '#fbbf24' }}>Pick a speech model to use nicknames</span>
+          <span style={{ fontSize: 11, color: 'var(--nx-warning, #fbbf24)' }}>Pick a speech model to use nicknames</span>
         ) : null}
       </div>
-      <span style={{ fontSize: 11, color: '#6b7784' }}>
+      <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>
         Additional phrases that wake a given agent — e.g. “Zeni” for “Xeni”. Matched by on-device
         speech recognition, exactly like the agent&apos;s name, and they work for auto-mapped agents
         too.
@@ -138,7 +138,7 @@ export function AgentAliasesEditor({
           />
         ))
       ) : (
-        <span style={{ fontSize: 11, color: '#6b7784' }}>
+        <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>
           Sign in to list agents, or add a wake word below.
         </span>
       )}

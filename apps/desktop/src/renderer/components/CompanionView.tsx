@@ -117,8 +117,8 @@ const shell: CSSProperties = {
   height: '100vh',
   display: 'flex',
   flexDirection: 'column',
-  background: '#0b0f14',
-  color: '#e8eef4',
+  background: 'var(--nx-bg-deep, #0b0f14)',
+  color: 'var(--nx-text, #e8eef4)',
   fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
 };
 
@@ -127,25 +127,25 @@ const bar: CSSProperties = {
   alignItems: 'center',
   gap: 6,
   padding: '6px 10px',
-  borderBottom: '1px solid #1e2731',
-  background: '#0f141a',
+  borderBottom: '1px solid var(--nx-border-soft, #1e2731)',
+  background: 'var(--nx-bg, #0f141a)',
   flexShrink: 0,
 };
 
 const btn: CSSProperties = {
   padding: '4px 9px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 12,
 };
 
 const btnActive: CSSProperties = {
   ...btn,
-  border: '1px solid #3f6cb0',
-  background: '#2f5c9e',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
   color: '#fff',
 };
 
@@ -173,9 +173,9 @@ const voiceBadge: CSSProperties = {
   padding: '3px 8px',
   borderRadius: 999,
   fontSize: 11,
-  border: '1px solid #2a333d',
-  background: '#141a21',
-  color: '#9aa7b5',
+  border: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-bg, #141a21)',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
 };
 
 // Reuse the same presence store ConfigSheet writes to, so a model chosen there
@@ -203,9 +203,9 @@ const locomotionHint: CSSProperties = {
   gap: 4,
   padding: '5px 8px',
   borderRadius: 8,
-  border: '1px solid #2a333d',
+  border: '1px solid var(--nx-border, #2a333d)',
   background: 'rgba(15,20,26,0.85)',
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
   fontSize: 11,
   pointerEvents: 'none',
 };
@@ -218,9 +218,9 @@ const kbd: CSSProperties = {
   height: 16,
   padding: '0 3px',
   borderRadius: 4,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 10,
   fontFamily: 'inherit',
 };
@@ -240,12 +240,12 @@ const carouselBar: CSSProperties = {
   gap: 6,
   padding: '4px 6px',
   borderRadius: 8,
-  border: '1px solid #2a333d',
+  border: '1px solid var(--nx-border, #2a333d)',
   background: 'rgba(15,20,26,0.85)',
 };
 
 const carouselCount: CSSProperties = {
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
   fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
   minWidth: 34,
   textAlign: 'center',
@@ -1458,7 +1458,7 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
         ) : null}
         {!sttPrimary ? (
           <span
-            style={{ ...voiceBadge, borderColor: '#6b5a2a', color: '#ffd479' }}
+            style={{ ...voiceBadge, borderColor: '#6b5a2a', color: 'var(--nx-warning, #ffd479)' }}
             title="Another companion window owns the microphone. Focus it or say its wake word to take over."
           >
             <span aria-hidden>🎙</span>
@@ -1556,9 +1556,9 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
           }}
         >
           {!identity ? (
-            <p style={{ padding: 24, color: '#9aa7b5' }}>Sign in from the main window.</p>
+            <p style={{ padding: 24, color: 'var(--nx-text-secondary, #9aa7b5)' }}>Sign in from the main window.</p>
           ) : !chat || !contact ? (
-            <p style={{ padding: 24, color: '#9aa7b5' }}>Starting companion…</p>
+            <p style={{ padding: 24, color: 'var(--nx-text-secondary, #9aa7b5)' }}>Starting companion…</p>
           ) : (
             <VoiceLayout
               // Remount when the target contact changes so the voice session
@@ -1705,13 +1705,13 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
               minHeight: 0,
               display: 'flex',
               flexDirection: 'column',
-              borderLeft: '1px solid #1e2731',
-              background: '#0b0f14',
+              borderLeft: '1px solid var(--nx-border-soft, #1e2731)',
+              background: 'var(--nx-bg-deep, #0b0f14)',
             }}
           >
             <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '10px 12px' }}>
               {conversationError ? (
-                <p style={{ fontSize: 12, color: '#fbbf24', margin: 0 }}>
+                <p style={{ fontSize: 12, color: 'var(--nx-warning, #fbbf24)', margin: 0 }}>
                   Could not link the shared conversation: {conversationError}. The avatar and voice
                   surfaces still work; reopen from the main chat to restore the transcript.
                 </p>
@@ -1743,10 +1743,10 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
         <div
           style={{
             padding: '6px 12px',
-            borderTop: '1px solid #1e2731',
-            background: '#0f141a',
+            borderTop: '1px solid var(--nx-border-soft, #1e2731)',
+            background: 'var(--nx-bg, #0f141a)',
             fontSize: 11,
-            color: '#9aa7b5',
+            color: 'var(--nx-text-secondary, #9aa7b5)',
             whiteSpace: 'nowrap',
             overflow: 'hidden',
             textOverflow: 'ellipsis',

@@ -33,17 +33,17 @@ const cardBase: CSSProperties = {
   padding: 14,
   borderRadius: 14,
   background: 'rgba(15,20,25,0.96)',
-  border: '1px solid #2a333d',
+  border: '1px solid var(--nx-border, #2a333d)',
   boxShadow: '0 18px 48px rgba(0,0,0,0.55)',
-  color: '#e8eef4',
+  color: 'var(--nx-text, #e8eef4)',
   backdropFilter: 'blur(6px)',
 };
 
 const button: CSSProperties = {
   padding: '6px 12px',
   borderRadius: 8,
-  border: '1px solid #3f6cb0',
-  background: '#2f5c9e',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
   color: '#fff',
   cursor: 'pointer',
   fontSize: 12,
@@ -52,9 +52,9 @@ const button: CSSProperties = {
 
 const ghostButton: CSSProperties = {
   ...button,
-  background: '#1c2430',
-  borderColor: '#3a4654',
-  color: '#e8eef4',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  borderColor: 'var(--nx-border-strong, #3a4654)',
+  color: 'var(--nx-text, #e8eef4)',
   fontWeight: 500,
 };
 
@@ -97,7 +97,7 @@ function Soundwave({ level, live }: { level: number; live: boolean }) {
               width: 3,
               height: 30,
               borderRadius: 2,
-              background: live ? 'linear-gradient(180deg,#4ade80,#2f7d5f)' : '#3a4654',
+              background: live ? 'linear-gradient(180deg,var(--nx-success, #4ade80),#2f7d5f)' : 'var(--nx-border-strong, #3a4654)',
               transform: `scaleY(${scale.toFixed(3)})`,
               transformOrigin: 'center',
               animation: live ? `nexus-wake-wave ${(0.7 + (i % 5) * 0.09).toFixed(2)}s ease-in-out infinite` : 'none',
@@ -125,13 +125,13 @@ function Avatar({ agent, live }: { agent: WakeOverlayAgent | null; live: boolean
             width: 44,
             height: 44,
             borderRadius: '50%',
-            background: '#243244',
-            border: '1px solid #3a4654',
+            background: 'var(--nx-surface-raised, #243244)',
+            border: '1px solid var(--nx-border-strong, #3a4654)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontWeight: 700,
-            color: '#9aa7b5',
+            color: 'var(--nx-text-secondary, #9aa7b5)',
           }}
         >
           {initial}
@@ -143,7 +143,7 @@ function Avatar({ agent, live }: { agent: WakeOverlayAgent | null; live: boolean
             position: 'absolute',
             inset: -4,
             borderRadius: '50%',
-            border: '2px solid #4ade80',
+            border: '2px solid var(--nx-success, #4ade80)',
             animation: 'nexus-wake-ring 1.6s ease-out infinite',
           }}
         />
@@ -260,7 +260,7 @@ export function WakeOverlay({
         <Avatar agent={agent} live={live} />
         <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0, flex: 1 }}>
           <span style={{ fontSize: 13, fontWeight: 600 }}>{agent?.name ?? 'Agent'}</span>
-          <span style={{ fontSize: 11, color: live ? '#4ade80' : '#9aa7b5' }}>
+          <span style={{ fontSize: 11, color: live ? 'var(--nx-success, #4ade80)' : 'var(--nx-text-secondary, #9aa7b5)' }}>
             {STATUS_COPY[session.status]}
             {session.target.phrase ? ` · heard “${session.target.phrase}”` : ''}
           </span>
@@ -290,9 +290,9 @@ export function WakeOverlay({
           resize: 'vertical',
           padding: '8px 10px',
           borderRadius: 10,
-          background: '#0f1419',
-          border: '1px solid #2a333d',
-          color: '#e8eef4',
+          background: 'var(--nx-bg, #0f1419)',
+          border: '1px solid var(--nx-border, #2a333d)',
+          color: 'var(--nx-text, #e8eef4)',
           fontSize: 13,
           lineHeight: 1.45,
           whiteSpace: 'pre-wrap',
@@ -301,13 +301,13 @@ export function WakeOverlay({
         }}
       />
       {live && session.partial ? (
-        <span style={{ fontSize: 10, color: '#9aa7b5' }}>
+        <span style={{ fontSize: 10, color: 'var(--nx-text-secondary, #9aa7b5)' }}>
           streaming live… press Send to send what you see
         </span>
       ) : null}
 
       {engineLabel ? (
-        <span style={{ fontSize: 10, color: '#6b7784' }} data-nexus-wake-engine={engineLabel}>
+        <span style={{ fontSize: 10, color: 'var(--nx-text-muted, #6b7784)' }} data-nexus-wake-engine={engineLabel}>
           Live preview engine: {engineLabel}
         </span>
       ) : null}
@@ -323,9 +323,9 @@ export function WakeOverlay({
             alignItems: 'center',
             gap: 8,
             fontSize: 11,
-            color: '#cbd5e1',
+            color: 'var(--nx-text-soft, #cbd5e1)',
             background: '#141b23',
-            border: '1px solid #2a333d',
+            border: '1px solid var(--nx-border, #2a333d)',
             borderRadius: 8,
             padding: '6px 8px',
           }}
@@ -361,7 +361,7 @@ export function WakeOverlay({
       ) : null}
 
       {session.message ? (
-        <span style={{ fontSize: 11, color: '#fbbf24' }}>{session.message}</span>
+        <span style={{ fontSize: 11, color: 'var(--nx-warning, #fbbf24)' }}>{session.message}</span>
       ) : null}
 
       {session.cloudTranscription && !done ? (
@@ -369,8 +369,8 @@ export function WakeOverlay({
           data-nexus-wake-cloud="true"
           style={{
             fontSize: 11,
-            color: '#ffd479',
-            background: '#2a2312',
+            color: 'var(--nx-warning, #ffd479)',
+            background: 'var(--nx-warning-bg, #2a2312)',
             border: '1px solid #6b5a24',
             borderRadius: 8,
             padding: '4px 8px',
@@ -388,7 +388,7 @@ export function WakeOverlay({
           {done ? 'Close' : 'Cancel'}
         </button>
         <span style={{ flex: 1 }} />
-        <span style={{ fontSize: 10, color: '#6b7784' }}>
+        <span style={{ fontSize: 10, color: 'var(--nx-text-muted, #6b7784)' }}>
           Reviewing before send — nothing is sent until you press Send.
         </span>
       </div>
@@ -403,10 +403,10 @@ export function WakeOverlay({
           alignItems: 'center',
           flexWrap: 'wrap',
           paddingTop: 8,
-          borderTop: '1px solid #2a333d',
+          borderTop: '1px solid var(--nx-border, #2a333d)',
         }}
       >
-        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#cbd5e1', cursor: 'pointer' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: 'var(--nx-text-soft, #cbd5e1)', cursor: 'pointer' }}>
           <input
             type="checkbox"
             checked={companionOnWake}

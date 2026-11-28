@@ -255,7 +255,7 @@ export function TtsVoicePicker({
         >
           {testing ? t('settings.tts.testing') : t('settings.tts.test')}
         </button>
-        {testError ? <span style={{ color: '#f2a1a1', fontSize: 12 }}>{testError}</span> : null}
+        {testError ? <span style={{ color: 'var(--nx-error, #f2a1a1)', fontSize: 12 }}>{testError}</span> : null}
         {!testError && !testing ? (
           <span style={settingsHint}>{t('settings.tts.test.help')}</span>
         ) : null}
@@ -273,8 +273,8 @@ function CapBadge({ on, label }: { on: boolean; label: string }) {
         fontWeight: 600,
         padding: '2px 7px',
         borderRadius: 999,
-        color: on ? '#4ade80' : '#6b7784',
-        border: `1px solid ${on ? '#2f6b48' : '#2a333d'}`,
+        color: on ? 'var(--nx-success, #4ade80)' : 'var(--nx-text-muted, #6b7784)',
+        border: `1px solid ${on ? '#2f6b48' : 'var(--nx-border, #2a333d)'}`,
         background: on ? '#12251b' : 'transparent',
         textTransform: 'uppercase',
         letterSpacing: 0.4,
@@ -360,7 +360,7 @@ export function TtsVoiceSampleField({
           type="file"
           accept="audio/wav,audio/x-wav,audio/wave,.wav"
           disabled={disabled || uploading || !client}
-          style={{ color: '#9aa7b5', fontSize: 12 }}
+          style={{ color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 12 }}
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) void upload(file);
@@ -370,7 +370,7 @@ export function TtsVoiceSampleField({
       </Field>
       {currentRef ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <span style={{ color: '#4ade80', fontSize: 12 }}>
+          <span style={{ color: 'var(--nx-success, #4ade80)', fontSize: 12 }}>
             {t('settings.tts.sample.attached', { key: currentRef.objectKey })}
           </span>
           <button type="button" style={settingsGhostButton} disabled={disabled} onClick={onClear}>
@@ -390,7 +390,7 @@ export function TtsVoiceSampleField({
         />
       </Field>
       {uploading ? <span style={settingsHint}>{t('settings.tts.sample.uploading')}</span> : null}
-      {error ? <span style={{ color: '#f2a1a1', fontSize: 12 }}>{error}</span> : null}
+      {error ? <span style={{ color: 'var(--nx-error, #f2a1a1)', fontSize: 12 }}>{error}</span> : null}
     </>
   );
 }

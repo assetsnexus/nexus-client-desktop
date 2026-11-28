@@ -27,8 +27,8 @@ const section: CSSProperties = {
   gap: 12,
   padding: 18,
   borderRadius: 12,
-  background: '#151b22',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 const field: CSSProperties = {
@@ -36,24 +36,24 @@ const field: CSSProperties = {
   flexDirection: 'column',
   gap: 6,
   fontSize: 12,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
 };
 
 const input: CSSProperties = {
   padding: '8px 10px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#0f1419',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 13,
 };
 
 const button: CSSProperties = {
   padding: '8px 14px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 13,
   alignSelf: 'flex-start',
@@ -98,7 +98,7 @@ export function ChatCachePanel() {
   return (
     <section style={section}>
       <h2 style={{ margin: 0, fontSize: 16 }}>{t('settings.chatCache')}</h2>
-      <p style={{ margin: 0, color: '#6b7784', fontSize: 12 }}>
+      <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>
         {t('settings.chatCache.help')}
       </p>
 
@@ -120,7 +120,7 @@ export function ChatCachePanel() {
             </select>
           </label>
 
-          <span style={{ color: '#6b7784', fontSize: 12 }}>
+          <span style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>
             {t('settings.chatCache.usage', {
               used: formatBytes(stats.bytes),
               entries: stats.entries,
@@ -133,7 +133,7 @@ export function ChatCachePanel() {
           </button>
         </>
       ) : (
-        <p style={{ color: '#6b7784', fontSize: 12 }}>Loading…</p>
+        <p style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>Loading…</p>
       )}
     </section>
   );

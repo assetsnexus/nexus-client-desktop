@@ -19,8 +19,8 @@ const section: CSSProperties = {
   gap: 12,
   padding: 18,
   borderRadius: 12,
-  background: '#151b22',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 const field: CSSProperties = {
@@ -28,15 +28,15 @@ const field: CSSProperties = {
   flexDirection: 'column',
   gap: 6,
   fontSize: 12,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
 };
 
 const input: CSSProperties = {
   padding: '8px 10px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#0f1419',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 13,
 };
 
@@ -44,8 +44,8 @@ const button: CSSProperties = {
   alignSelf: 'flex-start',
   padding: '6px 12px',
   borderRadius: 8,
-  border: '1px solid #3f6cb0',
-  background: '#2f5c9e',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
   color: '#fff',
   cursor: 'pointer',
   fontSize: 12,
@@ -54,9 +54,9 @@ const button: CSSProperties = {
 
 const ghostButton: CSSProperties = {
   ...button,
-  background: '#1c2430',
-  borderColor: '#3a4654',
-  color: '#e8eef4',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  borderColor: 'var(--nx-border-strong, #3a4654)',
+  color: 'var(--nx-text, #e8eef4)',
   fontWeight: 500,
 };
 
@@ -71,7 +71,7 @@ const sourceLink: CSSProperties = {
   padding: 0,
   border: 'none',
   background: 'none',
-  color: '#7fb2ff',
+  color: 'var(--nx-accent-soft, #7fb2ff)',
   cursor: 'pointer',
   fontSize: 11,
   textDecoration: 'underline',
@@ -101,15 +101,15 @@ const row: CSSProperties = {
   alignItems: 'center',
   gap: 10,
   padding: '10px 0',
-  borderTop: '1px solid #222b34',
+  borderTop: '1px solid var(--nx-border-soft, #222b34)',
 };
 
 /** Per-kind badge colors, so new modalities do not fall back to a wrong hue. */
 const KIND_BADGE: Record<string, { color: string; border: string }> = {
-  stt: { color: '#7fb2ff', border: '#2f5c9e' },
+  stt: { color: 'var(--nx-accent-soft, #7fb2ff)', border: 'var(--nx-accent, #2f5c9e)' },
   tts: { color: '#ffb27f', border: '#8a5a2a' },
-  vad: { color: '#8fe3c0', border: '#2f7d5f' },
-  wake: { color: '#d8a5ff', border: '#6a3f9e' },
+  vad: { color: 'var(--nx-success, #8fe3c0)', border: '#2f7d5f' },
+  wake: { color: 'var(--nx-violet, #d8a5ff)', border: 'var(--nx-violet, #6a3f9e)' },
 };
 
 const PROTOCOLS: { id: LocalVoiceProtocol; label: string }[] = [  { id: 'openai_audio', label: 'OpenAI-compatible audio' },
@@ -146,7 +146,7 @@ function ResourceBar({
   const free = pct(freeBytes, totalBytes);
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-      <div style={{ display: 'flex', fontSize: 12, color: '#9aa7b5' }}>
+      <div style={{ display: 'flex', fontSize: 12, color: 'var(--nx-text-secondary, #9aa7b5)' }}>
         <span>{label}</span>
         <span style={{ flex: 1 }} />
         <span>
@@ -159,8 +159,8 @@ function ResourceBar({
         style={{
           height: 8,
           borderRadius: 999,
-          background: '#0f1419',
-          border: '1px solid #2a333d',
+          background: 'var(--nx-bg, #0f1419)',
+          border: '1px solid var(--nx-border, #2a333d)',
           overflow: 'hidden',
         }}
       >
@@ -173,7 +173,7 @@ function ResourceBar({
           }}
         />
       </div>
-      {note ? <span style={{ fontSize: 11, color: '#6b7784' }}>{note}</span> : null}
+      {note ? <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>{note}</span> : null}
     </div>
   );
 }
@@ -214,8 +214,8 @@ function ModelRow({
         gap: 4,
         padding: '8px 10px',
         borderRadius: 8,
-        background: highlight ? '#101823' : 'transparent',
-        border: highlight ? '1px solid #2f5c9e' : '1px solid transparent',
+        background: highlight ? 'var(--nx-surface, #101823)' : 'transparent',
+        border: highlight ? '1px solid var(--nx-accent, #2f5c9e)' : '1px solid transparent',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -224,8 +224,8 @@ function ModelRow({
             fontSize: 10,
             fontWeight: 700,
             textTransform: 'uppercase',
-            color: KIND_BADGE[model.kind]?.color ?? '#9aa7b5',
-            border: `1px solid ${KIND_BADGE[model.kind]?.border ?? '#3a4654'}`,
+            color: KIND_BADGE[model.kind]?.color ?? 'var(--nx-text-secondary, #9aa7b5)',
+            border: `1px solid ${KIND_BADGE[model.kind]?.border ?? 'var(--nx-border-strong, #3a4654)'}`,
             borderRadius: 999,
             padding: '1px 7px',
           }}
@@ -235,15 +235,15 @@ function ModelRow({
         <strong style={{ fontSize: 12 }}>{model.label}</strong>
         <span style={{ flex: 1 }} />
         {installed ? (
-          <span style={{ fontSize: 11, color: '#4ade80', fontWeight: 600 }}>✓ Installed</span>
+          <span style={{ fontSize: 11, color: 'var(--nx-success, #4ade80)', fontWeight: 600 }}>✓ Installed</span>
         ) : error ? (
-          <span style={{ fontSize: 11, color: '#f2a1a1' }}>Failed</span>
+          <span style={{ fontSize: 11, color: 'var(--nx-error, #f2a1a1)' }}>Failed</span>
         ) : (
-          <span style={{ fontSize: 11, color: '#6b7784' }}>Not installed</span>
+          <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>Not installed</span>
         )}
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 11, color: '#6b7784' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>
         {model.sizeBytes ? <span>{formatBytes(model.sizeBytes)}</span> : null}
         {model.vramGiB ? <span>~{model.vramGiB} GB VRAM</span> : null}
         {model.runtime ? <span>{model.runtime}</span> : null}
@@ -262,10 +262,10 @@ function ModelRow({
 
       {downloading ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <div style={{ height: 6, borderRadius: 999, background: '#0f1419', border: '1px solid #2a333d', overflow: 'hidden' }}>
-            <div style={{ height: '100%', width: `${model.downloadPercent ?? 0}%`, background: '#3f6cb0' }} />
+          <div style={{ height: 6, borderRadius: 999, background: 'var(--nx-bg, #0f1419)', border: '1px solid var(--nx-border, #2a333d)', overflow: 'hidden' }}>
+            <div style={{ height: '100%', width: `${model.downloadPercent ?? 0}%`, background: 'var(--nx-accent-border, #3f6cb0)' }} />
           </div>
-          <div style={{ display: 'flex', fontSize: 11, color: '#6b7784', alignItems: 'center' }}>
+          <div style={{ display: 'flex', fontSize: 11, color: 'var(--nx-text-muted, #6b7784)', alignItems: 'center' }}>
             <span>
               {formatBytes(model.installedBytes)}
               {model.sizeBytes ? ` / ${formatBytes(model.sizeBytes)}` : ''}
@@ -283,7 +283,7 @@ function ModelRow({
       ) : null}
 
       {model.error && !downloading ? (
-        <span style={{ fontSize: 11, color: '#f2a1a1' }}>{model.error}</span>
+        <span style={{ fontSize: 11, color: 'var(--nx-error, #f2a1a1)' }}>{model.error}</span>
       ) : null}
 
       <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -352,7 +352,7 @@ function VoiceBinaryRow({ status }: { status: VoiceBinaryStatus | null }) {
         gap: 4,
         padding: '8px 10px',
         borderRadius: 8,
-        background: status.installed ? 'transparent' : '#101823',
+        background: status.installed ? 'transparent' : 'var(--nx-surface, #101823)',
         border: status.installed ? '1px solid transparent' : '1px solid #6b5518',
       }}
     >
@@ -362,7 +362,7 @@ function VoiceBinaryRow({ status }: { status: VoiceBinaryStatus | null }) {
             fontSize: 10,
             fontWeight: 700,
             textTransform: 'uppercase',
-            color: '#8fe3c0',
+            color: 'var(--nx-success, #8fe3c0)',
             border: '1px solid #2f7d5f',
             borderRadius: 999,
             padding: '1px 7px',
@@ -373,32 +373,32 @@ function VoiceBinaryRow({ status }: { status: VoiceBinaryStatus | null }) {
         <strong style={{ fontSize: 12 }}>Speech engine runner (whisper-server)</strong>
         <span style={{ flex: 1 }} />
         {status.installed ? (
-          <span style={{ fontSize: 11, color: '#4ade80', fontWeight: 600 }}>
+          <span style={{ fontSize: 11, color: 'var(--nx-success, #4ade80)', fontWeight: 600 }}>
             {status.source === 'path' ? '✓ Found on PATH' : '✓ Installed'}
           </span>
         ) : (
-          <span style={{ fontSize: 11, color: '#fbbf24', fontWeight: 600 }}>
+          <span style={{ fontSize: 11, color: 'var(--nx-warning, #fbbf24)', fontWeight: 600 }}>
             Required for speech-model wakes — not installed
           </span>
         )}
       </div>
-      <span style={{ fontSize: 11, color: '#6b7784' }}>
+      <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>
         The executable the on-device speech models run on.{' '}
         {status.assetLabel ? `Downloads: ${status.assetLabel}` : ''}
         {status.assetSizeBytes ? ` (${formatBytes(status.assetSizeBytes)})` : ''}
       </span>
       {status.path ? (
-        <span style={{ fontSize: 11, color: '#6b7784' }}>
+        <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>
           Using <code>{status.path}</code>
         </span>
       ) : null}
 
       {working ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <div style={{ height: 6, borderRadius: 999, background: '#0f1419', border: '1px solid #2a333d', overflow: 'hidden' }}>
-            <div style={{ height: '100%', width: `${status.downloadPercent ?? 0}%`, background: '#3f6cb0' }} />
+          <div style={{ height: 6, borderRadius: 999, background: 'var(--nx-bg, #0f1419)', border: '1px solid var(--nx-border, #2a333d)', overflow: 'hidden' }}>
+            <div style={{ height: '100%', width: `${status.downloadPercent ?? 0}%`, background: 'var(--nx-accent-border, #3f6cb0)' }} />
           </div>
-          <div style={{ display: 'flex', fontSize: 11, color: '#6b7784', alignItems: 'center' }}>
+          <div style={{ display: 'flex', fontSize: 11, color: 'var(--nx-text-muted, #6b7784)', alignItems: 'center' }}>
             <span>
               {status.state === 'downloading'
                 ? `Downloading… ${status.downloadPercent ?? 0}%`
@@ -419,7 +419,7 @@ function VoiceBinaryRow({ status }: { status: VoiceBinaryStatus | null }) {
       ) : null}
 
       {status.error && !working ? (
-        <span style={{ fontSize: 11, color: '#f2a1a1' }}>{status.error}</span>
+        <span style={{ fontSize: 11, color: 'var(--nx-error, #f2a1a1)' }}>{status.error}</span>
       ) : null}
 
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -457,14 +457,14 @@ function VoiceBinaryRow({ status }: { status: VoiceBinaryStatus | null }) {
             gap: 4,
             padding: '8px 10px',
             borderRadius: 8,
-            background: '#0f1419',
-            border: '1px solid #2a333d',
+            background: 'var(--nx-bg, #0f1419)',
+            border: '1px solid var(--nx-border, #2a333d)',
           }}
         >
           {status.instructions.command ? (
-            <code style={{ fontSize: 11, color: '#7fb2ff' }}>{status.instructions.command}</code>
+            <code style={{ fontSize: 11, color: 'var(--nx-accent-soft, #7fb2ff)' }}>{status.instructions.command}</code>
           ) : null}
-          <ol style={{ margin: 0, paddingLeft: 18, fontSize: 11, color: '#9aa7b5', lineHeight: 1.6 }}>
+          <ol style={{ margin: 0, paddingLeft: 18, fontSize: 11, color: 'var(--nx-text-secondary, #9aa7b5)', lineHeight: 1.6 }}>
             {status.instructions.steps.map((step, i) => (
               <li key={i}>{step}</li>
             ))}
@@ -509,8 +509,8 @@ function GpuEngineRow({ status }: { status: GpuSttEngineStatus | null }) {
         gap: 4,
         padding: '8px 10px',
         borderRadius: 8,
-        background: status.gpuUsable ? '#101823' : 'transparent',
-        border: status.gpuUsable ? '1px solid #2f5c9e' : '1px solid transparent',
+        background: status.gpuUsable ? 'var(--nx-surface, #101823)' : 'transparent',
+        border: status.gpuUsable ? '1px solid var(--nx-accent, #2f5c9e)' : '1px solid transparent',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -519,8 +519,8 @@ function GpuEngineRow({ status }: { status: GpuSttEngineStatus | null }) {
             fontSize: 10,
             fontWeight: 700,
             textTransform: 'uppercase',
-            color: '#7fb2ff',
-            border: '1px solid #2f5c9e',
+            color: 'var(--nx-accent-soft, #7fb2ff)',
+            border: '1px solid var(--nx-accent, #2f5c9e)',
             borderRadius: 999,
             padding: '1px 7px',
           }}
@@ -530,12 +530,12 @@ function GpuEngineRow({ status }: { status: GpuSttEngineStatus | null }) {
         <strong style={{ fontSize: 12 }}>faster-whisper (NVIDIA GPU)</strong>
         <span style={{ flex: 1 }} />
         {status.installed ? (
-          <span style={{ fontSize: 11, color: '#4ade80', fontWeight: 600 }}>✓ Installed</span>
+          <span style={{ fontSize: 11, color: 'var(--nx-success, #4ade80)', fontWeight: 600 }}>✓ Installed</span>
         ) : status.gpuUsable ? (
-          <span style={{ fontSize: 11, color: '#fbbf24', fontWeight: 600 }}>Not installed</span>
+          <span style={{ fontSize: 11, color: 'var(--nx-warning, #fbbf24)', fontWeight: 600 }}>Not installed</span>
         ) : null}
       </div>
-      <span style={{ fontSize: 11, color: '#6b7784', lineHeight: 1.5 }}>
+      <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)', lineHeight: 1.5 }}>
         Runs Whisper through CTranslate2 on your GPU — the same model that takes tens of seconds on
         CPU finishes in a fraction of a second, i.e. effectively realtime. Used for wake words and
         dictation when selected above. {gpuLabel}.
@@ -547,14 +547,14 @@ function GpuEngineRow({ status }: { status: GpuSttEngineStatus | null }) {
             style={{
               height: 6,
               borderRadius: 999,
-              background: '#0f1419',
-              border: '1px solid #2a333d',
+              background: 'var(--nx-bg, #0f1419)',
+              border: '1px solid var(--nx-border, #2a333d)',
               overflow: 'hidden',
             }}
           >
-            <div style={{ height: '100%', width: `${status.progressPercent ?? 0}%`, background: '#3f6cb0' }} />
+            <div style={{ height: '100%', width: `${status.progressPercent ?? 0}%`, background: 'var(--nx-accent-border, #3f6cb0)' }} />
           </div>
-          <div style={{ display: 'flex', fontSize: 11, color: '#6b7784', alignItems: 'center' }}>
+          <div style={{ display: 'flex', fontSize: 11, color: 'var(--nx-text-muted, #6b7784)', alignItems: 'center' }}>
             <span>Installing the Python runtime + faster-whisper…</span>
             <span style={{ flex: 1 }} />
             <button type="button" style={tinyButton} onClick={() => void act(() => bridge.gpuSttCancelInstall())}>
@@ -564,7 +564,7 @@ function GpuEngineRow({ status }: { status: GpuSttEngineStatus | null }) {
         </div>
       ) : null}
 
-      {status.error ? <span style={{ fontSize: 11, color: '#f2a1a1' }}>{status.error}</span> : null}
+      {status.error ? <span style={{ fontSize: 11, color: 'var(--nx-error, #f2a1a1)' }}>{status.error}</span> : null}
 
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
         {status.installed ? (
@@ -606,10 +606,10 @@ function GpuEngineRow({ status }: { status: GpuSttEngineStatus | null }) {
             gap: 4,
             padding: '8px 10px',
             borderRadius: 8,
-            background: '#0f1419',
-            border: '1px solid #2a333d',
+            background: 'var(--nx-bg, #0f1419)',
+            border: '1px solid var(--nx-border, #2a333d)',
             fontSize: 11,
-            color: '#9aa7b5',
+            color: 'var(--nx-text-secondary, #9aa7b5)',
           }}
         >
           <span>
@@ -764,7 +764,7 @@ export function LocalVoicePanel() {
     return (
       <section style={section}>
         <h2 style={{ margin: 0, fontSize: 15 }}>Local speech models</h2>
-        <p style={{ margin: 0, color: '#6b7784', fontSize: 12 }}>Loading…</p>
+        <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>Loading…</p>
       </section>
     );
   }
@@ -794,7 +794,7 @@ export function LocalVoicePanel() {
           Refresh catalog
         </button>
       </div>
-      <p style={{ margin: 0, color: '#6b7784', fontSize: 11, lineHeight: 1.5 }}>
+      <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 11, lineHeight: 1.5 }}>
         Run speech-to-text and text-to-speech on this machine. Models install from public
         repositories (each row links to its source) into <code>{state.modelsDir}</code>. The engine
         loads only while you are talking and unloads after the idle timeout.
@@ -810,13 +810,13 @@ export function LocalVoicePanel() {
             gap: 3,
             padding: '8px 10px',
             borderRadius: 8,
-            background: '#101823',
-            border: '1px solid #2f5c9e',
+            background: 'var(--nx-surface, #101823)',
+            border: '1px solid var(--nx-accent, #2f5c9e)',
             fontSize: 11,
-            color: '#9aa7b5',
+            color: 'var(--nx-text-secondary, #9aa7b5)',
           }}
         >
-          <strong style={{ color: '#7fb2ff' }}>To wake on an agent&apos;s name (any phrase)</strong>
+          <strong style={{ color: 'var(--nx-accent-soft, #7fb2ff)' }}>To wake on an agent&apos;s name (any phrase)</strong>
           <span>
             {suggestedStt ? (
               <>
@@ -839,13 +839,13 @@ export function LocalVoicePanel() {
           freeBytes={resources.vram?.freeBytes ?? null}
           totalBytes={resources.vram?.totalBytes ?? null}
           note={resources.vram ? null : resources.vramReason}
-          color="#4ade80"
+          color="var(--nx-success, #4ade80)"
         />
         <ResourceBar
           label="System RAM"
           freeBytes={resources.ram?.freeBytes ?? null}
           totalBytes={resources.ram?.totalBytes ?? null}
-          color="#3f6cb0"
+          color="var(--nx-accent-border, #3f6cb0)"
         />
       </div>
 
@@ -921,7 +921,7 @@ export function LocalVoicePanel() {
       ))}
 
       <h3 style={{ margin: '4px 0 0', fontSize: 13 }}>Speech engine runner</h3>
-      <p style={{ margin: 0, color: '#6b7784', fontSize: 11 }}>
+      <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>
         A speech model is just weights — it needs an executable to run them. Install the whisper.cpp
         runner here and the on-device models (and any-phrase wakes) become runnable without any
         manual setup.
@@ -929,7 +929,7 @@ export function LocalVoicePanel() {
       <VoiceBinaryRow status={binary} />
 
       <h3 style={{ margin: '4px 0 0', fontSize: 13 }}>GPU speech engine (faster-whisper)</h3>
-      <p style={{ margin: 0, color: '#6b7784', fontSize: 11 }}>
+      <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>
         For an NVIDIA GPU: near-realtime local transcription (no more tens-of-seconds waits on
         CPU). The app creates a private Python environment — nothing is installed system-wide.
       </p>
@@ -941,12 +941,12 @@ export function LocalVoicePanel() {
       ))}
 
       <h3 style={{ margin: '4px 0 0', fontSize: 13 }}>Voice-activity detection (VAD)</h3>
-      <p style={{ margin: 0, color: '#6b7784', fontSize: 11 }}>
+      <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>
         Runs locally in the desktop app to detect when you are speaking. Used to gate wake-word
         listening and to end a dictation turn on silence. Never sent to the cloud.
       </p>
       {vadModels.length === 0 ? (
-        <span style={{ fontSize: 11, color: '#fbbf24' }}>
+        <span style={{ fontSize: 11, color: 'var(--nx-warning, #fbbf24)' }}>
           No VAD model in the catalog. Use “Refresh catalog” above to fetch it (a signed-in region
           session is required to list models).
         </span>
@@ -956,7 +956,7 @@ export function LocalVoicePanel() {
       ))}
 
       <h3 style={{ margin: '4px 0 0', fontSize: 13 }}>Wake-word models (fixed phrases)</h3>
-      <p style={{ margin: 0, color: '#6b7784', fontSize: 11 }}>
+      <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>
         Small on-device keyword models that fire on their own fixed phrase. For any phrase (an
         agent&apos;s name), install a speech model above instead. Detection runs entirely on this
         machine — nothing leaves the device, not even a detection event.
@@ -966,7 +966,7 @@ export function LocalVoicePanel() {
       ))}
 
       <h3 style={{ margin: '4px 0 0', fontSize: 13 }}>Custom endpoints</h3>
-      <p style={{ margin: 0, color: '#6b7784', fontSize: 11 }}>
+      <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>
         Point at your own self-hosted server. Pick an API protocol from the system catalog and supply
         your own URL; a self-signed https endpoint requires the explicit acknowledgement below.
       </p>
@@ -993,14 +993,14 @@ export function LocalVoicePanel() {
           Re-probe RAM / VRAM
         </button>
         <span style={{ flex: 1 }} />
-        {saved ? <span style={{ color: '#4ade80', fontSize: 12 }}>Saved</span> : null}
+        {saved ? <span style={{ color: 'var(--nx-success, #4ade80)', fontSize: 12 }}>Saved</span> : null}
       </div>
 
       {state.engines.length ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <span style={{ fontSize: 12, color: '#9aa7b5' }}>Engine state</span>
+          <span style={{ fontSize: 12, color: 'var(--nx-text-secondary, #9aa7b5)' }}>Engine state</span>
           {state.engines.map((e) => (
-            <span key={e.id} style={{ fontSize: 11, color: '#6b7784' }}>
+            <span key={e.id} style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>
               {e.id} · {e.state}
               {e.lastUsedAtMs ? ` · used ${new Date(e.lastUsedAtMs).toLocaleTimeString()}` : ''}
               {e.error ? ` · ${e.error}` : ''}

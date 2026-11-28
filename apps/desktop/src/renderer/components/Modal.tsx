@@ -35,9 +35,9 @@ const card: CSSProperties = {
   gap: 14,
   padding: 22,
   borderRadius: 14,
-  background: '#151b22',
-  border: '1px solid #2a333d',
-  color: '#e8eef4',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
+  color: 'var(--nx-text, #e8eef4)',
   fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
   boxShadow: '0 18px 48px rgba(0,0,0,0.5)',
 };

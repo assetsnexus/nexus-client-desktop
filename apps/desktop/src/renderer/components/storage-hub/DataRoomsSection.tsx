@@ -169,7 +169,7 @@ export function DataRoomsSection() {
       ) : null}
 
       {error ? (
-        <p style={{ ...settingsMuted, color: '#f0a4a4' }}>
+        <p style={{ ...settingsMuted, color: 'var(--nx-error, #f0a4a4)' }}>
           {t('storage.collections.error', { error })}
         </p>
       ) : null}

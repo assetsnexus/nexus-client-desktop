@@ -15,17 +15,17 @@ const section: CSSProperties = {
   flexDirection: 'column',
   gap: 12,
   padding: 16,
-  border: '1px solid #2a333d',
+  border: '1px solid var(--nx-border, #2a333d)',
   borderRadius: 12,
-  background: '#12171c',
+  background: 'var(--nx-surface-alt, #12171c)',
 };
 
 const button: CSSProperties = {
   padding: '5px 10px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 12,
 };
@@ -61,16 +61,16 @@ export function CertTrustPanel() {
   return (
     <section style={section}>
       <h2 style={{ margin: 0, fontSize: 16 }}>Trusted certificates</h2>
-      <p style={{ margin: 0, color: '#6b7784', fontSize: 12 }}>
+      <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>
         Certificates you explicitly trusted for a host (region node or asset gateway). Trust is
         pinned to the exact certificate fingerprint and host. Revoking takes effect on the next
         connection.
       </p>
 
       {entries === null ? (
-        <p style={{ margin: 0, color: '#6b7784', fontSize: 12 }}>Loading…</p>
+        <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>Loading…</p>
       ) : entries.length === 0 ? (
-        <p style={{ margin: 0, color: '#6b7784', fontSize: 12 }}>No trusted certificates.</p>
+        <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>No trusted certificates.</p>
       ) : (
         entries.map((entry) => (
           <div
@@ -80,9 +80,9 @@ export function CertTrustPanel() {
               flexDirection: 'column',
               gap: 4,
               padding: 10,
-              border: '1px solid #2a333d',
+              border: '1px solid var(--nx-border, #2a333d)',
               borderRadius: 8,
-              background: '#0f1419',
+              background: 'var(--nx-bg, #0f1419)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -97,14 +97,14 @@ export function CertTrustPanel() {
                 Revoke
               </button>
             </div>
-            <span style={{ color: '#6b7784', fontSize: 11, wordBreak: 'break-all' }}>
+            <span style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 11, wordBreak: 'break-all' }}>
               {entry.subject || '—'}
             </span>
-            <span style={{ color: '#6b7784', fontSize: 11, wordBreak: 'break-all' }}>
+            <span style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 11, wordBreak: 'break-all' }}>
               issued by {entry.issuer || '—'}
               {entry.validTo ? ` · valid to ${entry.validTo}` : ''}
             </span>
-            <span style={{ color: '#6b7784', fontSize: 11, fontFamily: 'monospace', wordBreak: 'break-all' }}>
+            <span style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 11, fontFamily: 'monospace', wordBreak: 'break-all' }}>
               SHA-256 {entry.fingerprint}
             </span>
           </div>

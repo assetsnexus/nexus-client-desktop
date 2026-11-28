@@ -26,7 +26,7 @@ const wrap: CSSProperties = {
   borderRadius: 12,
   background: '#1a1416',
   border: '1px solid #5b2a2a',
-  color: '#f2a1a1',
+  color: 'var(--nx-error, #f2a1a1)',
   fontSize: 13,
   maxWidth: 760,
 };
@@ -48,11 +48,11 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!error) return this.props.children;
     return (
       <div style={wrap} role="alert">
-        <strong style={{ color: '#f87171' }}>
+        <strong style={{ color: 'var(--nx-error, #f87171)' }}>
           {this.props.label ? `${this.props.label} failed to load` : 'This view failed to load'}
         </strong>
-        <span style={{ color: '#cbd5e1' }}>{error.message}</span>
-        <span style={{ color: '#8b95a1', fontSize: 12 }}>
+        <span style={{ color: 'var(--nx-text-soft, #cbd5e1)' }}>{error.message}</span>
+        <span style={{ color: 'var(--nx-text-muted, #8b95a1)', fontSize: 12 }}>
           The rest of the app still works. If this appeared after an update, restart the app so the
           main process picks up the new bundle.
         </span>
@@ -64,8 +64,8 @@ export class ErrorBoundary extends Component<Props, State> {
             marginTop: 4,
             padding: '6px 12px',
             borderRadius: 8,
-            border: '1px solid #3f6cb0',
-            background: '#2f5c9e',
+            border: '1px solid var(--nx-accent-border, #3f6cb0)',
+            background: 'var(--nx-accent, #2f5c9e)',
             color: '#fff',
             cursor: 'pointer',
             fontSize: 12,

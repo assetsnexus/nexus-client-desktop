@@ -455,14 +455,14 @@ export function AgentsSection() {
                 {t('settings.agents.tts.clear')}
               </button>
               {row.tts && !contactTtsNeedsSetup(row.tts) ? (
-                <span style={{ color: '#4ade80', fontSize: 11 }}>
+                <span style={{ color: 'var(--nx-success, #4ade80)', fontSize: 11 }}>
                   {t('settings.agents.tts.effective', {
                     model: row.tts.effectiveTtsModelId ?? '—',
                     voice: row.tts.effectiveVoicePreset ?? t('settings.agents.ttsVoice.default'),
                   })}
                 </span>
               ) : null}
-              {row.ttsError ? <span style={{ color: '#f2a1a1', fontSize: 11 }}>{row.ttsError}</span> : null}
+              {row.ttsError ? <span style={{ color: 'var(--nx-error, #f2a1a1)', fontSize: 11 }}>{row.ttsError}</span> : null}
             </div>
 
             {/* Open this agent's companion on an unattended message. */}
@@ -477,7 +477,7 @@ export function AgentsSection() {
                   })
                 }
               />
-              <span style={{ color: '#e8eef4' }}>{t('settings.agents.openCompanion')}</span>
+              <span style={{ color: 'var(--nx-text, #e8eef4)' }}>{t('settings.agents.openCompanion')}</span>
             </label>
           </div>
         );
@@ -530,8 +530,8 @@ const agentCard: React.CSSProperties = {
   gap: 10,
   padding: 12,
   borderRadius: 10,
-  background: '#0f1419',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-bg, #0f1419)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 const agentField: React.CSSProperties = {
@@ -539,13 +539,13 @@ const agentField: React.CSSProperties = {
   flexDirection: 'column',
   gap: 4,
   fontSize: 12,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
 };
 
 const chipRemove: React.CSSProperties = {
   border: 'none',
   background: 'transparent',
-  color: '#f2a1a1',
+  color: 'var(--nx-error, #f2a1a1)',
   cursor: 'pointer',
   fontSize: 12,
 };

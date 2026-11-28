@@ -22,9 +22,9 @@ const bar: CSSProperties = {
   flexDirection: 'column',
   gap: 6,
   padding: '6px 14px',
-  borderTop: '1px solid #2a333d',
-  background: '#12171c',
-  color: '#9aa7b5',
+  borderTop: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-surface-alt, #12171c)',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
   fontSize: 12,
   flexShrink: 0,
 };
@@ -63,7 +63,7 @@ const dot = (live: boolean): CSSProperties => ({
   width: 9,
   height: 9,
   borderRadius: '50%',
-  background: live ? '#4ade80' : '#6b7784',
+  background: live ? 'var(--nx-success, #4ade80)' : 'var(--nx-text-muted, #6b7784)',
   boxShadow: live ? '0 0 0 4px rgba(74,222,128,0.18)' : 'none',
   animation: live ? 'nexus-wake-pulse 1.4s ease-in-out infinite' : 'none',
 });
@@ -73,23 +73,23 @@ const meterTrack: CSSProperties = {
   width: 120,
   height: 8,
   borderRadius: 999,
-  background: '#0f1419',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-bg, #0f1419)',
+  border: '1px solid var(--nx-border, #2a333d)',
   overflow: 'hidden',
 };
 
 const meterFill = (level: number): CSSProperties => ({
   height: '100%',
   width: `${Math.round(Math.min(1, Math.max(0, level)) * 100)}%`,
-  background: 'linear-gradient(90deg,#2f7d5f,#4ade80)',
+  background: 'linear-gradient(90deg,#2f7d5f,var(--nx-success, #4ade80))',
   transition: 'width 0.08s linear',
 });
 
 const chip: CSSProperties = {
   padding: '1px 8px',
   borderRadius: 999,
-  border: '1px solid #6a3f9e',
-  color: '#d8a5ff',
+  border: '1px solid var(--nx-violet, #6a3f9e)',
+  color: 'var(--nx-violet, #d8a5ff)',
   fontSize: 11,
 };
 
@@ -97,9 +97,9 @@ const chip: CSSProperties = {
 const engineChip: CSSProperties = {
   padding: '1px 8px',
   borderRadius: 999,
-  border: '1px solid #2a333d',
-  background: '#0f1419',
-  color: '#9aa7b5',
+  border: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
   fontSize: 11,
   whiteSpace: 'nowrap',
   flexShrink: 0,
@@ -130,7 +130,7 @@ function isConfigMessage(message: string): boolean {
 const linkButton: CSSProperties = {
   border: 0,
   background: 'transparent',
-  color: '#7fb2ff',
+  color: 'var(--nx-accent-soft, #7fb2ff)',
   cursor: 'pointer',
   font: 'inherit',
   fontSize: 12,
@@ -176,8 +176,8 @@ export function WakeBottomBar() {
       >
         <div style={statusRow}>
           <span style={dot(false)} aria-hidden />
-          <span style={{ color: '#9aa7b5', fontWeight: 600, flexShrink: 0 }}>Wake words are off</span>
-          <span style={{ color: '#6b7784', minWidth: 0 }}>
+          <span style={{ color: 'var(--nx-text-secondary, #9aa7b5)', fontWeight: 600, flexShrink: 0 }}>Wake words are off</span>
+          <span style={{ color: 'var(--nx-text-muted, #6b7784)', minWidth: 0 }}>
             Turn on “Listen for wake words on this device” to use them.
           </span>
           <span style={{ flex: 1 }} />
@@ -208,7 +208,7 @@ export function WakeBottomBar() {
         {/* Microphone mute toggle + live soundwave, immediately left of the status. */}
         <MicToggleBar metering={metering} />
         <span style={dot(live && !capturing)} aria-hidden />
-        <span style={{ color: '#e8eef4', fontWeight: 600, flexShrink: 0 }}>
+        <span style={{ color: 'var(--nx-text, #e8eef4)', fontWeight: 600, flexShrink: 0 }}>
           {capturing
             ? `Paused — speaking to ${state.lastDetection?.phrase ? '“' + state.lastDetection.phrase + '”' : 'your agent'}`
             : live
@@ -229,7 +229,7 @@ export function WakeBottomBar() {
           </span>
         ) : null}
         {state.lastDetection ? (
-          <span style={{ color: '#6b7784', flexShrink: 0 }}>
+          <span style={{ color: 'var(--nx-text-muted, #6b7784)', flexShrink: 0 }}>
             matched “{state.lastDetection.phrase}”
           </span>
         ) : null}
@@ -237,14 +237,14 @@ export function WakeBottomBar() {
           isConfigMessage(state.message) ? (
             <button
               type="button"
-              style={{ ...linkButton, color: '#fbbf24', maxWidth: 380, textAlign: 'left' }}
+              style={{ ...linkButton, color: 'var(--nx-warning, #fbbf24)', maxWidth: 380, textAlign: 'left' }}
               title="Open wake settings to fix this"
               onClick={() => void bridge.openSettings('wake')}
             >
               {state.message} →
             </button>
           ) : (
-            <span style={{ color: '#fbbf24', maxWidth: 380 }} title={state.message}>
+            <span style={{ color: 'var(--nx-warning, #fbbf24)', maxWidth: 380 }} title={state.message}>
               {state.message}
             </span>
           )

@@ -43,8 +43,8 @@ const shell: CSSProperties = {
   height: '100vh',
   display: 'flex',
   flexDirection: 'column',
-  background: '#0b0f14',
-  color: '#e8eef4',
+  background: 'var(--nx-bg-deep, #0b0f14)',
+  color: 'var(--nx-text, #e8eef4)',
   fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
 };
 
@@ -53,8 +53,8 @@ const header: CSSProperties = {
   alignItems: 'center',
   gap: 8,
   padding: '8px 12px',
-  borderBottom: '1px solid #1e2731',
-  background: '#0f141a',
+  borderBottom: '1px solid var(--nx-border-soft, #1e2731)',
+  background: 'var(--nx-bg, #0f141a)',
   flexShrink: 0,
 };
 
@@ -65,7 +65,7 @@ const body: CSSProperties = {
   padding: 12,
 };
 
-const muted: CSSProperties = { color: '#9aa7b5', fontSize: 12 };
+const muted: CSSProperties = { color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 12 };
 
 /**
  * The tool's display label (`Motion feed`, …).

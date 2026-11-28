@@ -1,11 +1,11 @@
 import { jsx as i, Fragment as Qt, jsxs as d } from "react/jsx-runtime";
-import { useSyncExternalStore as lo, useRef as Y, useState as I, useEffect as W, useCallback as ae, useLayoutEffect as co, useMemo as pe, useId as lc } from "react";
-import { DEFAULT_FEATURES as cc, createOutgoingSendQueue as uc, createOutgoingQueueMetrics as dc, StreamEndpointResolver as hc, subscribeConversationActivity as fc, sessionListPresence as mc, outgoingThreadKey as pc, fallbackTransportSelected as gc, shouldHoldOutgoingForNexus as yc, outgoingQueueBannerText as bc, reduceReachLatch as Zn, flushOutgoingMessages as vc, shouldAutoFlushOutgoing as _c, voiceActivityStore as Nt, findChatContact as kn, buildContactThreadIndex as xc, conversationHighlightsAgent as ya, partitionTimelineRuns as Ic, selectPromotedCheckBackRun as Cc, parseScheduleCheckBackResult as kc, isCheckBackOverdue as Bs, isScheduleCheckBackTool as uo, isCheckBackWaiting as wc, checkBackRemainingMs as Nc, isCheckBackTriggerSettledError as Sc, formatCheckBackCountdown as Ac, explainLastAction as Tc, parsePrecedentUse as Mc, parseMediaImages as Ec, presentToolRunRow as Rc, explainHasReason as Pc, explainInputFromRun as Lc, isVoiceBubble as Uc, isPostedFromVoice as $c, filterSttModelsForPicker as ba, modelHasSttCapability as Ds, DictationFailure as Rt, micFailureCode as Bc, DEFAULT_SPEECH_CHUNKING_CONFIG as Dc, hashContent as Oc, splitSpeechChunks as jc, nextSpeechChunk as Fc, getContactTts as qc, listAudioModels as ho, listTtsVoices as Wc, setContactTts as zc, clearContactTts as Os, createAndPollTts as Hc, playAudioUrl as Vc, parseMentions as Kc, isRetryableOutgoingFailure as Gc, latestUnsentUserTurnId as Yc, decideDictationCapture as Or, createLiveSttSession as Jc, connectLiveSttWebSocket as Xc, transcribeOrNull as Qc, transcriptionFailureCode as Zc, uploadOptsForChatFileDestination as eu, fundingQuickSelectModel as tu, guestContinuePresentation as nu, UNTITLED_CONVERSATION_LABEL as ru, resolveConversationLabel as fo, ownerMarkUrl as au, parseOwnerAttribution as su, conversationPartnerNameOf as iu, createPresenceStore as va, createVoiceModeState as ou, readPresenceFromProfile as lu, createSpeakTurnController as cu, collectSubAgentRuns as uu, visibleSubAgentStripRuns as du, isActiveSubAgentStripStatus as hu, messageAgentRun as fu, getAgentRun as mu, cancelAgentRun as pu, resumeAgentRun as gu, pauseAgentRun as yu, usageBarModel as _a, HOSTING_BADGE_LABELS as bu, DATA_POLICY_BADGE_LABELS as jr, modelPriceSymbols as vu, chatModelPriceLevel as _u, isChatAgentPickerModel as xu, modeLabel as wn, planProgressLabel as Iu, mergeParticipantPresenceV1 as cr, writePresenceIntoProfilePatch as mo, resolveConversationListMode as Cu, parseHighlightAgentId as ku, buildWorkingOnSummary as wu, buildPermissionSummary as po, threadEmptyLabel as Nu, resolveDisplayAvatar as Su, lockedAgentVisibleName as Au, contextUsageModel as Tu, parseLockedAgent as Mu, createNexusChat as Eu, initialFundingGate as Ru, createAgentAccessClient as Pu, applyAccessDecision as Lu, applyTurnFailure as Uu, resolveReasoningEffortLevels as $u, workingOnRunsFromTurns as Bu, isUnreachableLabel as Du, filterConversationsForLockedAgent as js, modelSupportsSttStream as Ou, permissionSummaryIsEmpty as Fs, selectFunding as qs, sessionErrorAfterFailure as ju } from "@nexus/chat-core";
-import { DEFAULT_FEATURES as ny, VoiceActivityStore as ry, buildPermissionSummary as ay, buildWorkingOnSummary as sy, createNexusChat as iy, createPresenceStore as oy, createVoiceModeState as ly, explainHasReason as cy, explainInputFromRun as uy, explainLastAction as dy, findChatContact as hy, maskAudience as fy, mergeParticipantPresenceV1 as my, modeLabel as py, parseModeChangedEvent as gy, parseParticipantPresenceV1 as yy, parsePendingPauseCard as by, parsePlanCard as vy, parsePlanPointer as _y, parseUserChoiceQuestion as xy, permissionSummaryIsEmpty as Iy, planProgressLabel as Cy, readPresenceFromProfile as ky, summarizeArgs as wy, useModeTransition as Ny, voiceActivityStore as Sy, workingOnRunsFromTurns as Ay, writePresenceIntoProfilePatch as Ty } from "@nexus/chat-core";
-import { shouldPersistAssetUrl as Ws, fetchCachedPictureObjectUrl as Fu } from "@nexus/character-kit/asset-cache";
+import { useSyncExternalStore as lo, useRef as Y, useState as I, useEffect as W, useCallback as ae, useLayoutEffect as co, useMemo as pe, useId as uc } from "react";
+import { DEFAULT_FEATURES as dc, createOutgoingSendQueue as hc, createOutgoingQueueMetrics as fc, StreamEndpointResolver as mc, subscribeConversationActivity as pc, sessionListPresence as gc, outgoingThreadKey as yc, fallbackTransportSelected as bc, shouldHoldOutgoingForNexus as vc, outgoingQueueBannerText as _c, reduceReachLatch as Zn, flushOutgoingMessages as xc, shouldAutoFlushOutgoing as Ic, voiceActivityStore as Nt, findChatContact as kn, buildContactThreadIndex as Cc, conversationHighlightsAgent as ya, partitionTimelineRuns as kc, selectPromotedCheckBackRun as wc, parseScheduleCheckBackResult as Nc, isCheckBackOverdue as Bs, isScheduleCheckBackTool as uo, isCheckBackWaiting as Sc, checkBackRemainingMs as Tc, isCheckBackTriggerSettledError as Ac, formatCheckBackCountdown as Mc, explainLastAction as Ec, parsePrecedentUse as Rc, parseMediaImages as Pc, presentToolRunRow as Lc, explainHasReason as Uc, explainInputFromRun as $c, isVoiceBubble as Bc, isPostedFromVoice as Dc, filterSttModelsForPicker as ba, modelHasSttCapability as Ds, DictationFailure as Rt, micFailureCode as Oc, DEFAULT_SPEECH_CHUNKING_CONFIG as jc, hashContent as Fc, splitSpeechChunks as qc, nextSpeechChunk as Wc, getContactTts as Hc, listAudioModels as ho, listTtsVoices as zc, setContactTts as Vc, clearContactTts as Os, createAndPollTts as Kc, playAudioUrl as Gc, parseMentions as Yc, isRetryableOutgoingFailure as Jc, latestUnsentUserTurnId as Xc, decideDictationCapture as Or, createLiveSttSession as Qc, connectLiveSttWebSocket as Zc, transcribeOrNull as eu, transcriptionFailureCode as tu, uploadOptsForChatFileDestination as nu, fundingQuickSelectModel as ru, guestContinuePresentation as au, UNTITLED_CONVERSATION_LABEL as su, resolveConversationLabel as fo, ownerMarkUrl as iu, parseOwnerAttribution as ou, conversationPartnerNameOf as lu, createPresenceStore as va, createVoiceModeState as cu, readPresenceFromProfile as uu, createSpeakTurnController as du, collectSubAgentRuns as hu, visibleSubAgentStripRuns as fu, isActiveSubAgentStripStatus as mu, messageAgentRun as pu, getAgentRun as gu, cancelAgentRun as yu, resumeAgentRun as bu, pauseAgentRun as vu, usageBarModel as _a, HOSTING_BADGE_LABELS as _u, DATA_POLICY_BADGE_LABELS as jr, modelPriceSymbols as xu, chatModelPriceLevel as Iu, isChatAgentPickerModel as Cu, modeLabel as wn, planProgressLabel as ku, mergeParticipantPresenceV1 as cr, writePresenceIntoProfilePatch as mo, resolveConversationListMode as wu, parseHighlightAgentId as Nu, buildWorkingOnSummary as Su, buildPermissionSummary as po, threadEmptyLabel as Tu, resolveDisplayAvatar as Au, lockedAgentVisibleName as Mu, contextUsageModel as Eu, parseLockedAgent as Ru, createNexusChat as Pu, initialFundingGate as Lu, createAgentAccessClient as Uu, applyAccessDecision as $u, applyTurnFailure as Bu, resolveReasoningEffortLevels as Du, workingOnRunsFromTurns as Ou, isUnreachableLabel as ju, filterConversationsForLockedAgent as js, modelSupportsSttStream as Fu, permissionSummaryIsEmpty as Fs, selectFunding as qs, sessionErrorAfterFailure as qu } from "@nexus/chat-core";
+import { DEFAULT_FEATURES as oy, VoiceActivityStore as ly, buildPermissionSummary as cy, buildWorkingOnSummary as uy, createNexusChat as dy, createPresenceStore as hy, createVoiceModeState as fy, explainHasReason as my, explainInputFromRun as py, explainLastAction as gy, findChatContact as yy, maskAudience as by, mergeParticipantPresenceV1 as vy, modeLabel as _y, parseModeChangedEvent as xy, parseParticipantPresenceV1 as Iy, parsePendingPauseCard as Cy, parsePlanCard as ky, parsePlanPointer as wy, parseUserChoiceQuestion as Ny, permissionSummaryIsEmpty as Sy, planProgressLabel as Ty, readPresenceFromProfile as Ay, summarizeArgs as My, useModeTransition as Ey, voiceActivityStore as Ry, workingOnRunsFromTurns as Py, writePresenceIntoProfilePatch as Ly } from "@nexus/chat-core";
+import { shouldPersistAssetUrl as Ws, fetchCachedPictureObjectUrl as Wu } from "@nexus/character-kit/asset-cache";
 import { marked as xa } from "marked";
 import go from "dompurify";
-const qu = {
+const yo = {
   colorBg: "#0f1117",
   colorSurface: "#1a1d27",
   colorText: "#e8eaef",
@@ -16,7 +16,25 @@ const qu = {
   fontSize: "14px",
   radius: "10px",
   density: "comfortable"
-}, zs = {
+}, Hu = { ...yo }, zu = {
+  colorBg: "#f6f8fb",
+  colorSurface: "#ffffff",
+  colorText: "#0f172a",
+  colorMuted: "#64748b",
+  colorAccent: "#2563eb",
+  colorBorder: "#dbe2ea",
+  fontFamily: "'Open Sans Variable', 'Open Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+  fontSize: "14px",
+  radius: "10px",
+  density: "comfortable"
+}, Vu = {
+  light: zu,
+  dark: Hu
+};
+function Ku(e) {
+  return Vu[e === "light" ? "light" : "dark"];
+}
+const Hs = {
   colorBg: "--nx-chat-bg",
   colorSurface: "--nx-chat-surface",
   colorText: "--nx-chat-text",
@@ -28,46 +46,49 @@ const qu = {
   radius: "--nx-chat-radius",
   density: "--nx-chat-density"
 };
-function Wu(e = {}) {
-  const t = { ...qu, ...e }, n = {};
-  for (const r of Object.keys(zs)) {
+function Gu(e = {}) {
+  const t = { ...yo, ...e }, n = {};
+  for (const r of Object.keys(Hs)) {
     const a = t[r];
-    a != null && a !== "" && (n[zs[r]] = String(a));
+    a != null && a !== "" && (n[Hs[r]] = String(a));
   }
   return t.density === "compact" ? (n["--nx-chat-gap"] = "6px", n["--nx-chat-pad"] = "8px") : (n["--nx-chat-gap"] = "10px", n["--nx-chat-pad"] = "12px"), n;
 }
-function zu(e, t = {}) {
-  const n = Wu(t);
+function bo(e, t = {}) {
+  const n = Gu(t);
   for (const [r, a] of Object.entries(n))
     e.style.setProperty(r, a);
 }
-const Hu = {
-  ...cc,
+function qg(e, t) {
+  bo(e, Ku(t));
+}
+const Yu = {
+  ...dc,
   adminPanels: !1
 };
-function Vu(e) {
-  return { ...Hu, ...e || {} };
+function Ju(e) {
+  return { ...Yu, ...e || {} };
 }
-function Ku(e) {
+function Xu(e) {
   const { adminPanels: t, ...n } = e;
   return n;
 }
-function yo(e) {
+function vo(e) {
   return lo(
     (t) => e.subscribe(t),
     () => e.getState(),
     () => e.getState()
   );
 }
-function Gu(e) {
+function Qu(e) {
   return lo(
     (t) => e.subscribe(t),
     () => e.getState().companionState,
     () => e.getState().companionState
   );
 }
-function Yu(e) {
-  const t = yo(e), n = t.panels[t.activePanelIndex] || null;
+function Zu(e) {
+  const t = vo(e), n = t.panels[t.activePanelIndex] || null;
   return { state: t, panel: n };
 }
 const Fr = {
@@ -78,11 +99,11 @@ const Fr = {
     console.warn(e, t);
   }
 };
-function Ju(e) {
+function ed(e) {
   var G;
   const t = Y(null);
-  t.current || (t.current = uc());
-  const n = t.current, r = Y(dc({ logger: Fr })), [a, s] = I(0), [o, l] = I("disconnected"), [c, u] = I(!1), [f, h] = I(!1), b = Y(!1), x = Y(!1), y = () => s((se) => se + 1), {
+  t.current || (t.current = hc());
+  const n = t.current, r = Y(fc({ logger: Fr })), [a, s] = I(0), [o, l] = I("disconnected"), [c, u] = I(!1), [f, h] = I(!1), b = Y(!1), x = Y(!1), y = () => s((se) => se + 1), {
     chat: p,
     client: N,
     conversationId: g,
@@ -90,7 +111,7 @@ function Ju(e) {
     contactStatus: v,
     streaming: _,
     nexusUnavailable: k,
-    fallbackTransport: A
+    fallbackTransport: T
   } = e;
   W(() => (u(p.hasLiveStream()), p.subscribe(() => {
     u(p.hasLiveStream());
@@ -98,8 +119,8 @@ function Ju(e) {
   const q = Y(e.onInboxEvent);
   q.current = e.onInboxEvent, W(() => {
     if (!(N != null && N.send)) return;
-    const se = new hc();
-    return fc({
+    const se = new mc();
+    return pc({
       client: N,
       streamResolver: se,
       isLiveConnected: () => {
@@ -119,22 +140,22 @@ function Ju(e) {
       onConnectionStatus: (ie) => l(ie)
     });
   }, [p, N]);
-  const z = mc({
+  const H = gc({
     contactStatus: v,
     activityConnectionStatus: o,
     liveStreamConnected: c
-  }), U = pc({ conversationId: g, contactId: S }), w = k || gc(A), P = yc({
+  }), U = yc({ conversationId: g, contactId: S }), w = k || bc(T), P = vc({
     hostUnavailable: w,
-    presence: z,
+    presence: H,
     nexusReplyDelivered: f
-  }), R = n.listForThread(U), O = bc({
+  }), R = n.listForThread(U), O = _c({
     count: R.length,
     lastError: (G = R[0]) == null ? void 0 : G.lastError,
-    presence: z,
+    presence: H,
     nexusReplyDelivered: f
   }), L = ae(() => {
     h((se) => Zn(se, { type: "nexus_reply" })), b.current = !1;
-  }, []), T = ae(() => {
+  }, []), A = ae(() => {
     let se = !1;
     try {
       se = p.hasLiveStream();
@@ -149,7 +170,7 @@ function Ju(e) {
       if (ie.length) {
         x.current = !0;
         try {
-          if (await vc({
+          if (await xc({
             items: ie,
             reason: se,
             threadKey: U,
@@ -188,21 +209,21 @@ function Ju(e) {
     [p, S, g, n, U]
   );
   W(() => {
-    if (!(z === "online" || f)) {
+    if (!(H === "online" || f)) {
       b.current = !1;
       return;
     }
-    _c({
+    Ic({
       pending: n.listForThread(U).length,
       streaming: _,
-      presence: z,
+      presence: H,
       nexusReplyDelivered: f,
       flushAttempted: b.current
     }) && (b.current = !0, $("auto"));
-  }, [$, f, z, n, a, _, U]);
+  }, [$, f, H, n, a, _, U]);
   const K = ae(() => {
     b.current = !0, $("manual");
-  }, [$]), H = ae(() => {
+  }, [$]), z = ae(() => {
     const se = n.cancelThread(U);
     if (!se.length) {
       Fr.warn("outgoing_queue_cancel_empty", { threadKey: U });
@@ -221,13 +242,13 @@ function Ju(e) {
     // Holding for Nexus is the only reason to skip the host fallback.
     // A missing grant does not. The queue flush retries Nexus on its own.
     bypassFallback: P,
-    presence: z,
+    presence: H,
     nexusReplyDelivered: f,
     threadKey: U,
     retry: K,
-    cancel: H,
+    cancel: z,
     noteNexusReply: L,
-    noteTransportFailure: T,
+    noteTransportFailure: A,
     noteQueued: ce
   };
 }
@@ -292,7 +313,7 @@ async function cn(e, t, n, r) {
   const s = e.getState(), o = s.panels[s.activePanelIndex];
   return { conversationId: (o == null ? void 0 : o.conversationId) || s.conversationId };
 }
-async function bo(e, t, n) {
+async function _o(e, t, n) {
   if (typeof t.listMessages == "function") {
     const o = await t.listMessages(n, { limit: 80 });
     t.rehydrateTurns(
@@ -325,11 +346,11 @@ async function bo(e, t, n) {
     { conversationId: n, detachStream: !0 }
   ), typeof (a == null ? void 0 : a.usage) == "object" && t.applyUsage(a.usage);
 }
-const Xu = 4e3;
+const td = 4e3;
 function xt(e) {
   return !!e && typeof e == "object";
 }
-function Qu(e) {
+function nd(e) {
   if (!Array.isArray(e)) return;
   const t = [];
   for (const n of e) {
@@ -351,7 +372,7 @@ function Qu(e) {
   }
   return t;
 }
-function Zu(e) {
+function rd(e) {
   let t = e;
   if (typeof e == "string")
     try {
@@ -363,7 +384,7 @@ function Zu(e) {
   switch (t.type) {
     case "auth":
       if (typeof t.token != "string") return null;
-      const n = Qu(t.identities);
+      const n = nd(t.identities);
       return {
         type: "auth",
         token: t.token,
@@ -393,9 +414,9 @@ function Zu(e) {
     case "openContact":
       return { type: "openContact", contactId: String(t.contactId || "") };
     case "pageSitemap":
-      return { type: "pageSitemap", pages: ed(t.pages) };
+      return { type: "pageSitemap", pages: ad(t.pages) };
     case "pageScreen":
-      return { type: "pageScreen", screen: nd(t.screen) };
+      return { type: "pageScreen", screen: id(t.screen) };
     case "clientToolResult": {
       const r = typeof t.requestId == "string" ? t.requestId : "";
       return r ? {
@@ -417,12 +438,12 @@ function Zu(e) {
       } : null;
     }
     case "prefillComposer":
-      return rd(t);
+      return od(t);
     default:
       return null;
   }
 }
-function ed(e) {
+function ad(e) {
   if (!Array.isArray(e)) return [];
   const t = [];
   for (const n of e) {
@@ -436,7 +457,7 @@ function ed(e) {
   }
   return t;
 }
-function td(e) {
+function sd(e) {
   if (!xt(e)) return null;
   const t = typeof e.name == "string" ? e.name.trim() : "";
   if (!t) return null;
@@ -453,11 +474,11 @@ function td(e) {
     } : {}
   };
 }
-function nd(e) {
+function id(e) {
   if (!xt(e)) return null;
   const t = typeof e.path == "string" ? e.path.trim() : "";
   if (!t) return null;
-  const n = Array.isArray(e.tools) ? e.tools.map(td).filter((r) => !!r) : [];
+  const n = Array.isArray(e.tools) ? e.tools.map(sd).filter((r) => !!r) : [];
   return {
     path: t,
     title: typeof e.title == "string" ? e.title : t,
@@ -466,45 +487,45 @@ function nd(e) {
     ...n.length ? { tools: n } : {}
   };
 }
-function rd(e) {
+function od(e) {
   if (typeof e.text != "string") return null;
-  const t = e.text.slice(0, Xu);
+  const t = e.text.slice(0, td);
   if (!t.trim()) return null;
   const n = typeof e.contactId == "string" && e.contactId.trim() ? e.contactId.trim() : void 0;
   return n ? { type: "prefillComposer", text: t, contactId: n } : { type: "prefillComposer", text: t };
 }
-let vo = [];
+let xo = [];
 function Ia() {
-  return typeof window > "u" ? vo : window.__ANX_PENDING_HOST_MSGS || [];
+  return typeof window > "u" ? xo : window.__ANX_PENDING_HOST_MSGS || [];
 }
 function Ca(e) {
   if (typeof window > "u") {
-    vo = e;
+    xo = e;
     return;
   }
   window.__ANX_PENDING_HOST_MSGS = e;
 }
-function ad(e) {
+function ld(e) {
   if (e.type === "clientToolResult" || e.type === "chatCacheResult") return;
   const t = Ia();
   Ca([...t.filter((n) => n.type !== e.type), e]);
 }
-function sd() {
+function cd() {
   const e = Ia();
   return Ca(e.filter((t) => t.type === "prefillComposer")), e;
 }
-function id(e) {
+function ud(e) {
   Ca(Ia().filter((t) => t.type !== e));
 }
-function _o(e) {
+function Io(e) {
   const t = (n) => {
     if (e.targetOrigin && n.origin !== e.targetOrigin) return;
-    const r = Zu(n.data);
-    r && (ad(r), e.onFromHost(r));
+    const r = rd(n.data);
+    r && (ld(r), e.onFromHost(r));
   };
   if (typeof window < "u") {
     window.addEventListener("message", t);
-    for (const n of sd())
+    for (const n of cd())
       e.onFromHost(n);
   }
   return {
@@ -514,8 +535,8 @@ function _o(e) {
     }
   };
 }
-function Dg(e, t) {
-  const n = _o({
+function Wg(e, t) {
+  const n = Io({
     postToHost: () => {
     },
     onFromHost: e,
@@ -523,24 +544,24 @@ function Dg(e, t) {
   });
   return () => n.dispose();
 }
-const od = /* @__PURE__ */ new Set(["agent", "asset_agent"]);
-function ld(e, t) {
+const dd = /* @__PURE__ */ new Set(["agent", "asset_agent"]);
+function hd(e, t) {
   var a;
   const n = (t == null ? void 0 : t.trim()) || "";
   if (n) return n;
   const r = e.panels[e.activePanelIndex];
-  return r != null && r.contactId && r.contactType && od.has(r.contactType) ? r.contactId : ((a = e.selectedAgentId) == null ? void 0 : a.trim()) || "";
+  return r != null && r.contactId && r.contactType && dd.has(r.contactType) ? r.contactId : ((a = e.selectedAgentId) == null ? void 0 : a.trim()) || "";
 }
-function cd(e, t) {
+function fd(e, t) {
   var a;
-  const n = ld(e, t), r = ((a = e.panels[e.activePanelIndex]) == null ? void 0 : a.contactId) || "";
+  const n = hd(e, t), r = ((a = e.panels[e.activePanelIndex]) == null ? void 0 : a.contactId) || "";
   return !n || n === r ? null : n;
 }
-function ud(e) {
+function md(e) {
   let t = !1;
   try {
     e.ensureChatRoute(), e.applyDraft(e.message.text);
-    const n = e.chat.getState(), r = cd(n, e.message.contactId);
+    const n = e.chat.getState(), r = fd(n, e.message.contactId);
     t = !!r, r && cn(e.chat, r).catch((a) => {
       console.warn("[nexus-chat] prefillComposer open contact failed", {
         contactId: r,
@@ -548,7 +569,7 @@ function ud(e) {
       });
     });
   } finally {
-    id("prefillComposer");
+    ud("prefillComposer");
   }
   console.info("[nexus-chat] prefillComposer applied", {
     chars: e.message.text.length,
@@ -556,12 +577,12 @@ function ud(e) {
     openedContact: t
   });
 }
-function dd(e, t) {
+function pd(e, t) {
   var n;
   for (const r of t || [])
     (n = r == null ? void 0 : r.descriptor) != null && n.name && e.registerTool(r.descriptor, r.handler);
 }
-function hd(e, t) {
+function gd(e, t) {
   var n;
   for (const r of t || [])
     r != null && r.name && typeof r.handler == "function" && ((n = e.registerClientTool) == null || n.call(e, {
@@ -574,13 +595,13 @@ function hd(e, t) {
       handler: r.handler
     }));
 }
-function fd(e, t) {
+function yd(e, t) {
   var n;
   (n = e.setPageTools) == null || n.call(e, t ?? null);
 }
-function md(e, t) {
+function bd(e, t) {
   if (t != null && t.length) {
-    const n = xc(e, t), r = new Map(n.map((a, s) => [a.contactId, s]));
+    const n = Cc(e, t), r = new Map(n.map((a, s) => [a.contactId, s]));
     return [...e].sort(
       (a, s) => (r.get(a.id) ?? 999) - (r.get(s.id) ?? 999)
     );
@@ -609,7 +630,7 @@ function Pt({
       return;
     }
     let f = !1, h = null;
-    return u(null), Fu(e, { assetId: t }).then((b) => {
+    return u(null), Wu(e, { assetId: t }).then((b) => {
       if (f) {
         URL.revokeObjectURL(b);
         return;
@@ -622,14 +643,14 @@ function Pt({
     };
   }, [e, t]), !c || o ? /* @__PURE__ */ i(Qt, { children: s }) : /* @__PURE__ */ i("img", { src: c, alt: n, className: r, style: a, onError: () => l(!0) });
 }
-function pd(e) {
+function vd(e) {
   const t = (e.kind || "").toLowerCase();
   if (t === "picture" || t === "image" || t === "portrait") return !0;
   if (t === "vrm" || t === "vrma" || t === "manifest") return !1;
   const n = e.url || "";
   return /\.(png|jpe?g|webp|gif|svg)(\?|$)/i.test(n);
 }
-function gd({
+function _d({
   contact: e,
   active: t,
   highlighted: n,
@@ -666,7 +687,7 @@ function gd({
     }
   );
 }
-function yd({
+function xd({
   chat: e,
   contacts: t,
   conversationRows: n,
@@ -675,7 +696,7 @@ function yd({
   slots: s,
   onActionSheet: o
 }) {
-  const l = md(t, n), c = s == null ? void 0 : s.contactRow, u = async (f) => {
+  const l = bd(t, n), c = s == null ? void 0 : s.contactRow, u = async (f) => {
     await cn(e, f.id, f);
   };
   return /* @__PURE__ */ i("div", { className: "nexus-chat__list", role: "list", children: l.map((f) => {
@@ -688,7 +709,7 @@ function yd({
         onOpen: () => void u(f)
       }
     ) }, f.id) : /* @__PURE__ */ i(
-      gd,
+      _d,
       {
         contact: f,
         active: h,
@@ -712,8 +733,8 @@ function yd({
   }) });
 }
 xa.setOptions({ gfm: !0, breaks: !0 });
-const bd = "nexus-chat-markdown";
-function vd(e) {
+const Id = "nexus-chat-markdown";
+function Cd(e) {
   if (typeof document > "u" || !e.includes("<table")) return e;
   const t = document.createElement("div");
   return t.innerHTML = e, t.querySelectorAll("table").forEach((n) => {
@@ -722,25 +743,25 @@ function vd(e) {
     r.className = "nexus-chat-markdown-table-wrap", (a = n.parentNode) == null || a.insertBefore(r, n), r.appendChild(n);
   }), t.innerHTML;
 }
-function _d(e) {
+function kd(e) {
   const t = xa.parse(String(e || ""), { async: !1 }), n = go.sanitize(t, { USE_PROFILES: { html: !0 } });
-  return vd(n);
+  return Cd(n);
 }
-function xd(e) {
+function wd(e) {
   return e === "error" || e === "reverted";
 }
-function Id(e, t) {
+function Nd(e, t) {
   const n = e === 1 ? "1 tool called" : `${e} tools called`;
   return t <= 0 ? n : `${n} · ${t === 1 ? "1 error" : `${t} errors`}`;
 }
-function Cd(e) {
+function Sd(e) {
   const t = e.filter(
     (n) => typeof n.tool == "string"
   );
-  return Cc(t);
+  return wc(t);
 }
-function kd(e) {
-  const t = e.runs, n = t.filter((o) => xd(o.status)).length, r = Id(t.length, n);
+function Td(e) {
+  const t = e.runs, n = t.filter((o) => wd(o.status)).length, r = Nd(t.length, n);
   if (!t.length)
     return {
       mode: "empty",
@@ -750,7 +771,7 @@ function kd(e) {
       summary: r,
       promotedCheckBack: null
     };
-  const { pinned: a, plain: s } = Ic(t);
+  const { pinned: a, plain: s } = kc(t);
   if (!e.expanded) {
     const o = e.streaming, l = [...t].reverse().find((u) => u.status === "running") ?? t[t.length - 1], c = l && "tool" in l && l.tool || "a tool";
     return {
@@ -759,7 +780,7 @@ function kd(e) {
       hiddenCount: s.length,
       errorCount: n,
       summary: o ? `Working on: ${String(c)} · ${r}` : r,
-      promotedCheckBack: o ? null : Cd(t)
+      promotedCheckBack: o ? null : Sd(t)
     };
   }
   return {
@@ -771,12 +792,12 @@ function kd(e) {
     promotedCheckBack: null
   };
 }
-function wd({
+function Ad({
   run: e,
   conversationId: t,
   chat: n
 }) {
-  const r = kc(e.result), [a, s] = I(Date.now()), [o, l] = I(!1), [c, u] = I(null), [f, h] = I(!1);
+  const r = Nc(e.result), [a, s] = I(Date.now()), [o, l] = I(!1), [c, u] = I(null), [f, h] = I(!1);
   if (W(() => {
     if (!r || r.wakeUp) return;
     const N = window.setInterval(() => s(Date.now()), 250);
@@ -786,14 +807,14 @@ function wd({
   }, [r, a, t, f]), !uo(e.tool) || !r) return null;
   if (r.wakeUp)
     return /* @__PURE__ */ i("div", { className: "nexus-chat__checkback", children: /* @__PURE__ */ i("span", { children: "Check-back complete" }) });
-  const b = wc(r, a), x = Nc(r, a), y = Bs(r, a);
+  const b = Sc(r, a), x = Tc(r, a), y = Bs(r, a);
   async function p() {
     if (!(!t || o)) {
       l(!0), u(null);
       try {
         await n.triggerCheckBack(t);
       } catch (N) {
-        Sc(N) ? u(null) : u(N instanceof Error ? N.message : String(N));
+        Ac(N) ? u(null) : u(N instanceof Error ? N.message : String(N));
       } finally {
         l(!1);
       }
@@ -803,7 +824,7 @@ function wd({
     /* @__PURE__ */ d("div", { children: [
       /* @__PURE__ */ i("strong", { children: "Check-back" }),
       /* @__PURE__ */ i("div", { className: "nexus-chat__muted", children: r.reason }),
-      /* @__PURE__ */ i("div", { children: b && !y ? Ac(x / 1e3) : y ? "Due now" : "—" })
+      /* @__PURE__ */ i("div", { children: b && !y ? Mc(x / 1e3) : y ? "Due now" : "—" })
     ] }),
     t ? /* @__PURE__ */ i(
       "button",
@@ -818,13 +839,13 @@ function wd({
     c ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: c }) : null
   ] });
 }
-function Nd({
+function Md({
   className: e,
   open: t,
   onToggle: n,
   ...r
 }) {
-  const [a, s] = I(!1), o = t ?? a, l = Tc(r);
+  const [a, s] = I(!1), o = t ?? a, l = Ec(r);
   return /* @__PURE__ */ d(
     "span",
     {
@@ -875,12 +896,12 @@ function Nd({
     }
   );
 }
-function Sd({
+function Ed({
   run: e,
   chat: t,
   conversationId: n
 }) {
-  const r = Mc(e.result), [a, s] = I(""), [o, l] = I(!1), [c, u] = I(!1), [f, h] = I(!1), [b, x] = I(null);
+  const r = Rc(e.result), [a, s] = I(""), [o, l] = I(!1), [c, u] = I(!1), [f, h] = I(!1), [b, x] = I(null);
   if (!r) return null;
   const y = async () => {
     if (!(c || f)) {
@@ -952,13 +973,13 @@ function Sd({
     b ? /* @__PURE__ */ i("span", { className: "nexus-chat__error", children: b }) : null
   ] });
 }
-function Hs(e) {
+function zs(e) {
   return e === "error" || e === "reverted" || e === "needs_approval" || e === "mode_blocked";
 }
-function Ad({ run: e, chat: t, conversationId: n, onOpenFile: r }) {
-  const a = e.status || "running", [s, o] = I(() => Hs(a));
+function Rd({ run: e, chat: t, conversationId: n, onOpenFile: r }) {
+  const a = e.status || "running", [s, o] = I(() => zs(a));
   W(() => {
-    Hs(a) && o(!0);
+    zs(a) && o(!0);
   }, [a]);
   const l = a === "error" || a === "mode_blocked" || a === "reverted" ? "nexus-chat__tool-row--error" : a === "needs_approval" ? "nexus-chat__tool-row--approval" : "";
   if (t && uo(e.tool))
@@ -968,10 +989,10 @@ function Ad({ run: e, chat: t, conversationId: n, onOpenFile: r }) {
         " · ",
         a
       ] }),
-      /* @__PURE__ */ i(wd, { run: e, chat: t, conversationId: n }),
+      /* @__PURE__ */ i(Ad, { run: e, chat: t, conversationId: n }),
       e.error ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: e.error }) : null
     ] });
-  const c = Ec(e.result), u = Rc(e), f = Object.keys(e.args || {}).length ? JSON.stringify(e.args, null, 2) : "";
+  const c = Pc(e.result), u = Lc(e), f = Object.keys(e.args || {}).length ? JSON.stringify(e.args, null, 2) : "";
   return /* @__PURE__ */ d("div", { className: `nexus-chat__tool-row ${l}${s ? " nexus-chat__tool-row--open" : ""}`.trim(), children: [
     /* @__PURE__ */ d(
       "button",
@@ -988,8 +1009,8 @@ function Ad({ run: e, chat: t, conversationId: n, onOpenFile: r }) {
         ]
       }
     ),
-    Pc(e) ? /* @__PURE__ */ i("div", { style: { margin: "2px 0 6px" }, children: /* @__PURE__ */ i(Nd, { ...Lc(e) }) }) : null,
-    t ? /* @__PURE__ */ i("div", { style: { margin: "2px 0 6px" }, children: /* @__PURE__ */ i(Sd, { run: e, chat: t, conversationId: n }) }) : null,
+    Uc(e) ? /* @__PURE__ */ i("div", { style: { margin: "2px 0 6px" }, children: /* @__PURE__ */ i(Md, { ...$c(e) }) }) : null,
+    t ? /* @__PURE__ */ i("div", { style: { margin: "2px 0 6px" }, children: /* @__PURE__ */ i(Ed, { run: e, chat: t, conversationId: n }) }) : null,
     c.length ? /* @__PURE__ */ i("div", { className: "nexus-chat__media-strip", role: "list", children: c.map((h) => /* @__PURE__ */ i(
       "button",
       {
@@ -1029,14 +1050,14 @@ function Ad({ run: e, chat: t, conversationId: n, onOpenFile: r }) {
     ] }) : null
   ] });
 }
-function Td({
+function Pd({
   runs: e,
   streaming: t,
   chat: n,
   conversationId: r,
   onOpenFile: a
 }) {
-  const [s, o] = I(!1), l = kd({
+  const [s, o] = I(!1), l = Td({
     runs: e,
     streaming: !!t,
     expanded: s
@@ -1075,7 +1096,7 @@ function Td({
           {
             className: `nexus-chat__tool-timeline-item${u === 1 ? " nexus-chat__tool-timeline-item--fade-1" : ""}${u === 2 ? " nexus-chat__tool-timeline-item--fade-2" : ""}`,
             children: /* @__PURE__ */ i(
-              Ad,
+              Rd,
               {
                 run: c,
                 chat: n,
@@ -1090,12 +1111,12 @@ function Td({
     }
   );
 }
-const Md = 80, Ed = 48;
-function Rd(e) {
+const Ld = 80, Ud = 48;
+function $d(e) {
   return "filename" in e && e.filename ? e.filename : e.kind === "entity" ? e.ref || "attachment" : e.kind === "bucket" && e.path || "attachment";
 }
-function Pd(e, t) {
-  const n = Rd(e), r = "mimeType" in e && e.mimeType || null;
+function Bd(e, t) {
+  const n = $d(e), r = "mimeType" in e && e.mimeType || null;
   return e.kind === "entity" ? {
     id: e.ref || `att-${t}`,
     name: n,
@@ -1128,32 +1149,32 @@ function ur({
 }) {
   const p = Y(null), N = yr(a ?? null), g = Y(!0), S = Y(a ?? null), v = Y(null), _ = Y(!1);
   if (co(() => {
-    const A = p.current;
-    if (!A) return;
+    const T = p.current;
+    if (!T) return;
     const q = S.current !== (a ?? null);
     S.current = a ?? null;
-    const z = v.current;
-    if (!q && z) {
-      const U = A.scrollHeight - z.height;
-      U > 0 && (A.scrollTop += U), v.current = null, g.current = !1;
+    const H = v.current;
+    if (!q && H) {
+      const U = T.scrollHeight - H.height;
+      U > 0 && (T.scrollTop += U), v.current = null, g.current = !1;
       return;
     }
-    (q || g.current) && (A.scrollTop = A.scrollHeight, g.current = !0);
+    (q || g.current) && (T.scrollTop = T.scrollHeight, g.current = !0);
   }, [e, t, a]), W(() => {
     l || (_.current = !1);
   }, [l]), W(() => {
     if (!p.current || !t || !g.current) return;
     let q = 0;
-    const z = () => {
-      p.current && g.current && (p.current.scrollTop = p.current.scrollHeight, q = requestAnimationFrame(z));
+    const H = () => {
+      p.current && g.current && (p.current.scrollTop = p.current.scrollHeight, q = requestAnimationFrame(H));
     };
-    return q = requestAnimationFrame(z), () => cancelAnimationFrame(q);
+    return q = requestAnimationFrame(H), () => cancelAnimationFrame(q);
   }, [t]), !e.length && !t)
     return /* @__PURE__ */ i("div", { className: "nexus-chat__empty", children: n ?? "Select a contact to start chatting." });
   const k = () => {
     if (!c || !o || l || _.current) return;
-    const A = p.current;
-    _.current = !0, v.current = A ? { count: e.length, height: A.scrollHeight } : null, c();
+    const T = p.current;
+    _.current = !0, v.current = T ? { count: e.length, height: T.scrollHeight } : null, c();
   };
   return /* @__PURE__ */ d(
     "div",
@@ -1163,8 +1184,8 @@ function ur({
       role: "log",
       "aria-live": "polite",
       onScroll: () => {
-        const A = p.current;
-        A && (g.current = A.scrollHeight - A.scrollTop - A.clientHeight <= Md, A.scrollTop <= Ed && k());
+        const T = p.current;
+        T && (g.current = T.scrollHeight - T.scrollTop - T.clientHeight <= Ld, T.scrollTop <= Ud && k());
       },
       children: [
         l ? /* @__PURE__ */ i("div", { className: "nexus-chat__load-older", style: { textAlign: "center", fontSize: 11, color: "var(--nx-chat-muted)" }, children: "Loading older messages…" }) : o && c ? /* @__PURE__ */ i(
@@ -1176,14 +1197,14 @@ function ur({
             children: "Load older messages"
           }
         ) : null,
-        e.map((A) => {
+        e.map((T) => {
           var R;
-          const q = A.role === "user", z = !q && t && A === e[e.length - 1] && !((R = A.text) != null && R.trim()), U = Uc(A), w = $c(A), P = A.id === u;
+          const q = T.role === "user", H = !q && t && T === e[e.length - 1] && !((R = T.text) != null && R.trim()), U = Bc(T), w = Dc(T), P = T.id === u;
           return /* @__PURE__ */ d(
             "div",
             {
-              "data-turn-id": A.id,
-              className: `nexus-chat__turn nexus-chat__turn--${q ? "user" : "assistant"}${z ? " nexus-chat__turn--streaming" : ""}${U ? " nexus-chat__turn--voice" : ""}${w ? " nexus-chat__turn--chat-only" : ""}${P ? " nexus-chat__turn--speaking" : ""}`,
+              "data-turn-id": T.id,
+              className: `nexus-chat__turn nexus-chat__turn--${q ? "user" : "assistant"}${H ? " nexus-chat__turn--streaming" : ""}${U ? " nexus-chat__turn--voice" : ""}${w ? " nexus-chat__turn--chat-only" : ""}${P ? " nexus-chat__turn--speaking" : ""}`,
               "data-nexus-modality": U ? "voice" : w ? "chat_only" : void 0,
               style: P ? { position: "relative" } : void 0,
               children: [
@@ -1202,9 +1223,9 @@ function ur({
                   ),
                   x ? /* @__PURE__ */ i("button", { type: "button", onClick: x, title: "Voice settings", "aria-label": "Voice settings", children: "⚙️" }) : null
                 ] }) : null,
-                A.senderName || U ? /* @__PURE__ */ d("div", { style: { fontSize: 11, color: "var(--nx-chat-muted)", marginBottom: 4 }, children: [
+                T.senderName || U ? /* @__PURE__ */ d("div", { style: { fontSize: 11, color: "var(--nx-chat-muted)", marginBottom: 4 }, children: [
                   U ? /* @__PURE__ */ i("span", { title: "Spoken in a call", children: "🎙 " }) : null,
-                  A.senderName
+                  T.senderName
                 ] }) : null,
                 w ? /* @__PURE__ */ i(
                   "div",
@@ -1214,41 +1235,41 @@ function ur({
                     children: "posted from voice"
                   }
                 ) : null,
-                A.pending ? /* @__PURE__ */ i("div", { style: { fontSize: 11, fontStyle: "italic", color: "var(--nx-chat-muted)", marginTop: 2 }, children: "transcribing…" }) : null,
-                A.compaction ? /* @__PURE__ */ d("div", { className: "nexus-chat__compaction", children: [
+                T.pending ? /* @__PURE__ */ i("div", { style: { fontSize: 11, fontStyle: "italic", color: "var(--nx-chat-muted)", marginTop: 2 }, children: "transcribing…" }) : null,
+                T.compaction ? /* @__PURE__ */ d("div", { className: "nexus-chat__compaction", children: [
                   "Compacted",
-                  A.compaction.beforeTokens != null || A.compaction.afterTokens != null ? ` · ${A.compaction.beforeTokens ?? "?"} → ${A.compaction.afterTokens ?? "?"} tok` : "",
-                  A.compaction.summary ? ` — ${A.compaction.summary}` : ""
+                  T.compaction.beforeTokens != null || T.compaction.afterTokens != null ? ` · ${T.compaction.beforeTokens ?? "?"} → ${T.compaction.afterTokens ?? "?"} tok` : "",
+                  T.compaction.summary ? ` — ${T.compaction.summary}` : ""
                 ] }) : null,
-                A.text ? /* @__PURE__ */ i(
+                T.text ? /* @__PURE__ */ i(
                   "div",
                   {
-                    className: bd,
-                    dangerouslySetInnerHTML: { __html: _d(A.text) }
+                    className: Id,
+                    dangerouslySetInnerHTML: { __html: kd(T.text) }
                   }
                 ) : null,
-                (A.attachments || []).length ? /* @__PURE__ */ i("div", { className: "nexus-chat__file-chips", children: (A.attachments || []).map((O, L) => {
-                  const T = Pd(O, L);
+                (T.attachments || []).length ? /* @__PURE__ */ i("div", { className: "nexus-chat__file-chips", children: (T.attachments || []).map((O, L) => {
+                  const A = Bd(O, L);
                   return /* @__PURE__ */ i(
                     "button",
                     {
                       type: "button",
                       className: "nexus-chat__chip nexus-chat__chip--clickable",
-                      onClick: () => s == null ? void 0 : s(T),
-                      children: T.name
+                      onClick: () => s == null ? void 0 : s(A),
+                      children: A.name
                     },
-                    `${A.id}-att-${L}`
+                    `${T.id}-att-${L}`
                   );
                 }) }) : null,
-                (A.cards || []).map((O, L) => /* @__PURE__ */ d("article", { className: "nexus-chat__fallback-card", "data-nexus-card": O.kind || "card", children: [
+                (T.cards || []).map((O, L) => /* @__PURE__ */ d("article", { className: "nexus-chat__fallback-card", "data-nexus-card": O.kind || "card", children: [
                   O.title ? /* @__PURE__ */ i("strong", { children: O.title }) : null,
                   O.body ? /* @__PURE__ */ i("p", { children: O.body }) : null
-                ] }, O.id || `${A.id}-card-${L}`)),
+                ] }, O.id || `${T.id}-card-${L}`)),
                 /* @__PURE__ */ i(
-                  Td,
+                  Pd,
                   {
-                    runs: A.toolEvents || [],
-                    streaming: !!(t && A === e[e.length - 1] && !q),
+                    runs: T.toolEvents || [],
+                    streaming: !!(t && T === e[e.length - 1] && !q),
                     chat: r,
                     conversationId: a,
                     onOpenFile: s
@@ -1263,46 +1284,46 @@ function ur({
                   },
                   L
                 )) }) : null,
-                A.deliveryStatus === "failed" && A.deliveryError ? /* @__PURE__ */ d("div", { style: { color: "#e55353", fontSize: 12, marginTop: 6 }, children: [
+                T.deliveryStatus === "failed" && T.deliveryError ? /* @__PURE__ */ d("div", { style: { color: "#e55353", fontSize: 12, marginTop: 6 }, children: [
                   "Send failed: ",
-                  A.deliveryError.message
+                  T.deliveryError.message
                 ] }) : null
               ]
             },
-            A.id
+            T.id
           );
         })
       ]
     }
   );
 }
-function xo(e, t) {
+function Co(e, t) {
   const n = t.trim();
   return n ? e.trim() ? /\s$/.test(e) ? `${e}${n}` : `${e} ${n}` : n : e;
 }
-const Io = "anx.chat.dictation", Co = "anx.chat.listCollapsed", Ld = /* @__PURE__ */ new Set([
+const ko = "anx.chat.dictation", wo = "anx.chat.listCollapsed", Dd = /* @__PURE__ */ new Set([
   "audio_input",
   "input_audio",
   "audio",
   "multimodal_audio",
   "realtime_duplex"
 ]);
-function Ud(e) {
+function Od(e) {
   return Array.isArray(e == null ? void 0 : e.capabilities) ? e.capabilities.map((t) => String(t).toLowerCase()) : [];
 }
-function ko(e) {
+function No(e) {
   return [e.id, e.modelRef, e.label, e.displayName, e.externalModelId].filter(Boolean).join(" ").toLowerCase();
 }
 function Vs(e) {
-  return e ? Ud(e).some((r) => Ld.has(r) || r.includes("audio_input")) ? !0 : String(e.modalityTransport || "").toLowerCase() === "realtime_duplex" : !1;
+  return e ? Od(e).some((r) => Dd.has(r) || r.includes("audio_input")) ? !0 : String(e.modalityTransport || "").toLowerCase() === "realtime_duplex" : !1;
 }
-function $d(e) {
+function jd(e) {
   const t = ba(e || []);
-  return t.find((r) => ko(r).includes("whisper")) || t[0] || null;
+  return t.find((r) => No(r).includes("whisper")) || t[0] || null;
 }
-function Bd(e) {
+function Fd(e) {
   var o, l;
-  const t = e.models || [], n = ba(t), r = ((o = e.prefs) == null ? void 0 : o.sttModelId) || "", a = n.find((c) => c.id === r || c.modelRef === r) || $d(n), s = ((l = e.prefs) == null ? void 0 : l.method) || "phone";
+  const t = e.models || [], n = ba(t), r = ((o = e.prefs) == null ? void 0 : o.sttModelId) || "", a = n.find((c) => c.id === r || c.modelRef === r) || jd(n), s = ((l = e.prefs) == null ? void 0 : l.method) || "phone";
   if (s === "direct") {
     if (e.directSupported) return { method: "direct", sttModel: a, note: null };
     if (e.phoneAvailable)
@@ -1322,7 +1343,7 @@ function Bd(e) {
     return { method: "model", sttModel: a, note: null };
   if (e.phoneAvailable) return { method: "phone", sttModel: a, note: null };
   if (a) {
-    const c = ko(a).includes("whisper");
+    const c = No(a).includes("whisper");
     return {
       method: "model",
       sttModel: a,
@@ -1337,31 +1358,31 @@ function Bd(e) {
 }
 function Ks(e) {
   try {
-    const t = e.getItem(Co);
+    const t = e.getItem(wo);
     if (t === "1") return !0;
     if (t === "0") return !1;
   } catch {
   }
   return null;
 }
-function Dd(e, t) {
+function qd(e, t) {
   try {
-    e.setItem(Co, t ? "1" : "0");
+    e.setItem(wo, t ? "1" : "0");
   } catch {
   }
 }
-function Od(e) {
+function Wd(e) {
   return e.stored != null ? null : e.narrow && e.threadOpen ? !0 : null;
 }
-function jd(e) {
+function Hd(e) {
   return e.leftTarget ? "cancel" : "commit";
 }
 function Gs(e, t, n) {
   return t < e.left || t > e.right || n < e.top || n > e.bottom;
 }
-function Fd(e) {
+function zd(e) {
   try {
-    const t = e.getItem(Io);
+    const t = e.getItem(ko);
     if (!t) return null;
     const n = JSON.parse(t), r = n.method;
     return r !== "phone" && r !== "model" && r !== "direct" ? null : {
@@ -1372,17 +1393,17 @@ function Fd(e) {
     return null;
   }
 }
-function qd(e, t) {
+function Vd(e, t) {
   try {
-    e.setItem(Io, JSON.stringify(t));
+    e.setItem(ko, JSON.stringify(t));
   } catch {
   }
 }
-function Wd() {
+function Kd() {
   return !1;
 }
-const wo = /* @__PURE__ */ new Set(["ended", "idle", "error", "failed"]);
-function zd(e, t) {
+const So = /* @__PURE__ */ new Set(["ended", "idle", "error", "failed"]);
+function Gd(e, t) {
   return ("filename" in e && typeof e.filename == "string" ? e.filename.trim() : "") || `Attachment ${t + 1}`;
 }
 function Ys(e, t) {
@@ -1394,15 +1415,15 @@ function Ys(e, t) {
   const a = (r.agentId || r.id).trim();
   return a ? { agentId: a, virtualEmployeeId: ((s = r.virtualEmployeeId) == null ? void 0 : s.trim()) || null } : null;
 }
-function Hd(e) {
+function Yd(e) {
   for (let t = e.length - 1; t >= 0; t -= 1) {
     const n = e[t];
-    if (n != null && n.callSid && !(n.status && wo.has(n.status)))
+    if (n != null && n.callSid && !(n.status && So.has(n.status)))
       return n;
   }
   return null;
 }
-function Vd(e) {
+function Jd(e) {
   var t;
   for (let n = e.length - 1; n >= 0; n -= 1) {
     const r = e[n];
@@ -1411,9 +1432,9 @@ function Vd(e) {
   }
   return null;
 }
-function Kd(e, t) {
+function Xd(e, t) {
   var l, c, u, f, h, b, x;
-  const n = Hd(e), r = !!(t != null && t.callSid && t.status && !wo.has(t.status)), a = n == null ? void 0 : n.dialIn, s = ((l = a == null ? void 0 : a.phoneDisplay) == null ? void 0 : l.trim()) || ((c = a == null ? void 0 : a.phoneE164) == null ? void 0 : c.trim()) || null, o = ((u = a == null ? void 0 : a.accessCode) == null ? void 0 : u.trim()) || null;
+  const n = Yd(e), r = !!(t != null && t.callSid && t.status && !So.has(t.status)), a = n == null ? void 0 : n.dialIn, s = ((l = a == null ? void 0 : a.phoneDisplay) == null ? void 0 : l.trim()) || ((c = a == null ? void 0 : a.phoneE164) == null ? void 0 : c.trim()) || null, o = ((u = a == null ? void 0 : a.accessCode) == null ? void 0 : u.trim()) || null;
   return {
     active: !!n || r,
     status: (n == null ? void 0 : n.status) || r && (t == null ? void 0 : t.status) || null,
@@ -1421,7 +1442,7 @@ function Kd(e, t) {
     callSid: (n == null ? void 0 : n.callSid) || r && (t == null ? void 0 : t.callSid) || null,
     toMasked: ((f = n == null ? void 0 : n.toMasked) == null ? void 0 : f.trim()) || null,
     dialIn: s || o ? { phone: s, accessCode: o } : null,
-    error: n ? ((h = n.errorMessage) == null ? void 0 : h.trim()) || ((b = t == null ? void 0 : t.errorMessage) == null ? void 0 : b.trim()) || null : ((x = t == null ? void 0 : t.errorMessage) == null ? void 0 : x.trim()) || Vd(e)
+    error: n ? ((h = n.errorMessage) == null ? void 0 : h.trim()) || ((b = t == null ? void 0 : t.errorMessage) == null ? void 0 : b.trim()) || null : ((x = t == null ? void 0 : t.errorMessage) == null ? void 0 : x.trim()) || Jd(e)
   };
 }
 function br() {
@@ -1432,7 +1453,7 @@ function sa() {
   const e = br();
   return !!(e.SpeechRecognition || e.webkitSpeechRecognition);
 }
-function No() {
+function To() {
   var e;
   return typeof window > "u" ? !1 : typeof ((e = br().ReactNativeWebView) == null ? void 0 : e.postMessage) == "function";
 }
@@ -1441,7 +1462,7 @@ function vr(e) {
   const t = (n = br().ReactNativeWebView) == null ? void 0 : n.postMessage;
   t && t(JSON.stringify(e));
 }
-function So(e) {
+function Ao(e) {
   if (typeof e == "string")
     try {
       const t = JSON.parse(e);
@@ -1451,19 +1472,19 @@ function So(e) {
     }
   return e && typeof e == "object" ? e : null;
 }
-function Gd(e = 1500) {
-  return sa() ? Promise.resolve(!0) : No() ? new Promise((t) => {
+function Qd(e = 1500) {
+  return sa() ? Promise.resolve(!0) : To() ? new Promise((t) => {
     let n = !1;
     const r = (o) => {
       n || (n = !0, window.removeEventListener("message", a), clearTimeout(s), t(o));
     }, a = (o) => {
-      const l = So(o.data);
+      const l = Ao(o.data);
       (l == null ? void 0 : l.type) === "speechAvailability" && r(l.available === !0);
     }, s = setTimeout(() => r(!1), e);
     window.addEventListener("message", a), vr({ type: "speechProbe" });
   }) : Promise.resolve(!1);
 }
-function Yd(e) {
+function Zd(e) {
   const t = br(), n = t.SpeechRecognition || t.webkitSpeechRecognition;
   if (!n) throw new Error("Speech recognition is not available on this device.");
   const r = new n();
@@ -1499,13 +1520,13 @@ function Yd(e) {
     error: () => s
   };
 }
-function Jd(e) {
+function eh(e) {
   return new Promise((t, n) => {
     let r = !1;
     const a = (l, c) => {
       r || (r = !0, window.removeEventListener("message", s), clearTimeout(o), l ? n(l) : t(c));
     }, s = (l) => {
-      const c = So(l.data);
+      const c = Ao(l.data);
       if (!(!c || c.type !== "speechResult" || c.requestId !== e)) {
         if (typeof c.error == "string" && c.error) {
           a(new Error(c.error), "");
@@ -1517,16 +1538,16 @@ function Jd(e) {
     window.addEventListener("message", s), vr({ type: "speechStart", requestId: e });
   });
 }
-function Xd(e) {
+function th(e) {
   vr({ type: "speechStop", requestId: e });
 }
 function Js(e) {
   vr({ type: "speechCancel", requestId: e });
 }
-function Qd() {
+function nh() {
   return typeof MediaRecorder > "u" ? "audio/webm" : ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((t) => MediaRecorder.isTypeSupported(t)) || "audio/webm";
 }
-function Zd(e) {
+function rh(e) {
   const t = e.now ?? (() => Date.now()), { recorder: n, releaseStream: r, mimeType: a } = e, s = [], o = t();
   let l = () => {
   }, c = () => {
@@ -1562,7 +1583,7 @@ function Zd(e) {
     elapsedMs: () => Math.max(0, t() - o)
   };
 }
-async function eh(e) {
+async function ah(e) {
   var s;
   if (typeof navigator > "u" || !((s = navigator.mediaDevices) != null && s.getUserMedia))
     throw new Rt("mic-unavailable");
@@ -1572,12 +1593,12 @@ async function eh(e) {
   try {
     t = await navigator.mediaDevices.getUserMedia({ audio: !0 });
   } catch (o) {
-    throw new Rt(Bc(o));
+    throw new Rt(Oc(o));
   }
-  const n = Qd(), r = new MediaRecorder(
+  const n = nh(), r = new MediaRecorder(
     t,
     MediaRecorder.isTypeSupported(n) ? { mimeType: n } : void 0
-  ), a = Zd({
+  ), a = rh({
     recorder: r,
     mimeType: n,
     releaseStream: () => t.getTracks().forEach((o) => o.stop()),
@@ -1585,7 +1606,7 @@ async function eh(e) {
   });
   return r.start(e != null && e.onChunk ? 250 : void 0), a;
 }
-async function th(e, t) {
+async function sh(e, t) {
   const n = await new Promise((r, a) => {
     const s = new FileReader();
     s.onerror = () => a(s.error || new Error("Could not read the recording.")), s.onload = () => {
@@ -1615,17 +1636,17 @@ function ft(e, t) {
     className: t
   };
 }
-function nh({ className: e, size: t = 16 }) {
+function ih({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ i("svg", { ...ft(t, e), children: /* @__PURE__ */ i("path", { d: "M21 11.5 12.6 19.9a5.5 5.5 0 0 1-7.8-7.8l8.4-8.4a3.7 3.7 0 1 1 5.2 5.2l-8.4 8.4a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8" }) });
 }
-function Ao({ className: e, size: t = 16 }) {
+function Mo({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ d("svg", { ...ft(t, e), children: [
     /* @__PURE__ */ i("rect", { x: "9", y: "2.5", width: "6", height: "11", rx: "3" }),
     /* @__PURE__ */ i("path", { d: "M5.5 11.5a6.5 6.5 0 0 0 13 0" }),
     /* @__PURE__ */ i("path", { d: "M12 18v3.5" })
   ] });
 }
-function To({ className: e, size: t = 16 }) {
+function Eo({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ i("svg", { ...ft(t, e), children: /* @__PURE__ */ i("path", { d: "M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" }) });
 }
 function ia({ className: e, size: t = 16 }) {
@@ -1635,7 +1656,7 @@ function ia({ className: e, size: t = 16 }) {
     /* @__PURE__ */ i("path", { d: "M17.8 6.6a7.6 7.6 0 0 1 0 10.8" })
   ] });
 }
-function Mo({ className: e, size: t = 16 }) {
+function Ro({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ d("svg", { ...ft(t, e), children: [
     /* @__PURE__ */ i("circle", { cx: "12", cy: "12", r: "3.2" }),
     /* @__PURE__ */ i("path", { d: "M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" })
@@ -1647,32 +1668,32 @@ function Xs({ className: e, size: t = 16 }) {
     /* @__PURE__ */ i("path", { d: "m5.5 10.5 6.5-6.5 6.5 6.5" })
   ] });
 }
-function rh({ className: e, size: t = 16 }) {
+function oh({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ i("svg", { ...ft(t, e), children: /* @__PURE__ */ i("path", { d: "M4 7h16M4 12h16M4 17h10" }) });
 }
-function ah({ className: e, size: t = 16 }) {
+function lh({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ i("svg", { ...ft(t, e), children: /* @__PURE__ */ i("rect", { x: "6", y: "6", width: "12", height: "12", rx: "2" }) });
 }
-function sh({ className: e, size: t = 16 }) {
+function ch({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ i("svg", { ...ft(t, e), children: /* @__PURE__ */ i("path", { d: "M4 5h16l-6.2 7.3V19l-3.6-2v-4.7z" }) });
 }
-function ih({ className: e, size: t = 16 }) {
+function uh({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ i("svg", { ...ft(t, e), children: /* @__PURE__ */ i("path", { d: "M12 5v14M5 12h14" }) });
 }
-function oh({ className: e, size: t = 16 }) {
+function dh({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ d("svg", { ...ft(t, e), children: [
     /* @__PURE__ */ i("circle", { cx: "11", cy: "11", r: "6.5" }),
     /* @__PURE__ */ i("path", { d: "m16 16 4 4" })
   ] });
 }
-function lh({ className: e, size: t = 16 }) {
+function hh({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ d("svg", { ...ft(t, e), strokeWidth: 0, fill: "currentColor", children: [
     /* @__PURE__ */ i("circle", { cx: "12", cy: "5.5", r: "1.6" }),
     /* @__PURE__ */ i("circle", { cx: "12", cy: "12", r: "1.6" }),
     /* @__PURE__ */ i("circle", { cx: "12", cy: "18.5", r: "1.6" })
   ] });
 }
-function ch({ className: e, size: t = 16 }) {
+function fh({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ d("svg", { ...ft(t, e), children: [
     /* @__PURE__ */ i("rect", { x: "3", y: "4.5", width: "18", height: "4.5", rx: "1.2" }),
     /* @__PURE__ */ i("path", { d: "M5 9v9.5a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18.5V9" }),
@@ -1680,7 +1701,7 @@ function ch({ className: e, size: t = 16 }) {
   ] });
 }
 const Qs = ["low", "high", "xhigh"];
-function Eo(e) {
+function Po(e) {
   if (!(e != null && e.length)) return [...Qs];
   const t = Qs.filter((n) => e.includes(n));
   return t.length ? [...t] : [...e];
@@ -1688,17 +1709,17 @@ function Eo(e) {
 function ir(e) {
   return e === "xhigh" ? "xHigh" : e === "none" ? "None" : e.charAt(0).toUpperCase() + e.slice(1);
 }
-function Ro(e, t) {
-  const n = Eo(t);
+function Lo(e, t) {
+  const n = Po(t);
   return e && n.includes(e) ? e : n[n.length - 1];
 }
-function uh(e) {
+function mh(e) {
   return e === "clear_queue" || e === "off" ? e : "skip_current";
 }
-function dh(e) {
+function ph(e) {
   return e !== "off";
 }
-function hh(e) {
+function gh(e) {
   return e === "clear_queue";
 }
 const qr = {
@@ -1709,15 +1730,15 @@ const qr = {
   audioUrl: null,
   chunk: null
 };
-function fh(e, t) {
+function yh(e, t) {
   return e === t ? !0 : !e || !t ? !1 : e.index === t.index && e.status === t.status && e.from === t.from && e.to === t.to;
 }
-function mh(e) {
+function bh(e) {
   const t = /* @__PURE__ */ new Map(), n = [], r = /* @__PURE__ */ new Set();
   let a = { ...qr }, s = !1, o = !1;
   const l = (y) => y ?? "__default__", c = (y) => {
     const p = { ...a, ...y };
-    p.speaking === a.speaking && p.text === a.text && p.turnId === a.turnId && p.agentId === a.agentId && p.audioUrl === a.audioUrl && fh(p.chunk, a.chunk) || (a = p, r.forEach((N) => {
+    p.speaking === a.speaking && p.text === a.text && p.turnId === a.turnId && p.agentId === a.agentId && p.audioUrl === a.audioUrl && yh(p.chunk, a.chunk) || (a = p, r.forEach((N) => {
       try {
         N(a);
       } catch {
@@ -1779,7 +1800,7 @@ function mh(e) {
   };
   return {
     speak(y, p, N = null, g = null) {
-      var A;
+      var T;
       const S = String(y || "").trim();
       if (!S) return;
       o = !1;
@@ -1788,7 +1809,7 @@ function mh(e) {
         for (let q = n.length - 1; q >= 0; q -= 1)
           if (l(n[q].agentId) === v) {
             try {
-              (A = n[q].prepareAbort) == null || A.abort();
+              (T = n[q].prepareAbort) == null || T.abort();
             } catch {
             }
             n.splice(q, 1);
@@ -1798,16 +1819,16 @@ function mh(e) {
       if (e.parallel !== !1) {
         const q = u(p);
         if (typeof q.prepare == "function") {
-          const z = typeof AbortController < "u" ? new AbortController() : void 0;
-          k.prepareAbort = z, k.prepared = q.prepare(S, { signal: z == null ? void 0 : z.signal }).catch(() => null);
+          const H = typeof AbortController < "u" ? new AbortController() : void 0;
+          k.prepareAbort = H, k.prepared = q.prepare(S, { signal: H == null ? void 0 : H.signal }).catch(() => null);
         }
       }
       n.push(k), h();
     },
     interrupt() {
       var p;
-      const y = uh(((p = e.getInterruptPolicy) == null ? void 0 : p.call(e)) ?? "skip_current");
-      dh(y) && (b(), hh(y) && (x(), n.length = 0));
+      const y = mh(((p = e.getInterruptPolicy) == null ? void 0 : p.call(e)) ?? "skip_current");
+      ph(y) && (b(), gh(y) && (x(), n.length = 0));
     },
     cancel() {
       o = !0, x(), n.length = 0, b(), c({ ...qr });
@@ -1828,33 +1849,33 @@ function mh(e) {
     }
   };
 }
-const Po = "anx-chat-auto-voice";
-function Og(e = !1) {
+const Uo = "anx-chat-auto-voice";
+function Hg(e = !1) {
   try {
-    const t = localStorage.getItem(Po);
+    const t = localStorage.getItem(Uo);
     return t == null ? e : t === "1" || t === "true";
   } catch {
     return e;
   }
 }
-function jg(e) {
+function zg(e) {
   try {
-    localStorage.setItem(Po, e ? "1" : "0");
+    localStorage.setItem(Uo, e ? "1" : "0");
   } catch {
   }
 }
-function Lo(e) {
+function $o(e) {
   const t = (e.id || "").trim();
   return t || `${e.role || "assistant"}:${(e.text || "").slice(0, 64)}`;
 }
-function ph(e) {
+function vh(e) {
   const t = e.trim();
   let n = 5381;
   for (let r = 0; r < t.length; r += 1)
     n = (n << 5) + n + t.charCodeAt(r) | 0;
   return `${t.length}:${n}`;
 }
-function Uo(e) {
+function Bo(e) {
   const {
     conversationId: t,
     agentId: n,
@@ -1864,7 +1885,7 @@ function Uo(e) {
     streaming: o,
     autoVoice: l,
     enabled: c = !0,
-    chunkingConfig: u = Dc,
+    chunkingConfig: u = jc,
     idleTimeoutMs: f = 15 * 60 * 1e3,
     store: h = Nt
   } = e, b = Y(r);
@@ -1878,7 +1899,7 @@ function Uo(e) {
   const N = Y(u);
   N.current = u;
   const g = Y(null);
-  g.current === null && (g.current = mh({
+  g.current === null && (g.current = bh({
     createController: (P) => b.current(P),
     getInterruptPolicy: () => {
       var P;
@@ -1907,32 +1928,32 @@ function Uo(e) {
   }) : void 0, [t, S, h]), W(() => {
     l || S.cancel();
   }, [l, S]);
-  const k = Y(/* @__PURE__ */ new Map()), A = Y(/* @__PURE__ */ new Map());
+  const k = Y(/* @__PURE__ */ new Map()), T = Y(/* @__PURE__ */ new Map());
   W(() => {
     var se;
     if (!l || !c) return;
     const P = s[s.length - 1];
     if (!P || P.role !== "assistant" || !((se = P.text) != null && se.trim())) return;
-    const R = P.text.trim(), O = Lo(P), L = p.current, T = ph(R);
-    if (!o && L && h.isSpoken(L, T)) return;
+    const R = P.text.trim(), O = $o(P), L = p.current, A = vh(R);
+    if (!o && L && h.isSpoken(L, A)) return;
     const $ = s.lastIndexOf(P), K = [...s.slice(0, $)].reverse().find((ie) => ie.role === "user");
-    if (L && K && !h.isLocalUserTurn(L, Oc(K.text || ""))) {
-      h.markSpoken(L, T);
+    if (L && K && !h.isLocalUserTurn(L, Fc(K.text || ""))) {
+      h.markSpoken(L, A);
       return;
     }
     if (L && h.isStandby(f)) {
-      h.markSpoken(L, T);
+      h.markSpoken(L, A);
       return;
     }
-    let H = k.current.get(O) ?? 0;
-    const ce = jc(R, N.current).length;
-    let G = A.current.get(O) ?? 0;
+    let z = k.current.get(O) ?? 0;
+    const ce = qc(R, N.current).length;
+    let G = T.current.get(O) ?? 0;
     for (; ; ) {
-      const ie = Fc(R, H, o, N.current);
+      const ie = Wc(R, z, o, N.current);
       if (!ie) break;
-      H = ie.to, k.current.set(O, H);
+      z = ie.to, k.current.set(O, z);
       const me = G;
-      if (G += 1, A.current.set(O, G), ie.skip) {
+      if (G += 1, T.current.set(O, G), ie.skip) {
         L && h.chunkProgress(L, {
           index: me,
           total: ce,
@@ -1949,17 +1970,17 @@ function Uo(e) {
         to: ie.to
       });
     }
-    !o && H >= R.length && L && h.markSpoken(L, T);
+    !o && z >= R.length && L && h.markSpoken(L, A);
   }, [l, c, o, s, S, h, f]);
-  const [q, z] = I(() => l && h.isStandby(f));
+  const [q, H] = I(() => l && h.isStandby(f));
   W(() => {
-    var T;
-    const P = () => z(l && h.isStandby(f));
+    var A;
+    const P = () => H(l && h.isStandby(f));
     P();
     const R = h.getLastLocalActivityAt();
     if (R == null) return;
     const O = Math.max(0, R + f - Date.now()), L = setTimeout(P, O + 1e3);
-    return (T = L.unref) == null || T.call(L), () => clearTimeout(L);
+    return (A = L.unref) == null || A.call(L), () => clearTimeout(L);
   }, [h, f, s, o, l]);
   const U = ae(() => {
     S.cancel();
@@ -1976,11 +1997,11 @@ function Uo(e) {
     standby: q
   };
 }
-const gh = "Hi, this is how I sound.";
+const _h = "Hi, this is how I sound.";
 function er(e) {
   return e instanceof Error ? e.message : String(e ?? "");
 }
-function $o({
+function Do({
   open: e,
   onClose: t,
   client: n,
@@ -1993,7 +2014,7 @@ function $o({
   fallbackVoiceSampleTranscript: u = null,
   onChanged: f
 }) {
-  const [h, b] = I(null), [x, y] = I([]), [p, N] = I([]), [g, S] = I(!1), [v, _] = I(null), [k, A] = I(""), [q, z] = I(""), [U, w] = I(!1), [P, R] = I(!1), [O, L] = I(null), [T, $] = I(null), K = Y(null), H = ae(() => {
+  const [h, b] = I(null), [x, y] = I([]), [p, N] = I([]), [g, S] = I(!1), [v, _] = I(null), [k, T] = I(""), [q, H] = I(""), [U, w] = I(!1), [P, R] = I(!1), [O, L] = I(null), [A, $] = I(null), K = Y(null), z = ae(() => {
     const J = K.current;
     if (J) {
       try {
@@ -2009,11 +2030,11 @@ function $o({
     return S(!0), _(null), L(null), $(null), (async () => {
       try {
         const [Ce, ke] = await Promise.all([
-          r ? qc(n, { agentId: r, virtualAgentId: a }).catch(() => null) : Promise.resolve(null),
+          r ? Hc(n, { agentId: r, virtualAgentId: a }).catch(() => null) : Promise.resolve(null),
           ho(n, "tts").catch(() => [])
         ]);
         if (J) return;
-        b(Ce), y(ke), A((Ce == null ? void 0 : Ce.ttsModelId) ?? ""), z((Ce == null ? void 0 : Ce.ttsVoicePreset) ?? "");
+        b(Ce), y(ke), T((Ce == null ? void 0 : Ce.ttsModelId) ?? ""), H((Ce == null ? void 0 : Ce.ttsVoicePreset) ?? "");
       } catch (Ce) {
         J || _(er(Ce) || "Could not load voice settings.");
       } finally {
@@ -2030,14 +2051,14 @@ function $o({
       return;
     }
     let Ce = !1;
-    return Wc(n, { modelId: J }).then((ke) => {
+    return zc(n, { modelId: J }).then((ke) => {
       Ce || N(ke.voices);
     }).catch(() => {
       Ce || N([]);
     }), () => {
       Ce = !0;
     };
-  }, [e, n, k, h == null ? void 0 : h.effectiveTtsModelId, o]), W(() => H, [H, k]);
+  }, [e, n, k, h == null ? void 0 : h.effectiveTtsModelId, o]), W(() => z, [z, k]);
   const ce = (h == null ? void 0 : h.canAdjust) !== !1 && !!r, G = !!(h != null && h.ttsModelId), se = pe(
     () => {
       var J;
@@ -2054,13 +2075,13 @@ function $o({
     if (!(!n || !r)) {
       w(!0), L(null), $(null);
       try {
-        const J = k ? await zc(n, {
+        const J = k ? await Vc(n, {
           agentId: r,
           ttsModelId: k,
           ttsVoicePreset: q.trim() || null,
           virtualAgentId: a
         }) : await Os(n, { agentId: r, virtualAgentId: a });
-        b(J), A((J == null ? void 0 : J.ttsModelId) ?? ""), z((J == null ? void 0 : J.ttsVoicePreset) ?? ""), $(k ? "Voice saved." : "Reset to the agent default."), f == null || f();
+        b(J), T((J == null ? void 0 : J.ttsModelId) ?? ""), H((J == null ? void 0 : J.ttsVoicePreset) ?? ""), $(k ? "Voice saved." : "Reset to the agent default."), f == null || f();
       } catch (J) {
         L(er(J) || "Could not save voice settings.");
       } finally {
@@ -2072,7 +2093,7 @@ function $o({
       w(!0), L(null), $(null);
       try {
         const J = await Os(n, { agentId: r, virtualAgentId: a });
-        b(J), A(""), z(""), $("Reset to the agent default."), f == null || f();
+        b(J), T(""), H(""), $("Reset to the agent default."), f == null || f();
       } catch (J) {
         L(er(J) || "Could not reset voice settings.");
       } finally {
@@ -2081,13 +2102,13 @@ function $o({
     }
   }, [n, r, a, f]), re = ae(async () => {
     if (!(!n || !se)) {
-      H(), R(!0), L(null), $(null);
+      z(), R(!0), L(null), $(null);
       try {
-        const J = await Hc(
+        const J = await Kc(
           n,
           {
             model: se,
-            text: gh,
+            text: _h,
             voice: ie || void 0,
             voiceSampleRef: k ? void 0 : c ?? void 0,
             voiceSampleTranscript: k ? void 0 : u ?? void 0
@@ -2098,7 +2119,7 @@ function $o({
           L(J.errorMessage || "The voice test failed.");
           return;
         }
-        K.current = await Vc(J.audioUrl);
+        K.current = await Gc(J.audioUrl);
       } catch (J) {
         L(er(J) || "The voice test failed.");
       } finally {
@@ -2112,7 +2133,7 @@ function $o({
     k,
     c,
     u,
-    H
+    z
   ]);
   if (!e) return null;
   const ut = x.find((J) => J.id === se) ?? null, It = (ut == null ? void 0 : ut.displayName) || se || "—";
@@ -2151,7 +2172,7 @@ function $o({
                   value: k,
                   disabled: U || !n,
                   onChange: (J) => {
-                    A(J.target.value), z("");
+                    T(J.target.value), H("");
                   },
                   children: [
                     /* @__PURE__ */ i("option", { value: "", children: "Use agent default" }),
@@ -2168,7 +2189,7 @@ function $o({
                   className: "nexus-chat__select",
                   value: q,
                   disabled: U || !n || !se,
-                  onChange: (J) => z(J.target.value),
+                  onChange: (J) => H(J.target.value),
                   children: [
                     /* @__PURE__ */ i("option", { value: "", children: "Model default" }),
                     me.map((J) => /* @__PURE__ */ i("option", { value: J.id, children: J.title }, J.id))
@@ -2210,7 +2231,7 @@ function $o({
             }
           ) }),
           O ? /* @__PURE__ */ i("p", { className: "nexus-chat__error", children: O }) : null,
-          T ? /* @__PURE__ */ i("p", { className: "nexus-chat__muted", children: T }) : null
+          A ? /* @__PURE__ */ i("p", { className: "nexus-chat__muted", children: A }) : null
         ] })
       ]
     }
@@ -2242,19 +2263,19 @@ function ei({
   onReasoningEffort: v,
   autoVoice: _ = !1,
   onToggleAutoVoice: k,
-  autoSpeak: A = !0,
+  autoSpeak: T = !0,
   ttsEnabled: q = !0,
-  idleTimeoutMs: z,
+  idleTimeoutMs: H,
   speakFallback: U = null,
   chunkingConfig: w,
   voiceInterruptPolicy: P = "skip_current",
   textScaleDelta: R = 0,
   onTextScaleDelta: O,
   dictationEnabled: L = !0,
-  dictationMethod: T = "phone",
+  dictationMethod: A = "phone",
   sttModelId: $ = null,
   sttLive: K = !1,
-  grantMissing: H = !1,
+  grantMissing: z = !1,
   dictationNote: ce = null,
   commandClient: G,
   onOpenFile: se,
@@ -2262,16 +2283,16 @@ function ei({
   onRegisterDraftSetter: me
 }) {
   var pt, gt, qt;
-  const [ye, _e] = I(""), [re, ut] = I([]), [It, J] = I(null), [Ce, ke] = I(null), [Ue, tt] = I("idle"), we = Y(null), Ae = Y(null), Zt = Y(null), bt = Y({
+  const [ye, _e] = I(""), [re, ut] = I([]), [It, J] = I(null), [Ce, ke] = I(null), [Ue, tt] = I("idle"), we = Y(null), Te = Y(null), Zt = Y(null), bt = Y({
     agentId: null,
     virtualEmployeeId: null
-  }), At = Y(P);
-  At.current = P;
-  const nt = Y(null), $e = Y(null), Te = Y(null);
+  }), Tt = Y(P);
+  Tt.current = P;
+  const nt = Y(null), $e = Y(null), Ae = Y(null);
   W(() => {
     if (me)
       return me((E) => {
-        _e((V) => xo(V, E));
+        _e((V) => Co(V, E));
       }), () => me(null);
   }, [me]), W(() => {
     const E = Zt.current;
@@ -2281,14 +2302,14 @@ function ei({
     if (It == null) return [];
     const E = It.toLowerCase();
     return t.filter((V) => V.name.toLowerCase().includes(E)).slice(0, 8);
-  }, [t, It]), He = (E) => {
+  }, [t, It]), ze = (E) => {
     const V = E.match(/@([^\s@[]*)$/);
     J(V ? V[1] : null);
   }, Be = ae(async (E = !1) => {
     var ot;
     const V = ye.trim();
     if (!V && !re.length) return;
-    const fe = Kc(V).cleanText || V, ve = (lt, ct, Je) => {
+    const fe = Yc(V).cleanText || V, ve = (lt, ct, Je) => {
       o.enqueue({
         threadKey: l,
         text: fe,
@@ -2323,8 +2344,8 @@ function ei({
       _e(""), ut([]), Ee.transport !== "fallback" && (y == null || y());
       return;
     }
-    if (!Gc({ code: Ee.code, message: Ee.message })) return;
-    const Ke = Ee.localTurnId || Yc(e.getState().turns);
+    if (!Jc({ code: Ee.code, message: Ee.message })) return;
+    const Ke = Ee.localTurnId || Xc(e.getState().turns);
     ve("unreachable", Ee.message, Ke), p == null || p();
   }, [
     f,
@@ -2344,7 +2365,7 @@ function ei({
   ]), j = async (E) => {
     if (!(E != null && E.length)) return;
     ke(null);
-    const V = eu("conversation", {
+    const V = nu("conversation", {
       conversationId: n || void 0
     }), X = [];
     for (const fe of Array.from(E))
@@ -2363,15 +2384,15 @@ function ei({
     V && _e((X) => X ? `${X} ${V}` : V);
   }, []), Ve = ae(async () => {
     if (!$e.current) {
-      if (H) {
+      if (z) {
         ke("Sign in with Nexus to chat.");
         return;
       }
-      Te.current = null, ke(null), tt("recording");
+      Ae.current = null, ke(null), tt("recording");
       try {
-        if (T === "phone" && (sa() || No()))
+        if (A === "phone" && (sa() || To()))
           if (sa()) {
-            const V = Yd(typeof navigator < "u" ? navigator.language : "en-US");
+            const V = Zd(typeof navigator < "u" ? navigator.language : "en-US");
             $e.current = {
               cancel: () => V.abort(),
               finish: async (X) => {
@@ -2393,7 +2414,7 @@ function ei({
               }
             };
           } else {
-            const V = `stt_${Date.now()}`, X = Jd(V);
+            const V = `stt_${Date.now()}`, X = eh(V);
             X.catch((fe) => {
               console.warn("anx.chat.dictation native speech ended", fe);
             }), $e.current = {
@@ -2403,7 +2424,7 @@ function ei({
                   Js(V);
                   return;
                 }
-                Xd(V);
+                th(V);
                 const ve = await X;
                 rt(ve);
                 const Ee = Or({
@@ -2418,13 +2439,13 @@ function ei({
             };
           }
         else {
-          if (T === "phone")
+          if (A === "phone")
             throw new Rt("speech-unavailable", { message: ce });
           {
             let V = "", X = null;
-            if (K && G && $ && T !== "direct") {
-              const ve = await Jc(G, { modelId: $ }), Ee = Array.isArray(ve.endpoints) ? ve.endpoints[0] : null;
-              ve.token && Ee && (X = Xc({
+            if (K && G && $ && A !== "direct") {
+              const ve = await Qc(G, { modelId: $ }), Ee = Array.isArray(ve.endpoints) ? ve.endpoints[0] : null;
+              ve.token && Ee && (X = Zc({
                 wsUrl: Ee,
                 token: ve.token,
                 modelId: ve.modelId || $,
@@ -2436,7 +2457,7 @@ function ei({
                 }
               }));
             }
-            const fe = await eh({
+            const fe = await ah({
               onChunk: X ? (ve) => X == null ? void 0 : X.send(ve) : void 0
             });
             $e.current = {
@@ -2455,7 +2476,7 @@ function ei({
                   liveText: V,
                   blobBytes: Ke.size,
                   captureMs: Ee,
-                  rail: T === "direct" ? "direct" : "model",
+                  rail: A === "direct" ? "direct" : "model",
                   hasSpeechModel: !!(G && $)
                 });
                 if (ot.action === "fail")
@@ -2468,7 +2489,7 @@ function ei({
                   return;
                 }
                 if (ot.action === "send-audio") {
-                  const Je = await th(Ke, "voice-message.webm"), Oe = await e.sendMessage("Voice message", {
+                  const Je = await sh(Ke, "voice-message.webm"), Oe = await e.sendMessage("Voice message", {
                     conversationId: n || void 0,
                     contactId: r || void 0,
                     attachments: [Je],
@@ -2482,13 +2503,13 @@ function ei({
                 tt("working");
                 let lt;
                 try {
-                  lt = await Qc(G, {
+                  lt = await eu(G, {
                     modelId: $,
                     audioBlob: Ke
                   });
                 } catch (Je) {
                   const Oe = Zs(Je);
-                  throw console.warn("anx.chat.dictation transcribe failed", Oe), new Rt(Zc(Je));
+                  throw console.warn("anx.chat.dictation transcribe failed", Oe), new Rt(tu(Je));
                 }
                 if (!((ct = lt.text) != null && ct.trim())) throw new Rt("no-transcript");
                 rt(lt.text);
@@ -2496,7 +2517,7 @@ function ei({
             };
           }
         }
-        const E = Te.current;
+        const E = Ae.current;
         if (E && $e.current) {
           const V = $e.current;
           $e.current = null, await V.finish(E === "commit"), tt("idle");
@@ -2513,9 +2534,9 @@ function ei({
     G,
     r,
     n,
-    T,
+    A,
     ce,
-    H,
+    z,
     N,
     g,
     K,
@@ -2523,7 +2544,7 @@ function ei({
   ]), xe = ae(async (E) => {
     const V = $e.current;
     if ($e.current = null, !V) {
-      Te.current = E ? "commit" : "cancel", tt("idle");
+      Ae.current = E ? "commit" : "cancel", tt("idle");
       return;
     }
     tt(E ? "working" : "idle");
@@ -2544,21 +2565,21 @@ function ei({
       }
       Ve();
     }
-  }, Tt = (E) => {
+  }, At = (E) => {
     if (Ue !== "recording" && Ue !== "cancel") return;
     const V = E.currentTarget.getBoundingClientRect(), X = Gs(V, E.clientX, E.clientY);
     tt(X ? "cancel" : "recording");
   }, ue = (E) => {
     const V = E.currentTarget.getBoundingClientRect(), X = Gs(V, E.clientX, E.clientY);
-    xe(jd({ leftTarget: X }) === "commit");
-  }, F = yo(e), [Ct, at] = I(!1), [st, Lt] = I(!1), be = Kd(F.calls, e.getVoiceSurface()), Re = Ys(t, r);
+    xe(Hd({ leftTarget: X }) === "commit");
+  }, F = vo(e), [Ct, at] = I(!1), [st, Lt] = I(!1), be = Xd(F.calls, e.getVoiceSurface()), Re = Ys(t, r);
   bt.current = {
     agentId: (Re == null ? void 0 : Re.agentId) ?? r ?? null,
     virtualEmployeeId: (Re == null ? void 0 : Re.virtualEmployeeId) ?? null
   };
   const Mt = Y(U);
   Mt.current = U;
-  const je = Uo({
+  const je = Bo({
     conversationId: n ?? null,
     agentId: (Re == null ? void 0 : Re.agentId) ?? r ?? null,
     createController: (E) => {
@@ -2576,12 +2597,12 @@ function ei({
         fallbackVoiceSampleTranscript: (X == null ? void 0 : X.voiceSampleTranscript) ?? null
       });
     },
-    getInterruptPolicy: () => At.current,
+    getInterruptPolicy: () => Tt.current,
     turns: F.turns,
     streaming: !!a,
     autoVoice: _,
-    enabled: A,
-    idleTimeoutMs: z,
+    enabled: T,
+    idleTimeoutMs: H,
     chunkingConfig: w
   });
   nt.current = je;
@@ -2625,7 +2646,7 @@ function ei({
     }
   }, [be.agentId, be.callSid, e]), it = {
     attachments: {
-      pending: re.map((E, V) => ({ name: zd(E, V) })),
+      pending: re.map((E, V) => ({ name: Gd(E, V) })),
       pick: () => {
         var E;
         return (E = we.current) == null ? void 0 : E.click();
@@ -2636,7 +2657,7 @@ function ei({
       phase: Ue,
       note: ce,
       onPointerDown: Ft,
-      onPointerMove: Tt,
+      onPointerMove: At,
       onPointerUp: ue,
       onPointerCancel: () => void xe(!1)
     },
@@ -2729,7 +2750,7 @@ function ei({
             placeholder: a ? "Queued until the current turn finishes…" : "Message",
             rows: 1,
             onChange: (E) => {
-              _e(E.target.value), He(E.target.value);
+              _e(E.target.value), ze(E.target.value);
             },
             onKeyDown: (E) => {
               E.key === "Enter" && !E.shiftKey && (E.preventDefault(), Be(E.metaKey || E.ctrlKey));
@@ -2749,24 +2770,24 @@ function ei({
                 },
                 "aria-label": "Attach files",
                 title: "Attach files",
-                children: /* @__PURE__ */ i(nh, {})
+                children: /* @__PURE__ */ i(ih, {})
               }
             ),
             L ? /* @__PURE__ */ i(
               "button",
               {
-                ref: Ae,
+                ref: Te,
                 type: "button",
                 className: `nexus-chat__icon-btn nexus-chat__hold${Ue === "recording" ? " nexus-chat__hold--recording" : ""}${Ue === "cancel" ? " nexus-chat__hold--cancel" : ""}`,
                 "aria-label": "Hold to talk",
                 title: Ue === "recording" ? "Recording… release to insert" : "Hold to talk",
                 disabled: Ue === "working",
                 onPointerDown: Ft,
-                onPointerMove: Tt,
+                onPointerMove: At,
                 onPointerUp: ue,
                 onPointerCancel: () => void xe(!1),
                 onContextMenu: (E) => E.preventDefault(),
-                children: /* @__PURE__ */ i(Ao, {})
+                children: /* @__PURE__ */ i(Mo, {})
               }
             ) : null,
             ie ? /* @__PURE__ */ i(
@@ -2785,7 +2806,7 @@ function ei({
                   }
                   at((E) => !E);
                 },
-                children: /* @__PURE__ */ i(To, {})
+                children: /* @__PURE__ */ i(Eo, {})
               }
             ) : null,
             q ? /* @__PURE__ */ d(
@@ -2813,7 +2834,7 @@ function ei({
                 "aria-label": "Voice settings",
                 title: "Voice settings",
                 onClick: () => Lt(!0),
-                children: /* @__PURE__ */ i(Mo, {})
+                children: /* @__PURE__ */ i(Ro, {})
               }
             ) : null,
             O ? /* @__PURE__ */ d(Qt, { children: [
@@ -2863,7 +2884,7 @@ function ei({
                 onClick: () => {
                   ke(null), e.cancelConversation({ conversationId: n }).catch((E) => ke(E instanceof Error ? E.message : String(E)));
                 },
-                children: /* @__PURE__ */ i(ah, {})
+                children: /* @__PURE__ */ i(lh, {})
               }
             ) : null,
             /* @__PURE__ */ i(
@@ -2875,7 +2896,7 @@ function ei({
                 title: a ? "Queue message (⌘/Ctrl+Enter to send now)" : "Send message",
                 disabled: !ye.trim() && !re.length,
                 onClick: () => void Be(),
-                children: a ? /* @__PURE__ */ i(rh, {}) : /* @__PURE__ */ i(Xs, {})
+                children: a ? /* @__PURE__ */ i(oh, {}) : /* @__PURE__ */ i(Xs, {})
               }
             ),
             a && (ye.trim() || re.length) ? /* @__PURE__ */ i(
@@ -2905,7 +2926,7 @@ function ei({
     ] }),
     Ce || be.error ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: Ce || be.error }) : null,
     /* @__PURE__ */ i(
-      $o,
+      Do,
       {
         open: st,
         onClose: () => Lt(!1),
@@ -2922,11 +2943,11 @@ function ei({
     De
   ] });
 }
-var An = {}, yh = function() {
+var Tn = {}, xh = function() {
   return typeof Promise == "function" && Promise.prototype && Promise.prototype.then;
-}, Bo = {}, mt = {};
+}, Oo = {}, mt = {};
 let ka;
-const bh = [
+const Ih = [
   0,
   // Not used
   26,
@@ -2976,7 +2997,7 @@ mt.getSymbolSize = function(t) {
   return t * 4 + 17;
 };
 mt.getSymbolTotalCodewords = function(t) {
-  return bh[t];
+  return Ih[t];
 };
 mt.getBCHDigit = function(e) {
   let t = 0;
@@ -3030,10 +3051,10 @@ var _r = {};
     }
   };
 })(_r);
-function Do() {
+function jo() {
   this.buffer = [], this.length = 0;
 }
-Do.prototype = {
+jo.prototype = {
   get: function(e) {
     const t = Math.floor(e / 8);
     return (this.buffer[t] >>> 7 - e % 8 & 1) === 1;
@@ -3050,26 +3071,26 @@ Do.prototype = {
     this.buffer.length <= t && this.buffer.push(0), e && (this.buffer[t] |= 128 >>> this.length % 8), this.length++;
   }
 };
-var vh = Do;
-function Tn(e) {
+var Ch = jo;
+function An(e) {
   if (!e || e < 1)
     throw new Error("BitMatrix size must be defined and greater than 0");
   this.size = e, this.data = new Uint8Array(e * e), this.reservedBit = new Uint8Array(e * e);
 }
-Tn.prototype.set = function(e, t, n, r) {
+An.prototype.set = function(e, t, n, r) {
   const a = e * this.size + t;
   this.data[a] = n, r && (this.reservedBit[a] = !0);
 };
-Tn.prototype.get = function(e, t) {
+An.prototype.get = function(e, t) {
   return this.data[e * this.size + t];
 };
-Tn.prototype.xor = function(e, t, n) {
+An.prototype.xor = function(e, t, n) {
   this.data[e * this.size + t] ^= n;
 };
-Tn.prototype.isReserved = function(e, t) {
+An.prototype.isReserved = function(e, t) {
   return this.reservedBit[e * this.size + t];
 };
-var _h = Tn, Oo = {};
+var kh = An, Fo = {};
 (function(e) {
   const t = mt.getSymbolSize;
   e.getRowColCoords = function(r) {
@@ -3087,11 +3108,11 @@ var _h = Tn, Oo = {};
         l === o - 1 && c === 0 || a.push([s[l], s[c]]);
     return a;
   };
-})(Oo);
-var jo = {};
-const xh = mt.getSymbolSize, ti = 7;
-jo.getPositions = function(t) {
-  const n = xh(t);
+})(Fo);
+var qo = {};
+const wh = mt.getSymbolSize, ti = 7;
+qo.getPositions = function(t) {
+  const n = wh(t);
   return [
     // top-left
     [0, 0],
@@ -3101,7 +3122,7 @@ jo.getPositions = function(t) {
     [0, n - ti]
   ];
 };
-var Fo = {};
+var Wo = {};
 (function(e) {
   e.Patterns = {
     PATTERN000: 0,
@@ -3196,7 +3217,7 @@ var Fo = {};
     }
     return l;
   };
-})(Fo);
+})(Wo);
 var xr = {};
 const Ot = _r, tr = [
   // L  M  Q  H
@@ -3551,7 +3572,7 @@ xr.getTotalCodewordsCount = function(t, n) {
       return;
   }
 };
-var qo = {}, Ir = {};
+var Ho = {}, Ir = {};
 const Nn = new Uint8Array(512), dr = new Uint8Array(256);
 (function() {
   let t = 1;
@@ -3595,50 +3616,50 @@ Ir.mul = function(t, n) {
       a = e.mul(a, new Uint8Array([1, t.exp(s)]));
     return a;
   };
-})(qo);
-const Wo = qo;
+})(Ho);
+const zo = Ho;
 function wa(e) {
   this.genPoly = void 0, this.degree = e, this.degree && this.initialize(this.degree);
 }
 wa.prototype.initialize = function(t) {
-  this.degree = t, this.genPoly = Wo.generateECPolynomial(this.degree);
+  this.degree = t, this.genPoly = zo.generateECPolynomial(this.degree);
 };
 wa.prototype.encode = function(t) {
   if (!this.genPoly)
     throw new Error("Encoder not initialized");
   const n = new Uint8Array(t.length + this.degree);
   n.set(t);
-  const r = Wo.mod(n, this.genPoly), a = this.degree - r.length;
+  const r = zo.mod(n, this.genPoly), a = this.degree - r.length;
   if (a > 0) {
     const s = new Uint8Array(this.degree);
     return s.set(r, a), s;
   }
   return r;
 };
-var Ih = wa, zo = {}, jt = {}, Na = {};
+var Nh = wa, Vo = {}, jt = {}, Na = {};
 Na.isValid = function(t) {
   return !isNaN(t) && t >= 1 && t <= 40;
 };
 var St = {};
-const Ho = "[0-9]+", Ch = "[A-Z $%*+\\-./:]+";
+const Ko = "[0-9]+", Sh = "[A-Z $%*+\\-./:]+";
 let Sn = "(?:[u3000-u303F]|[u3040-u309F]|[u30A0-u30FF]|[uFF00-uFFEF]|[u4E00-u9FAF]|[u2605-u2606]|[u2190-u2195]|u203B|[u2010u2015u2018u2019u2025u2026u201Cu201Du2225u2260]|[u0391-u0451]|[u00A7u00A8u00B1u00B4u00D7u00F7])+";
 Sn = Sn.replace(/u/g, "\\u");
-const kh = "(?:(?![A-Z0-9 $%*+\\-./:]|" + Sn + `)(?:.|[\r
+const Th = "(?:(?![A-Z0-9 $%*+\\-./:]|" + Sn + `)(?:.|[\r
 ]))+`;
 St.KANJI = new RegExp(Sn, "g");
 St.BYTE_KANJI = new RegExp("[^A-Z0-9 $%*+\\-./:]+", "g");
-St.BYTE = new RegExp(kh, "g");
-St.NUMERIC = new RegExp(Ho, "g");
-St.ALPHANUMERIC = new RegExp(Ch, "g");
-const wh = new RegExp("^" + Sn + "$"), Nh = new RegExp("^" + Ho + "$"), Sh = new RegExp("^[A-Z0-9 $%*+\\-./:]+$");
+St.BYTE = new RegExp(Th, "g");
+St.NUMERIC = new RegExp(Ko, "g");
+St.ALPHANUMERIC = new RegExp(Sh, "g");
+const Ah = new RegExp("^" + Sn + "$"), Mh = new RegExp("^" + Ko + "$"), Eh = new RegExp("^[A-Z0-9 $%*+\\-./:]+$");
 St.testKanji = function(t) {
-  return wh.test(t);
+  return Ah.test(t);
 };
 St.testNumeric = function(t) {
-  return Nh.test(t);
+  return Mh.test(t);
 };
 St.testAlphanumeric = function(t) {
-  return Sh.test(t);
+  return Eh.test(t);
 };
 (function(e) {
   const t = Na, n = St;
@@ -3761,20 +3782,20 @@ St.testAlphanumeric = function(t) {
       y ^= o << t.getBCHDigit(y) - l;
     return x << 12 | y;
   };
-})(zo);
-var Vo = {};
-const oa = mt, Ko = 1335, Ah = 21522, ni = oa.getBCHDigit(Ko);
-Vo.getEncodedBits = function(t, n) {
+})(Vo);
+var Go = {};
+const oa = mt, Yo = 1335, Rh = 21522, ni = oa.getBCHDigit(Yo);
+Go.getEncodedBits = function(t, n) {
   const r = t.bit << 3 | n;
   let a = r << 10;
   for (; oa.getBCHDigit(a) - ni >= 0; )
-    a ^= Ko << oa.getBCHDigit(a) - ni;
-  return (r << 10 | a) ^ Ah;
+    a ^= Yo << oa.getBCHDigit(a) - ni;
+  return (r << 10 | a) ^ Rh;
 };
-var Go = {};
-const Th = jt;
+var Jo = {};
+const Ph = jt;
 function un(e) {
-  this.mode = Th.NUMERIC, this.data = e.toString();
+  this.mode = Ph.NUMERIC, this.data = e.toString();
 }
 un.getBitsLength = function(t) {
   return 10 * Math.floor(t / 3) + (t % 3 ? t % 3 * 3 + 1 : 0);
@@ -3792,8 +3813,8 @@ un.prototype.write = function(t) {
   const s = this.data.length - n;
   s > 0 && (r = this.data.substr(n), a = parseInt(r, 10), t.put(a, s * 3 + 1));
 };
-var Mh = un;
-const Eh = jt, Wr = [
+var Lh = un;
+const Uh = jt, Wr = [
   "0",
   "1",
   "2",
@@ -3841,7 +3862,7 @@ const Eh = jt, Wr = [
   ":"
 ];
 function dn(e) {
-  this.mode = Eh.ALPHANUMERIC, this.data = e;
+  this.mode = Uh.ALPHANUMERIC, this.data = e;
 }
 dn.getBitsLength = function(t) {
   return 11 * Math.floor(t / 2) + 6 * (t % 2);
@@ -3860,10 +3881,10 @@ dn.prototype.write = function(t) {
   }
   this.data.length % 2 && t.put(Wr.indexOf(this.data[n]), 6);
 };
-var Rh = dn;
-const Ph = jt;
+var $h = dn;
+const Bh = jt;
 function hn(e) {
-  this.mode = Ph.BYTE, typeof e == "string" ? this.data = new TextEncoder().encode(e) : this.data = new Uint8Array(e);
+  this.mode = Bh.BYTE, typeof e == "string" ? this.data = new TextEncoder().encode(e) : this.data = new Uint8Array(e);
 }
 hn.getBitsLength = function(t) {
   return t * 8;
@@ -3878,10 +3899,10 @@ hn.prototype.write = function(e) {
   for (let t = 0, n = this.data.length; t < n; t++)
     e.put(this.data[t], 8);
 };
-var Lh = hn;
-const Uh = jt, $h = mt;
+var Dh = hn;
+const Oh = jt, jh = mt;
 function fn(e) {
-  this.mode = Uh.KANJI, this.data = e;
+  this.mode = Oh.KANJI, this.data = e;
 }
 fn.getBitsLength = function(t) {
   return t * 13;
@@ -3895,7 +3916,7 @@ fn.prototype.getBitsLength = function() {
 fn.prototype.write = function(e) {
   let t;
   for (t = 0; t < this.data.length; t++) {
-    let n = $h.toSJIS(this.data[t]);
+    let n = jh.toSJIS(this.data[t]);
     if (n >= 33088 && n <= 40956)
       n -= 33088;
     else if (n >= 57408 && n <= 60351)
@@ -3908,7 +3929,7 @@ Make sure your charset is UTF-8`
     n = (n >>> 8 & 255) * 192 + (n & 255), e.put(n, 13);
   }
 };
-var Bh = fn, Yo = { exports: {} };
+var Fh = fn, Xo = { exports: {} };
 (function(e) {
   var t = {
     single_source_shortest_paths: function(n, r, a) {
@@ -3973,10 +3994,10 @@ var Bh = fn, Yo = { exports: {} };
     }
   };
   e.exports = t;
-})(Yo);
-var Dh = Yo.exports;
+})(Xo);
+var qh = Xo.exports;
 (function(e) {
-  const t = jt, n = Mh, r = Rh, a = Lh, s = Bh, o = St, l = mt, c = Dh;
+  const t = jt, n = Lh, r = $h, a = Dh, s = Fh, o = St, l = mt, c = qh;
   function u(g) {
     return unescape(encodeURIComponent(g)).length;
   }
@@ -3995,8 +4016,8 @@ var Dh = Yo.exports;
   function h(g) {
     const S = f(o.NUMERIC, t.NUMERIC, g), v = f(o.ALPHANUMERIC, t.ALPHANUMERIC, g);
     let _, k;
-    return l.isKanjiModeEnabled() ? (_ = f(o.BYTE, t.BYTE, g), k = f(o.KANJI, t.KANJI, g)) : (_ = f(o.BYTE_KANJI, t.BYTE, g), k = []), S.concat(v, _, k).sort(function(q, z) {
-      return q.index - z.index;
+    return l.isKanjiModeEnabled() ? (_ = f(o.BYTE, t.BYTE, g), k = f(o.KANJI, t.KANJI, g)) : (_ = f(o.BYTE_KANJI, t.BYTE, g), k = []), S.concat(v, _, k).sort(function(q, H) {
+      return q.index - H.index;
     }).map(function(q) {
       return {
         data: q.data,
@@ -4058,20 +4079,20 @@ var Dh = Yo.exports;
   function p(g, S) {
     const v = {}, _ = { start: {} };
     let k = ["start"];
-    for (let A = 0; A < g.length; A++) {
-      const q = g[A], z = [];
+    for (let T = 0; T < g.length; T++) {
+      const q = g[T], H = [];
       for (let U = 0; U < q.length; U++) {
-        const w = q[U], P = "" + A + U;
-        z.push(P), v[P] = { node: w, lastCount: 0 }, _[P] = {};
+        const w = q[U], P = "" + T + U;
+        H.push(P), v[P] = { node: w, lastCount: 0 }, _[P] = {};
         for (let R = 0; R < k.length; R++) {
           const O = k[R];
           v[O] && v[O].node.mode === w.mode ? (_[O][P] = b(v[O].lastCount + w.length, w.mode) - b(v[O].lastCount, w.mode), v[O].lastCount += w.length) : (v[O] && (v[O].lastCount = w.length), _[O][P] = b(w.length, w.mode) + 4 + t.getCharCountIndicator(w.mode, S));
         }
       }
-      k = z;
+      k = H;
     }
-    for (let A = 0; A < k.length; A++)
-      _[k[A]].end = 0;
+    for (let T = 0; T < k.length; T++)
+      _[k[T]].end = 0;
     return { map: _, table: v };
   }
   function N(g, S) {
@@ -4096,19 +4117,19 @@ var Dh = Yo.exports;
       return typeof _ == "string" ? v.push(N(_, null)) : _.data && v.push(N(_.data, _.mode)), v;
     }, []);
   }, e.fromString = function(S, v) {
-    const _ = h(S, l.isKanjiModeEnabled()), k = y(_), A = p(k, v), q = c.find_path(A.map, "start", "end"), z = [];
+    const _ = h(S, l.isKanjiModeEnabled()), k = y(_), T = p(k, v), q = c.find_path(T.map, "start", "end"), H = [];
     for (let U = 1; U < q.length - 1; U++)
-      z.push(A.table[q[U]].node);
-    return e.fromArray(x(z));
+      H.push(T.table[q[U]].node);
+    return e.fromArray(x(H));
   }, e.rawSplit = function(S) {
     return e.fromArray(
       h(S, l.isKanjiModeEnabled())
     );
   };
-})(Go);
-const Cr = mt, zr = _r, Oh = vh, jh = _h, Fh = Oo, qh = jo, la = Fo, ca = xr, Wh = Ih, hr = zo, zh = Vo, Hh = jt, Hr = Go;
-function Vh(e, t) {
-  const n = e.size, r = qh.getPositions(t);
+})(Jo);
+const Cr = mt, Hr = _r, Wh = Ch, Hh = kh, zh = Fo, Vh = qo, la = Wo, ca = xr, Kh = Nh, hr = Vo, Gh = Go, Yh = jt, zr = Jo;
+function Jh(e, t) {
+  const n = e.size, r = Vh.getPositions(t);
   for (let a = 0; a < r.length; a++) {
     const s = r[a][0], o = r[a][1];
     for (let l = -1; l <= 7; l++)
@@ -4117,15 +4138,15 @@ function Vh(e, t) {
           o + c <= -1 || n <= o + c || (l >= 0 && l <= 6 && (c === 0 || c === 6) || c >= 0 && c <= 6 && (l === 0 || l === 6) || l >= 2 && l <= 4 && c >= 2 && c <= 4 ? e.set(s + l, o + c, !0, !0) : e.set(s + l, o + c, !1, !0));
   }
 }
-function Kh(e) {
+function Xh(e) {
   const t = e.size;
   for (let n = 8; n < t - 8; n++) {
     const r = n % 2 === 0;
     e.set(n, 6, r, !0), e.set(6, n, r, !0);
   }
 }
-function Gh(e, t) {
-  const n = Fh.getPositions(t);
+function Qh(e, t) {
+  const n = zh.getPositions(t);
   for (let r = 0; r < n.length; r++) {
     const a = n[r][0], s = n[r][1];
     for (let o = -2; o <= 2; o++)
@@ -4133,20 +4154,20 @@ function Gh(e, t) {
         o === -2 || o === 2 || l === -2 || l === 2 || o === 0 && l === 0 ? e.set(a + o, s + l, !0, !0) : e.set(a + o, s + l, !1, !0);
   }
 }
-function Yh(e, t) {
+function Zh(e, t) {
   const n = e.size, r = hr.getEncodedBits(t);
   let a, s, o;
   for (let l = 0; l < 18; l++)
     a = Math.floor(l / 3), s = l % 3 + n - 8 - 3, o = (r >> l & 1) === 1, e.set(a, s, o, !0), e.set(s, a, o, !0);
 }
 function Vr(e, t, n) {
-  const r = e.size, a = zh.getEncodedBits(t, n);
+  const r = e.size, a = Gh.getEncodedBits(t, n);
   let s, o;
   for (s = 0; s < 15; s++)
     o = (a >> s & 1) === 1, s < 6 ? e.set(s, 8, o, !0) : s < 8 ? e.set(s + 1, 8, o, !0) : e.set(r - 15 + s, 8, o, !0), s < 8 ? e.set(8, r - s - 1, o, !0) : s < 9 ? e.set(8, 15 - s - 1 + 1, o, !0) : e.set(8, 15 - s - 1, o, !0);
   e.set(r - 8, 8, 1, !0);
 }
-function Jh(e, t) {
+function ef(e, t) {
   const n = e.size;
   let r = -1, a = n - 1, s = 7, o = 0;
   for (let l = n - 1; l > 0; l -= 2)
@@ -4162,10 +4183,10 @@ function Jh(e, t) {
       }
     }
 }
-function Xh(e, t, n) {
-  const r = new Oh();
+function tf(e, t, n) {
+  const r = new Wh();
   n.forEach(function(c) {
-    r.put(c.mode.bit, 4), r.put(c.getLength(), Hh.getCharCountIndicator(c.mode, e)), c.write(r);
+    r.put(c.mode.bit, 4), r.put(c.getLength(), Yh.getCharCountIndicator(c.mode, e)), c.write(r);
   });
   const a = Cr.getSymbolTotalCodewords(e), s = ca.getTotalCodewordsCount(e, t), o = (a - s) * 8;
   for (r.getLengthInBits() + 4 <= o && r.put(0, 4); r.getLengthInBits() % 8 !== 0; )
@@ -4173,39 +4194,39 @@ function Xh(e, t, n) {
   const l = (o - r.getLengthInBits()) / 8;
   for (let c = 0; c < l; c++)
     r.put(c % 2 ? 17 : 236, 8);
-  return Qh(r, e, t);
+  return nf(r, e, t);
 }
-function Qh(e, t, n) {
-  const r = Cr.getSymbolTotalCodewords(t), a = ca.getTotalCodewordsCount(t, n), s = r - a, o = ca.getBlocksCount(t, n), l = r % o, c = o - l, u = Math.floor(r / o), f = Math.floor(s / o), h = f + 1, b = u - f, x = new Wh(b);
+function nf(e, t, n) {
+  const r = Cr.getSymbolTotalCodewords(t), a = ca.getTotalCodewordsCount(t, n), s = r - a, o = ca.getBlocksCount(t, n), l = r % o, c = o - l, u = Math.floor(r / o), f = Math.floor(s / o), h = f + 1, b = u - f, x = new Kh(b);
   let y = 0;
   const p = new Array(o), N = new Array(o);
   let g = 0;
   const S = new Uint8Array(e.buffer);
   for (let q = 0; q < o; q++) {
-    const z = q < c ? f : h;
-    p[q] = S.slice(y, y + z), N[q] = x.encode(p[q]), y += z, g = Math.max(g, z);
+    const H = q < c ? f : h;
+    p[q] = S.slice(y, y + H), N[q] = x.encode(p[q]), y += H, g = Math.max(g, H);
   }
   const v = new Uint8Array(r);
-  let _ = 0, k, A;
+  let _ = 0, k, T;
   for (k = 0; k < g; k++)
-    for (A = 0; A < o; A++)
-      k < p[A].length && (v[_++] = p[A][k]);
+    for (T = 0; T < o; T++)
+      k < p[T].length && (v[_++] = p[T][k]);
   for (k = 0; k < b; k++)
-    for (A = 0; A < o; A++)
-      v[_++] = N[A][k];
+    for (T = 0; T < o; T++)
+      v[_++] = N[T][k];
   return v;
 }
-function Zh(e, t, n, r) {
+function rf(e, t, n, r) {
   let a;
   if (Array.isArray(e))
-    a = Hr.fromArray(e);
+    a = zr.fromArray(e);
   else if (typeof e == "string") {
     let u = t;
     if (!u) {
-      const f = Hr.rawSplit(e);
+      const f = zr.rawSplit(e);
       u = hr.getBestVersionForData(f, n);
     }
-    a = Hr.fromString(e, u || 40);
+    a = zr.fromString(e, u || 40);
   } else
     throw new Error("Invalid data");
   const s = hr.getBestVersionForData(a, n);
@@ -4220,8 +4241,8 @@ The chosen QR Code version cannot contain this amount of data.
 Minimum version required to store current data is: ` + s + `.
 `
     );
-  const o = Xh(t, n, a), l = Cr.getSymbolSize(t), c = new jh(l);
-  return Vh(c, t), Kh(c), Gh(c, t), Vr(c, n, 0), t >= 7 && Yh(c, t), Jh(c, o), isNaN(r) && (r = la.getBestMask(
+  const o = tf(t, n, a), l = Cr.getSymbolSize(t), c = new Hh(l);
+  return Jh(c, t), Xh(c), Qh(c, t), Vr(c, n, 0), t >= 7 && Zh(c, t), ef(c, o), isNaN(r) && (r = la.getBestMask(
     c,
     Vr.bind(null, c, n)
   )), la.applyMask(r, c), Vr(c, n, r), {
@@ -4232,13 +4253,13 @@ Minimum version required to store current data is: ` + s + `.
     segments: a
   };
 }
-Bo.create = function(t, n) {
+Oo.create = function(t, n) {
   if (typeof t > "u" || t === "")
     throw new Error("No input text");
-  let r = zr.M, a, s;
-  return typeof n < "u" && (r = zr.from(n.errorCorrectionLevel, zr.M), a = hr.from(n.version), s = la.from(n.maskPattern), n.toSJISFunc && Cr.setToSJISFunction(n.toSJISFunc)), Zh(t, a, r, s);
+  let r = Hr.M, a, s;
+  return typeof n < "u" && (r = Hr.from(n.errorCorrectionLevel, Hr.M), a = hr.from(n.version), s = la.from(n.maskPattern), n.toSJISFunc && Cr.setToSJISFunction(n.toSJISFunc)), rf(t, a, r, s);
 };
-var Jo = {}, Sa = {};
+var Qo = {}, Sa = {};
 (function(e) {
   function t(n) {
     if (typeof n == "number" && (n = n.toString()), typeof n != "string")
@@ -4313,9 +4334,9 @@ var Jo = {}, Sa = {};
     const u = e.render(s, o, c), f = c.type || "image/png", h = c.rendererOpts || {};
     return u.toDataURL(f, h.quality);
   };
-})(Jo);
-var Xo = {};
-const ef = Sa;
+})(Qo);
+var Zo = {};
+const af = Sa;
 function ri(e, t) {
   const n = e.a / 255, r = t + '="' + e.hex + '"';
   return n < 1 ? r + " " + t + '-opacity="' + n.toFixed(2).slice(1) + '"' : r;
@@ -4324,7 +4345,7 @@ function Kr(e, t, n) {
   let r = e + t;
   return typeof n < "u" && (r += " " + n), r;
 }
-function tf(e, t, n) {
+function sf(e, t, n) {
   let r = "", a = 0, s = !1, o = 0;
   for (let l = 0; l < e.length; l++) {
     const c = Math.floor(l % t), u = Math.floor(l / t);
@@ -4332,15 +4353,15 @@ function tf(e, t, n) {
   }
   return r;
 }
-Xo.render = function(t, n, r) {
-  const a = ef.getOptions(n), s = t.modules.size, o = t.modules.data, l = s + a.margin * 2, c = a.color.light.a ? "<path " + ri(a.color.light, "fill") + ' d="M0 0h' + l + "v" + l + 'H0z"/>' : "", u = "<path " + ri(a.color.dark, "stroke") + ' d="' + tf(o, s, a.margin) + '"/>', f = 'viewBox="0 0 ' + l + " " + l + '"', b = '<svg xmlns="http://www.w3.org/2000/svg" ' + (a.width ? 'width="' + a.width + '" height="' + a.width + '" ' : "") + f + ' shape-rendering="crispEdges">' + c + u + `</svg>
+Zo.render = function(t, n, r) {
+  const a = af.getOptions(n), s = t.modules.size, o = t.modules.data, l = s + a.margin * 2, c = a.color.light.a ? "<path " + ri(a.color.light, "fill") + ' d="M0 0h' + l + "v" + l + 'H0z"/>' : "", u = "<path " + ri(a.color.dark, "stroke") + ' d="' + sf(o, s, a.margin) + '"/>', f = 'viewBox="0 0 ' + l + " " + l + '"', b = '<svg xmlns="http://www.w3.org/2000/svg" ' + (a.width ? 'width="' + a.width + '" height="' + a.width + '" ' : "") + f + ' shape-rendering="crispEdges">' + c + u + `</svg>
 `;
   return typeof r == "function" && r(null, b), b;
 };
-const nf = yh, ua = Bo, Qo = Jo, rf = Xo;
-function Aa(e, t, n, r, a) {
+const of = xh, ua = Oo, el = Qo, lf = Zo;
+function Ta(e, t, n, r, a) {
   const s = [].slice.call(arguments, 1), o = s.length, l = typeof s[o - 1] == "function";
-  if (!l && !nf())
+  if (!l && !of())
     throw new Error("Callback required as last argument");
   if (l) {
     if (o < 2)
@@ -4365,18 +4386,18 @@ function Aa(e, t, n, r, a) {
     a(c);
   }
 }
-An.create = ua.create;
-An.toCanvas = Aa.bind(null, Qo.render);
-An.toDataURL = Aa.bind(null, Qo.renderToDataURL);
-An.toString = Aa.bind(null, function(e, t, n) {
-  return rf.render(e, n);
+Tn.create = ua.create;
+Tn.toCanvas = Ta.bind(null, el.render);
+Tn.toDataURL = Ta.bind(null, el.renderToDataURL);
+Tn.toString = Ta.bind(null, function(e, t, n) {
+  return lf.render(e, n);
 });
-function af({ presentation: e }) {
+function cf({ presentation: e }) {
   const [t, n] = I(""), r = e.kind === "qr" ? e.url : "";
   return W(() => {
     let a = !1;
     if (n(""), !!r)
-      return An.toDataURL(r, { margin: 1, width: 240, errorCorrectionLevel: "M" }).then((s) => {
+      return Tn.toDataURL(r, { margin: 1, width: 240, errorCorrectionLevel: "M" }).then((s) => {
         a || n(s);
       }).catch((s) => {
         console.warn("[GuestContinue] QR code failed", s instanceof Error ? s.message : s);
@@ -4397,7 +4418,7 @@ function ai({
   onByok: s,
   surface: o = "browser"
 }) {
-  const l = tu(e, t), [c, u] = I(""), f = nu({
+  const l = ru(e, t), [c, u] = I(""), f = au({
     outcome: e.phase === "login_required" ? "login_required" : "chat",
     loginUrl: e.loginUrl,
     surface: o
@@ -4432,13 +4453,13 @@ function ai({
       )
     ] }) : null,
     l.resalePrices.map((b) => /* @__PURE__ */ i("p", { className: "nexus-funding-quick__gap", children: b.label }, b.modality)),
-    /* @__PURE__ */ i(af, { presentation: f })
+    /* @__PURE__ */ i(cf, { presentation: f })
   ] });
 }
 function Gr(e) {
   return e && typeof e == "object" ? e : null;
 }
-function sf(e, t) {
+function uf(e, t) {
   if (Array.isArray(e)) return e;
   const n = Gr(e);
   if (!n) return [];
@@ -4450,21 +4471,21 @@ function sf(e, t) {
     if (Array.isArray(r[a])) return r[a];
   return [];
 }
-function of(e) {
+function df(e) {
   const t = `${e.kind || ""} ${e.type || ""} ${e.participantKind || ""} ${e.roomKind || ""}`.toLowerCase();
   return t.includes("room") || t.includes("group") ? t.includes("room") && !t.includes("group") ? "room" : "group" : t.includes("agent") || e.agentId || e.virtualEmployeeId ? "agent" : "human";
 }
-function lf(e, t) {
+function hf(e, t) {
   return t === "all" ? !0 : t === "pinned" ? e.pinned : t === "humans" ? e.kind === "human" : t === "agents" ? e.kind === "agent" : t === "groups" ? e.kind === "group" || e.kind === "room" : !0;
 }
-function ze(e, t) {
+function He(e, t) {
   for (const n of t) {
     const r = e[n];
     if (typeof r == "string" && r.trim()) return r.trim();
   }
   return "";
 }
-function cf(e) {
+function ff(e) {
   const t = e.updatedAt || e.lastActivityAt || e.lastMessageAt || e.createdAt;
   if (typeof t == "number" && Number.isFinite(t)) return t;
   if (typeof t == "string") {
@@ -4473,12 +4494,12 @@ function cf(e) {
   }
   return 0;
 }
-const Fg = ru, uf = iu;
-function Zo(e) {
+const Vg = su, mf = lu;
+function tl(e) {
   return fo(e);
 }
-function df(e, t) {
-  const n = ze(e, [
+function pf(e, t) {
+  const n = He(e, [
     "oneLineSummary",
     "lastMessagePreview",
     "summary",
@@ -4493,33 +4514,33 @@ function an(e) {
   const t = e.trim().split(/\s+/).filter(Boolean);
   return t.length >= 2 ? (t[0][0] + t[1][0]).toUpperCase() : ((n = t[0]) == null ? void 0 : n.slice(0, 2).toUpperCase()) || "?";
 }
-function el(e, t) {
-  const n = ze(e, ["conversationId", "id", "_id"]);
+function nl(e, t) {
+  const n = He(e, ["conversationId", "id", "_id"]);
   if (!n) return null;
-  const r = of(e), a = Zo(e), s = ze(e, ["parentConversationId"]) || null, o = ze(e, ["conversationRole"]).toLowerCase();
+  const r = df(e), a = tl(e), s = He(e, ["parentConversationId"]) || null, o = He(e, ["conversationRole"]).toLowerCase();
   return {
     id: `${t.key}|${n}`,
     identityKey: t.key,
     identityLabel: t.label,
     identityLogo: t.logo,
-    ownerAttribution: su(e.ownerAttribution),
-    orgId: ze(e, ["orgId", "agentOrgId"]) || null,
+    ownerAttribution: ou(e.ownerAttribution),
+    orgId: He(e, ["orgId", "agentOrgId"]) || null,
     identityOrgId: t.orgId ?? null,
     conversationId: n,
-    roomId: ze(e, ["roomId"]) || null,
-    contactId: ze(e, ["contactId", "agentId", "peerId"]) || null,
-    virtualEmployeeId: ze(e, ["virtualEmployeeId", "anxVeId"]) || null,
-    agentId: ze(e, ["agentId"]) || null,
+    roomId: He(e, ["roomId"]) || null,
+    contactId: He(e, ["contactId", "agentId", "peerId"]) || null,
+    virtualEmployeeId: He(e, ["virtualEmployeeId", "anxVeId"]) || null,
+    agentId: He(e, ["agentId"]) || null,
     title: a,
-    summary: df(e, a),
+    summary: pf(e, a),
     messageCount: Yr(e, ["messageCount"]),
-    avatarUrl: If(e),
-    avatarName: ze(e, ["agentName"]) || uf(e) || a,
-    agentName: ze(e, ["agentName"]) || null,
+    avatarUrl: Nf(e),
+    avatarName: He(e, ["agentName"]) || mf(e) || a,
+    agentName: He(e, ["agentName"]) || null,
     kind: r,
-    scope: ze(e, ["scope"]) || null,
+    scope: He(e, ["scope"]) || null,
     unreadCount: Number(e.unreadCount || e.unread || 0) || 0,
-    updatedAt: cf(e),
+    updatedAt: ff(e),
     pinned: !!e.pinned,
     streaming: !!(e.generationInProgress || e.isStreaming || e.streaming),
     activeSubAgentCount: Yr(e, ["activeSubAgentCount", "activeSubagentCount"]),
@@ -4528,10 +4549,10 @@ function el(e, t) {
     parentConversationId: s,
     conversationRole: o === "primary" || o === "subagent" || o === "agent_run" || o === "notifications" ? o : null,
     contactStatus: e.contactStatus === "available" || e.contactStatus === "away" || e.contactStatus === "disabled" ? e.contactStatus : null,
-    assetPresence: hf(e.assetPresence),
-    lastModelId: ze(e, ["lastModelId"]) || null,
-    lastPreferredHostingType: ze(e, ["lastPreferredHostingType"]) || null,
-    lastReasoningEffort: ze(e, ["lastReasoningEffort"]) || null
+    assetPresence: gf(e.assetPresence),
+    lastModelId: He(e, ["lastModelId"]) || null,
+    lastPreferredHostingType: He(e, ["lastPreferredHostingType"]) || null,
+    lastReasoningEffort: He(e, ["lastReasoningEffort"]) || null
   };
 }
 function Yr(e, t) {
@@ -4541,7 +4562,7 @@ function Yr(e, t) {
   }
   return 0;
 }
-function hf(e) {
+function gf(e) {
   return typeof e == "string" && [
     "online",
     "connecting",
@@ -4554,10 +4575,10 @@ function hf(e) {
     "both-offline"
   ].includes(e) ? e : null;
 }
-function ff(e, t) {
+function yf(e, t) {
   return e.contactStatus === "disabled" ? "disabled" : e.assetPresence ? e.assetPresence : e.contactStatus === "available" ? "online" : t === "error" ? "error" : t === "connected" || t === "online" ? "online" : t === "connecting" ? "connecting" : "offline";
 }
-function mf(e) {
+function bf(e) {
   switch (e) {
     case "disabled":
       return "Agent disabled by owner";
@@ -4579,18 +4600,18 @@ function mf(e) {
       return "Realtime offline";
   }
 }
-function pf(e, t) {
+function vf(e, t) {
   return e.kind !== "agent" ? null : e.scope === "global" ? { key: "platform", text: "Platform", tone: "platform" } : e.orgId ? { key: "org", text: (t || "").trim() || "Organization", tone: "org" } : { key: "private", text: "Private", tone: "private" };
 }
 function mn(e) {
   return e.conversationRole === "subagent" || e.conversationRole === "agent_run" || !!e.parentConversationId;
 }
-function gf(e, t, n = {}) {
+function _f(e, t, n = {}) {
   return t.filter(
     (a) => mn(a) && a.parentConversationId === e.conversationId
   ).filter((a) => a.streaming || a.id === n.activeRowId ? !0 : n.parentFocused ? !1 : a.unreadCount > 0).sort((a, s) => Number(s.streaming) - Number(a.streaming) || s.updatedAt - a.updatedAt);
 }
-function yf(e) {
+function xf(e) {
   const t = new Set(
     e.filter((a) => !mn(a) && a.conversationId).map((a) => a.conversationId)
   ), n = [], r = [];
@@ -4603,7 +4624,7 @@ function yf(e) {
   }
   return { parents: n, children: r };
 }
-function bf(e, t = {}) {
+function If(e, t = {}) {
   const n = (s) => s.kind === "room" || s.kind === "group" ? null : (s.contactId || s.virtualEmployeeId || s.agentId || "").trim() || null, r = /* @__PURE__ */ new Map();
   e.forEach((s, o) => {
     var u;
@@ -4620,27 +4641,27 @@ function bf(e, t = {}) {
   });
 }
 function da(e, t) {
-  return au({
+  return iu({
     ownerAttribution: e.ownerAttribution,
     listingIdentityLogo: e.identityLogo,
     showListingIdentity: t
   });
 }
-function vf(e) {
+function Cf(e) {
   return e.orgId ? e.orgLogo || null : e.avatarUrl || null;
 }
-function _f(e, t) {
+function kf(e, t) {
   const n = t == null ? void 0 : t[e.key];
   return n === "expired" || n === "error" ? n : e.expired ? "expired" : e.status === "error" ? "error" : e.status === "expired" ? "expired" : "ok";
 }
-function tl(e) {
+function rl(e) {
   return e === "expired" || e === "error";
 }
-function nl(e, t) {
+function al(e, t) {
   const n = t.trim();
   return n ? e.filter((r) => [r.virtualEmployeeId, r.agentId, r.contactId].map((s) => (s || "").trim()).filter(Boolean).includes(n)) : [];
 }
-function xf(e, t) {
+function wf(e, t) {
   const n = [e.contactId, e.virtualEmployeeId, e.agentId].map((r) => (r || "").trim()).filter(Boolean);
   for (const r of n) {
     const a = t(r), s = a != null && a.id ? String(a.id).trim() : "";
@@ -4652,13 +4673,13 @@ function Jr(e, t) {
   const n = e[t];
   return n && typeof n == "object" && !Array.isArray(n) ? n : null;
 }
-function If(e) {
-  const t = ze(e, ["avatarUrl", "photoUrl", "imageUrl", "profilePicture"]);
+function Nf(e) {
+  const t = He(e, ["avatarUrl", "photoUrl", "imageUrl", "profilePicture"]);
   if (t) return t;
   const n = Jr(e, "agent") || Jr(e, "virtualEmployee") || Jr(e, "contact");
-  return n && ze(n, ["avatarUrl", "profilePicture", "photoUrl", "imageUrl"]) || null;
+  return n && He(n, ["avatarUrl", "profilePicture", "photoUrl", "imageUrl"]) || null;
 }
-function rl(e, t) {
+function sl(e, t) {
   return e.map((n) => {
     const r = t.find((l) => {
       const c = [l.id, l.virtualEmployeeId, l.agentId].map((f) => (f || "").trim()).filter(Boolean);
@@ -4667,24 +4688,24 @@ function rl(e, t) {
     return o === n.avatarUrl ? n : { ...n, avatarUrl: o };
   });
 }
-function al(e) {
+function il(e) {
   return [...e].sort((t, n) => n.updatedAt - t.updatedAt || t.title.localeCompare(n.title));
 }
-const Cf = "__single__";
-function kf(e, t = [], n = {}) {
+const Sf = "__single__";
+function Tf(e, t = [], n = {}) {
   const r = [];
   for (const a of e) {
-    const s = el(a, {
-      key: Cf,
+    const s = nl(a, {
+      key: Sf,
       label: n.label || "",
       logo: n.logo ?? null,
       orgId: n.orgId ?? null
     });
     s && r.push(s);
   }
-  return al(rl(r, t));
+  return il(sl(r, t));
 }
-function wf({ contact: e, chat: t, client: n, onClose: r }) {
+function Af({ contact: e, chat: t, client: n, onClose: r }) {
   var f, h, b;
   const [a, s] = I([]), [o, l] = I(!1);
   if (W(() => {
@@ -4748,7 +4769,7 @@ function wf({ contact: e, chat: t, client: n, onClose: r }) {
             className: "nexus-chat__btn",
             style: { marginBottom: 4 },
             onClick: () => {
-              n ? bo(n, t, x.conversationId).then(r) : t.listMessages(x.conversationId).then((y) => {
+              n ? _o(n, t, x.conversationId).then(r) : t.listMessages(x.conversationId).then((y) => {
                 t.rehydrateTurns(
                   y.map((p) => ({
                     id: p.id,
@@ -4761,7 +4782,7 @@ function wf({ contact: e, chat: t, client: n, onClose: r }) {
             },
             children: [
               "Open ",
-              Zo(x),
+              tl(x),
               x.status && x.status !== "active" ? ` (${x.status})` : ""
             ]
           }
@@ -4821,7 +4842,7 @@ function wf({ contact: e, chat: t, client: n, onClose: r }) {
 function or(e) {
   return !!e && typeof e == "object" && !Array.isArray(e);
 }
-function sl(e) {
+function ol(e) {
   if (!e) return null;
   const t = e.embodiment;
   if (or(t)) return t;
@@ -4829,15 +4850,15 @@ function sl(e) {
   const n = e.settings;
   return or(n) && or(n.embodiment) ? n.embodiment : null;
 }
-function Nf(e) {
+function Mf(e) {
   if (or(e))
     return typeof e.lipSyncEnabled == "boolean" ? e.lipSyncEnabled : void 0;
 }
-function il(e, t = "owner") {
+function ll(e, t = "owner") {
   const n = e == null ? void 0 : e.embodimentFace;
   return n === "public" || n === "owner" ? n : t;
 }
-function ol(e, t, n = {}) {
+function cl(e, t, n = {}) {
   if (!e || !t || !t.trim()) return !1;
   const r = n.enabled !== !1;
   return e.playEmbodimentInlineTags ? (e.playEmbodimentInlineTags(t, { enabled: r, source: "chat", face: n.face }), !0) : e.playInlineTags ? (e.playInlineTags(t, { enabled: r, source: "chat" }), !0) : !1;
@@ -4850,7 +4871,7 @@ function ii(e, t) {
   const n = typeof t == "string" ? t.trim() : "";
   return n ? (e.setMood(n, "agent", "emotion"), !0) : !1;
 }
-function Sf(e, t = {}) {
+function Ef(e, t = {}) {
   const n = t.face ?? "owner", r = t.listenCooldownMs ?? 4e3, a = t.now ?? (() => Date.now());
   let s = null, o, l = null, c = Number.NEGATIVE_INFINITY;
   const u = (f) => {
@@ -4862,7 +4883,7 @@ function Sf(e, t = {}) {
     const h = typeof f.presenceMood == "string" ? f.presenceMood.trim() : "";
     h && h !== s && u(h);
     const b = f.lastReactionBeat;
-    b != null && b.cue && (l == null || b.seq > l) && (ol(e, b.cue, { face: n, enabled: !0 }), l = b.seq, b.mood && b.mood !== s && u(b.mood), (y = t.onBeatPlayed) == null || y.call(t, b.seq));
+    b != null && b.cue && (l == null || b.seq > l) && (cl(e, b.cue, { face: n, enabled: !0 }), l = b.seq, b.mood && b.mood !== s && u(b.mood), (y = t.onBeatPlayed) == null || y.call(t, b.seq));
     const x = f.phase;
     if (x !== o) {
       if (x === "listening") {
@@ -4878,7 +4899,7 @@ function Sf(e, t = {}) {
     }
   };
 }
-function Af(e, t) {
+function Rf(e, t) {
   const n = [];
   return e.forEach((r, a) => {
     if (r.role !== "assistant") return;
@@ -4888,8 +4909,8 @@ function Af(e, t) {
     t.has(o) || (t.add(o), n.push({ key: o, text: s }));
   }), n;
 }
-const ll = "https://cdn.jsdelivr.net/gh/pixiv/three-vrm@dev/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm";
-function Tf(e, t) {
+const ul = "https://cdn.jsdelivr.net/gh/pixiv/three-vrm@dev/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm";
+function Pf(e, t) {
   var a;
   if (!e) return null;
   const n = (t == null ? void 0 : t(e)) || {
@@ -4902,9 +4923,9 @@ function Tf(e, t) {
     // refuses a non-platform VRM (`missing_validation_status`) and 3D avatars
     // silently drop. Mirrors `presenceToCompanionProps`.
     validationStatus: e.vrmValidationStatus ?? null
-  }, r = sl(e);
+  }, r = ol(e);
   return {
-    vrmUrl: n.vrmUrl || ll,
+    vrmUrl: n.vrmUrl || ul,
     gestureManifestUrl: n.gestureManifestUrl || void 0,
     mood: n.mood || "neutral",
     clothes: n.clothes,
@@ -4913,7 +4934,7 @@ function Tf(e, t) {
     validationStatus: n.validationStatus ?? e.vrmValidationStatus ?? null
   };
 }
-function Mf({
+function Lf({
   presence: e,
   playbackStream: t,
   audioContext: n,
@@ -4942,9 +4963,9 @@ function Mf({
       _ = !0;
     };
   }, []), W(() => {
-    var A;
+    var T;
     if (!h) return;
-    if (!(Nf(sl(e)) === !1 ? !1 : ((A = e == null ? void 0 : e.settings) == null ? void 0 : A.lip_sync_enabled) !== !1) || !t) {
+    if (!(Mf(ol(e)) === !1 ? !1 : ((T = e == null ? void 0 : e.settings) == null ? void 0 : T.lip_sync_enabled) !== !1) || !t) {
       h.stopLipSync();
       return;
     }
@@ -4962,7 +4983,7 @@ function Mf({
     ] });
   if (!l)
     return /* @__PURE__ */ i("div", { className: r, style: { padding: 12, color: "var(--nx-chat-muted)", ...a }, children: "Loading 3D avatar…" });
-  const p = Tf(
+  const p = Pf(
     e,
     l.presenceToCompanionProps
   ), N = {
@@ -4985,13 +5006,13 @@ function Mf({
   return /* @__PURE__ */ i(
     S,
     {
-      vrmUrl: (p == null ? void 0 : p.vrmUrl) ?? ll,
+      vrmUrl: (p == null ? void 0 : p.vrmUrl) ?? ul,
       gestureManifestUrl: p == null ? void 0 : p.gestureManifestUrl,
       mood: (p == null ? void 0 : p.mood) ?? "neutral",
       clothes: p == null ? void 0 : p.clothes,
       lipSyncEnabled: (p == null ? void 0 : p.lipSyncEnabled) !== !1,
       embodiment: (p == null ? void 0 : p.embodiment) ?? null,
-      embodimentFace: il(e),
+      embodimentFace: ll(e),
       validationStatus: (p == null ? void 0 : p.validationStatus) ?? null,
       className: r,
       style: N,
@@ -4999,7 +5020,7 @@ function Mf({
     }
   );
 }
-const Ef = "The wake word only opens a voice session. It never signs you in and never approves anything.", oi = {
+const Uf = "The wake word only opens a voice session. It never signs you in and never approves anything.", oi = {
   off: "Wake off",
   wake_listening: "Listening",
   opening: "Opening",
@@ -5007,7 +5028,7 @@ const Ef = "The wake word only opens a voice session. It never signs you in and 
   unavailable: "Wake unavailable",
   suspended: "Wake paused"
 };
-function Rf(e) {
+function $f(e) {
   var o, l;
   if (!e)
     return {
@@ -5030,7 +5051,7 @@ function Rf(e) {
     unavailable: n
   };
 }
-function Pf(e) {
+function Bf(e) {
   var n;
   if (!e) return [];
   const t = [
@@ -5039,23 +5060,23 @@ function Pf(e) {
   ];
   return (n = e.phrase) != null && n.trim() && t.push({ label: "Phrase", value: e.phrase.trim() }), t.push({ label: "Authentication", value: "Wake never authenticates or approves" }), t;
 }
-function Lf(e) {
+function Df(e) {
   return !!e && e.state !== "unavailable";
 }
-function Uf(e) {
+function Of(e) {
   const t = e == null ? void 0 : e.wakeWord;
   if (!t || typeof t != "object" || t.enabled !== !0) return null;
   const n = { enabled: !0 };
   return typeof t.phrase == "string" && t.phrase.trim() && (n.phrase = t.phrase.trim()), typeof t.engine == "string" && t.engine.trim() && (n.engine = t.engine.trim()), typeof t.sensitivity == "number" && Number.isFinite(t.sensitivity) && (n.sensitivity = Math.min(1, Math.max(0, t.sensitivity))), typeof t.requireUnlocked == "boolean" && (n.requireUnlocked = t.requireUnlocked), Array.isArray(t.surfaces) && (n.surfaces = t.surfaces.filter((r) => typeof r == "string")), typeof t.modelId == "string" && t.modelId.trim() && (n.modelId = t.modelId.trim()), typeof t.externalEngineId == "string" && t.externalEngineId.trim() && (n.externalEngineId = t.externalEngineId.trim()), typeof t.templateRef == "string" && t.templateRef.trim() && (n.templateRef = t.templateRef.trim()), Array.isArray(t.sampleRefs) && (n.sampleRefs = t.sampleRefs.filter((r) => typeof r == "string")), n;
 }
-function $f({
+function jf({
   snapshot: e,
   onOptIn: t,
   onOptOut: n,
   className: r,
   compact: a
 }) {
-  const [s, o] = I(!1), [l, c] = I(!1), u = Rf(e);
+  const [s, o] = I(!1), [l, c] = I(!1), u = $f(e);
   if (!e) return null;
   const f = async () => {
     if (!l) {
@@ -5128,13 +5149,13 @@ function $f({
               fontSize: 12
             },
             children: [
-              /* @__PURE__ */ i("div", { style: { display: "flex", flexDirection: "column", gap: 4, marginBottom: 8 }, children: Pf(e).map((h) => /* @__PURE__ */ d("div", { style: { display: "flex", justifyContent: "space-between", gap: 8 }, children: [
+              /* @__PURE__ */ i("div", { style: { display: "flex", flexDirection: "column", gap: 4, marginBottom: 8 }, children: Bf(e).map((h) => /* @__PURE__ */ d("div", { style: { display: "flex", justifyContent: "space-between", gap: 8 }, children: [
                 /* @__PURE__ */ i("span", { style: { color: "var(--nx-chat-muted, #8b949e)" }, children: h.label }),
                 /* @__PURE__ */ i("span", { children: h.value })
               ] }, h.label)) }),
               u.detail ? /* @__PURE__ */ i("div", { style: { color: "var(--nx-chat-muted, #8b949e)", marginBottom: 8 }, children: u.detail }) : null,
-              /* @__PURE__ */ i("div", { style: { color: "var(--nx-chat-muted, #8b949e)", marginBottom: 8 }, children: Ef }),
-              Lf(e) ? /* @__PURE__ */ i(
+              /* @__PURE__ */ i("div", { style: { color: "var(--nx-chat-muted, #8b949e)", marginBottom: 8 }, children: Uf }),
+              Df(e) ? /* @__PURE__ */ i(
                 "button",
                 {
                   type: "button",
@@ -5151,8 +5172,8 @@ function $f({
     }
   );
 }
-const Bf = va("nexus-chat-react");
-function Df({
+const Ff = va("nexus-chat-react");
+function qf({
   chat: e,
   contact: t,
   turns: n,
@@ -5175,26 +5196,26 @@ function Df({
   onPlaybackStream: v,
   onVoiceActive: _,
   view: k,
-  onView: A,
+  onView: T,
   onVoiceState: q,
-  onSpeakState: z,
+  onSpeakState: H,
   conversationId: U,
   autoStart: w,
   sceneMode: P = !1,
   onAvatarHost: R,
   splitAxis: O = "vertical",
   initialLayout: L = "split",
-  hideWakeIndicator: T = !1,
+  hideWakeIndicator: A = !1,
   captureEnabled: $ = !0
 }) {
-  const K = yr(U ?? null), H = U ? K.autoVoice : u, ce = ae(() => {
+  const K = yr(U ?? null), z = U ? K.autoVoice : u, ce = ae(() => {
     if (U) {
-      Nt.setAutoVoice(U, !H);
+      Nt.setAutoVoice(U, !z);
       return;
     }
     f == null || f();
-  }, [U, H, f]), G = pe(
-    () => ou({ layout: L, splitRatio: 0.45 }),
+  }, [U, z, f]), G = pe(
+    () => cu({ layout: L, splitRatio: 0.45 }),
     [L]
   ), [se, ie] = I(G.get()), [me, ye] = I(
     L === "transcript" ? "transcript" : "avatar"
@@ -5217,28 +5238,28 @@ function Df({
     const B = (t == null ? void 0 : t.agentId) || (t == null ? void 0 : t.id) || null;
     typeof e.setWakeAgentId == "function" && e.setWakeAgentId(B);
   }, [e, t == null ? void 0 : t.agentId, t == null ? void 0 : t.id]);
-  const we = S || (t ? Bf.get(t.id) || lu(t) : null);
+  const we = S || (t ? Ff.get(t.id) || uu(t) : null);
   W(() => {
     if (typeof e.configureWake != "function") return;
-    const B = Uf(we);
+    const B = Of(we);
     e.configureWake(B ?? null);
   }, [e, we == null ? void 0 : we.wakeWord]);
-  const Ae = Y(null), Zt = Y(/* @__PURE__ */ new Set()), [bt, At] = I(0), nt = il(we), $e = Y(
+  const Te = Y(null), Zt = Y(/* @__PURE__ */ new Set()), [bt, Tt] = I(0), nt = ll(we), $e = Y(
     null
-  ), Te = ae(
+  ), Ae = ae(
     (B) => {
-      Ae.current = B, $e.current = B ? Sf(B, { face: nt }) : null, At((Z) => Z + 1), R == null || R(B);
+      Te.current = B, $e.current = B ? Ef(B, { face: nt }) : null, Tt((Z) => Z + 1), R == null || R(B);
     },
     [R, nt]
   );
   W(() => {
-    const B = Ae.current;
+    const B = Te.current;
     if (!B) return;
-    const Z = Af(n, Zt.current);
+    const Z = Rf(n, Zt.current);
     for (const he of Z)
-      ol(B, he.text, { face: nt, profile: we == null ? void 0 : we.embodiment });
+      cl(B, he.text, { face: nt, profile: we == null ? void 0 : we.embodiment });
   }, [n, bt, nt, we == null ? void 0 : we.embodiment]);
-  const de = Gu(e);
+  const de = Qu(e);
   W(() => {
     var B;
     (B = $e.current) == null || B.call($e, de);
@@ -5246,12 +5267,12 @@ function Df({
     var B;
     (B = e.setCompanionDefaultMood) == null || B.call(e, (we == null ? void 0 : we.defaultMood) ?? null);
   }, [e, we == null ? void 0 : we.defaultMood]);
-  const He = Y(!1);
+  const ze = Y(!1);
   W(() => {
-    const B = Ae.current;
+    const B = Te.current;
     if (!B) return;
     const Z = re.status === "live" || re.status === "connecting";
-    Z && !He.current ? si(B, "greeting", { face: nt }) : !Z && He.current && si(B, "farewell", { face: nt }), He.current = Z;
+    Z && !ze.current ? si(B, "greeting", { face: nt }) : !Z && ze.current && si(B, "farewell", { face: nt }), ze.current = Z;
   }, [re.status, bt, nt]);
   const Be = ae(
     (B, Z) => {
@@ -5277,7 +5298,7 @@ function Df({
     audioUrl: null,
     workloadId: null,
     text: null
-  }), [Tt, ue] = I(!1), [F, Ct] = I(null), at = Y(null), st = Y(null), Lt = `${(t == null ? void 0 : t.agentId) || (t == null ? void 0 : t.id) || ""}|${(t == null ? void 0 : t.virtualEmployeeId) || ""}|${(l == null ? void 0 : l.modelId) || ""}`;
+  }), [At, ue] = I(!1), [F, Ct] = I(null), at = Y(null), st = Y(null), Lt = `${(t == null ? void 0 : t.agentId) || (t == null ? void 0 : t.id) || ""}|${(t == null ? void 0 : t.virtualEmployeeId) || ""}|${(l == null ? void 0 : l.modelId) || ""}`;
   W(() => {
     const B = (t == null ? void 0 : t.agentId) || (t == null ? void 0 : t.id) || "";
     if (typeof e.createSpeakTurn != "function") {
@@ -5320,7 +5341,7 @@ function Df({
   };
   const Mt = Y(g);
   Mt.current = g;
-  const je = Uo({
+  const je = Bo({
     conversationId: U ?? null,
     agentId: (t == null ? void 0 : t.agentId) || (t == null ? void 0 : t.id) || null,
     createController: (B) => {
@@ -5354,13 +5375,13 @@ function Df({
     getInterruptPolicy: () => Mt.current,
     turns: n,
     streaming: !!r,
-    autoVoice: H,
+    autoVoice: z,
     enabled: h,
     idleTimeoutMs: x,
     chunkingConfig: y
   }), dt = Y(null);
   W(() => {
-    const B = [...n].reverse().find((he) => he.role === "user"), Z = B ? Lo({ ...B, role: "user" }) : null;
+    const B = [...n].reverse().find((he) => he.role === "user"), Z = B ? $o({ ...B, role: "user" }) : null;
     if (Z && Z !== dt.current) {
       const he = dt.current !== null;
       dt.current = Z, he && je.interrupt();
@@ -5404,7 +5425,7 @@ function Df({
             source: "tts"
           }), _ == null || _(!!Fe), G.set({ active: !!Fe });
         }
-      }).speak(Qe) : s && cu({
+      }).speak(Qe) : s && du({
         client: s,
         agentId: B,
         virtualAgentId: t.virtualEmployeeId || null,
@@ -5430,13 +5451,13 @@ function Df({
   }, [$, e, t == null ? void 0 : t.agentId, t == null ? void 0 : t.id, re.callSid]), W(() => {
     const B = (Z) => {
       const he = Z.data;
-      if (!(!he || he.type !== "voiceCommand") && (he.action === "mute" && e.toggleMute(), he.action === "expand" && (A == null || A("transcript")), he.action === "hangup")) {
+      if (!(!he || he.type !== "voiceCommand") && (he.action === "mute" && e.toggleMute(), he.action === "expand" && (T == null || T("transcript")), he.action === "hangup")) {
         const le = (t == null ? void 0 : t.agentId) || (t == null ? void 0 : t.id) || "";
-        re.callSid && e.endCall({ agentId: le, callSid: re.callSid }), _ == null || _(!1), A == null || A("background");
+        re.callSid && e.endCall({ agentId: le, callSid: re.callSid }), _ == null || _(!1), T == null || T("background");
       }
     };
     return window.addEventListener("message", B), () => window.removeEventListener("message", B);
-  }, [e, t, A, _, re.callSid]);
+  }, [e, t, T, _, re.callSid]);
   const vt = Y(q);
   vt.current = q;
   const De = Y(_);
@@ -5447,8 +5468,8 @@ function Df({
     const B = re.status === "live" || re.status === "connecting", Z = rt || re.errorMessage || null, he = !!re.muted, le = `${B}|${he}|${re.status}|${Z ?? ""}`;
     le !== pt.current && (pt.current = le, (Ge = vt.current) == null || Ge.call(vt, { active: B, muted: he, status: re.status, errorMessage: Z }), (Fe = De.current) == null || Fe.call(De, B)), G.get().active !== B && G.set({ active: B });
   }, [rt, re.errorMessage, re.muted, re.status, G]);
-  const gt = Y(z);
-  gt.current = z;
+  const gt = Y(H);
+  gt.current = H;
   const qt = Y(null), E = xe.phase === "playing" || xe.phase === "processing", V = E || je.speaking, X = E ? xe.text : je.speakingText, fe = E ? F : je.speakingTurnId, ve = E ? xe.phase : je.speaking ? "playing" : "idle";
   W(() => {
     if (!N || !U || V) return;
@@ -5505,15 +5526,15 @@ function Df({
     };
   }, [G, O]);
   const Ee = (B) => G.set({ layout: B }), Ke = k ?? me, ot = (B) => {
-    ye(B), A == null || A(B), B === "transcript" ? Ee("transcript") : B === "avatar" ? Ee("avatar") : A || Ee("avatar");
+    ye(B), T == null || T(B), B === "transcript" ? Ee("transcript") : B === "avatar" ? Ee("avatar") : T || Ee("avatar");
   }, lt = se.layout === "avatar" || se.layout === "split", ct = /* @__PURE__ */ i("div", { className: "nexus-chat__voice-avatar", style: { flex: 1, minHeight: 0 }, children: o || (p && lt ? /* @__PURE__ */ i(
-    Mf,
+    Lf,
     {
       presence: we,
       playbackStream: It,
       audioContext: Ce,
       sceneMode: P,
-      onHostReady: Te
+      onHostReady: Ae
     }
   ) : t != null && t.avatarUrl ? /* @__PURE__ */ i(
     Pt,
@@ -5549,8 +5570,8 @@ function Df({
       ] }) : rt || re.errorMessage || `Status: ${re.status}`
     }
   ), Xe = /* @__PURE__ */ d("div", { className: "nexus-chat__voice-bar", role: "group", "aria-label": "Voice controls", children: [
-    !T && Ue ? /* @__PURE__ */ i(
-      $f,
+    !A && Ue ? /* @__PURE__ */ i(
+      jf,
       {
         snapshot: Ue,
         onOptIn: () => {
@@ -5588,7 +5609,7 @@ function Df({
         title: $ ? void 0 : "Another window owns the microphone. Focus it (or say its wake word) to take over.",
         onClick: () => void kt(),
         children: [
-          /* @__PURE__ */ i(To, {}),
+          /* @__PURE__ */ i(Eo, {}),
           /* @__PURE__ */ i("span", { className: "nexus-chat__icon-btn-label", children: re.status === "live" ? "Connected" : re.status === "connecting" ? "Calling…" : "Start call" })
         ]
       }
@@ -5625,11 +5646,11 @@ function Df({
       "button",
       {
         type: "button",
-        className: `nexus-chat__icon-btn nexus-chat__icon-btn--label nexus-chat__icon-btn--auto-voice${H ? " is-on" : ""}${je.speaking ? " is-speaking" : ""}${H && je.standby ? " is-standby" : ""}`,
-        "aria-pressed": H,
-        title: H ? "Auto voice: on" : "Auto voice: off",
+        className: `nexus-chat__icon-btn nexus-chat__icon-btn--label nexus-chat__icon-btn--auto-voice${z ? " is-on" : ""}${je.speaking ? " is-speaking" : ""}${z && je.standby ? " is-standby" : ""}`,
+        "aria-pressed": z,
+        title: z ? "Auto voice: on" : "Auto voice: off",
         onClick: () => {
-          H && je.cancel(), ce();
+          z && je.cancel(), ce();
         },
         children: [
           /* @__PURE__ */ i(ia, {}),
@@ -5645,7 +5666,7 @@ function Df({
         "aria-label": "Voice settings",
         title: "Voice settings",
         onClick: () => ue(!0),
-        children: /* @__PURE__ */ i(Mo, {})
+        children: /* @__PURE__ */ i(Ro, {})
       }
     ) : null,
     /* @__PURE__ */ d(
@@ -5664,7 +5685,7 @@ function Df({
           Ve(null), e.toggleMute();
         },
         children: [
-          /* @__PURE__ */ i(Ao, {}),
+          /* @__PURE__ */ i(Mo, {}),
           /* @__PURE__ */ i("span", { className: "nexus-chat__icon-btn-label", children: re.muted ? "Unmute" : "Mute" })
         ]
       }
@@ -5698,9 +5719,9 @@ function Df({
       }
     ) : null,
     /* @__PURE__ */ i(
-      $o,
+      Do,
       {
-        open: Tt,
+        open: At,
         onClose: () => ue(!1),
         client: s ?? null,
         agentId: (t == null ? void 0 : t.agentId) || (t == null ? void 0 : t.id) || null,
@@ -5722,9 +5743,9 @@ function Df({
       lt ? /* @__PURE__ */ i("div", { style: { width: "100%", height: 160 }, children: ct }) : null,
       Xe
     ] });
-  const zt = X ?? K.text, gn = (V || K.speaking) && zt ? /* @__PURE__ */ i("div", { className: "nexus-chat__voice-subtitle", "aria-live": "polite", children: zt }) : null, Ht = {
+  const Ht = X ?? K.text, gn = (V || K.speaking) && Ht ? /* @__PURE__ */ i("div", { className: "nexus-chat__voice-subtitle", "aria-live": "polite", children: Ht }) : null, zt = {
     speakingTurnId: fe,
-    autoVoice: H,
+    autoVoice: z,
     onCancelSpeak: () => {
       var B;
       (B = st.current) == null || B.cancel(), je.cancel();
@@ -5742,7 +5763,7 @@ function Df({
   if (se.layout === "transcript")
     return /* @__PURE__ */ i("div", { className: "nexus-chat__voice nexus-chat__voice--transcript-only", children: /* @__PURE__ */ d("div", { className: "nexus-chat__voice-pane", children: [
       Xe,
-      /* @__PURE__ */ i(ur, { turns: n, streaming: r, empty: "Transcript will appear here.", ...Ht })
+      /* @__PURE__ */ i(ur, { turns: n, streaming: r, empty: "Transcript will appear here.", ...zt })
     ] }) });
   const tn = Math.round(se.splitRatio * 100);
   return /* @__PURE__ */ d(
@@ -5767,12 +5788,12 @@ function Df({
             "aria-hidden": !0
           }
         ),
-        /* @__PURE__ */ i("div", { className: "nexus-chat__voice-pane", children: /* @__PURE__ */ i(ur, { turns: n, streaming: r, empty: "Transcript will appear here.", ...Ht }) })
+        /* @__PURE__ */ i("div", { className: "nexus-chat__voice-pane", children: /* @__PURE__ */ i(ur, { turns: n, streaming: r, empty: "Transcript will appear here.", ...zt }) })
       ]
     }
   );
 }
-function Of({ chat: e }) {
+function Wf({ chat: e }) {
   var S;
   const [t, n] = I([]), [r, a] = I(null), [s, o] = I(""), [l, c] = I(""), [u, f] = I(""), [h, b] = I(""), [x, y] = I(null), p = ae(async () => {
     const v = await e.listRooms();
@@ -5928,7 +5949,7 @@ function Of({ chat: e }) {
     ] }) : null
   ] });
 }
-function jf(e) {
+function Hf(e) {
   const t = [];
   for (const n of e)
     for (const r of n.toolEvents || [])
@@ -5940,7 +5961,7 @@ function jf(e) {
   return t;
 }
 function li({ chat: e, turns: t }) {
-  const n = jf(t), [r, a] = I(null);
+  const n = Hf(t), [r, a] = I(null);
   if (!n.length && !r)
     return /* @__PURE__ */ i("div", { "data-nexus-surface": "approvals", hidden: !0 });
   const s = async (o, l) => {
@@ -5984,7 +6005,7 @@ function li({ chat: e, turns: t }) {
     r ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: r }) : null
   ] });
 }
-const Ff = {
+const zf = {
   error: 100,
   failed: 100,
   timeout: 95,
@@ -5999,9 +6020,9 @@ const Ff = {
   success: 10
 };
 function ci(e) {
-  return Ff[String(e || "").toLowerCase()] ?? 30;
+  return zf[String(e || "").toLowerCase()] ?? 30;
 }
-function qf(e) {
+function Vf(e) {
   if (!e.length) return "idle";
   let t = e[0], n = ci(t.status);
   for (let r = 1; r < e.length; r += 1) {
@@ -6010,10 +6031,10 @@ function qf(e) {
   }
   return t.status || "running";
 }
-function Wf(e, t) {
-  const n = uu(e), r = du(n, t);
+function Kf(e, t) {
+  const n = hu(e), r = fu(n, t);
   if (!r.length) return null;
-  const a = qf(r);
+  const a = Vf(r);
   return {
     count: r.length,
     worstStatus: a,
@@ -6021,7 +6042,7 @@ function Wf(e, t) {
     hasError: r.some((s) => !!s.error) || ["error", "failed", "timeout"].includes(String(a).toLowerCase())
   };
 }
-function zf(e) {
+function Gf(e) {
   var r;
   const t = e.count;
   if (t === 1) {
@@ -6030,16 +6051,16 @@ function zf(e) {
   }
   return `${t} ${t === 1 ? "sub-agent" : "sub-agents"} · ${e.worstStatus}`;
 }
-const Hf = "#1a1d27", cl = "#e8eaef", Vf = "#2a2f3d", Kf = 2e3, Gf = [
+const Yf = "#1a1d27", dl = "#e8eaef", Jf = "#2a2f3d", Xf = 2e3, Qf = [
   { value: "queue", label: "Queue", hint: "Deliver after the current step" },
   { value: "interrupt", label: "Interrupt", hint: "Stop current work and inject now" },
   { value: "steer", label: "Steer", hint: "Soft guidance without a hard interrupt" }
 ];
-function Yf(e, t) {
+function Zf(e, t) {
   return e === !0 && t > 0;
 }
-function Jf(e, t) {
-  const n = String(e.status || "").toLowerCase(), r = hu(n), a = n === "paused", s = n === "awaiting_approval", o = t.hasClient && !!(e.runId && String(e.runId).trim()), l = !!(e.linkedConversationId && String(e.linkedConversationId).trim());
+function em(e, t) {
+  const n = String(e.status || "").toLowerCase(), r = mu(n), a = n === "paused", s = n === "awaiting_approval", o = t.hasClient && !!(e.runId && String(e.runId).trim()), l = !!(e.linkedConversationId && String(e.linkedConversationId).trim());
   return {
     pause: o && r && !a && !s,
     resume: o && a,
@@ -6048,7 +6069,7 @@ function Jf(e, t) {
     steer: o && r
   };
 }
-function Xf(e, t = Kf) {
+function tm(e, t = Xf) {
   const n = String(e || "").trim();
   return n ? n.length > t ? { ok: !1, reason: "too_long" } : { ok: !0, text: n } : { ok: !1, reason: "empty" };
 }
@@ -6089,7 +6110,7 @@ function rr(e) {
     a: r[4] == null ? 1 : Number(r[4])
   } : null;
 }
-function Qf(e) {
+function nm(e) {
   const t = (n) => {
     const r = lr(n) / 255;
     return r <= 0.04045 ? r / 12.92 : ((r + 0.055) / 1.055) ** 2.4;
@@ -6102,7 +6123,7 @@ function ui(e, t) {
   const r = (a, s) => (a * e.a + s * t.a * (1 - e.a)) / n;
   return { r: r(e.r, t.r), g: r(e.g, t.g), b: r(e.b, t.b), a: 1 };
 }
-function Zf(e, t, n) {
+function rm(e, t, n) {
   return {
     r: e.r * n + t.r * (1 - n),
     g: e.g * n + t.g * (1 - n),
@@ -6110,18 +6131,18 @@ function Zf(e, t, n) {
     a: 1
   };
 }
-function em(e) {
-  return Qf(e) < 0.45 ? { r: 255, g: 255, b: 255, a: 1 } : { r: 26, g: 29, b: 39, a: 1 };
+function am(e) {
+  return nm(e) < 0.45 ? { r: 255, g: 255, b: 255, a: 1 } : { r: 26, g: 29, b: 39, a: 1 };
 }
-function tm(e) {
-  const t = rr(e.text) ?? rr(cl), n = rr(e.surface), r = rr(e.border), a = n && n.a >= 0.92 ? { ...n, a: 1 } : em(t), s = n ? ui(n, a) : a, o = r && r.a >= 0.2 ? ui(r, s) : Zf({ ...t }, s, 0.35);
+function sm(e) {
+  const t = rr(e.text) ?? rr(dl), n = rr(e.surface), r = rr(e.border), a = n && n.a >= 0.92 ? { ...n, a: 1 } : am(t), s = n ? ui(n, a) : a, o = r && r.a >= 0.2 ? ui(r, s) : rm({ ...t }, s, 0.35);
   return {
     backgroundColor: Xr(s),
     color: Xr({ ...t }),
     borderColor: Xr(o)
   };
 }
-function nm(e) {
+function im(e) {
   const t = e.ownerDocument, n = t.createElement("div");
   n.setAttribute("data-nexus-paint-probe", ""), n.style.cssText = [
     "position:absolute",
@@ -6135,13 +6156,13 @@ function nm(e) {
     "border-top:1px solid var(--nx-chat-border, #2a2f3d)"
   ].join(";"), e.appendChild(n);
   const r = t.defaultView, a = r ? r.getComputedStyle(n) : null, s = {
-    surface: (a == null ? void 0 : a.backgroundColor) || Hf,
-    text: (a == null ? void 0 : a.color) || cl,
-    border: (a == null ? void 0 : a.borderTopColor) || Vf
+    surface: (a == null ? void 0 : a.backgroundColor) || Yf,
+    text: (a == null ? void 0 : a.color) || dl,
+    border: (a == null ? void 0 : a.borderTopColor) || Jf
   };
   return n.remove(), s;
 }
-function rm({
+function om({
   run: e,
   busy: t,
   controls: n,
@@ -6185,7 +6206,7 @@ function rm({
           });
         },
         children: [
-          /* @__PURE__ */ i("div", { className: "nexus-chat__subagents-delivery", role: "group", "aria-label": "Message delivery", children: Gf.map((N) => /* @__PURE__ */ i(
+          /* @__PURE__ */ i("div", { className: "nexus-chat__subagents-delivery", role: "group", "aria-label": "Message delivery", children: Qf.map((N) => /* @__PURE__ */ i(
             "button",
             {
               type: "button",
@@ -6227,11 +6248,11 @@ function di({
   client: t,
   turns: n
 }) {
-  const [r, a] = I(!1), [s, o] = I(null), [l, c] = I(null), u = Y(null), f = Y(null), h = lc(), b = Wf(n), x = (b == null ? void 0 : b.runs.length) ?? 0, y = Yf(r, x);
+  const [r, a] = I(!1), [s, o] = I(null), [l, c] = I(null), u = Y(null), f = Y(null), h = uc(), b = Kf(n), x = (b == null ? void 0 : b.runs.length) ?? 0, y = Zf(r, x);
   if (co(() => {
     const S = f.current, v = u.current;
     if (!y || !S || !v) return;
-    const _ = tm(nm(v));
+    const _ = sm(im(v));
     S.style.backgroundColor = _.backgroundColor, S.style.backgroundImage = "none", S.style.color = _.color, S.style.borderColor = _.borderColor;
   }, [y, x]), W(() => {
     if (!y) return;
@@ -6261,12 +6282,12 @@ function di({
     c(S.id), o(null);
     try {
       let v = S.linkedConversationId || null;
-      if (!v && t && S.runId && (v = (await mu(t, { runId: S.runId, workloadId: S.runId })).linkedConversationId || null), !v) {
+      if (!v && t && S.runId && (v = (await gu(t, { runId: S.runId, workloadId: S.runId })).linkedConversationId || null), !v) {
         o("Sub-agent conversation is not available yet");
         return;
       }
       if (t)
-        await bo(t, e, v);
+        await _o(t, e, v);
       else {
         const _ = await e.listMessages(v);
         e.rehydrateTurns(
@@ -6286,19 +6307,19 @@ function di({
     }
   }, g = async (S, v, _) => {
     if (!t || !S.runId) return !1;
-    const k = Xf(v);
+    const k = tm(v);
     if (!k.ok)
       return o(k.reason === "too_long" ? "Message is too long" : "Enter a message"), !1;
     c(S.id), o(null);
     try {
-      return await fu(t, {
+      return await pu(t, {
         runId: S.runId,
         workloadId: S.runId,
         text: k.text,
         delivery: _
       }), !0;
-    } catch (A) {
-      return o(Qr(A)), !1;
+    } catch (T) {
+      return o(Qr(T)), !1;
     } finally {
       c(null);
     }
@@ -6323,7 +6344,7 @@ function di({
             onClick: (S) => {
               S.preventDefault(), S.stopPropagation(), a((v) => !v);
             },
-            children: zf(b)
+            children: Gf(b)
           }
         ),
         y ? /* @__PURE__ */ d(
@@ -6336,16 +6357,16 @@ function di({
             "aria-label": "Sub-agent details",
             children: [
               b.runs.map((S) => {
-                const v = Jf(S, { hasClient: !!t });
+                const v = em(S, { hasClient: !!t });
                 return /* @__PURE__ */ i(
-                  rm,
+                  om,
                   {
                     run: S,
                     busy: l === S.id,
                     controls: v,
-                    onPause: () => void p(yu, S),
-                    onResume: () => void p(gu, S),
-                    onCancel: () => void p(pu, S),
+                    onPause: () => void p(vu, S),
+                    onResume: () => void p(bu, S),
+                    onCancel: () => void p(yu, S),
                     onOpen: () => void N(S),
                     onSteer: (_, k) => g(S, _, k)
                   },
@@ -6361,7 +6382,7 @@ function di({
     }
   );
 }
-function am(e, t) {
+function lm(e, t) {
   const n = typeof e == "number" && Number.isFinite(e) ? e : null, r = typeof t == "number" && Number.isFinite(t) && t > 0 ? t : null;
   return n == null || r == null ? null : Math.min(100, Math.max(0, Math.round(n / r * 100)));
 }
@@ -6428,7 +6449,7 @@ function on({
     ] }) : null
   ] }) : r.contextLabel === "—" ? null : /* @__PURE__ */ i("span", { className: "nexus-chat__usage-bars", "data-nexus-usage-bars": "", title: n, children: /* @__PURE__ */ i("span", { className: "nexus-chat__usage-bar nexus-chat__usage-bar--text", children: r.contextLabel }) });
 }
-function ul(e, t) {
+function hl(e, t) {
   const n = e / 100, r = (t == null ? void 0 : t.trim().toUpperCase()) || null;
   if (r)
     try {
@@ -6443,7 +6464,7 @@ function ul(e, t) {
     }
   return n.toFixed(4);
 }
-function sm({
+function cm({
   panel: e,
   chat: t,
   client: n,
@@ -6451,11 +6472,11 @@ function sm({
   voiceCostMinor: a,
   voiceCostCurrency: s
 }) {
-  const [o, l] = I(!1), [c, u] = I(null), [f, h] = I(!1), [b, x] = I(null), [y, p] = I([]), [N, g] = I(!1), [S, v] = I(null), [_, k] = I(null), [A, q] = I(!1), z = e == null ? void 0 : e.usage, U = e == null ? void 0 : e.credits, w = e == null ? void 0 : e.spendLimits, P = z == null ? void 0 : z.tokensUsed, R = z == null ? void 0 : z.maxContextTokens, O = am(P, R), L = [];
+  const [o, l] = I(!1), [c, u] = I(null), [f, h] = I(!1), [b, x] = I(null), [y, p] = I([]), [N, g] = I(!1), [S, v] = I(null), [_, k] = I(null), [T, q] = I(!1), H = e == null ? void 0 : e.usage, U = e == null ? void 0 : e.credits, w = e == null ? void 0 : e.spendLimits, P = H == null ? void 0 : H.tokensUsed, R = H == null ? void 0 : H.maxContextTokens, O = lm(P, R), L = [];
   O != null && L.push(`${O}%`), L.push(hi(P, R));
-  const $ = ((z == null ? void 0 : z.displayCostMinor) ?? (z == null ? void 0 : z.costCents) ?? null ?? 0) + (a ?? 0);
-  $ > 0 && L.push(ul($, (z == null ? void 0 : z.displayCurrency) ?? s ?? null)), (U == null ? void 0 : U.availableCents) != null && L.push(`bal ${(U.availableCents / 100).toFixed(2)}`), w != null && w.reached && L.push("limit reached");
-  const K = r || (e == null ? void 0 : e.conversationId) || null, H = ae(async () => {
+  const $ = ((H == null ? void 0 : H.displayCostMinor) ?? (H == null ? void 0 : H.costCents) ?? null ?? 0) + (a ?? 0);
+  $ > 0 && L.push(hl($, (H == null ? void 0 : H.displayCurrency) ?? s ?? null)), (U == null ? void 0 : U.availableCents) != null && L.push(`bal ${(U.availableCents / 100).toFixed(2)}`), w != null && w.reached && L.push("limit reached");
+  const K = r || (e == null ? void 0 : e.conversationId) || null, z = ae(async () => {
     if (!(!(n != null && n.send) || !K)) {
       h(!0), x(null);
       try {
@@ -6488,8 +6509,8 @@ function sm({
     }
   }, [n, K]);
   return W(() => {
-    o && (H(), ce());
-  }, [o, H, ce]), !e || !L.length ? null : /* @__PURE__ */ d(Qt, { children: [
+    o && (z(), ce());
+  }, [o, z, ce]), !e || !L.length ? null : /* @__PURE__ */ d(Qt, { children: [
     /* @__PURE__ */ i("div", { className: "nexus-chat__strip", children: /* @__PURE__ */ i(
       "button",
       {
@@ -6515,7 +6536,7 @@ function sm({
           /* @__PURE__ */ d("div", { className: "nexus-chat__context-pct", children: [
             /* @__PURE__ */ i("div", { className: "nexus-chat__context-pct-value", children: O == null ? "—" : `${O}%` }),
             /* @__PURE__ */ i("div", { className: "nexus-chat__muted", children: hi(P, R) }),
-            /* @__PURE__ */ i("div", { className: "nexus-chat__context-bars", "data-nexus-usage": "", children: /* @__PURE__ */ i(on, { usage: z }) })
+            /* @__PURE__ */ i("div", { className: "nexus-chat__context-bars", "data-nexus-usage": "", children: /* @__PURE__ */ i(on, { usage: H }) })
           ] }),
           f ? /* @__PURE__ */ i("p", { className: "nexus-chat__muted", children: "Loading context…" }) : null,
           b ? /* @__PURE__ */ i("p", { className: "nexus-chat__error", children: b }) : null,
@@ -6571,15 +6592,15 @@ function sm({
               {
                 type: "button",
                 className: "nexus-chat__btn nexus-chat__btn--primary",
-                disabled: !K || A,
+                disabled: !K || T,
                 onClick: () => {
                   K && (q(!0), k(null), t.compactConversation({ conversationId: K }).then(() => {
-                    H();
+                    z();
                   }).catch((G) => {
                     k(G instanceof Error ? G.message : "Compact failed");
                   }).finally(() => q(!1)));
                 },
-                children: A ? "Compacting…" : "Compact"
+                children: T ? "Compacting…" : "Compact"
               }
             ),
             /* @__PURE__ */ i(
@@ -6589,7 +6610,7 @@ function sm({
                 className: "nexus-chat__btn",
                 disabled: f,
                 onClick: () => {
-                  H(), ce();
+                  z(), ce();
                 },
                 children: "Refresh context"
               }
@@ -6608,7 +6629,7 @@ const Zr = [
   { id: "cost", title: "Cost" },
   { id: "proxy-key", title: "Proxy key" }
 ];
-function im() {
+function um() {
   const [e, t] = I("brain"), n = Zr.find((r) => r.id === e) || Zr[0];
   return /* @__PURE__ */ d("div", { style: { display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }, children: [
     /* @__PURE__ */ i("nav", { className: "nexus-chat__admin-nav", "aria-label": "Admin", children: Zr.map((r) => /* @__PURE__ */ i(
@@ -6631,30 +6652,30 @@ function im() {
     ] })
   ] });
 }
-function om(e) {
+function dm(e) {
   return e == null || !Number.isFinite(e) ? "—" : e >= 10 ? e.toFixed(1) : e.toFixed(2);
 }
-function dl(e) {
+function fl(e) {
   return e == null || !Number.isFinite(e) ? "unknown" : e < 15 ? "low" : e < 30 ? "mid" : e < 45 ? "high" : "top";
 }
-function Ta(e) {
+function Aa(e) {
   return e == null || !Number.isFinite(e) ? "unknown" : e <= 0 ? "free" : e < 0.5 ? "low" : e < 5 ? "mid" : "high";
 }
-function hl(e) {
+function ml(e) {
   return e == null || !Number.isFinite(e) ? "—" : e === 0 ? "free" : e < 0.01 ? `$${e.toFixed(3)}` : e < 1 ? `$${e.toFixed(2)}` : e < 10 ? `$${e.toFixed(2)}` : `$${e.toFixed(1)}`;
 }
-function fl(e) {
+function pl(e) {
   return typeof e != "number" || !Number.isFinite(e) || e <= 0 ? "" : e >= 10 ? `${Math.round(e)} cr/M` : e >= 1 ? `${e.toFixed(1)} cr/M` : `${e.toFixed(2)} cr/M`;
 }
 function Ma(e) {
   const t = String(e ?? "").trim();
   return !t || !/^https?:\/\//i.test(t) || t.length > 2048 ? null : t;
 }
-const lm = "https://cdn.jsdelivr.net/gh/lobehub/lobe-icons@latest/packages/static-png";
+const hm = "https://cdn.jsdelivr.net/gh/lobehub/lobe-icons@latest/packages/static-png";
 function Ie(e, t) {
-  return `${lm}/${e}/${t}`;
+  return `${hm}/${e}/${t}`;
 }
-function ml(e) {
+function gl(e) {
   return {
     deepseek: { label: "DeepSeek", color: "#4d6bfe", iconUrl: Ie(e, "deepseek.png") },
     openai: { label: "OpenAI", color: "#10a37f", iconUrl: Ie(e, "openai.png") },
@@ -6691,27 +6712,27 @@ function ml(e) {
     openrouter: { label: "OpenRouter", color: "#6566f1", iconUrl: Ie(e, "openrouter.png") }
   };
 }
-const cm = ml("dark"), um = /* @__PURE__ */ new Set(["openrouter", "nexus", "assetsnexus", "comfy"]);
-function pl(e) {
+const fm = gl("dark"), mm = /* @__PURE__ */ new Set(["openrouter", "nexus", "assetsnexus", "comfy"]);
+function yl(e) {
   let t = e.trim().replace(/^~+/, "");
   const n = t.indexOf(":");
   return n > 0 && !t.slice(0, n).includes("/") && (t = t.slice(n + 1).replace(/^~+/, "")), t;
 }
 function fi(e) {
-  const t = pl(e), n = t.indexOf("/");
+  const t = yl(e), n = t.indexOf("/");
   return n <= 0 ? "" : t.slice(0, n).toLowerCase().replace(/^[^a-z0-9]+/, "");
 }
-function dm(e, t) {
-  const n = pl(e), r = n.lastIndexOf("/");
+function pm(e, t) {
+  const n = yl(e), r = n.lastIndexOf("/");
   return r >= 0 ? n.slice(r + 1) : n || e;
 }
-function hm(e) {
+function gm(e) {
   let t = 0;
   for (let n = 0; n < e.length; n++) t = t * 31 + e.charCodeAt(n) >>> 0;
   return `hsl(${t % 360} 42% 55%)`;
 }
 function kr(e) {
-  const n = (e.theme === "light" ? "light" : "dark") === "dark" ? cm : ml("light"), r = Ma(e.iconUrl), a = String(e.providerId || "").trim().toLowerCase(), s = a && !um.has(a) ? a : "";
+  const n = (e.theme === "light" ? "light" : "dark") === "dark" ? fm : gl("light"), r = Ma(e.iconUrl), a = String(e.providerId || "").trim().toLowerCase(), s = a && !mm.has(a) ? a : "";
   if (r) {
     const c = s || fi(e.modelId) || "model";
     return {
@@ -6724,50 +6745,50 @@ function kr(e) {
   const o = s || fi(e.modelId);
   if (!o) return { prefix: "", label: "Model", color: "#8a96a3" };
   const l = n[o];
-  return l ? { prefix: o, ...l } : { prefix: o, label: o, color: hm(o) };
+  return l ? { prefix: o, ...l } : { prefix: o, label: o, color: gm(o) };
 }
-const gl = "nexus-chat-model-recent", yl = 5;
+const bl = "nexus-chat-model-recent", vl = 5;
 function ha() {
   try {
-    const e = localStorage.getItem(gl);
+    const e = localStorage.getItem(bl);
     if (!e) return [];
     const t = JSON.parse(e);
-    return Array.isArray(t) ? t.map((n) => String(n || "").trim()).filter(Boolean).slice(0, yl) : [];
+    return Array.isArray(t) ? t.map((n) => String(n || "").trim()).filter(Boolean).slice(0, vl) : [];
   } catch {
     return [];
   }
 }
-function fm(e) {
+function ym(e) {
   const t = e.trim();
   if (!t) return ha();
-  const n = [t, ...ha().filter((r) => r !== t)].slice(0, yl);
+  const n = [t, ...ha().filter((r) => r !== t)].slice(0, vl);
   try {
-    localStorage.setItem(gl, JSON.stringify(n));
+    localStorage.setItem(bl, JSON.stringify(n));
   } catch {
   }
   return n;
 }
-const bl = /* @__PURE__ */ new Set(["openrouter", "nexus", "assetsnexus", "comfy"]), mm = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i, pm = /^\d{10,}-[a-z0-9]+$/i;
+const _l = /* @__PURE__ */ new Set(["openrouter", "nexus", "assetsnexus", "comfy"]), bm = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i, vm = /^\d{10,}-[a-z0-9]+$/i;
 function fr(e) {
   const t = String(e ?? "").trim();
-  return !!t && (mm.test(t) || pm.test(t));
+  return !!t && (bm.test(t) || vm.test(t));
 }
 function wr(e) {
-  const t = String(e.providerId || "").trim().toLowerCase(), n = t && !bl.has(t) ? t : null;
+  const t = String(e.providerId || "").trim().toLowerCase(), n = t && !_l.has(t) ? t : null;
   return {
     modelId: e.externalModelId || e.id,
     providerId: n,
     iconUrl: Ma(e.iconUrl)
   };
 }
-const gm = /^(.{1,32}?)\s*:\s*(\S.*)$/;
+const _m = /^(.{1,32}?)\s*:\s*(\S.*)$/;
 function mi(e) {
   return String(e ?? "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
 }
-function ym(e, t) {
+function xm(e, t) {
   const n = String(e ?? "").trim();
   if (!n) return n;
-  const r = gm.exec(n);
+  const r = _m.exec(n);
   if (!r) return n;
   const a = r[2].trim();
   if (!a) return n;
@@ -6775,21 +6796,21 @@ function ym(e, t) {
   return !s || ![t == null ? void 0 : t.label, t == null ? void 0 : t.prefix].map(mi).filter(Boolean).includes(s) ? n : a;
 }
 function Ea(e) {
-  const t = String(e.label ?? "").trim(), n = t && !fr(t) ? t : "", r = dm(e.externalModelId || e.id), a = n || (fr(r) ? "" : r), s = kr(wr(e));
-  return ym(a, s) || a;
+  const t = String(e.label ?? "").trim(), n = t && !fr(t) ? t : "", r = pm(e.externalModelId || e.id), a = n || (fr(r) ? "" : r), s = kr(wr(e));
+  return xm(a, s) || a;
 }
-function bm(e) {
+function Im(e) {
   const t = String(e.externalModelId ?? "").trim();
   if (t) {
     if (t.includes("/")) return t;
     const r = String(e.providerId ?? "").trim().toLowerCase();
-    return r && !bl.has(r) ? `${r}/${t}` : t;
+    return r && !_l.has(r) ? `${r}/${t}` : t;
   }
   const n = String(e.id ?? "").trim().replace(/^static:/i, "").trim();
   return !n || n.includes("::") || fr(n) ? null : n;
 }
-function vl(e) {
-  const t = String(e.label ?? "").trim(), n = t && !fr(t) ? t : Ea(e), r = bm(e), a = [];
+function xl(e) {
+  const t = String(e.label ?? "").trim(), n = t && !fr(t) ? t : Ea(e), r = Im(e), a = [];
   return n && a.push(n), r && r !== n && a.push(r), a.length ? a.join(`
 `) : null;
 }
@@ -6799,27 +6820,27 @@ function Ra(e) {
 function Pa(e) {
   const t = Ra(e);
   if (t != null) {
-    const a = hl(t);
+    const a = ml(t);
     return a === "—" ? null : a === "free" ? "free" : `${a}/M`;
   }
   const n = e.chatPriceCreditsPerMillion;
   if (typeof n != "number" || !Number.isFinite(n) || n <= 0) return null;
-  const r = vu(_u(n));
-  return r && r !== "–" ? r : fl(n) || null;
+  const r = xu(Iu(n));
+  return r && r !== "–" ? r : pl(n) || null;
 }
-function _l(e) {
+function Il(e) {
   const t = [], n = (r, a, s) => {
     if (typeof s != "number" || !Number.isFinite(s)) return;
-    const o = hl(s);
+    const o = ml(s);
     if (o === "—") return;
     const l = o === "free" ? "free" : `${o}/M`;
-    t.push({ key: r, label: a, text: l, tone: Ta(s), value: s });
+    t.push({ key: r, label: a, text: l, tone: Aa(s), value: s });
   };
   return n("in", "In", e.inputPerM), n("out", "Out", e.outputPerM), t;
 }
 function La(e) {
   if (typeof e != "number" || !Number.isFinite(e)) return null;
-  const t = om(e);
+  const t = dm(e);
   return t === "—" ? null : t;
 }
 const pi = {
@@ -6828,10 +6849,10 @@ const pi = {
   private_cloud: "Private cloud",
   edge_processing: "Edge"
 };
-function xl(e, t) {
+function Cl(e, t) {
   const n = Array.isArray(e) ? e.map((a) => String(a)) : [];
   return [...new Set(n)].filter((a) => a in pi).map((a) => {
-    const s = bu[a] || a, o = pi[a], l = !!(t != null && t.preferred && t.preferred === a);
+    const s = _u[a] || a, o = pi[a], l = !!(t != null && t.preferred && t.preferred === a);
     return {
       key: a,
       short: s,
@@ -6841,7 +6862,7 @@ function xl(e, t) {
     };
   });
 }
-function qg(e) {
+function Kg(e) {
   const t = Array.isArray(e) ? e.map((r) => String(r)) : [];
   return [...new Set(t)].filter((r) => r in jr).map((r) => ({
     key: r,
@@ -6855,21 +6876,21 @@ function ea(e, t) {
   const n = e >= 1 ? `$${e.toFixed(2)}` : e >= 0.01 ? `$${e.toFixed(3)}` : `$${e.toFixed(4)}`;
   return `${t !== "USD" ? `${t} ` : ""}${n}/M tokens`;
 }
-function vm(e) {
+function Cm(e) {
   const t = e.costCurrency || "USD", n = [], r = ea(e.inputPerM, t), a = ea(e.outputPerM, t), s = ea(e.cachedPerM, t);
   if (r && n.push(`In: ${r}`), a && n.push(`Out: ${a}`), s) {
     const c = e.cachedPerMSource === "derived";
     n.push(`Cached: ${s}${c ? " (est. 10% of input)" : ""}`);
   }
-  const o = e.chatPriceCreditsPerMillion, l = fl(o);
+  const o = e.chatPriceCreditsPerMillion, l = pl(o);
   return l && n.push(`Billing: ${l}`), {
     lines: n,
     hasUsd: !!(r || a || s),
     hasCredits: !!l
   };
 }
-function Il(e) {
-  const { lines: t } = vm(e);
+function kl(e) {
+  const { lines: t } = Cm(e);
   return t.length ? t.join(`
 `) : null;
 }
@@ -6893,12 +6914,12 @@ function mr({ models: e, value: t, loading: n, disabled: r, onChange: a }) {
   }, [e, c]), g = t && y.get(t) || null, S = ae(() => {
     const R = s.current;
     if (!R) return;
-    const O = R.getBoundingClientRect(), L = Math.max(280, window.innerWidth - 16), T = Math.max(480, Math.round(O.width + 300)), $ = Math.min(680, T, L);
+    const O = R.getBoundingClientRect(), L = Math.max(280, window.innerWidth - 16), A = Math.max(480, Math.round(O.width + 300)), $ = Math.min(680, A, L);
     let K = O.right - $;
     K = Math.max(8, Math.min(K, window.innerWidth - $ - 8));
-    let H = O.bottom + 4;
+    let z = O.bottom + 4;
     const ce = 420;
-    H + ce > window.innerHeight - 8 && (H = Math.max(8, O.top - ce - 4)), h({ left: K, top: H, width: $ });
+    z + ce > window.innerHeight - 8 && (z = Math.max(8, O.top - ce - 4)), h({ left: K, top: z, width: $ });
   }, []);
   W(() => {
     if (!o) return;
@@ -6908,17 +6929,17 @@ function mr({ models: e, value: t, loading: n, disabled: r, onChange: a }) {
     }
     function O(L) {
       var $;
-      const T = document.getElementById("nexus-chat-model-menu");
-      ($ = s.current) != null && $.contains(L.target) || T != null && T.contains(L.target) || l(!1);
+      const A = document.getElementById("nexus-chat-model-menu");
+      ($ = s.current) != null && $.contains(L.target) || A != null && A.contains(L.target) || l(!1);
     }
     return window.addEventListener("keydown", R), window.addEventListener("mousedown", O), window.addEventListener("resize", S), () => {
       window.removeEventListener("keydown", R), window.removeEventListener("mousedown", O), window.removeEventListener("resize", S);
     };
   }, [o, S]);
   function v(R) {
-    R && x(fm(R)), a(R), l(!1), u("");
+    R && x(ym(R)), a(R), l(!1), u("");
   }
-  const _ = n ? "Loading…" : e.length ? g ? Ea(g) : "Agent default" : "No LLM catalog", k = g ? kr(wr(g)) : null, A = g ? _l(g) : [], q = g && !A.length ? Pa(g) : null, z = g ? La(g.intelligenceIndex) : null, U = g ? vl(g) : null, w = g ? Il(g) : null, P = g ? xl(g.availableHostingTypes, { preferred: g.preferredHostingType }) : [];
+  const _ = n ? "Loading…" : e.length ? g ? Ea(g) : "Agent default" : "No LLM catalog", k = g ? kr(wr(g)) : null, T = g ? Il(g) : [], q = g && !T.length ? Pa(g) : null, H = g ? La(g.intelligenceIndex) : null, U = g ? xl(g) : null, w = g ? kl(g) : null, P = g ? Cl(g.availableHostingTypes, { preferred: g.preferredHostingType }) : [];
   return /* @__PURE__ */ d("div", { className: "nexus-chat-model-picker", ref: s, children: [
     /* @__PURE__ */ d(
       "button",
@@ -6934,27 +6955,27 @@ function mr({ models: e, value: t, loading: n, disabled: r, onChange: a }) {
           r || n || !e.length || l((R) => !R);
         },
         children: [
-          k ? /* @__PURE__ */ i(Cl, { provider: k }) : null,
+          k ? /* @__PURE__ */ i(wl, { provider: k }) : null,
           /* @__PURE__ */ i("span", { className: "nexus-chat-model-picker-trigger-label", children: _ }),
-          A.length || q || z || P.length ? /* @__PURE__ */ d("span", { className: "nexus-chat-model-picker-trigger-meta", children: [
-            P.length ? /* @__PURE__ */ i(kl, { badges: P }) : null,
-            A.length || q ? /* @__PURE__ */ d("span", { className: "nexus-chat-model-price-col", title: w || "Catalog price", children: [
-              A.map((R) => /* @__PURE__ */ d("span", { className: `nexus-chat-model-price ${R.tone}`, children: [
+          T.length || q || H || P.length ? /* @__PURE__ */ d("span", { className: "nexus-chat-model-picker-trigger-meta", children: [
+            P.length ? /* @__PURE__ */ i(Nl, { badges: P }) : null,
+            T.length || q ? /* @__PURE__ */ d("span", { className: "nexus-chat-model-price-col", title: w || "Catalog price", children: [
+              T.map((R) => /* @__PURE__ */ d("span", { className: `nexus-chat-model-price ${R.tone}`, children: [
                 /* @__PURE__ */ i("span", { className: "nexus-chat-model-price-label", children: R.label }),
                 " ",
                 R.text
               ] }, R.key)),
-              !A.length && q ? /* @__PURE__ */ i(
+              !T.length && q ? /* @__PURE__ */ i(
                 "span",
                 {
-                  className: `nexus-chat-model-price ${Ta(
+                  className: `nexus-chat-model-price ${Aa(
                     (g ? Ra(g) : null) ?? (g == null ? void 0 : g.chatPriceCreditsPerMillion)
                   )}`,
                   children: q
                 }
               ) : null
             ] }) : null,
-            z ? /* @__PURE__ */ i("span", { className: `nexus-chat-model-intel ${dl(g == null ? void 0 : g.intelligenceIndex)}`, title: "Intelligence score", children: z }) : null
+            H ? /* @__PURE__ */ i("span", { className: `nexus-chat-model-intel ${fl(g == null ? void 0 : g.intelligenceIndex)}`, title: "Intelligence score", children: H }) : null
           ] }) : null,
           /* @__PURE__ */ i("span", { className: "nexus-chat-model-picker-caret", "aria-hidden": "true", children: "▾" })
         ]
@@ -7010,7 +7031,7 @@ function mr({ models: e, value: t, loading: n, disabled: r, onChange: a }) {
     ) : null
   ] });
 }
-function Cl({
+function wl({
   provider: e
 }) {
   const [t, n] = I(!1), r = e.prefix ? `${e.label} (${e.prefix})` : e.label;
@@ -7041,7 +7062,7 @@ function Cl({
     }
   );
 }
-function kl({ badges: e }) {
+function Nl({ badges: e }) {
   return e.length ? /* @__PURE__ */ i("span", { className: "nexus-chat-model-hosting", role: "group", "aria-label": "Available hosting types", children: e.map((t) => /* @__PURE__ */ d(
     "span",
     {
@@ -7061,7 +7082,7 @@ function gi({
   active: t,
   onSelect: n
 }) {
-  const r = kr(wr(e)), a = Ea(e), s = vl(e), o = _l(e), l = o.length ? null : Pa(e), c = La(e.intelligenceIndex), u = Il(e), f = xl(e.availableHostingTypes, {
+  const r = kr(wr(e)), a = Ea(e), s = xl(e), o = Il(e), l = o.length ? null : Pa(e), c = La(e.intelligenceIndex), u = kl(e), f = Cl(e.availableHostingTypes, {
     preferred: e.preferredHostingType
   });
   return /* @__PURE__ */ d(
@@ -7076,14 +7097,14 @@ function gi({
       onClick: n,
       children: [
         /* @__PURE__ */ d("span", { className: "nexus-chat-model-picker-name", children: [
-          /* @__PURE__ */ i(Cl, { provider: r }),
+          /* @__PURE__ */ i(wl, { provider: r }),
           /* @__PURE__ */ i("strong", { children: a })
         ] }),
-        /* @__PURE__ */ i("span", { className: "nexus-chat-model-col nexus-chat-model-col-hosting", children: /* @__PURE__ */ i(kl, { badges: f }) }),
+        /* @__PURE__ */ i("span", { className: "nexus-chat-model-col nexus-chat-model-col-hosting", children: /* @__PURE__ */ i(Nl, { badges: f }) }),
         /* @__PURE__ */ i("span", { className: "nexus-chat-model-col nexus-chat-model-col-intel", children: c ? /* @__PURE__ */ i(
           "span",
           {
-            className: `nexus-chat-model-intel ${dl(e.intelligenceIndex)}`,
+            className: `nexus-chat-model-intel ${fl(e.intelligenceIndex)}`,
             title: "Intelligence score",
             children: c
           }
@@ -7097,7 +7118,7 @@ function gi({
           !o.length && l ? /* @__PURE__ */ i(
             "span",
             {
-              className: `nexus-chat-model-price ${Ta(Ra(e) ?? e.chatPriceCreditsPerMillion)}`,
+              className: `nexus-chat-model-price ${Aa(Ra(e) ?? e.chatPriceCreditsPerMillion)}`,
               children: l
             }
           ) : null
@@ -7106,12 +7127,12 @@ function gi({
     }
   );
 }
-const _m = 1e5, xm = 0.1;
-function Im(e) {
+const km = 1e5, wm = 0.1;
+function Nm(e) {
   const t = String(e || "").trim().toLowerCase();
   return t === "token_in" || t === "tokens_in" || t === "input_tokens" ? "token_in" : t === "token_out" || t === "tokens_out" || t === "output_tokens" ? "token_out" : null;
 }
-function Cm(e) {
+function Sm(e) {
   const t = String(e || "").trim().toLowerCase().replace(/[^a-z_]/g, "");
   return t === "cache_read" || t === "token_in_cache_read" || t === "token_cache_read" || t === "cached_input" || t === "input_cache_read";
 }
@@ -7123,8 +7144,8 @@ function pr(e) {
     else r && typeof r == "object" && n.push(r);
   return n;
 }
-function wl(e) {
-  return typeof e != "number" || !Number.isFinite(e) ? null : e / _m * 1e6;
+function Sl(e) {
+  return typeof e != "number" || !Number.isFinite(e) ? null : e / km * 1e6;
 }
 function fa(e, t) {
   const n = t === "input" ? "token_in" : "token_out";
@@ -7135,17 +7156,17 @@ function fa(e, t) {
   const r = t === "input" ? e.inputUsdPerMillion ?? e.input_per_m : e.outputUsdPerMillion ?? e.output_per_m;
   if (typeof r == "number" && Number.isFinite(r)) return r;
   for (const a of pr(e)) {
-    if (Im(a.unit) !== n) continue;
-    const s = wl(a.unitPriceMillicents);
+    if (Nm(a.unit) !== n) continue;
+    const s = Sl(a.unitPriceMillicents);
     if (s != null) return s;
   }
   return null;
 }
-function km(e) {
+function Tm(e) {
   const t = pr(e);
   for (const r of t) {
-    if (!Cm(r.unit)) continue;
-    const a = wl(r.unitPriceMillicents);
+    if (!Sm(r.unit)) continue;
+    const a = Sl(r.unitPriceMillicents);
     if (a != null) return a;
     const s = r.cachedUsdPerMillion ?? r.cached_per_m ?? r.cacheReadUsdPerMillion ?? r.cache_read_per_m;
     if (typeof s == "number" && Number.isFinite(s)) return s;
@@ -7157,26 +7178,26 @@ function km(e) {
   const n = e.cachedUsdPerMillion ?? e.cached_per_m;
   return typeof n == "number" && Number.isFinite(n) ? n : null;
 }
-function wm(e) {
-  const t = km(e);
+function Am(e) {
+  const t = Tm(e);
   if (t != null) return { cachedPerM: t, source: "catalog" };
   const n = fa(e, "input");
-  return n == null ? { cachedPerM: null, source: null } : { cachedPerM: n * xm, source: "derived" };
+  return n == null ? { cachedPerM: null, source: null } : { cachedPerM: n * wm, source: "derived" };
 }
-function Nm(e) {
+function Mm(e) {
   for (const t of pr(e)) {
     const n = t.currency;
     if (typeof n == "string" && n.trim()) return n.trim().toUpperCase();
   }
   return null;
 }
-function Sm(e) {
+function Em(e) {
   if (typeof e.intelligenceIndex == "number" && Number.isFinite(e.intelligenceIndex))
     return e.intelligenceIndex;
   const t = e.metadata && typeof e.metadata == "object" ? e.metadata : null, n = (t != null && t.intelligence && typeof t.intelligence == "object" ? t.intelligence : null) || (e.intelligence && typeof e.intelligence == "object" ? e.intelligence : null), r = (n == null ? void 0 : n.index) ?? (n == null ? void 0 : n.intelligenceIndex);
   return typeof r == "number" && Number.isFinite(r) ? r : null;
 }
-const Am = [
+const Rm = [
   "public_cloud",
   "managed_cloud",
   "private_cloud",
@@ -7196,26 +7217,26 @@ const Am = [
   "edge-processing": "edge_processing"
 };
 function ma(e) {
-  const t = Array.isArray(e) ? e : e == null || e === "" ? [] : [e], n = new Set(Am), r = [];
+  const t = Array.isArray(e) ? e : e == null || e === "" ? [] : [e], n = new Set(Rm), r = [];
   for (const a of t) {
     const s = String(a ?? "").trim().toLowerCase().replace(/[\s-]+/g, "_"), o = yi[s] || yi[s.replace(/_cloud$/, "")];
     o && n.has(o) && !r.includes(o) && r.push(o);
   }
   return r;
 }
-function Tm(e) {
+function Pm(e) {
   const t = ma(
     e.availableHostingTypes ?? e.hostingTypes ?? e.hostingType
   );
   return t.length ? t : ma(e.preferredHostingType);
 }
-function Nl(e) {
+function Tl(e) {
   if (!e || e.active === !1) return null;
   const t = String(e.id || e.modelId || e._id || "").trim();
   if (!t) return null;
   const n = Array.isArray(e.capabilities) ? e.capabilities.map((o) => String(o)) : [], r = typeof e.chatPriceCreditsPerMillion == "number" ? e.chatPriceCreditsPerMillion : typeof e.priceCreditsPerMillion == "number" ? e.priceCreditsPerMillion : null, a = ma(
     e.preferredHostingType || e.hostingType
-  )[0], s = wm(e);
+  )[0], s = Am(e);
   return {
     id: t,
     modelRef: typeof e.modelRef == "string" ? e.modelRef : void 0,
@@ -7227,15 +7248,15 @@ function Nl(e) {
     iconUrl: Ma(
       typeof e.iconUrl == "string" ? e.iconUrl : typeof e.providerIconUrl == "string" ? e.providerIconUrl : typeof e.logoUrl == "string" ? e.logoUrl : null
     ),
-    intelligenceIndex: Sm(e),
+    intelligenceIndex: Em(e),
     inputPerM: fa(e, "input"),
     outputPerM: fa(e, "output"),
     cachedPerM: s.cachedPerM,
     cachedPerMSource: s.source,
-    costCurrency: Nm(e),
+    costCurrency: Mm(e),
     chatPriceCreditsPerMillion: r,
     preferredHostingType: a,
-    availableHostingTypes: Tm(e),
+    availableHostingTypes: Pm(e),
     visionSupported: typeof e.visionSupported == "boolean" ? e.visionSupported : void 0,
     subscriptionIds: e.subscriptionId ? [String(e.subscriptionId)] : void 0,
     capabilities: n,
@@ -7243,10 +7264,10 @@ function Nl(e) {
     dataPolicyBadges: Array.isArray(e.dataPolicyBadges) ? e.dataPolicyBadges.map((o) => String(o)) : void 0
   };
 }
-function Mm(e, t) {
+function Lm(e, t) {
   const n = /* @__PURE__ */ new Map();
   for (const r of [...t, ...e]) {
-    const a = Nl(r);
+    const a = Tl(r);
     if (!a) continue;
     const s = n.get(a.id);
     if (!s) {
@@ -7263,37 +7284,37 @@ function Mm(e, t) {
       cachedPerM: a.cachedPerMSource === "catalog" ? a.cachedPerM : a.cachedPerM ?? s.cachedPerM,
       cachedPerMSource: a.cachedPerMSource === "catalog" ? "catalog" : a.cachedPerMSource ?? s.cachedPerMSource,
       costCurrency: a.costCurrency || s.costCurrency,
-      availableHostingTypes: Sl(
+      availableHostingTypes: Al(
         s.availableHostingTypes,
         a.availableHostingTypes
       ),
       preferredHostingType: a.preferredHostingType || s.preferredHostingType,
       iconUrl: a.iconUrl || s.iconUrl,
       providerId: a.providerId || s.providerId,
-      dataPolicyBadges: Al(s.dataPolicyBadges, a.dataPolicyBadges)
+      dataPolicyBadges: Ml(s.dataPolicyBadges, a.dataPolicyBadges)
     });
   }
   return [...n.values()].filter(
-    (r) => xu({
+    (r) => Cu({
       capabilities: r.capabilities,
       category: r.category,
       externalModelId: r.externalModelId
     })
   );
 }
-function Sl(e, t) {
+function Al(e, t) {
   const n = [...e];
   for (const r of t) n.includes(r) || n.push(r);
   return n;
 }
-function Al(e, t) {
+function Ml(e, t) {
   const n = [];
   for (const r of [...e ?? [], ...t ?? []])
     r && !n.includes(r) && n.push(r);
   return n.length ? n : void 0;
 }
-const Em = /* @__PURE__ */ new Set(["private_byok", "native", "heavy"]), bi = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-function Tl(e) {
+const Um = /* @__PURE__ */ new Set(["private_byok", "native", "heavy"]), bi = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+function El(e) {
   const t = String(e || "").trim();
   if (!t) return [];
   const n = t.startsWith("~") ? t.slice(1) : t, r = n.replace(/-latest$/i, ""), a = [t, n, r].filter(Boolean), s = [];
@@ -7301,16 +7322,16 @@ function Tl(e) {
     s.push(o), !o.startsWith("~") && !o.startsWith("openrouter/") && s.push(`openrouter/${o}`);
   return [...new Set(s)];
 }
-function Rm(e) {
+function $m(e) {
   const t = String(e.id || e._id || e.modelId || "").trim(), n = String(e.externalModelId || "").trim(), r = String(e.modelKey || "").trim(), a = t.startsWith("private::") ? t.slice(9).split("::").slice(1).join("::") : "", s = /* @__PURE__ */ new Set();
   for (const o of [n, a, r, t]) {
-    for (const c of Tl(o)) s.add(c);
+    for (const c of El(o)) s.add(c);
     const l = String(o || "").trim();
     l && s.add(l);
   }
   return s;
 }
-function Pm(e) {
+function Bm(e) {
   const t = /* @__PURE__ */ new Map();
   for (const n of e)
     for (const r of [
@@ -7318,7 +7339,7 @@ function Pm(e) {
       n.modelRef,
       n.externalModelId,
       String(n.modelRef || "").replace(/^static:/, ""),
-      ...Tl(n.externalModelId)
+      ...El(n.externalModelId)
     ]) {
       const a = String(r || "").trim();
       a && !t.has(a) && t.set(a, n);
@@ -7327,14 +7348,14 @@ function Pm(e) {
     }
   return t;
 }
-function Lm(e, t) {
+function Dm(e, t) {
   for (const n of t) {
     const r = e.get(n) || e.get(String(n).toLowerCase());
     if (r) return r;
   }
   return null;
 }
-function Um(e, t) {
+function Om(e, t) {
   const n = String(
     e.inferenceCatalogModelId || (t == null ? void 0 : t.id) || e.catalogModelId || ""
   ).trim();
@@ -7346,7 +7367,7 @@ function Um(e, t) {
   const s = String(e.id || e._id || e.modelId || "").trim();
   return (s.startsWith("private::") || s.startsWith("reseller::")) && s.split("::").slice(2).join("::") || s;
 }
-function $m(e) {
+function jm(e) {
   if (Array.isArray(e.models) && e.models.length)
     return e.models;
   const t = e.bySource && typeof e.bySource == "object" ? e.bySource : {};
@@ -7357,7 +7378,7 @@ function $m(e) {
     }))
   );
 }
-function Bm(e, t) {
+function Fm(e, t) {
   var n;
   return {
     ...e,
@@ -7377,25 +7398,25 @@ function Bm(e, t) {
     capabilities: (n = t.capabilities) != null && n.length ? t.capabilities : e.capabilities,
     visionSupported: t.visionSupported ?? e.visionSupported,
     preferredHostingType: t.preferredHostingType || e.preferredHostingType,
-    availableHostingTypes: Sl(
+    availableHostingTypes: Al(
       e.availableHostingTypes,
       t.availableHostingTypes
     ),
-    dataPolicyBadges: Al(e.dataPolicyBadges, t.dataPolicyBadges)
+    dataPolicyBadges: Ml(e.dataPolicyBadges, t.dataPolicyBadges)
   };
 }
-function Dm(e) {
+function qm(e) {
   var s;
-  const t = $m(e.entitlementsPayload || {}), n = Mm(e.availableRows || [], e.catalogRows || []), r = Pm(n), a = /* @__PURE__ */ new Map();
+  const t = jm(e.entitlementsPayload || {}), n = Lm(e.availableRows || [], e.catalogRows || []), r = Bm(n), a = /* @__PURE__ */ new Map();
   for (const o of t) {
     const l = String(o.id || o._id || o.modelId || "").trim();
     if (!l) continue;
     const c = o.subscriptionId ? String(o.subscriptionId) : "", u = String(o.source || "").trim(), f = Array.isArray(o.routes) && o.routes.length > 0;
-    if (!c && !f || u && !Em.has(u) && !l.startsWith("private::") && !l.startsWith("reseller::") && !f)
+    if (!c && !f || u && !Um.has(u) && !l.startsWith("private::") && !l.startsWith("reseller::") && !f)
       continue;
-    const h = Lm(r, Rm(o)), b = Um(o, h);
+    const h = Dm(r, $m(o)), b = Om(o, h);
     if (!b) continue;
-    const x = (h != null && h.id && bi.test(String(h.id)) ? String(h.id) : null) || (o.inferenceCatalogModelId && bi.test(String(o.inferenceCatalogModelId)) ? String(o.inferenceCatalogModelId) : null), y = x || (h == null ? void 0 : h.id) || b, p = x || (h != null && h.id ? h.id : y.startsWith("static:") ? y : `static:${y}`), N = Array.isArray(o.routes) ? o.routes : [], g = (s = N.find((_) => Array.isArray(_.pricing) && _.pricing.length)) == null ? void 0 : s.pricing, S = N.map((_) => _.hostingType || _.preferredHostingType).find((_) => typeof _ == "string" && _), v = Nl({
+    const x = (h != null && h.id && bi.test(String(h.id)) ? String(h.id) : null) || (o.inferenceCatalogModelId && bi.test(String(o.inferenceCatalogModelId)) ? String(o.inferenceCatalogModelId) : null), y = x || (h == null ? void 0 : h.id) || b, p = x || (h != null && h.id ? h.id : y.startsWith("static:") ? y : `static:${y}`), N = Array.isArray(o.routes) ? o.routes : [], g = (s = N.find((_) => Array.isArray(_.pricing) && _.pricing.length)) == null ? void 0 : s.pricing, S = N.map((_) => _.hostingType || _.preferredHostingType).find((_) => typeof _ == "string" && _), v = Tl({
       ...o,
       id: y,
       modelRef: p,
@@ -7418,7 +7439,7 @@ function Dm(e) {
       visionSupported: o.visionSupported === !0 || (h == null ? void 0 : h.visionSupported) === !0,
       subscriptionId: c || void 0
     });
-    v && (v.modelRef = p, h ? a.set(y, Bm(v, { ...h, id: y, modelRef: p })) : a.set(y, { ...v, id: y, modelRef: p }));
+    v && (v.modelRef = p, h ? a.set(y, Fm(v, { ...h, id: y, modelRef: p })) : a.set(y, { ...v, id: y, modelRef: p }));
   }
   return [...a.values()];
 }
@@ -7440,7 +7461,7 @@ function vi(e) {
 function _i(e) {
   return !e || typeof e != "object" ? !0 : e.ok !== !0;
 }
-function Om(e) {
+function Wm(e) {
   if (e && typeof e == "object") {
     const t = e;
     if (typeof t.message == "string" && t.message.trim()) return t.message;
@@ -7451,12 +7472,12 @@ function Om(e) {
 function xi(e) {
   return Array.isArray(e.models) ? e.models : Array.isArray(e.items) ? e.items : [];
 }
-function jm(e) {
+function Hm(e) {
   if (Array.isArray(e.models) && e.models.length) return !0;
   const t = e.bySource;
   return t && typeof t == "object" ? Object.values(t).some((n) => Array.isArray(n) && n.length > 0) : !1;
 }
-async function Fm(e, t) {
+async function zm(e, t) {
   const n = typeof (t == null ? void 0 : t.employeeId) == "string" ? t.employeeId.trim() : "", [r, a] = await Promise.all([
     e.send("anx.inference.models.available", {}),
     e.send("anx.inference.models.list", { publishedOnly: !1 })
@@ -7467,18 +7488,18 @@ async function Fm(e, t) {
   );
   if (n) {
     const b = ar(s);
-    (_i(s) || !jm(b)) && (s = await e.send("anx.ai-agents.entitlements.list", {}));
+    (_i(s) || !Hm(b)) && (s = await e.send("anx.ai-agents.entitlements.list", {}));
   }
   if (_i(s))
-    throw new Error(Om(s));
-  const o = vi(r) ? xi(ar(r)) : [], l = vi(a) ? xi(ar(a)) : [], c = ar(s), u = Dm({
+    throw new Error(Wm(s));
+  const o = vi(r) ? xi(ar(r)) : [], l = vi(a) ? xi(ar(a)) : [], c = ar(s), u = qm({
     availableRows: o,
     catalogRows: l,
     entitlementsPayload: c
   }), f = c.defaultModel ?? c.defaultModelId, h = typeof f == "string" && f.trim() ? f.trim() : null;
   return Object.assign(u, { defaultModelId: h });
 }
-function qm(e, t) {
+function Vm(e, t) {
   const n = e == null ? "" : String(e).trim();
   if (!n || n === "__agent_default__") return null;
   const r = t.find((u) => u.id === n || u.modelRef === n), a = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i, s = (r == null ? void 0 : r.modelRef) || (r == null ? void 0 : r.id) || n, o = String(s).replace(/^static:/i, "");
@@ -7487,7 +7508,7 @@ function qm(e, t) {
   const c = { modelId: l };
   return r != null && r.externalModelId && (c.externalModelId = r.externalModelId), r != null && r.preferredHostingType && (c.preferredHostingType = r.preferredHostingType), typeof (r == null ? void 0 : r.visionSupported) == "boolean" && (c.visionSupported = r.visionSupported), c;
 }
-const Wm = Object.freeze({
+const Km = Object.freeze({
   USE_PROFILES: { html: !0 },
   FORBID_TAGS: Object.freeze([
     "script",
@@ -7517,27 +7538,27 @@ const Wm = Object.freeze({
   ]),
   ALLOW_DATA_ATTR: !1,
   ALLOW_UNKNOWN_PROTOCOLS: !1
-}), zm = "default-src 'none'; img-src data: blob: https:; style-src 'unsafe-inline'; font-src data:; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
-function Hm(e) {
+}), Gm = "default-src 'none'; img-src data: blob: https:; style-src 'unsafe-inline'; font-src data:; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+function Ym(e) {
   return e && typeof e.sanitize == "function" ? e : null;
 }
 function pa(e, t) {
-  const n = Hm(t), r = String(e ?? "");
+  const n = Ym(t), r = String(e ?? "");
   if (!n || typeof n.sanitize != "function")
     throw new Error("DOMPurify is required to render HTML");
-  return String(n.sanitize(r, Wm) || "");
+  return String(n.sanitize(r, Km) || "");
 }
 function Ii(e) {
   const t = String(e || "");
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${zm}"></head><body>${t}</body></html>`;
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${Gm}"></head><body>${t}</body></html>`;
 }
-function Vm(e, t) {
+function Jm(e, t) {
   if (typeof t.parse != "function")
     throw new Error("Markdown parser is required");
   const n = t.parse(String(e || ""));
   return pa(typeof n == "string" ? n : "", t.purify);
 }
-function Km(e = {}) {
+function Xm(e = {}) {
   const t = Array.isArray(e.sheets) ? e.sheets : Array.isArray(e.SheetNames) ? e.SheetNames.map((a) => ({ name: a })) : [];
   let n = e.rows || e.data || e.values;
   !n && Array.isArray(e.sheets) && e.sheets[0] && Array.isArray(e.sheets[0].rows) && (n = e.sheets[0].rows);
@@ -7558,31 +7579,31 @@ const Le = Object.freeze({
   OFFICE_SHEET: "office-sheet",
   OFFICE_SLIDE: "office-slide",
   OTHER: "other"
-}), Gm = /^image\//, Ym = /^application\/pdf$/, Jm = /^(text\/html|application\/xhtml\+xml)$/, Xm = /^(text\/markdown|text\/x-markdown)$/, Qm = /^(text\/|application\/(json|xml|javascript|x-javascript|csv|x-yaml|toml))/, Zm = /* @__PURE__ */ new Set([
+}), Qm = /^image\//, Zm = /^application\/pdf$/, ep = /^(text\/html|application\/xhtml\+xml)$/, tp = /^(text\/markdown|text\/x-markdown)$/, np = /^(text\/|application\/(json|xml|javascript|x-javascript|csv|x-yaml|toml))/, rp = /* @__PURE__ */ new Set([
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   "application/msword",
   "application/vnd.oasis.opendocument.text"
-]), ep = /* @__PURE__ */ new Set([
+]), ap = /* @__PURE__ */ new Set([
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "application/vnd.ms-excel",
   "application/vnd.oasis.opendocument.spreadsheet",
   "text/csv"
-]), tp = /* @__PURE__ */ new Set([
+]), sp = /* @__PURE__ */ new Set([
   "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   "application/vnd.ms-powerpoint",
   "application/vnd.oasis.opendocument.presentation"
 ]);
-function np(e, t) {
+function ip(e, t) {
   const n = String(e || "").toLowerCase().split(";")[0].trim(), r = String(t || "");
-  return Gm.test(n) || /\.(png|jpe?g|gif|webp|svg|bmp|tiff?)$/i.test(r) ? Le.IMAGE : Ym.test(n) || /\.pdf$/i.test(r) ? Le.PDF : Jm.test(n) || /\.html?$/i.test(r) ? Le.HTML : Xm.test(n) || /\.md$/i.test(r) ? Le.MARKDOWN : Zm.has(n) || /\.(docx|doc|odt)$/i.test(r) ? Le.OFFICE_WORD : ep.has(n) || /\.(xlsx|xls|ods|csv)$/i.test(r) ? n === "text/csv" || /\.csv$/i.test(r) ? Le.TEXT : Le.OFFICE_SHEET : tp.has(n) || /\.(pptx|ppt|odp)$/i.test(r) ? Le.OFFICE_SLIDE : Qm.test(n) || /\.(txt|json|csv|xml|log|ya?ml|js|mjs|cjs|ts|tsx|jsx|css|vue|toml|py|sh|bash|rb|go|rs|java|c|cpp|h|hpp)$/i.test(
+  return Qm.test(n) || /\.(png|jpe?g|gif|webp|svg|bmp|tiff?)$/i.test(r) ? Le.IMAGE : Zm.test(n) || /\.pdf$/i.test(r) ? Le.PDF : ep.test(n) || /\.html?$/i.test(r) ? Le.HTML : tp.test(n) || /\.md$/i.test(r) ? Le.MARKDOWN : rp.has(n) || /\.(docx|doc|odt)$/i.test(r) ? Le.OFFICE_WORD : ap.has(n) || /\.(xlsx|xls|ods|csv)$/i.test(r) ? n === "text/csv" || /\.csv$/i.test(r) ? Le.TEXT : Le.OFFICE_SHEET : sp.has(n) || /\.(pptx|ppt|odp)$/i.test(r) ? Le.OFFICE_SLIDE : np.test(n) || /\.(txt|json|csv|xml|log|ya?ml|js|mjs|cjs|ts|tsx|jsx|css|vue|toml|py|sh|bash|rb|go|rs|java|c|cpp|h|hpp)$/i.test(
     r
   ) ? Le.TEXT : Le.OTHER;
 }
 const ta = 2e5;
-function rp(e) {
+function op(e) {
   return e.replace(/<a:t[^>]*>/g, "").replace(/<\/a:t>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
-async function ap(e) {
+async function lp(e) {
   const n = await (await import("./jszip.min-DN0gYE6Q.js").then((l) => l.j)).default.loadAsync(e), r = Object.keys(n.files).filter((l) => /^ppt\/slides\/slide\d+\.xml$/i.test(l)).sort((l, c) => {
     var h, b;
     const u = Number(((h = l.match(/slide(\d+)/i)) == null ? void 0 : h[1]) || 0), f = Number(((b = c.match(/slide(\d+)/i)) == null ? void 0 : b[1]) || 0);
@@ -7594,13 +7615,13 @@ async function ap(e) {
   }
   const o = [];
   for (let l = 0; l < r.length; l += 1) {
-    const c = r[l], u = await n.file(c).async("string"), f = rp(u);
+    const c = r[l], u = await n.file(c).async("string"), f = op(u);
     o.push({ index: l + 1, text: f, images: l === 0 ? a : [] });
   }
   return o;
 }
-async function sp(e, t) {
-  const n = np(e.mimeType, e.name), r = e.url || e.downloadUrl || null;
+async function cp(e, t) {
+  const n = ip(e.mimeType, e.name), r = e.url || e.downloadUrl || null;
   if (!r && n !== Le.OTHER)
     return { kind: "other", downloadUrl: null, message: "No URL available for this file." };
   if (n === Le.IMAGE && r)
@@ -7617,7 +7638,7 @@ async function sp(e, t) {
     return { kind: "text", text: new TextDecoder().decode(s).slice(0, ta) };
   if (n === Le.MARKDOWN) {
     const o = new TextDecoder().decode(s).slice(0, ta);
-    return { kind: "markdown", html: Vm(o, { parse: t.parseMarkdown, purify: t.purify }) };
+    return { kind: "markdown", html: Jm(o, { parse: t.parseMarkdown, purify: t.purify }) };
   }
   if (n === Le.HTML) {
     const o = new TextDecoder().decode(s).slice(0, ta), l = pa(o, t.purify);
@@ -7628,7 +7649,7 @@ async function sp(e, t) {
     return { kind: "office-word", srcdoc: Ii(u) };
   }
   if (n === Le.OFFICE_SHEET) {
-    const o = await import("./xlsx-sGWAEn_t.js"), l = o.read(s, { type: "array", cellDates: !0 }), c = l.SheetNames || [], u = c[0], f = u ? l.Sheets[u] : null, h = f ? o.utils.sheet_to_json(f, { header: 1, defval: "" }) : [], b = Km({
+    const o = await import("./xlsx-sGWAEn_t.js"), l = o.read(s, { type: "array", cellDates: !0 }), c = l.SheetNames || [], u = c[0], f = u ? l.Sheets[u] : null, h = f ? o.utils.sheet_to_json(f, { header: 1, defval: "" }) : [], b = Xm({
       sheetName: u || "Sheet",
       rows: h,
       sheets: c.map((x) => ({ name: x }))
@@ -7642,7 +7663,7 @@ async function sp(e, t) {
   }
   if (n === Le.OFFICE_SLIDE)
     try {
-      return { kind: "office-slide", slides: await ap(s), downloadUrl: r };
+      return { kind: "office-slide", slides: await lp(s), downloadUrl: r };
     } catch {
       return {
         kind: "other",
@@ -7656,10 +7677,10 @@ async function sp(e, t) {
     message: "Preview not available for this file type."
   };
 }
-function ip(e) {
+function up(e) {
   return e == null ? "" : typeof e == "object" && e && "text" in e ? String(e.text) : String(e);
 }
-function op({ preview: e, name: t }) {
+function dp({ preview: e, name: t }) {
   return e.kind === "image" ? /* @__PURE__ */ i("img", { className: "nexus-chat__viewer-img", src: e.objectUrl, alt: t }) : e.kind === "text" ? /* @__PURE__ */ i("pre", { className: "nexus-chat__viewer-pre", children: e.text }) : e.kind === "markdown" ? /* @__PURE__ */ i(
     "div",
     {
@@ -7676,7 +7697,7 @@ function op({ preview: e, name: t }) {
     }
   ) : e.kind === "office-sheet" ? /* @__PURE__ */ d("div", { className: "nexus-chat__viewer-sheet", children: [
     /* @__PURE__ */ i("div", { className: "nexus-chat__viewer-sheet-name", children: e.sheetName }),
-    /* @__PURE__ */ i("table", { children: /* @__PURE__ */ i("tbody", { children: e.rows.slice(0, 200).map((n, r) => /* @__PURE__ */ i("tr", { children: (Array.isArray(n) ? n : [n]).slice(0, 40).map((a, s) => /* @__PURE__ */ i("td", { children: ip(a) }, s)) }, r)) }) })
+    /* @__PURE__ */ i("table", { children: /* @__PURE__ */ i("tbody", { children: e.rows.slice(0, 200).map((n, r) => /* @__PURE__ */ i("tr", { children: (Array.isArray(n) ? n : [n]).slice(0, 40).map((a, s) => /* @__PURE__ */ i("td", { children: up(a) }, s)) }, r)) }) })
   ] }) : e.kind === "office-slide" ? /* @__PURE__ */ d("div", { className: "nexus-chat__viewer-slides", children: [
     e.slides.map((n) => /* @__PURE__ */ d("div", { className: "nexus-chat__viewer-slide", children: [
       /* @__PURE__ */ d("strong", { children: [
@@ -7692,11 +7713,11 @@ function op({ preview: e, name: t }) {
     e.downloadUrl ? /* @__PURE__ */ i("a", { className: "nexus-chat__btn", href: e.downloadUrl, download: t, children: "Download" }) : null
   ] });
 }
-function lp({ file: e }) {
+function hp({ file: e }) {
   const [t, n] = I(null), [r, a] = I(null), [s, o] = I(!0);
   return W(() => {
     let l = !1;
-    return o(!0), a(null), n(null), sp(e, {
+    return o(!0), a(null), n(null), cp(e, {
       purify: go,
       parseMarkdown: (c) => xa.parse(String(c || ""), { async: !1 })
     }).then((c) => {
@@ -7708,7 +7729,7 @@ function lp({ file: e }) {
     }), () => {
       l = !0;
     };
-  }, [e.id, e.url, e.downloadUrl, e.name, e.mimeType]), s ? /* @__PURE__ */ i("div", { className: "nexus-chat__muted", children: "Loading preview…" }) : r ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: r }) : t ? /* @__PURE__ */ i(op, { preview: t, name: e.name }) : null;
+  }, [e.id, e.url, e.downloadUrl, e.name, e.mimeType]), s ? /* @__PURE__ */ i("div", { className: "nexus-chat__muted", children: "Loading preview…" }) : r ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: r }) : t ? /* @__PURE__ */ i(dp, { preview: t, name: e.name }) : null;
 }
 function Ci({ tabs: e, activeTabId: t, onSelectTab: n, onCloseTab: r }) {
   if (!e.length) return null;
@@ -7734,7 +7755,7 @@ function Ci({ tabs: e, activeTabId: t, onSelectTab: n, onCloseTab: r }) {
       },
       s.tabId
     )) }),
-    /* @__PURE__ */ i("div", { className: "nexus-chat__viewer-body", children: /* @__PURE__ */ i(lp, { file: a }, a.tabId) })
+    /* @__PURE__ */ i("div", { className: "nexus-chat__viewer-body", children: /* @__PURE__ */ i(hp, { file: a }, a.tabId) })
   ] });
 }
 function na(e, t) {
@@ -7742,7 +7763,7 @@ function na(e, t) {
   const n = e.error;
   return typeof e.message == "string" && e.message || (n == null ? void 0 : n.message) || t;
 }
-function cp({
+function fp({
   open: e,
   client: t,
   conversationId: n,
@@ -7875,7 +7896,7 @@ function ki({
     }
   };
   return e.kind === "approval" ? /* @__PURE__ */ i(
-    up,
+    mp,
     {
       card: e,
       busy: s,
@@ -7885,7 +7906,7 @@ function ki({
       onDeny: () => void l(() => t.resolveApproval({ callId: e.callId, approved: !1 }))
     }
   ) : e.kind === "org_context" ? /* @__PURE__ */ i(
-    hp,
+    gp,
     {
       card: e,
       busy: s,
@@ -7894,7 +7915,7 @@ function ki({
       onDeny: () => void l(() => t.resolveOrgContext({ callId: e.callId, decision: "deny" }))
     }
   ) : e.kind === "mode_switch" ? /* @__PURE__ */ i(
-    dp,
+    pp,
     {
       card: e,
       busy: s,
@@ -7903,7 +7924,7 @@ function ki({
       onDecline: () => void l(() => t.resolveModeSwitch({ callId: e.callId, approved: !1 }))
     }
   ) : /* @__PURE__ */ i(
-    fp,
+    yp,
     {
       card: e,
       busy: s,
@@ -7917,7 +7938,7 @@ function ki({
     }
   );
 }
-function up({
+function mp({
   card: e,
   busy: t,
   error: n,
@@ -7941,7 +7962,7 @@ function up({
     n ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: n }) : null
   ] });
 }
-function dp({
+function pp({
   card: e,
   busy: t,
   error: n,
@@ -7973,7 +7994,7 @@ function dp({
     n ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: n }) : null
   ] });
 }
-function hp({
+function gp({
   card: e,
   busy: t,
   error: n,
@@ -7996,7 +8017,7 @@ function hp({
     n ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: n }) : null
   ] });
 }
-function fp({
+function yp({
   card: e,
   busy: t,
   error: n,
@@ -8014,7 +8035,7 @@ function fp({
     n ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: n }) : null
   ] });
 }
-const mp = [
+const bp = [
   { id: "user", label: "Just me" },
   { id: "org", label: "My organization" },
   { id: "agent", label: "This agent" }
@@ -8033,7 +8054,7 @@ function Ni({
   onAnswered: r
 }) {
   const [a, s] = I([]), [o, l] = I(""), [c, u] = I(!1), [f, h] = I(null), [b, x] = I(e.rememberDecision === !0), [y, p] = I("user"), [N, g] = I(""), S = (k) => {
-    s((A) => e.multiSelect ? A.includes(k) ? A.filter((q) => q !== k) : [...A, k] : A.includes(k) ? [] : [k]);
+    s((T) => e.multiSelect ? T.includes(k) ? T.filter((q) => q !== k) : [...T, k] : T.includes(k) ? [] : [k]);
   }, v = a.length > 0 || o.trim().length > 0, _ = async () => {
     if (v) {
       u(!0), h(null);
@@ -8115,7 +8136,7 @@ function Ni({
               value: y,
               disabled: c,
               onChange: (k) => p(k.target.value),
-              children: mp.map((k) => /* @__PURE__ */ i("option", { value: k.id, children: k.label }, k.id))
+              children: bp.map((k) => /* @__PURE__ */ i("option", { value: k.id, children: k.label }, k.id))
             }
           )
         ] }),
@@ -8155,7 +8176,7 @@ function Si({
       /* @__PURE__ */ d("span", { className: "nexus-chat__muted", children: [
         e.status || "active",
         " · ",
-        Iu(e.todos).label
+        ku(e.todos).label
       ] })
     ] }),
     e.description ? /* @__PURE__ */ i("p", { className: "nexus-chat__muted", children: e.description }) : null,
@@ -8166,7 +8187,7 @@ function Si({
     ] }, t.index)) })
   ] });
 }
-function Ai({
+function Ti({
   request: e,
   chat: t,
   onResolved: n
@@ -8224,7 +8245,7 @@ function Ai({
     r ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: r }) : null
   ] });
 }
-function Ti(e) {
+function Ai(e) {
   var a, s;
   if (!e || typeof e != "object") return !1;
   const t = e;
@@ -8263,16 +8284,16 @@ function Ei({
       transport: "client-tool-result"
     }).payload.result;
     if (n != null && n.resumeClientTool && e.callId) {
-      const A = await n.resumeClientTool({
+      const T = await n.resumeClientTool({
         callId: e.callId,
         conversationId: r || void 0,
         result: v
       });
-      if (A.ok) {
+      if (T.ok) {
         s();
         return;
       }
-      c(A.message || "Failed to record decision");
+      c(T.message || "Failed to record decision");
       return;
     }
     const _ = await (t == null ? void 0 : t.send("anx.communicate.client-tool.result", {
@@ -8316,7 +8337,7 @@ function Ei({
         return;
       }
       if ((k == null ? void 0 : k.ok) === !1) {
-        if (Ti(k)) {
+        if (Ai(k)) {
           await x(N, S);
           return;
         }
@@ -8325,7 +8346,7 @@ function Ei({
       }
       s();
     } catch (_) {
-      if (Ti(_))
+      if (Ai(_))
         try {
           await x(
             N,
@@ -8369,7 +8390,7 @@ function Ei({
     l ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: l }) : null
   ] });
 }
-function pp(e) {
+function vp(e) {
   return [...e.commandNames || [], ...e.command ? [e.command] : []].filter((t, n, r) => t.trim() && r.indexOf(t) === n).slice(0, 6);
 }
 function Ri(e) {
@@ -8398,7 +8419,7 @@ async function Li(e, t) {
     result: { approved: t.decision !== "deny", decision: t.decision }
   });
 }
-function Ml({
+function Rl({
   prompts: e,
   client: t,
   chat: n,
@@ -8444,35 +8465,35 @@ function Ml({
     const S = [...e], v = [], _ = /* @__PURE__ */ new Set();
     let k;
     try {
-      for (const A of b) {
-        const q = String(A.elevationId || "").trim();
+      for (const T of b) {
+        const q = String(T.elevationId || "").trim();
         if (!q) continue;
-        const z = await Pi(t, q, g);
-        if (z.kind === "sca") {
+        const H = await Pi(t, q, g);
+        if (H.kind === "sca") {
           s == null || s({
-            authRequestId: z.authRequestId,
+            authRequestId: H.authRequestId,
             command: "anx.ai-agents.elevations.respond"
           });
           break;
         }
-        if (z.kind === "error") {
-          v.push(`${A.pack || q}: ${z.message}`);
+        if (H.kind === "error") {
+          v.push(`${T.pack || q}: ${H.message}`);
           continue;
         }
         const U = S.findIndex((P) => P.elevationId === q);
         U >= 0 && S.splice(U, 1);
-        const w = String(A.callId || "").trim();
-        w && (_.add(w), k = k ?? A.conversationId);
+        const w = String(T.callId || "").trim();
+        w && (_.add(w), k = k ?? T.conversationId);
       }
       a(S), v.length && l(v[0]);
-      for (const A of _)
+      for (const T of _)
         await Li(n, {
-          callId: A,
+          callId: T,
           conversationId: k ?? r,
           decision: g
         });
-    } catch (A) {
-      l(A instanceof Error ? A.message : String(A));
+    } catch (T) {
+      l(T instanceof Error ? T.message : String(T));
     } finally {
       h(!1);
     }
@@ -8502,13 +8523,13 @@ function Ml({
       )
     ] }) : null,
     /* @__PURE__ */ i("ul", { className: "nexus-chat__elevation-items", children: e.map((g) => {
-      const S = String(g.elevationId || ""), v = Ri(g), _ = pp(g), k = c === S || f;
+      const S = String(g.elevationId || ""), v = Ri(g), _ = vp(g), k = c === S || f;
       return /* @__PURE__ */ d("li", { className: "nexus-chat__elevation-item", children: [
         /* @__PURE__ */ d("div", { className: "nexus-chat__elevation-item-head", children: [
           g.pack ? /* @__PURE__ */ i("span", { className: "nexus-chat__elevation-pack", children: g.pack }) : null,
           /* @__PURE__ */ i("p", { className: "nexus-chat__elevation-reason", children: g.reason || g.message || "This action needs your approval before the agent can continue." })
         ] }),
-        _.length ? /* @__PURE__ */ i("ul", { className: "nexus-chat__elevation-commands", children: _.map((A) => /* @__PURE__ */ i("li", { children: /* @__PURE__ */ i("code", { children: A }) }, A)) }) : null,
+        _.length ? /* @__PURE__ */ i("ul", { className: "nexus-chat__elevation-commands", children: _.map((T) => /* @__PURE__ */ i("li", { children: /* @__PURE__ */ i("code", { children: T }) }, T)) }) : null,
         v ? /* @__PURE__ */ d("div", { className: "nexus-chat__error", children: [
           "Complete ",
           g.requiredOnboardingType,
@@ -8561,10 +8582,10 @@ function Ml({
         ] })
       ] }, S || _[0] || g.pack || "elevation");
     }) }),
-    o ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: gp(o) }) : null
+    o ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: _p(o) }) : null
   ] });
 }
-function Wg({
+function Gg({
   prompt: e,
   client: t,
   chat: n,
@@ -8573,7 +8594,7 @@ function Wg({
   onSca: s
 }) {
   return /* @__PURE__ */ i(
-    Ml,
+    Rl,
     {
       prompts: [e],
       client: t,
@@ -8586,7 +8607,7 @@ function Wg({
     }
   );
 }
-function gp(e) {
+function _p(e) {
   return e === "COMMAND_NOT_ALLOWED" || e.includes("COMMAND_NOT_ALLOWED") ? "This app cannot record that decision yet." : /OAuth2 app grant|APP_COMMAND_FORBIDDEN/i.test(e) ? "Sign in again so this app can approve agent permissions." : e;
 }
 function Ui({
@@ -8602,7 +8623,7 @@ function Ui({
     ] })
   ] }) : null;
 }
-function yp(e) {
+function xp(e) {
   var r;
   const t = String(e.elevationId || "").trim();
   if (!t) return null;
@@ -8620,18 +8641,18 @@ function yp(e) {
     onboardingSatisfied: e.onboardingSatisfied
   };
 }
-function El(e) {
+function Pl(e) {
   if (!Array.isArray(e) || !e.length) return [];
   const t = [], n = /* @__PURE__ */ new Set();
   for (const r of e) {
     if (String(r.status || "").toLowerCase() !== "pending") continue;
-    const a = yp(r);
+    const a = xp(r);
     !(a != null && a.elevationId) || n.has(a.elevationId) || (n.add(a.elevationId), t.push(a));
   }
   return t;
 }
-function zg(e) {
-  return El(e)[0] || null;
+function Yg(e) {
+  return Pl(e)[0] || null;
 }
 function $i(e, t = {}) {
   const n = Array.isArray(e) ? e : [], r = t.conversationId || null, a = t.callId || null;
@@ -8641,7 +8662,7 @@ function $i(e, t = {}) {
     callId: s.callId ?? a
   }));
 }
-function bp(e) {
+function Ip(e) {
   if (!e || typeof e != "object") return [];
   const t = e;
   if (t.ok === !1) return [];
@@ -8657,7 +8678,7 @@ function Bi(e, t) {
   const s = [...e];
   return s[a] = { ...s[a], ...r }, s;
 }
-function Hg(e, t) {
+function Jg(e, t) {
   const n = String(t || "").trim();
   return n ? e.filter((r) => r.elevationId !== n) : [...e];
 }
@@ -8686,7 +8707,7 @@ function ji(e) {
   }
   return [];
 }
-function vp(e) {
+function Cp(e) {
   if (!e || typeof e != "object") return null;
   const t = e, n = typeof t.id == "string" ? t.id : typeof t._id == "string" ? t._id : null;
   return n ? {
@@ -8700,21 +8721,21 @@ function vp(e) {
     details: t.details && typeof t.details == "object" ? t.details : {}
   } : null;
 }
-function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
+function kp({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
   var L;
-  const [s, o] = I([]), [l, c] = I("me"), [u, f] = I({ v: 1 }), [h, b] = I([]), [x, y] = I(null), [p, N] = I(null), [g, S] = I(null), [v, _] = I(!1), [k, A] = I(null), q = pe(
+  const [s, o] = I([]), [l, c] = I("me"), [u, f] = I({ v: 1 }), [h, b] = I([]), [x, y] = I(null), [p, N] = I(null), [g, S] = I(null), [v, _] = I(!1), [k, T] = I(null), q = pe(
     () => [{ kind: "me", id: "me", label: "Me" }, ...s],
     [s]
-  ), z = ae(async () => {
+  ), H = ae(async () => {
     if (n != null && n.send)
       try {
-        const T = await n.send("anx.ai-agents.virtual-employees.list", {}), $ = ji(T);
+        const A = await n.send("anx.ai-agents.virtual-employees.list", {}), $ = ji(A);
         o(
           $.map((K) => {
             if (!K || typeof K != "object") return null;
-            const H = K, ce = String(H.id || H._id || H.virtualEmployeeId || "");
+            const z = K, ce = String(z.id || z._id || z.virtualEmployeeId || "");
             if (!ce) return null;
-            const G = String(H.displayName || H.name || ce);
+            const G = String(z.displayName || z.name || ce);
             return { kind: "agent", id: ce, label: G };
           }).filter((K) => !!K)
         );
@@ -8725,27 +8746,27 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
     if (n != null && n.send) {
       y(null);
       try {
-        const T = await n.send("anx.inference.avatar-assets.list", {}), $ = ji(T).map(vp).filter((H) => !!H), K = a || null;
+        const A = await n.send("anx.inference.avatar-assets.list", {}), $ = ji(A).map(Cp).filter((z) => !!z), K = a || null;
         b(
           $.filter(
-            (H) => H.visibility === "public" && H.validationStatus === "verified" ? !0 : K != null && H.ownerId === K
+            (z) => z.visibility === "public" && z.validationStatus === "verified" ? !0 : K != null && z.ownerId === K
           )
         );
-      } catch (T) {
+      } catch (A) {
         y(
-          T instanceof Error ? T.message : "Avatar catalog unavailable (commands may not be deployed yet)."
+          A instanceof Error ? A.message : "Avatar catalog unavailable (commands may not be deployed yet)."
         ), b([]);
       }
     }
   }, [n, a]);
   if (W(() => {
-    e && (z(), U());
-  }, [e, z, U]), W(() => {
-    const T = Oi.get(l) || { v: 1 };
-    f(cr(T, { v: 1 })), N(null), S(null);
+    e && (H(), U());
+  }, [e, H, U]), W(() => {
+    const A = Oi.get(l) || { v: 1 };
+    f(cr(A, { v: 1 })), N(null), S(null);
   }, [l]), !e) return null;
-  const w = (T) => {
-    f(($) => cr($, { ...T, v: 1 }));
+  const w = (A) => {
+    f(($) => cr($, { ...A, v: 1 }));
   }, P = async () => {
     if (u.vrmUrl && String(u.vrmUrl).startsWith("blob:")) {
       N("Do not save blob: URLs. Upload an asset to the catalog first.");
@@ -8756,9 +8777,9 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
       return;
     }
     _(!0), N(null), S(null);
-    const T = { ...u, v: 1 };
-    Oi.set(l, T);
-    const $ = mo(T);
+    const A = { ...u, v: 1 };
+    Oi.set(l, A);
+    const $ = mo(A);
     try {
       if (!(n != null && n.send)) {
         S("Saved locally (no command client).");
@@ -8793,23 +8814,23 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
     } finally {
       _(!1);
     }
-  }, R = async (T) => {
-    if (!(!T || !(n != null && n.send))) {
-      A(null), _(!0);
+  }, R = async (A) => {
+    if (!(!A || !(n != null && n.send))) {
+      T(null), _(!0);
       try {
-        const $ = await T.arrayBuffer(), K = new Uint8Array($);
-        let H = "";
-        for (let _e = 0; _e < K.length; _e += 1) H += String.fromCharCode(K[_e]);
-        const ce = btoa(H), G = T.name.toLowerCase(), se = G.endsWith(".vrma") ? "vrma" : G.endsWith(".vrm") ? "vrm" : void 0, ie = await n.send("anx.inference.avatar-assets.upload", {
-          filename: T.name,
-          mimeType: T.type || "application/octet-stream",
+        const $ = await A.arrayBuffer(), K = new Uint8Array($);
+        let z = "";
+        for (let _e = 0; _e < K.length; _e += 1) z += String.fromCharCode(K[_e]);
+        const ce = btoa(z), G = A.name.toLowerCase(), se = G.endsWith(".vrma") ? "vrma" : G.endsWith(".vrm") ? "vrm" : void 0, ie = await n.send("anx.inference.avatar-assets.upload", {
+          filename: A.name,
+          mimeType: A.type || "application/octet-stream",
           dataBase64: ce,
           visibility: "private",
           license: "owner",
           ...se ? { kind: se } : {}
         });
         if ((ie == null ? void 0 : ie.ok) === !1) {
-          A(ie.message || "Upload failed (catalog may not be deployed yet).");
+          T(ie.message || "Upload failed (catalog may not be deployed yet).");
           return;
         }
         const me = ie.responseObject || ie.data, ye = me && typeof me.id == "string" ? me.id : null;
@@ -8820,24 +8841,24 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
             kind: (me == null ? void 0 : me.kind) || se,
             validationStatus: (me == null ? void 0 : me.validationStatus) || "pending_admin"
           });
-          _e ? w(_e) : A("Upload did not return a catalog URL.");
+          _e ? w(_e) : T("Upload did not return a catalog URL.");
         } else
-          A("Upload did not return a catalog asset id.");
+          T("Upload did not return a catalog asset id.");
         await U();
       } catch ($) {
-        A(
+        T(
           $ instanceof Error ? $.message : "Upload failed (catalog may not be deployed yet)."
         );
       } finally {
         _(!1);
       }
     }
-  }, O = async (T, $) => {
+  }, O = async (A, $) => {
     if (!(!(n != null && n.send) || !r)) {
       _(!0);
       try {
         await n.send("anx.inference.avatar-assets.set-validation", {
-          assetId: T,
+          assetId: A,
           validationStatus: $
         }), await U();
       } catch (K) {
@@ -8853,7 +8874,7 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
       className: "nexus-chat__sheet nexus-chat__config-sheet",
       role: "dialog",
       "aria-label": "Chat config",
-      onClick: (T) => T.stopPropagation(),
+      onClick: (A) => A.stopPropagation(),
       children: [
         /* @__PURE__ */ d("div", { className: "nexus-chat__sheet-header", children: [
           /* @__PURE__ */ i("strong", { children: "Config" }),
@@ -8866,8 +8887,8 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
             {
               className: "nexus-chat__input",
               value: l,
-              onChange: (T) => c(T.target.value),
-              children: q.map((T) => /* @__PURE__ */ i("option", { value: T.id, children: T.label }, T.id))
+              onChange: (A) => c(A.target.value),
+              children: q.map((A) => /* @__PURE__ */ i("option", { value: A.id, children: A.label }, A.id))
             }
           )
         ] }),
@@ -8878,10 +8899,10 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
             {
               className: "nexus-chat__input",
               value: u.vrmUrl || "",
-              onChange: (T) => {
-                const $ = T.target.value || null;
+              onChange: (A) => {
+                const $ = A.target.value || null;
                 if ($ != null && $.startsWith("blob:")) {
-                  A("blob: URLs are not allowed — upload via the catalog.");
+                  T("blob: URLs are not allowed — upload via the catalog.");
                   return;
                 }
                 w({
@@ -8901,10 +8922,10 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
             {
               className: "nexus-chat__input",
               value: u.gestureManifestUrl || "",
-              onChange: (T) => {
-                const $ = T.target.value || null;
+              onChange: (A) => {
+                const $ = A.target.value || null;
                 if ($ != null && $.startsWith("blob:")) {
-                  A("blob: URLs are not allowed — upload via the catalog.");
+                  T("blob: URLs are not allowed — upload via the catalog.");
                   return;
                 }
                 w({
@@ -8923,7 +8944,7 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
             {
               className: "nexus-chat__input",
               value: u.defaultMood || "",
-              onChange: (T) => w({ defaultMood: T.target.value || null })
+              onChange: (A) => w({ defaultMood: A.target.value || null })
             }
           )
         ] }),
@@ -8934,7 +8955,7 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
             {
               className: "nexus-chat__input",
               value: u.voiceId || u.fishVoiceId || "",
-              onChange: (T) => w({ voiceId: T.target.value || null, fishVoiceId: T.target.value || null })
+              onChange: (A) => w({ voiceId: A.target.value || null, fishVoiceId: A.target.value || null })
             }
           )
         ] }),
@@ -8944,7 +8965,7 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
             {
               type: "checkbox",
               checked: ((L = u.settings) == null ? void 0 : L.lip_sync_enabled) !== !1,
-              onChange: (T) => w({ settings: { ...u.settings, lip_sync_enabled: T.target.checked } })
+              onChange: (A) => w({ settings: { ...u.settings, lip_sync_enabled: A.target.checked } })
             }
           ),
           "Lip-sync enabled"
@@ -8958,14 +8979,14 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
               type: "file",
               accept: ".vrm,.vrma,model/*,*/*",
               disabled: v || !n,
-              onChange: (T) => {
+              onChange: (A) => {
                 var $;
-                return void R((($ = T.target.files) == null ? void 0 : $[0]) || null);
+                return void R((($ = A.target.files) == null ? void 0 : $[0]) || null);
               }
             }
           ),
           k ? /* @__PURE__ */ i("div", { className: "nexus-chat__error", children: k }) : null,
-          /* @__PURE__ */ i("ul", { className: "nexus-chat__asset-list", children: h.map((T) => {
+          /* @__PURE__ */ i("ul", { className: "nexus-chat__asset-list", children: h.map((A) => {
             var $, K;
             return /* @__PURE__ */ d("li", { children: [
               /* @__PURE__ */ i(
@@ -8973,19 +8994,19 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
                 {
                   type: "button",
                   className: "nexus-chat__btn",
-                  disabled: !T.url || T.url.startsWith("blob:"),
+                  disabled: !A.url || A.url.startsWith("blob:"),
                   onClick: () => {
-                    const H = Di(T);
-                    H && w(H);
+                    const z = Di(A);
+                    z && w(z);
                   },
                   children: "Use"
                 }
               ),
-              pd(T) && T.url && !T.url.startsWith("blob:") ? /* @__PURE__ */ i(
+              vd(A) && A.url && !A.url.startsWith("blob:") ? /* @__PURE__ */ i(
                 Pt,
                 {
-                  src: T.url,
-                  assetId: T.id,
+                  src: A.url,
+                  assetId: A.id,
                   alt: "",
                   className: "nexus-chat__asset-thumb",
                   style: { width: 40, height: 40, objectFit: "cover", borderRadius: 6 }
@@ -8993,25 +9014,25 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
               ) : null,
               /* @__PURE__ */ d("div", { children: [
                 /* @__PURE__ */ d("div", { children: [
-                  T.kind || "asset",
+                  A.kind || "asset",
                   " · ",
-                  T.validationStatus || "—",
+                  A.validationStatus || "—",
                   " · ",
-                  T.visibility || "—"
+                  A.visibility || "—"
                 ] }),
                 /* @__PURE__ */ d("div", { className: "nexus-chat__muted", children: [
                   "owner ",
-                  T.ownerId || "—",
+                  A.ownerId || "—",
                   " · license ",
-                  T.license || "—"
+                  A.license || "—"
                 ] }),
                 /* @__PURE__ */ d("div", { className: "nexus-chat__muted", children: [
                   "clamav: ",
-                  (($ = T.details) == null ? void 0 : $.clamav) == null ? "—" : JSON.stringify(T.details.clamav)
+                  (($ = A.details) == null ? void 0 : $.clamav) == null ? "—" : JSON.stringify(A.details.clamav)
                 ] }),
                 /* @__PURE__ */ d("div", { className: "nexus-chat__muted", children: [
                   "aiReview: ",
-                  ((K = T.details) == null ? void 0 : K.aiReview) == null ? "null" : JSON.stringify(T.details.aiReview)
+                  ((K = A.details) == null ? void 0 : K.aiReview) == null ? "null" : JSON.stringify(A.details.aiReview)
                 ] })
               ] }),
               r ? /* @__PURE__ */ d("div", { className: "nexus-chat__grant-actions", children: [
@@ -9021,7 +9042,7 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
                     type: "button",
                     className: "nexus-chat__btn",
                     disabled: v,
-                    onClick: () => void O(T.id, "verified"),
+                    onClick: () => void O(A.id, "verified"),
                     children: "Verify"
                   }
                 ),
@@ -9031,12 +9052,12 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
                     type: "button",
                     className: "nexus-chat__btn",
                     disabled: v,
-                    onClick: () => void O(T.id, "rejected"),
+                    onClick: () => void O(A.id, "rejected"),
                     children: "Reject"
                   }
                 )
               ] }) : null
-            ] }, T.id);
+            ] }, A.id);
           }) })
         ] }),
         /* @__PURE__ */ i("div", { className: "nexus-chat__sheet-actions", children: /* @__PURE__ */ i(
@@ -9055,7 +9076,7 @@ function _p({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
     }
   ) });
 }
-function xp({
+function wp({
   conversationId: e,
   title: t,
   store: n = Nt
@@ -9082,7 +9103,7 @@ function xp({
     }
   );
 }
-const Ip = {
+const Np = {
   rename: "Rename",
   archive: "Archive",
   delete: "Delete",
@@ -9090,7 +9111,7 @@ const Ip = {
   reset: "Reset conversation",
   room_settings: "Room settings"
 };
-function Cp(e) {
+function Sp(e) {
   return e.kind === "group" ? ["rename", "archive", "leave_group", "room_settings"] : e.kind === "agent" ? ["rename", "archive", "delete", "reset"] : ["rename", "archive", "delete"];
 }
 const Fi = [
@@ -9100,31 +9121,31 @@ const Fi = [
   { id: "groups", label: "Groups" },
   { id: "pinned", label: "Pinned" }
 ];
-function kp(e) {
+function Tp(e) {
   const t = e.orgId ? e.orgLogo : e.avatarUrl;
   return typeof t == "string" && t.trim() ? t : null;
 }
 function qi(e, t, n) {
   const r = e.label || (e.orgId ? "Organization" : "Private");
-  return tl(n) ? `${r} · sign in again` : t ? `${r} · hidden` : r;
+  return rl(n) ? `${r} · sign in again` : t ? `${r} · hidden` : r;
 }
-const Rl = "anx-chat-session-list:latest-only";
-function wp(e = !1) {
+const Ll = "anx-chat-session-list:latest-only";
+function Ap(e = !1) {
   try {
-    const t = localStorage.getItem(Rl);
+    const t = localStorage.getItem(Ll);
     return t == null ? e : t === "1" || t === "true";
   } catch {
     return e;
   }
 }
-function Np(e) {
+function Mp(e) {
   try {
-    localStorage.setItem(Rl, e ? "1" : "0");
+    localStorage.setItem(Ll, e ? "1" : "0");
   } catch {
   }
 }
 function Wi(e) {
-  const [t, n] = I("all"), [r, a] = I(""), [s, o] = I(!1), [l, c] = I(!1), [u, f] = I(() => wp(!1)), [h, b] = I({}), [x, y] = I(null), p = Y(null), g = e.identities.filter((w) => !e.hiddenKeys.includes(w.key)).length > 1, S = pe(
+  const [t, n] = I("all"), [r, a] = I(""), [s, o] = I(!1), [l, c] = I(!1), [u, f] = I(() => Ap(!1)), [h, b] = I({}), [x, y] = I(null), p = Y(null), g = e.identities.filter((w) => !e.hiddenKeys.includes(w.key)).length > 1, S = pe(
     () => new Set(e.pendingApprovalConversationIds || []),
     [e.pendingApprovalConversationIds]
   ), v = (w) => {
@@ -9134,19 +9155,19 @@ function Wi(e) {
   }, _ = pe(() => {
     const w = Fi.find((P) => P.id === t);
     return w ? `Filter: ${w.label}` : "Filter";
-  }, [t]), { rows: k, nestedByParent: A } = pe(() => {
-    const w = r.trim().toLowerCase(), { parents: P, children: R } = yf(e.rows), O = /* @__PURE__ */ new Map();
-    for (const T of P) {
-      const $ = gf(T, e.rows, {
-        parentFocused: T.id === e.activeRowId,
+  }, [t]), { rows: k, nestedByParent: T } = pe(() => {
+    const w = r.trim().toLowerCase(), { parents: P, children: R } = xf(e.rows), O = /* @__PURE__ */ new Map();
+    for (const A of P) {
+      const $ = _f(A, e.rows, {
+        parentFocused: A.id === e.activeRowId,
         activeRowId: e.activeRowId
       });
-      $.length && O.set(T.conversationId, $);
+      $.length && O.set(A.conversationId, $);
     }
-    let L = [...P, ...R].filter((T) => lf(T, t)).filter((T) => !w || `${T.title} ${T.summary} ${T.agentName || ""}`.toLowerCase().includes(w) ? !0 : mn(T) ? !1 : (O.get(T.conversationId) || []).some(
+    let L = [...P, ...R].filter((A) => hf(A, t)).filter((A) => !w || `${A.title} ${A.summary} ${A.agentName || ""}`.toLowerCase().includes(w) ? !0 : mn(A) ? !1 : (O.get(A.conversationId) || []).some(
       (K) => `${K.title} ${K.summary}`.toLowerCase().includes(w)
-    )).sort((T, $) => $.updatedAt - T.updatedAt);
-    return u && (L = bf(L, { isActive: (T) => T.id === e.activeRowId })), { rows: L, nestedByParent: O };
+    )).sort((A, $) => $.updatedAt - A.updatedAt);
+    return u && (L = If(L, { isActive: (A) => A.id === e.activeRowId })), { rows: L, nestedByParent: O };
   }, [e.rows, e.activeRowId, t, r, u]), q = () => {
     o(!1), c(!1), y(null);
   };
@@ -9157,8 +9178,8 @@ function Wi(e) {
     };
     return document.addEventListener("pointerdown", w, !0), () => document.removeEventListener("pointerdown", w, !0);
   }, []);
-  const z = () => {
-    f((w) => (Np(!w), !w));
+  const H = () => {
+    f((w) => (Mp(!w), !w));
   }, U = (w, P) => {
     P.preventDefault(), P.stopPropagation(), o(!1), c(!1), y({ row: w, x: P.clientX || 0, y: P.clientY || 0 });
   };
@@ -9166,7 +9187,7 @@ function Wi(e) {
     /* @__PURE__ */ d("div", { className: "nexus-chat__session-toolbar", role: "toolbar", "aria-label": "Conversations", children: [
       /* @__PURE__ */ d("label", { className: "nexus-chat__session-search", children: [
         /* @__PURE__ */ i("span", { className: "nexus-chat__sr", children: "Search conversations" }),
-        /* @__PURE__ */ i(oh, { className: "nexus-chat__session-search-icon", size: 14 }),
+        /* @__PURE__ */ i(dh, { className: "nexus-chat__session-search-icon", size: 14 }),
         /* @__PURE__ */ i(
           "input",
           {
@@ -9191,7 +9212,7 @@ function Wi(e) {
             onClick: (w) => {
               w.stopPropagation(), c(!1), o((P) => !P);
             },
-            children: /* @__PURE__ */ i(sh, { size: 14 })
+            children: /* @__PURE__ */ i(ch, { size: 14 })
           }
         ),
         s ? /* @__PURE__ */ i("ul", { className: "nexus-chat__session-dropdown", role: "listbox", "aria-label": "Filter conversations", children: Fi.map((w) => /* @__PURE__ */ i(
@@ -9221,7 +9242,7 @@ function Wi(e) {
             onClick: (w) => {
               w.stopPropagation(), o(!1), c((P) => !P);
             },
-            children: /* @__PURE__ */ i(ih, { size: 15 })
+            children: /* @__PURE__ */ i(uh, { size: 15 })
           }
         ),
         l ? /* @__PURE__ */ d(
@@ -9273,7 +9294,7 @@ function Wi(e) {
       ] })
     ] }),
     e.identities.length > 1 ? /* @__PURE__ */ i("div", { className: "nexus-chat__identity-row", role: "toolbar", "aria-label": "Identities", children: e.identities.map((w) => {
-      const P = e.hiddenKeys.includes(w.key), R = _f(w, e.identityStatus), O = tl(R), L = kp(w);
+      const P = e.hiddenKeys.includes(w.key), R = kf(w, e.identityStatus), O = rl(R), L = Tp(w);
       return /* @__PURE__ */ i(
         "button",
         {
@@ -9282,8 +9303,8 @@ function Wi(e) {
           title: qi(w, P, R),
           "aria-label": qi(w, P, R),
           "aria-pressed": !P,
-          onClick: (T) => {
-            T.stopPropagation(), e.onToggleIdentity(w.key);
+          onClick: (A) => {
+            A.stopPropagation(), e.onToggleIdentity(w.key);
           },
           children: L ? /* @__PURE__ */ i(
             Pt,
@@ -9309,7 +9330,7 @@ function Wi(e) {
             w.stopPropagation(), (P = e.onOpenArchived) == null || P.call(e);
           },
           children: [
-            /* @__PURE__ */ i(ch, { size: 12 }),
+            /* @__PURE__ */ i(fh, { size: 12 }),
             /* @__PURE__ */ i("span", { children: "Archive" })
           ]
         }
@@ -9322,7 +9343,7 @@ function Wi(e) {
           "aria-pressed": u,
           title: u ? "Showing the latest conversation per contact" : "Showing all conversations",
           onClick: (w) => {
-            w.stopPropagation(), z();
+            w.stopPropagation(), H();
           },
           children: "Latest"
         }
@@ -9337,15 +9358,15 @@ function Wi(e) {
       !e.loading && !k.length ? /* @__PURE__ */ i("p", { className: "nexus-chat__empty", children: "No conversations yet. Start a chat with an agent." }) : null,
       k.map((w) => {
         var K;
-        const P = ya(w, e.highlightAgentId), R = pf(w, v(w.orgId)), O = ff(w, e.activityConnectionStatus || "disconnected"), L = A.get(w.conversationId) || [], T = !!h[w.conversationId], $ = L.filter((H) => H.streaming).length;
+        const P = ya(w, e.highlightAgentId), R = vf(w, v(w.orgId)), O = yf(w, e.activityConnectionStatus || "disconnected"), L = T.get(w.conversationId) || [], A = !!h[w.conversationId], $ = L.filter((z) => z.streaming).length;
         return /* @__PURE__ */ d(
           "div",
           {
             role: "listitem",
-            className: `nexus-chat__session-row${e.activeRowId === w.id ? " is-active" : ""}${P ? " nexus-chat__session-row--highlight" : ""}${T ? " is-nest-open" : ""}`,
+            className: `nexus-chat__session-row${e.activeRowId === w.id ? " is-active" : ""}${P ? " nexus-chat__session-row--highlight" : ""}${A ? " is-nest-open" : ""}`,
             "aria-current": P ? "true" : void 0,
             onClick: () => e.onOpen(w),
-            onContextMenu: (H) => U(w, H),
+            onContextMenu: (z) => U(w, z),
             children: [
               /* @__PURE__ */ d("span", { className: "nexus-chat__session-stack", children: [
                 da(w, g) ? /* @__PURE__ */ i(
@@ -9370,7 +9391,7 @@ function Wi(e) {
                     "span",
                     {
                       className: `nexus-chat__session-presence is-${O}`,
-                      title: mf(O),
+                      title: bf(O),
                       "aria-hidden": "true"
                     }
                   ),
@@ -9405,23 +9426,23 @@ function Wi(e) {
                     }
                   ) : null,
                   w.unreadCount > 0 ? /* @__PURE__ */ i("span", { className: "nexus-chat__session-unread", children: w.unreadCount }) : null,
-                  /* @__PURE__ */ i(xp, { conversationId: w.conversationId, title: `Voice: ${w.title}` })
+                  /* @__PURE__ */ i(wp, { conversationId: w.conversationId, title: `Voice: ${w.title}` })
                 ] }),
                 L.length || w.activeSubAgentCount || w.summary || R ? /* @__PURE__ */ d("span", { className: "nexus-chat__session-subtitle", children: [
                   L.length ? /* @__PURE__ */ d(
                     "button",
                     {
                       type: "button",
-                      className: `nexus-chat__session-nest-toggle${$ ? " is-live" : ""}${T ? " is-open" : ""}`,
-                      "aria-expanded": T,
-                      title: $ ? `${$} running · click to ${T ? "collapse" : "expand"}` : `Subagents · click to ${T ? "collapse" : "expand"}`,
-                      onClick: (H) => {
-                        H.stopPropagation(), b((ce) => ce[w.conversationId] ? {} : { [w.conversationId]: !0 });
+                      className: `nexus-chat__session-nest-toggle${$ ? " is-live" : ""}${A ? " is-open" : ""}`,
+                      "aria-expanded": A,
+                      title: $ ? `${$} running · click to ${A ? "collapse" : "expand"}` : `Subagents · click to ${A ? "collapse" : "expand"}`,
+                      onClick: (z) => {
+                        z.stopPropagation(), b((ce) => ce[w.conversationId] ? {} : { [w.conversationId]: !0 });
                       },
                       children: [
                         $ ? /* @__PURE__ */ i("span", { className: "nexus-chat__session-pulse", "aria-hidden": "true" }) : null,
                         /* @__PURE__ */ i("span", { className: "nexus-chat__session-nest-label", children: $ && $ === L.length ? $ === 1 ? "1 subagent" : `${$} subagents` : $ ? `${$}/${L.length} subagents` : L.length === 1 ? "1 subagent" : `${L.length} subagents` }),
-                        /* @__PURE__ */ i("span", { className: "nexus-chat__session-nest-chev", "aria-hidden": "true", children: T ? "▾" : "▸" })
+                        /* @__PURE__ */ i("span", { className: "nexus-chat__session-nest-chev", "aria-hidden": "true", children: A ? "▾" : "▸" })
                       ]
                     }
                   ) : w.activeSubAgentCount ? /* @__PURE__ */ d("span", { className: "nexus-chat__session-nest-toggle is-live", children: [
@@ -9430,29 +9451,29 @@ function Wi(e) {
                   ] }) : w.summary ? /* @__PURE__ */ i("span", { className: "nexus-chat__session-subtitle-text", children: w.summary }) : null,
                   R && !L.length && !w.activeSubAgentCount ? /* @__PURE__ */ i("span", { className: `nexus-chat__session-badge nexus-chat__session-badge--${R.tone}`, children: R.text }) : null
                 ] }) : null,
-                T && L.length ? /* @__PURE__ */ i("span", { className: "nexus-chat__session-nest", role: "list", onClick: (H) => H.stopPropagation(), children: L.map((H) => /* @__PURE__ */ d(
+                A && L.length ? /* @__PURE__ */ i("span", { className: "nexus-chat__session-nest", role: "list", onClick: (z) => z.stopPropagation(), children: L.map((z) => /* @__PURE__ */ d(
                   "button",
                   {
                     type: "button",
                     role: "listitem",
-                    className: `nexus-chat__session-nest-item${H.id === e.activeRowId ? " is-active" : ""}${H.streaming ? " is-live" : ""}`,
-                    title: H.title,
+                    className: `nexus-chat__session-nest-item${z.id === e.activeRowId ? " is-active" : ""}${z.streaming ? " is-live" : ""}`,
+                    title: z.title,
                     onClick: (ce) => {
-                      ce.stopPropagation(), e.onOpen(H);
+                      ce.stopPropagation(), e.onOpen(z);
                     },
                     children: [
                       /* @__PURE__ */ i(
                         "span",
                         {
-                          className: `nexus-chat__session-nest-dot${H.streaming ? " is-live" : " is-done"}`,
+                          className: `nexus-chat__session-nest-dot${z.streaming ? " is-live" : " is-done"}`,
                           "aria-hidden": "true"
                         }
                       ),
-                      /* @__PURE__ */ i("span", { className: "nexus-chat__session-nest-name", children: H.title }),
-                      H.streaming ? /* @__PURE__ */ i("span", { className: "nexus-chat__session-nest-meta", children: "live" }) : H.unreadCount ? /* @__PURE__ */ i("span", { className: "nexus-chat__session-nest-meta is-unread", children: H.unreadCount }) : null
+                      /* @__PURE__ */ i("span", { className: "nexus-chat__session-nest-name", children: z.title }),
+                      z.streaming ? /* @__PURE__ */ i("span", { className: "nexus-chat__session-nest-meta", children: "live" }) : z.unreadCount ? /* @__PURE__ */ i("span", { className: "nexus-chat__session-nest-meta is-unread", children: z.unreadCount }) : null
                     ]
                   },
-                  H.id
+                  z.id
                 )) }) : null
               ] }),
               /* @__PURE__ */ i(
@@ -9462,8 +9483,8 @@ function Wi(e) {
                   className: "nexus-chat__session-kebab",
                   title: "Actions",
                   "aria-label": `Actions for ${w.title}`,
-                  onClick: (H) => U(w, H),
-                  children: /* @__PURE__ */ i(lh, { size: 14 })
+                  onClick: (z) => U(w, z),
+                  children: /* @__PURE__ */ i(hh, { size: 14 })
                 }
               )
             ]
@@ -9487,7 +9508,7 @@ function Wi(e) {
             className: "nexus-chat__session-context",
             role: "menu",
             style: { top: x.y, left: x.x },
-            children: Cp(x.row).map((w) => /* @__PURE__ */ i(
+            children: Sp(x.row).map((w) => /* @__PURE__ */ i(
               "li",
               {
                 role: "menuitem",
@@ -9495,7 +9516,7 @@ function Wi(e) {
                   var R;
                   P.stopPropagation(), y(null), (R = e.onRowAction) == null || R.call(e, w, x.row);
                 },
-                children: Ip[w]
+                children: Np[w]
               },
               w
             ))
@@ -9505,24 +9526,24 @@ function Wi(e) {
     ) : null
   ] });
 }
-function zi(e) {
+function Hi(e) {
   return !e || e.type !== "agent" ? !1 : !!(e.scope === "org" || e.orgId);
 }
-function Sp(e, t) {
+function Ep(e, t) {
   const n = Array.isArray(e) ? e.filter(Boolean) : [];
   return t === "agent" ? n.filter((r) => r.type === "agent" || r.type === "asset_agent") : n.filter((r) => r.type === "user");
 }
-function Hi(e, t) {
+function zi(e, t) {
   const n = t.trim().toLowerCase();
   return n ? e.filter((r) => String(r.name || "").toLowerCase().includes(n)) : e;
 }
 function Vi(e) {
   return e.filter((t) => t.contacts.length);
 }
-function Ap(e, t, n = "general") {
+function Rp(e, t, n = "general") {
   if (t !== "agent")
     return [{ id: "people", label: null, contacts: e }];
-  const r = e.filter((u) => u.type === "agent"), a = e.filter((u) => u.type === "asset_agent"), s = r.filter((u) => !zi(u)), o = r.filter((u) => zi(u)), l = a.filter((u) => u.relation !== "operator"), c = a.filter((u) => u.relation === "operator");
+  const r = e.filter((u) => u.type === "agent"), a = e.filter((u) => u.type === "asset_agent"), s = r.filter((u) => !Hi(u)), o = r.filter((u) => Hi(u)), l = a.filter((u) => u.relation !== "operator"), c = a.filter((u) => u.relation === "operator");
   return Vi(n === "assets" ? [
     { id: "own_assets", label: "Own assets", contacts: l },
     { id: "other_assets", label: "Other assets", contacts: c }
@@ -9533,7 +9554,7 @@ function Ap(e, t, n = "general") {
     { id: "other_assets", label: "Other assets", contacts: c }
   ]);
 }
-function Tp(e) {
+function Pp(e) {
   const t = /* @__PURE__ */ new Set(), n = [];
   for (const r of e) {
     const a = String((r == null ? void 0 : r.id) || "").trim();
@@ -9544,7 +9565,7 @@ function Tp(e) {
 function sn(e) {
   return typeof e == "string" ? e.trim() : "";
 }
-function Mp(e) {
+function Lp(e) {
   const t = /* @__PURE__ */ new Set();
   for (const n of [e.id, e.virtualEmployeeId, e.agentId, e.assetId]) {
     const r = sn(n);
@@ -9556,7 +9577,7 @@ function Mp(e) {
   }
   return Array.from(t);
 }
-function Ep(e) {
+function Up(e) {
   const t = /* @__PURE__ */ new Map();
   for (const l of e.grants) {
     const c = sn(l == null ? void 0 : l.clientId);
@@ -9567,7 +9588,7 @@ function Ep(e) {
   const n = /* @__PURE__ */ new Map();
   for (const l of e.contacts)
     if (!(l.type !== "agent" && l.type !== "asset_agent"))
-      for (const c of Mp(l))
+      for (const c of Lp(l))
         n.has(c) || n.set(c, l);
   const r = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map();
   for (const l of e.installs) {
@@ -9592,7 +9613,7 @@ function Ep(e) {
     });
   return s.sort((l, c) => !!l.agents.length != !!c.agents.length ? l.agents.length ? -1 : 1 : l.label.localeCompare(c.label)), s;
 }
-function Rp(e) {
+function $p(e) {
   return e.filter((t) => t.agents.length > 0).map((t) => ({ id: `app:${t.clientId}`, label: t.label, contacts: t.agents }));
 }
 function Ki(e, t = Date.now()) {
@@ -9614,10 +9635,10 @@ function Gi(e) {
 function Yi(e, t) {
   return e !== "agent" ? "Search people…" : t === "assets" ? "Search assets…" : t === "apps" ? "Search app agents…" : "Search agents and assets…";
 }
-function Pp(e, t) {
+function Bp(e, t) {
   return e !== "agent" ? "No people found" : t === "assets" ? "No talkable assets" : t === "apps" ? "No app agents found" : "No agents found";
 }
-function Lp(e) {
+function Dp(e) {
   return String(e.id || "").trim();
 }
 function Ji(e) {
@@ -9633,15 +9654,15 @@ function Ji(e) {
   }, [e.open, e.onClose]);
   const u = pe(() => {
     if (e.mode === "agent" && s === "apps")
-      return Rp(e.apps || []).map((p) => ({
+      return $p(e.apps || []).map((p) => ({
         ...p,
-        contacts: Hi(p.contacts, t)
+        contacts: zi(p.contacts, t)
       }));
-    const y = Hi(
-      Tp(Sp(e.contacts, e.mode)),
+    const y = zi(
+      Pp(Ep(e.contacts, e.mode)),
       t
     );
-    return Ap(y, e.mode, s);
+    return Rp(y, e.mode, s);
   }, [e.contacts, e.mode, e.apps, s, t]), f = pe(
     () => u.reduce((y, p) => y + p.contacts.length, 0),
     [u]
@@ -9740,7 +9761,7 @@ function Ji(e) {
             y.label ? /* @__PURE__ */ i("div", { className: "nexus-chat__picker-group-label", children: y.label }) : null,
             /* @__PURE__ */ i("ul", { className: "nexus-chat__picker-group-list", children: y.contacts.map((p) => {
               var S;
-              const N = Lp(p), g = b ? (S = e.lastByContactId) == null ? void 0 : S[N] : void 0;
+              const N = Dp(p), g = b ? (S = e.lastByContactId) == null ? void 0 : S[N] : void 0;
               return /* @__PURE__ */ d("li", { className: "nexus-chat__picker-item", children: [
                 /* @__PURE__ */ d(
                   "button",
@@ -9799,7 +9820,7 @@ function Ji(e) {
               ] }, p.id);
             }) })
           ] }, y.id)),
-          f ? null : /* @__PURE__ */ i("li", { className: "nexus-chat__picker-empty", children: Pp(e.mode, s) })
+          f ? null : /* @__PURE__ */ i("li", { className: "nexus-chat__picker-empty", children: Bp(e.mode, s) })
         ] })
       ] })
     ] })
@@ -9817,13 +9838,13 @@ function ra(e, t) {
   }
   return [];
 }
-async function Up(e, t) {
+async function Op(e, t) {
   const n = (o, l) => e.send(o, l).catch(() => null), [r, a, s] = await Promise.all([
     n("anx.oauth2.grants.list", { limit: 100 }),
     n("anx.oauth2.org.grants.list", { limit: 100 }),
     n("anx.ai-agents.app-installs.list", {})
   ]);
-  return Ep({
+  return Up({
     grants: [...ra(r, ["items", "grants"]), ...ra(a, ["items", "grants"])],
     installs: ra(s, ["installs"]),
     contacts: t
@@ -9832,13 +9853,13 @@ async function Up(e, t) {
 function Ua(e, t) {
   return (typeof e.name == "string" ? e.name.trim() : "") || t;
 }
-function $p(e) {
+function jp(e) {
   return (e || []).filter((t) => t && t.type === "agent").map((t) => {
     const n = String(t.virtualEmployeeId || t.agentId || t.id || "");
     return { key: `agent:${n}`, type: "agent", id: n, label: Ua(t, n) };
   }).filter((t) => t.id);
 }
-function Bp(e) {
+function Fp(e) {
   return (e || []).filter((t) => t && t.type === "asset_agent").map((t) => {
     const n = String(t.assetId || ""), r = String(t.assetAgentKey || "");
     return {
@@ -9850,21 +9871,21 @@ function Bp(e) {
     };
   }).filter((t) => t.id && t.assetAgentKey);
 }
-function Dp(e) {
+function qp(e) {
   return (e || []).filter((t) => t && t.type === "user").map((t) => ({ key: `user:${t.id}`, type: "user", id: t.id, label: Ua(t, t.id) })).filter((t) => t.id);
 }
-const gr = 30 * 24 * 3600, Op = [
+const gr = 30 * 24 * 3600, Wp = [
   { value: String(7 * 24 * 3600), label: "7 days" },
   { value: String(gr), label: "30 days (default)", isDefault: !0 },
   { value: String(90 * 24 * 3600), label: "90 days" },
   { value: "off", label: "Keep indefinitely" }
 ];
-function jp(e) {
+function Hp(e) {
   if (e === "off") return null;
   const t = Number(e);
   return Number.isFinite(t) && t > 0 ? t : gr;
 }
-function Fp(e) {
+function zp(e) {
   const [t, n] = I(""), [r, a] = I([]), [s, o] = I([]), [l, c] = I([]), [u, f] = I(String(gr));
   W(() => {
     e.open && (n(""), a([]), o([]), c([]), f(String(gr)));
@@ -9875,7 +9896,7 @@ function Fp(e) {
     };
     return document.addEventListener("keydown", g), () => document.removeEventListener("keydown", g);
   }, [e.open, e.onCancel]);
-  const h = pe(() => $p(e.contacts), [e.contacts]), b = pe(() => Bp(e.contacts), [e.contacts]), x = pe(() => Dp(e.contacts), [e.contacts]), y = t.trim().length > 0 && !e.saving;
+  const h = pe(() => jp(e.contacts), [e.contacts]), b = pe(() => Fp(e.contacts), [e.contacts]), x = pe(() => qp(e.contacts), [e.contacts]), y = t.trim().length > 0 && !e.saving;
   if (!e.open) return null;
   const p = (g, S, v) => {
     S(g.includes(v) ? g.filter((_) => _ !== v) : [...g, v]);
@@ -9895,7 +9916,7 @@ function Fp(e) {
       encryptionMode: "server_group_v1",
       aiParticipants: g,
       participants: S,
-      messageTtlSeconds: jp(u),
+      messageTtlSeconds: Hp(u),
       createInviteForHumans: S.length > 0
     });
   };
@@ -9976,7 +9997,7 @@ function Fp(e) {
         ] }) : null,
         /* @__PURE__ */ d("label", { className: "nexus-chat__picker-field", children: [
           /* @__PURE__ */ i("span", { children: "Message retention" }),
-          /* @__PURE__ */ i("select", { value: u, onChange: (g) => f(g.target.value), children: Op.map((g) => /* @__PURE__ */ i("option", { value: g.value, children: g.label }, g.value)) })
+          /* @__PURE__ */ i("select", { value: u, onChange: (g) => f(g.target.value), children: Wp.map((g) => /* @__PURE__ */ i("option", { value: g.value, children: g.label }, g.value)) })
         ] }),
         e.error ? /* @__PURE__ */ i("p", { className: "nexus-chat__picker-error", role: "alert", children: e.error }) : null,
         /* @__PURE__ */ d("div", { className: "nexus-chat__picker-actions", children: [
@@ -9996,7 +10017,7 @@ function Fp(e) {
     ] })
   ] });
 }
-async function qp(e, t, n) {
+async function Vp(e, t, n) {
   if (t.type === "asset_agent") {
     const { roomId: a } = await e.createRoom({
       title: (n == null ? void 0 : n.title) || "",
@@ -10015,8 +10036,8 @@ async function qp(e, t, n) {
   const { conversationId: r } = await cn(e, t.id, t, { forceNew: !0 });
   return { conversationId: r, roomId: null };
 }
-const Pl = 25;
-async function Wp(e, t) {
+const Ul = 25;
+async function Kp(e, t) {
   const n = String(t.id || "").trim();
   if (!n) return null;
   let r;
@@ -10025,7 +10046,7 @@ async function Wp(e, t) {
   } catch {
     return null;
   }
-  const a = String(t.name || "").trim().toLowerCase(), s = r.filter((o) => String(o.type || "") === "dm").filter((o) => a ? (Array.isArray(o.participantNames) ? o.participantNames : []).some((c) => String(c || "").trim().toLowerCase() === a) : !0).slice(0, Pl);
+  const a = String(t.name || "").trim().toLowerCase(), s = r.filter((o) => String(o.type || "") === "dm").filter((o) => a ? (Array.isArray(o.participantNames) ? o.participantNames : []).some((c) => String(c || "").trim().toLowerCase() === a) : !0).slice(0, Ul);
   for (const o of s)
     try {
       const l = await e.getRoom(o.id);
@@ -10036,14 +10057,14 @@ async function Wp(e, t) {
     }
   return null;
 }
-async function zp(e) {
+async function Gp(e) {
   let t;
   try {
     t = await e.listRooms();
   } catch {
     return [];
   }
-  const n = t.filter((a) => String(a.type || "") === "dm").slice(0, Pl), r = /* @__PURE__ */ new Set();
+  const n = t.filter((a) => String(a.type || "") === "dm").slice(0, Ul), r = /* @__PURE__ */ new Set();
   for (const a of n)
     try {
       const s = await e.getRoom(a.id);
@@ -10056,10 +10077,10 @@ async function zp(e) {
     }
   return Array.from(r);
 }
-async function Hp(e, t, n) {
+async function Yp(e, t, n) {
   const r = typeof (n == null ? void 0 : n.title) == "string" ? n.title.trim() : "";
   if (!(n != null && n.forceNew)) {
-    const s = await Wp(e, t);
+    const s = await Kp(e, t);
     if (s)
       return r && await e.updateRoom({ roomId: s, name: r }).catch(() => {
       }), e.rehydrateTurns([], { roomId: s, detachStream: !0 }), await e.streamInit({ roomId: s }), { roomId: s, resumed: !0 };
@@ -10072,7 +10093,7 @@ async function Hp(e, t, n) {
   return r && await e.updateRoom({ roomId: a, name: r }).catch(() => {
   }), e.rehydrateTurns([], { roomId: a, detachStream: !0 }), await e.streamInit({ roomId: a }), { roomId: a, resumed: !1 };
 }
-async function Vp(e, t) {
+async function Jp(e, t) {
   const { roomId: n } = await e.createRoom({
     title: t.title,
     type: "group",
@@ -10090,39 +10111,39 @@ async function Vp(e, t) {
     }
   return r || (e.rehydrateTurns([], { roomId: n, detachStream: !0 }), await e.streamInit({ roomId: n })), { roomId: n, inviteCode: r };
 }
-const Kp = 0.125, Gp = -2, Yp = 3, Ll = "anx-chat-text-scale-delta";
+const Xp = 0.125, Qp = -2, Zp = 3, $l = "anx-chat-text-scale-delta";
 function ln(e) {
-  return Number.isFinite(e) ? Math.max(Gp, Math.min(Yp, Math.round(e))) : 0;
+  return Number.isFinite(e) ? Math.max(Qp, Math.min(Zp, Math.round(e))) : 0;
 }
-function Jp(e) {
-  return 1 + ln(e) * Kp;
+function eg(e) {
+  return 1 + ln(e) * Xp;
 }
-function Xp(e, t = "14px") {
+function tg(e, t = "14px") {
   const n = ln(e);
-  return n === 0 ? null : `calc(${t} * ${Jp(n)})`;
+  return n === 0 ? null : `calc(${t} * ${eg(n)})`;
 }
-function Qp(e = 0) {
+function ng(e = 0) {
   try {
-    const t = localStorage.getItem(Ll);
+    const t = localStorage.getItem($l);
     return t == null ? ln(e) : ln(Number(t));
   } catch {
     return ln(e);
   }
 }
-function Zp(e) {
+function rg(e) {
   try {
-    localStorage.setItem(Ll, String(ln(e)));
+    localStorage.setItem($l, String(ln(e)));
   } catch {
   }
 }
-function eg(e, t) {
+function ag(e, t) {
   if (!e) return;
-  const n = Xp(t);
+  const n = tg(t);
   n ? e.style.setProperty("--nx-chat-font-size", n) : e.style.removeProperty("--nx-chat-font-size");
 }
-function tg(e) {
+function sg(e) {
   var l, c;
-  const t = !!((c = (l = e.lockedAgent) == null ? void 0 : l.virtualEmployeeId) != null && c.trim()), n = Cu({
+  const t = !!((c = (l = e.lockedAgent) == null ? void 0 : l.virtualEmployeeId) != null && c.trim()), n = wu({
     conversationList: e.conversationList,
     lockedAgent: e.lockedAgent
   }), r = n === "sidebar", a = e.contacts === !0 && r, s = e.groups === !0 && r && !t;
@@ -10136,7 +10157,7 @@ function tg(e) {
     conversationList: n,
     showConversationList: n === "drawer" || a || s,
     showConversationDrawer: n === "drawer",
-    highlightAgentId: ku(e.highlightAgentId)
+    highlightAgentId: Nu(e.highlightAgentId)
   };
 }
 function Xi({
@@ -10145,7 +10166,7 @@ function Xi({
   className: n,
   onSelect: r
 }) {
-  const a = wu({ runs: e, ledger: t });
+  const a = Su({ runs: e, ledger: t });
   return a.items.length ? /* @__PURE__ */ d(
     "div",
     {
@@ -10238,13 +10259,13 @@ function Qi({
     }
   );
 }
-function ng(e) {
+function ig(e) {
   var r, a, s;
   const t = (a = (r = e.lockedAgent) == null ? void 0 : r.virtualEmployeeId) != null && a.trim() ? e.lockedAgent : null, n = !e.fallback;
   return {
-    title: t ? Au(t, e.contactName) : ((s = e.contactName) == null ? void 0 : s.trim()) || "Nexus Chat",
-    avatarUrl: Su((t == null ? void 0 : t.avatarUrl) || e.hostAvatarUrl, e.serverAvatarUrl),
-    empty: Nu({
+    title: t ? Mu(t, e.contactName) : ((s = e.contactName) == null ? void 0 : s.trim()) || "Nexus Chat",
+    avatarUrl: Au((t == null ? void 0 : t.avatarUrl) || e.hostAvatarUrl, e.serverAvatarUrl),
+    empty: Tu({
       lockedAgent: t,
       contactSelected: e.contactSelected
     }),
@@ -10254,7 +10275,7 @@ function ng(e) {
     mountToolTimeline: n
   };
 }
-function rg(e) {
+function og(e) {
   if (e instanceof Error) {
     const t = "code" in e && typeof e.code == "string" ? e.code : void 0;
     return { message: e.message.trim() || "Chat request failed.", code: t };
@@ -10265,7 +10286,7 @@ function rg(e) {
   }
   return { message: "Chat request failed." };
 }
-const Zi = ["#51cbce", "#6bd098", "#fbc658", "#ef8157", "#9368e9", "#aaaaaa", "#51bcda", "#f3a4b5"], ag = {
+const Zi = ["#51cbce", "#6bd098", "#fbc658", "#ef8157", "#9368e9", "#aaaaaa", "#51bcda", "#f3a4b5"], lg = {
   identity: "Identity & persona",
   instructions: "Instructions & tool guidance",
   app_guidance: "App guidance",
@@ -10283,8 +10304,8 @@ const Zi = ["#51cbce", "#6bd098", "#fbc658", "#ef8157", "#9368e9", "#aaaaaa", "#
   tool_results: "Tool call payloads",
   compaction_summary: "Compaction summary"
 };
-function sg(e) {
-  const t = ag[e];
+function cg(e) {
+  const t = lg[e];
   return t || e.replace(/_/g, " ").replace(/\b\w/g, (n) => n.toUpperCase());
 }
 function eo(e) {
@@ -10293,7 +10314,7 @@ function eo(e) {
 function to(e) {
   return typeof e == "number" && Number.isFinite(e) ? e : null;
 }
-function Ul(e) {
+function Bl(e) {
   const t = eo(e.snapshot), r = (Array.isArray(t == null ? void 0 : t.categories) ? t.categories : []).map((f) => eo(f)).filter((f) => !!f).map((f) => ({
     category: String(f.category || "other"),
     tokens: to(f.tokens) ?? 0,
@@ -10303,13 +10324,13 @@ function Ul(e) {
   const s = r.map((f, h) => {
     const b = Math.max(0, Math.min(100, Math.round(f.pct))), x = {
       category: f.category,
-      label: sg(f.category),
+      label: cg(f.category),
       pct: b,
       color: Zi[h % Zi.length] || "#aaaaaa",
       offset: a
     };
     return a -= b, x;
-  }), o = Tu({
+  }), o = Eu({
     snapshot: t ?? null,
     tokensUsed: e.tokensUsed ?? null,
     maxContextTokens: e.maxContextTokens ?? null
@@ -10341,12 +10362,12 @@ function ga({ model: e }) {
     e.measured ? null : /* @__PURE__ */ i("div", { className: "nexus-chat__muted", children: "Context lanes are not measured for this thread yet." })
   ] });
 }
-function ig({
+function ug({
   panel: e,
   chat: t,
   conversationId: n
 }) {
-  const [r, a] = I(!1), [s, o] = I(!1), [l, c] = I(null), u = e == null ? void 0 : e.usage, f = n ?? (e == null ? void 0 : e.conversationId) ?? null, h = !!(f && !(e != null && e.roomId) && (t != null && t.compactConversation)), b = Ul({
+  const [r, a] = I(!1), [s, o] = I(!1), [l, c] = I(null), u = e == null ? void 0 : e.usage, f = n ?? (e == null ? void 0 : e.conversationId) ?? null, h = !!(f && !(e != null && e.roomId) && (t != null && t.compactConversation)), b = Bl({
     snapshot: u == null ? void 0 : u.contextSnapshot,
     tokensUsed: u == null ? void 0 : u.tokensUsed,
     maxContextTokens: u == null ? void 0 : u.maxContextTokens
@@ -10406,13 +10427,13 @@ function ig({
     ) }) : null
   ] });
 }
-function $l({
+function Dl({
   levels: e,
   value: t,
   onChange: n
 }) {
   if (e && !e.length) return null;
-  const r = Eo(e), a = Ro(t, e), s = Math.max(0, r.indexOf(a));
+  const r = Po(e), a = Lo(t, e), s = Math.max(0, r.indexOf(a));
   return /* @__PURE__ */ d("div", { className: "nexus-chat__reasoning", children: [
     /* @__PURE__ */ d("div", { className: "nexus-chat__reasoning-head", children: [
       /* @__PURE__ */ i("span", { children: "Reasoning" }),
@@ -10448,29 +10469,29 @@ function aa(e) {
   const n = t.lastIndexOf("/"), r = (n >= 0 ? t.slice(n + 1) : t).replace(/^static:/i, "").trim();
   return !r || no.test(r) ? null : r;
 }
-function og(e) {
+function dg(e) {
   const t = aa(e.label || "");
   if (t) return t;
   const n = aa(e.externalModelId || "");
   return n || aa(e.id || "");
 }
-function lg(e) {
+function hg(e) {
   const t = kr(wr(e));
   if (!t.prefix && t.label === "Model") return null;
   const n = t.label.trim();
   return n && n !== "Model" ? n : null;
 }
-function cg(e) {
+function fg(e) {
   if (!e) return null;
   const t = {
-    name: og(e),
-    author: lg(e),
+    name: dg(e),
+    author: hg(e),
     price: Pa(e),
     intel: La(e.intelligenceIndex)
   };
   return !t.name && !t.author && !t.price && !t.intel ? null : t;
 }
-function ug(e, t, n) {
+function mg(e, t, n) {
   const r = String(t || "").trim();
   if (r) {
     const s = e.find((o) => o.id === r || o.modelRef === r);
@@ -10482,15 +10503,15 @@ function ug(e, t, n) {
     return o.includes(a) ? !0 : o.some((l) => l.endsWith(`/${a}`) || a.endsWith(`/${l}`));
   }) || null;
 }
-function dg(e) {
+function pg(e) {
   if (e.loading) return null;
   const t = String(e.modelsError || "").trim();
   return t || (e.modelCount === 0 ? "No models are available." : null);
 }
-function hg(e) {
+function gg(e) {
   return e.slices.length > 0 || e.pct != null ? !0 : !!e.tokenLabel && e.tokenLabel !== "—";
 }
-function fg({
+function yg({
   panel: e,
   models: t,
   modelsLoading: n,
@@ -10507,13 +10528,13 @@ function fg({
   chat: x = null,
   conversationId: y = null
 }) {
-  const [p, N] = I(!1), [g, S] = I(!1), [v, _] = I(null), k = e == null ? void 0 : e.usage, A = y ?? (e == null ? void 0 : e.conversationId) ?? null, q = !!(A && !(e != null && e.roomId) && (x != null && x.compactConversation)), z = () => {
-    !A || !x || (S(!0), _(null), x.compactConversation({ conversationId: A }).catch((L) => _(L instanceof Error ? L.message : "Compact failed")).finally(() => S(!1)));
-  }, U = Ul({
+  const [p, N] = I(!1), [g, S] = I(!1), [v, _] = I(null), k = e == null ? void 0 : e.usage, T = y ?? (e == null ? void 0 : e.conversationId) ?? null, q = !!(T && !(e != null && e.roomId) && (x != null && x.compactConversation)), H = () => {
+    !T || !x || (S(!0), _(null), x.compactConversation({ conversationId: T }).catch((L) => _(L instanceof Error ? L.message : "Compact failed")).finally(() => S(!1)));
+  }, U = Bl({
     snapshot: k == null ? void 0 : k.contextSnapshot,
     tokensUsed: k == null ? void 0 : k.tokensUsed,
     maxContextTokens: k == null ? void 0 : k.maxContextTokens
-  }), w = t.length ? cg(h ?? null) : null, P = hg(U), R = _a(k), O = dg({
+  }), w = t.length ? fg(h ?? null) : null, P = gg(U), R = _a(k), O = pg({
     modelsError: b,
     modelCount: t.length,
     loading: n
@@ -10532,7 +10553,7 @@ function fg({
         }
       ) }),
       /* @__PURE__ */ i(
-        $l,
+        Dl,
         {
           levels: s,
           value: o,
@@ -10604,7 +10625,7 @@ function fg({
               type: "button",
               className: "nexus-chat__btn nexus-chat__btn--primary",
               disabled: g,
-              onClick: z,
+              onClick: H,
               children: g ? "Compacting…" : "Compact"
             }
           ) }) : null,
@@ -10614,39 +10635,39 @@ function fg({
     ) }) : null
   ] });
 }
-function mg(e) {
+function bg(e) {
   if (!e || typeof e != "object") return e;
   const t = e;
   if (t.ok === !1)
     throw new Error(typeof t.message == "string" ? t.message : "Chat command failed");
   return t.data ?? t.responseObject ?? e;
 }
-async function pg(e) {
+async function vg(e) {
   var l, c;
   const t = new Set(e.hiddenKeys), n = e.identities.filter((u) => u.token && !t.has(u.key)), r = ((c = (l = e.lockedAgent) == null ? void 0 : l.virtualEmployeeId) == null ? void 0 : c.trim()) || "", a = e.status || "active", s = [], o = [];
   return await Promise.all(
     n.map(async (u) => {
       try {
-        const f = mg(
+        const f = bg(
           await e.send(u, "anx.communicate.conversations.list", { limit: 50, status: a })
-        ), h = sf(f, ["conversations", "items", "rows"]);
+        ), h = uf(f, ["conversations", "items", "rows"]);
         for (const b of h) {
           if (!b || typeof b != "object") continue;
-          const x = el(b, {
+          const x = nl(b, {
             key: u.key,
             label: u.label,
-            logo: vf(u),
+            logo: Cf(u),
             orgId: u.orgId
           });
-          x && (r && !nl([x], r).length || o.push(x));
+          x && (r && !al([x], r).length || o.push(x));
         }
       } catch (f) {
         s.push(`${u.label}: ${f instanceof Error ? f.message : "Could not load conversations"}`);
       }
     })
-  ), { rows: al(o), errors: s };
+  ), { rows: il(o), errors: s };
 }
-function gg(e) {
+function _g(e) {
   return async (t, n, r) => {
     var a;
     return (a = e.updateAuth) == null || a.call(e, {
@@ -10660,7 +10681,7 @@ function gg(e) {
     }), e.send(n, r);
   };
 }
-function yg(e) {
+function xg(e) {
   if (!e || typeof e != "object") return {};
   const t = e;
   return t.data && typeof t.data == "object" ? t.data : t.responseObject && typeof t.responseObject == "object" ? t.responseObject : t;
@@ -10677,7 +10698,7 @@ function ro(e) {
     senderName: t.senderName || null
   }));
 }
-function bg(e) {
+function Ig(e) {
   return Array.isArray(e.messages) ? e.messages : Array.isArray(e.turns) ? e.turns : [];
 }
 async function ao(e) {
@@ -10707,7 +10728,7 @@ async function ao(e) {
     try {
       const s = await n.send("anx.communicate.conversations.get", { conversationId: r });
       if (!(s && typeof s == "object" && "ok" in s && s.ok === !1)) {
-        const l = bg(yg(s));
+        const l = Ig(xg(s));
         if (l.length)
           return t.rehydrateTurns(ro(l), { conversationId: r, detachStream: !0 }), { turnCount: l.length, via: "get" };
       }
@@ -10739,8 +10760,8 @@ function so(e) {
     callId: typeof t.callId == "string" ? t.callId : null
   };
 }
-const vg = [];
-function _g({
+const Cg = [];
+function kg({
   chat: e,
   createOptions: t,
   client: n,
@@ -10755,7 +10776,7 @@ function _g({
   locale: h,
   isAdmin: b,
   currentUserId: x,
-  identities: y = vg,
+  identities: y = Cg,
   agentTarget: p = null,
   lockedAgent: N = null,
   highlightAgentId: g = null,
@@ -10763,19 +10784,19 @@ function _g({
   pageContext: v = null,
   tools: _,
   clientTools: k = null,
-  pageTools: A = null,
+  pageTools: T = null,
   dataAccessTransport: q = "command",
-  openQuestion: z = null,
+  openQuestion: H = null,
   activePlan: U = null,
   onQuestionAnswered: w,
   voiceInterruptPolicy: P = "skip_current",
   voiceIdleTimeoutMs: R,
   speakFallback: O = null,
   chunkingConfig: L = null,
-  onError: T,
+  onError: A,
   displayName: $,
   avatarUrl: K,
-  fallbackTransport: H = null,
+  fallbackTransport: z = null,
   nexusUnavailable: ce = !1,
   nexusLogin: G = null,
   modelPickerFilter: se,
@@ -10787,14 +10808,14 @@ function _g({
   voiceCostMinor: ut = null,
   voiceCostCurrency: It = null
 }) {
-  var xs, Is, Cs, ks, ws, Ns, Ss, As, Ts, Ms, Es, Rs, Ps;
-  const J = Y(null), Ce = Y(T), ke = Y(() => {
+  var xs, Is, Cs, ks, ws, Ns, Ss, Ts, As, Ms, Es, Rs, Ps;
+  const J = Y(null), Ce = Y(A), ke = Y(() => {
   });
-  Ce.current = T;
+  Ce.current = A;
   const Ue = Y(ye);
   Ue.current = ye;
-  const tt = Y(null), we = Y(""), Ae = pe(
-    () => Vu(s),
+  const tt = Y(null), we = Y(""), Te = pe(
+    () => Ju(s),
     [
       s == null ? void 0 : s.contacts,
       s == null ? void 0 : s.groups,
@@ -10810,21 +10831,21 @@ function _g({
       s == null ? void 0 : s.calls,
       s == null ? void 0 : s.adminPanels
     ]
-  ), Zt = Y(H);
-  Zt.current = H;
+  ), Zt = Y(z);
+  Zt.current = z;
   const bt = Y(_);
   bt.current = _;
-  const At = Y(k);
-  At.current = k;
-  const nt = Y(A);
-  nt.current = A;
+  const Tt = Y(k);
+  Tt.current = k;
+  const nt = Y(T);
+  nt.current = T;
   const $e = Y(se);
   $e.current = se;
-  const Te = pe(() => {
+  const Ae = pe(() => {
     const m = N ?? (t == null ? void 0 : t.lockedAgent) ?? (e == null ? void 0 : e.lockedAgent) ?? null;
     if (!m) return null;
     const C = K !== void 0 ? K || void 0 : m.avatarUrl;
-    return Mu({
+    return Ru({
       ...m,
       displayName: $ || m.displayName,
       avatarUrl: C
@@ -10840,15 +10861,15 @@ function _g({
     $,
     K
   ]), de = pe(
-    () => tg({
-      contacts: Ae.contacts,
-      groups: Ae.groups,
-      lockedAgent: Te,
+    () => sg({
+      contacts: Te.contacts,
+      groups: Te.groups,
+      lockedAgent: Ae,
       conversationList: S,
       highlightAgentId: g
     }),
-    [Ae.contacts, Ae.groups, Te, S, g]
-  ), He = Y({}), Be = Y({
+    [Te.contacts, Te.groups, Ae, S, g]
+  ), ze = Y({}), Be = Y({
     presence: "offline",
     nexusReplyDelivered: !1,
     sessionError: null
@@ -10862,32 +10883,32 @@ function _g({
       ...(t == null ? void 0 : t.hooks) || {},
       onScaRequired: (D) => {
         var Q, ne, ge, Me;
-        (ne = (Q = t == null ? void 0 : t.hooks) == null ? void 0 : Q.onScaRequired) == null || ne.call(Q, D), (Me = (ge = He.current).onScaRequired) == null || Me.call(ge, D);
+        (ne = (Q = t == null ? void 0 : t.hooks) == null ? void 0 : Q.onScaRequired) == null || ne.call(Q, D), (Me = (ge = ze.current).onScaRequired) == null || Me.call(ge, D);
       },
       onDataAccessApproval: (D) => {
         var Q, ne, ge, Me;
-        (ne = (Q = t == null ? void 0 : t.hooks) == null ? void 0 : Q.onDataAccessApproval) == null || ne.call(Q, D), (Me = (ge = He.current).onDataAccessApproval) == null || Me.call(ge, D);
+        (ne = (Q = t == null ? void 0 : t.hooks) == null ? void 0 : Q.onDataAccessApproval) == null || ne.call(Q, D), (Me = (ge = ze.current).onDataAccessApproval) == null || Me.call(ge, D);
       },
       onPermissionElevationRequired: (D) => {
         var Q, ne, ge, Me;
-        (ne = (Q = t == null ? void 0 : t.hooks) == null ? void 0 : Q.onPermissionElevationRequired) == null || ne.call(Q, D), (Me = (ge = He.current).onPermissionElevationRequired) == null || Me.call(ge, D);
+        (ne = (Q = t == null ? void 0 : t.hooks) == null ? void 0 : Q.onPermissionElevationRequired) == null || ne.call(Q, D), (Me = (ge = ze.current).onPermissionElevationRequired) == null || Me.call(ge, D);
       },
       onClientToolRequest: async (D) => {
         var Q, ne, ge, Me;
-        await ((ne = (Q = t == null ? void 0 : t.hooks) == null ? void 0 : Q.onClientToolRequest) == null ? void 0 : ne.call(Q, D)), await ((Me = (ge = He.current).onClientToolRequest) == null ? void 0 : Me.call(ge, D));
+        await ((ne = (Q = t == null ? void 0 : t.hooks) == null ? void 0 : Q.onClientToolRequest) == null ? void 0 : ne.call(Q, D)), await ((Me = (ge = ze.current).onClientToolRequest) == null ? void 0 : Me.call(ge, D));
       },
       onPendingPause: (D) => {
         var Q, ne, ge, Me;
-        (ne = (Q = t == null ? void 0 : t.hooks) == null ? void 0 : Q.onPendingPause) == null || ne.call(Q, D), (Me = (ge = He.current).onPendingPause) == null || Me.call(ge, D);
+        (ne = (Q = t == null ? void 0 : t.hooks) == null ? void 0 : Q.onPendingPause) == null || ne.call(Q, D), (Me = (ge = ze.current).onPendingPause) == null || Me.call(ge, D);
       },
       onModeChanged: (D) => {
         var Q, ne, ge, Me;
-        (ne = (Q = t == null ? void 0 : t.hooks) == null ? void 0 : Q.onModeChanged) == null || ne.call(Q, D), (Me = (ge = He.current).onModeChanged) == null || Me.call(ge, D);
+        (ne = (Q = t == null ? void 0 : t.hooks) == null ? void 0 : Q.onModeChanged) == null || ne.call(Q, D), (Me = (ge = ze.current).onModeChanged) == null || Me.call(ge, D);
       },
       onError: (D) => {
         var Me, rn, Qn;
         (rn = (Me = t == null ? void 0 : t.hooks) == null ? void 0 : Me.onError) == null || rn.call(Me, D);
-        const Q = rg(D), ne = Be.current, ge = ju({
+        const Q = og(D), ne = Be.current, ge = qu({
           current: ne.sessionError,
           message: Q.message,
           code: Q.code,
@@ -10897,58 +10918,58 @@ function _g({
         ne.sessionError = ge, ke.current(ge), (Qn = Ce.current) == null || Qn.call(Ce, Q);
       }
     };
-    return Eu({
+    return Pu({
       ...t,
       client: m,
       hooks: C,
-      features: { ...t == null ? void 0 : t.features, ...Ku(Ae) },
-      lockedAgent: Te ?? (t == null ? void 0 : t.lockedAgent) ?? null,
-      fallbackTransport: H,
+      features: { ...t == null ? void 0 : t.features, ...Xu(Te) },
+      lockedAgent: Ae ?? (t == null ? void 0 : t.lockedAgent) ?? null,
+      fallbackTransport: z,
       // Register standing tools + page tools when this host builds the
       // controller, so a `client`-only mount can still inject in-page tools.
       tools: (M = bt.current) != null && M.length ? bt.current : t == null ? void 0 : t.tools,
-      clientTools: (ee = At.current) != null && ee.length ? At.current : t == null ? void 0 : t.clientTools,
+      clientTools: (ee = Tt.current) != null && ee.length ? Tt.current : t == null ? void 0 : t.clientTools,
       pageTools: nt.current ?? (t == null ? void 0 : t.pageTools) ?? null
     });
-  }, [e, n, t, Ae, Te, H]);
+  }, [e, n, t, Te, Ae, z]);
   W(() => {
     j.setHostPageContext(v ?? null);
   }, [j, v]), W(() => {
     var m;
     (m = Ue.current) == null || m.call(Ue, j);
   }, [j]), W(() => {
-    fd(j, nt.current ?? null);
-  }, [j, A]), W(() => {
-    dd(j, bt.current);
+    yd(j, nt.current ?? null);
+  }, [j, T]), W(() => {
+    pd(j, bt.current);
   }, [j, _]), W(() => {
-    hd(j, At.current);
+    gd(j, Tt.current);
   }, [j, k]);
   const te = n || (t == null ? void 0 : t.client), rt = Y(j);
   rt.current = j;
   const Ve = Y(te);
   Ve.current = te;
-  const xe = Y(null), [Ft, Tt] = I(Ru());
+  const xe = Y(null), [Ft, At] = I(Lu());
   W(() => {
     if (!te || !p) return;
     let m = !1;
-    return Pu(te).resolve(p).then((M) => {
-      m || Tt((ee) => Lu(ee, M.data));
+    return Uu(te).resolve(p).then((M) => {
+      m || At((ee) => $u(ee, M.data));
     }).catch((M) => {
       const ee = M && typeof M == "object" && "code" in M ? String(M.code) : "", D = M && typeof M == "object" && "httpStatus" in M ? Number(M.httpStatus) : void 0, Q = M && typeof M == "object" && "switchOffer" in M ? M.switchOffer : null;
-      m || Tt((ne) => Uu(ne, { httpStatus: D, code: ee, switchOffer: Q }));
+      m || At((ne) => Bu(ne, { httpStatus: D, code: ee, switchOffer: Q }));
     }), () => {
       m = !0;
     };
   }, [te, p]);
-  const { state: ue, panel: F } = Yu(j), Ct = ue.pendingPause ?? null, [at, st] = I("none"), [Lt, be] = I(!1), [Re, Mt] = I(!1), [je, dt] = I(!1), [kt, it] = I(!1), [vt, De] = I(null), [pt, gt] = I(null), [qt, E] = I([]), [V, X] = I([]), [fe, ve] = I(null), [Ee, Ke] = I("chat"), [ot, lt] = I(!1), [ct, Je] = I(h || "en"), [Oe, Mn] = I(r), [Nr, Wt] = I([]), [pn, Xe] = I(null), [zt, en] = I([]), [gn, Ht] = I(!1), [tn, B] = I([]), [Z, he] = I(null), [le, Qe] = I(null), [Ge, Fe] = I(!1), [_t, Dl] = I(() => Qp(0)), [Ut, Sr] = I("background"), [Ol, $a] = I(!1), [Pe, Ar] = I([]), Ba = Y([]);
+  const { state: ue, panel: F } = Zu(j), Ct = ue.pendingPause ?? null, [at, st] = I("none"), [Lt, be] = I(!1), [Re, Mt] = I(!1), [je, dt] = I(!1), [kt, it] = I(!1), [vt, De] = I(null), [pt, gt] = I(null), [qt, E] = I([]), [V, X] = I([]), [fe, ve] = I(null), [Ee, Ke] = I("chat"), [ot, lt] = I(!1), [ct, Je] = I(h || "en"), [Oe, Mn] = I(r), [Nr, Wt] = I([]), [pn, Xe] = I(null), [Ht, en] = I([]), [gn, zt] = I(!1), [tn, B] = I([]), [Z, he] = I(null), [le, Qe] = I(null), [Ge, Fe] = I(!1), [_t, jl] = I(() => ng(0)), [Ut, Sr] = I("background"), [Fl, $a] = I(!1), [Pe, Tr] = I([]), Ba = Y([]);
   Ba.current = Pe;
-  const [Tr, En] = I(null), [jl, Mr] = I(null), [Fl, Rn] = I([]), [yn, Er] = I(!1), [Ze, $t] = I(null);
+  const [Ar, En] = I(null), [ql, Mr] = I(null), [Wl, Rn] = I([]), [yn, Er] = I(!1), [Ze, $t] = I(null);
   W(() => {
     if (!Ze || Pe.some((C) => C.id === Ze)) return;
     const m = Pe.find((C) => C.modelRef === Ze);
     m && $t(m.id);
   }, [Pe, Ze]);
-  const [Da, Pn] = I("xhigh"), [Oa, ja] = I([]), [Fa, Ln] = I(null), [ql, Un] = I(null), [Wl, qa] = I(!1), [zl, $n] = I(null), [Hl, Rr] = I(!1), [Vl, Wa] = I(!1), [Bn, Pr] = I(!1), [bn, nn] = I(!1), [wt, za] = I(null), [Ha, Kl] = I(!0), [Dn, On] = I(null), [jn, Fn] = I(null), [Va, vn] = I([]), [Ka, Gl] = I(
+  const [Da, Pn] = I("xhigh"), [Oa, ja] = I([]), [Fa, Ln] = I(null), [Hl, Un] = I(null), [zl, qa] = I(!1), [Vl, $n] = I(null), [Kl, Rr] = I(!1), [Gl, Wa] = I(!1), [Bn, Pr] = I(!1), [bn, nn] = I(!1), [wt, Ha] = I(null), [za, Yl] = I(!0), [Dn, On] = I(null), [jn, Fn] = I(null), [Va, vn] = I([]), [Ka, Jl] = I(
     null
   ), [_n, Ga] = I(null);
   ke.current = Ga;
@@ -10962,11 +10983,11 @@ function _g({
       C(m);
       return;
     }
-    we.current = xo(we.current, m);
+    we.current = Co(we.current, m);
   }, []), Vt = (F == null ? void 0 : F.contactId) || ue.selectedAgentId, Kt = pe(() => {
-    const m = rl(zt, ue.contacts);
-    return de.conversationList !== "drawer" || !Te ? m : nl(m, Te.virtualEmployeeId);
-  }, [zt, ue.contacts, de.conversationList, Te]), Ye = Kt.find((m) => m.id === Z) || null, Xa = pe(() => {
+    const m = sl(Ht, ue.contacts);
+    return de.conversationList !== "drawer" || !Ae ? m : al(m, Ae.virtualEmployeeId);
+  }, [Ht, ue.contacts, de.conversationList, Ae]), Ye = Kt.find((m) => m.id === Z) || null, Xa = pe(() => {
     var D;
     const m = /* @__PURE__ */ new Set(), C = (D = F == null ? void 0 : F.turns) != null && D.length ? F.turns : ue.turns;
     for (const Q of C)
@@ -10985,10 +11006,10 @@ function _g({
     type: Ye.kind === "agent" ? "agent" : Ye.kind === "human" ? "user" : "group",
     avatarUrl: Ye.avatarUrl,
     agentId: Ye.kind === "agent" ? Ye.contactId : null
-  } : null), Qa = kn(ue.contacts, fe || "") || null, oe = (F == null ? void 0 : F.conversationId) || ue.conversationId, Za = (((ks = F == null ? void 0 : F.usage) == null ? void 0 : ks.displayCostMinor) ?? ((ws = F == null ? void 0 : F.usage) == null ? void 0 : ws.costCents) ?? 0) + (ut ?? 0), es = Za > 0 ? ul(
+  } : null), Qa = kn(ue.contacts, fe || "") || null, oe = (F == null ? void 0 : F.conversationId) || ue.conversationId, Za = (((ks = F == null ? void 0 : F.usage) == null ? void 0 : ks.displayCostMinor) ?? ((ws = F == null ? void 0 : F.usage) == null ? void 0 : ws.costCents) ?? 0) + (ut ?? 0), es = Za > 0 ? hl(
     Za,
     ((Ns = F == null ? void 0 : F.usage) == null ? void 0 : Ns.displayCurrency) ?? It ?? null
-  ) : null, Wn = yr(oe), zn = Wn.autoVoice, ts = pe(() => {
+  ) : null, Wn = yr(oe), Hn = Wn.autoVoice, ts = pe(() => {
     const m = oe || "", C = m && Kt.find((M) => M.conversationId === m) || (Ye && (!m || Ye.conversationId === m) ? Ye : null);
     return C != null && C.ownerAttribution ? da(C, !1) : null;
   }, [Ye, oe, Kt]), yt = ue.history, ns = ae(() => {
@@ -11021,8 +11042,8 @@ function _g({
   const rs = pe(() => {
     var m;
     return Z || (oe ? ((m = Kt.find((C) => C.conversationId === oe)) == null ? void 0 : m.id) ?? null : null);
-  }, [Z, oe, Kt]), qe = ng({
-    lockedAgent: Te,
+  }, [Z, oe, Kt]), qe = ig({
+    lockedAgent: Ae,
     contactName: $ || (Gt == null ? void 0 : Gt.name),
     contactSelected: !!Gt,
     serverAvatarUrl: Gt == null ? void 0 : Gt.avatarUrl,
@@ -11030,22 +11051,22 @@ function _g({
     fallback: ce
   }), Bt = pe(() => {
     const m = Pe.find((C) => C.id === Ze);
-    return m ? $u(
+    return m ? Du(
       m.externalModelId || m.id,
       m.category,
       m.capabilities
     ) ?? [] : null;
-  }, [Pe, Ze]), Hn = pe(
-    () => Bu((F == null ? void 0 : F.turns) || ue.turns),
+  }, [Pe, Ze]), zn = pe(
+    () => Ou((F == null ? void 0 : F.turns) || ue.turns),
     [F == null ? void 0 : F.turns, ue.turns]
   ), Vn = pe(
     () => ie ? po(ie) : null,
     [ie]
   ), Kn = pe(
-    () => Bt && !Bt.length ? null : Ro(Da, Bt),
+    () => Bt && !Bt.length ? null : Lo(Da, Bt),
     [Da, Bt]
   ), as = pe(
-    () => qm(Ze, Pe),
+    () => Vm(Ze, Pe),
     [Ze, Pe]
   ), Ur = !!(F != null && F.streaming || ue.streaming), ss = Y(null);
   ss.current = oe ?? null;
@@ -11060,7 +11081,7 @@ function _g({
       }), m = C.streaming;
     });
   }, [j]);
-  const Yl = ae(
+  const Xl = ae(
     (m) => {
       var Us, $s;
       const C = (m == null ? void 0 : m.data) || {}, M = typeof C.conversationId == "string" ? C.conversationId : "";
@@ -11089,8 +11110,8 @@ function _g({
           } : Xt
         )
       );
-      const ic = ss.current === M, oc = typeof document > "u" || document.visibilityState === "visible";
-      if (ic && oc) {
+      const lc = ss.current === M, cc = typeof document > "u" || document.visibilityState === "visible";
+      if (lc && cc) {
         const Jt = typeof C.messageId == "string" ? C.messageId : null;
         !(Jt ? rt.current.getState().turns.some((Cn) => Cn.id === Jt) : !1) && !Qn && ao({
           chat: rt.current,
@@ -11103,7 +11124,7 @@ function _g({
       f == null || f(m);
     },
     [j, te, f]
-  ), Se = Ju({
+  ), Se = ed({
     chat: j,
     client: te,
     conversationId: oe,
@@ -11111,19 +11132,19 @@ function _g({
     contactStatus: qn == null ? void 0 : qn.contactStatus,
     streaming: Ur,
     nexusUnavailable: ce,
-    fallbackTransport: H,
-    onInboxEvent: Yl
+    fallbackTransport: z,
+    onInboxEvent: Xl
   });
   Be.current = {
     presence: Se.presence,
     nexusReplyDelivered: Se.nexusReplyDelivered,
     sessionError: _n
   }, W(() => {
-    Se.presence !== "online" && !Se.nexusReplyDelivered || Ga((m) => m && Du(m) ? null : m);
+    Se.presence !== "online" && !Se.nexusReplyDelivered || Ga((m) => m && ju(m) ? null : m);
   }, [Se.nexusReplyDelivered, Se.presence]);
   const Yt = ae(
     (m) => {
-      Gl(m), u == null || u({
+      Jl(m), u == null || u({
         type: "scaRequired",
         authRequestId: m.authRequestId,
         command: m.command
@@ -11132,10 +11153,10 @@ function _g({
     [u]
   );
   W(() => {
-    He.current.onScaRequired = Yt, He.current.onDataAccessApproval = (m) => {
+    ze.current.onScaRequired = Yt, ze.current.onDataAccessApproval = (m) => {
       const C = so(m);
       C && Fn(C);
-    }, He.current.onPermissionElevationRequired = (m) => {
+    }, ze.current.onPermissionElevationRequired = (m) => {
       vn(
         (C) => Bi(
           C,
@@ -11145,7 +11166,7 @@ function _g({
           })[0] ?? m
         )
       );
-    }, He.current.onClientToolRequest = async (m) => {
+    }, ze.current.onClientToolRequest = async (m) => {
       On(m);
     };
   }, [Yt, oe]), W(() => {
@@ -11163,7 +11184,7 @@ function _g({
           te.send("anx.communicate.conversations.get", { conversationId: oe }).catch(() => null)
         ]);
         if (m) return;
-        const ee = El(bp(C)), D = M && typeof M == "object" ? M.responseObject ?? M.data ?? M : null, Q = D && typeof D == "object" ? (() => {
+        const ee = Pl(Ip(C)), D = M && typeof M == "object" ? M.responseObject ?? M.data ?? M : null, Q = D && typeof D == "object" ? (() => {
           const ne = D, ge = typeof ne.pendingClientToolCallId == "string" ? ne.pendingClientToolCallId : "", Me = ne.pendingPause && typeof ne.pendingPause.callId == "string" ? ne.pendingPause.callId : "";
           return ge || Me;
         })() : "";
@@ -11199,20 +11220,20 @@ function _g({
       Object.assign(m, C);
     };
   }, [t, Yt]), W(() => {
-    J.current && zu(J.current, Oe || {});
+    J.current && bo(J.current, Oe || {});
   }, [Oe]), W(() => {
-    eg(J.current, _t);
+    ag(J.current, _t);
   }, [_t]);
   const os = ae(() => {
-    oe && Nt.setAutoVoice(oe, !zn);
-  }, [oe, zn]), ls = ae((m) => {
-    Dl((C) => {
+    oe && Nt.setAutoVoice(oe, !Hn);
+  }, [oe, Hn]), ls = ae((m) => {
+    jl((C) => {
       const M = Math.max(-2, Math.min(3, m));
-      return M === C ? C : (Zp(M), M);
+      return M === C ? C : (rg(M), M);
     });
   }, []), et = ae(async () => {
     if (!de.showConversationList) return;
-    const m = de.conversationList === "drawer" ? Te : null;
+    const m = de.conversationList === "drawer" ? Ae : null;
     Xe(null);
     const C = !!(y.length && te);
     try {
@@ -11221,24 +11242,24 @@ function _g({
       if (Xe(M instanceof Error ? M.message : "Could not load contacts"), !C) return;
     }
     if (C) {
-      Ht(!0);
+      zt(!0);
       try {
-        const M = await pg({
+        const M = await vg({
           identities: y,
           hiddenKeys: tn,
           lockedAgent: m,
           status: Ge ? "archived" : "active",
-          send: gg(te)
+          send: _g(te)
         });
         en(M.rows), M.errors.length && !M.rows.length ? Xe(M.errors.join(" ")) : M.errors.length && Xe(M.errors[0]);
       } catch (M) {
         Xe(M instanceof Error ? M.message : "Could not load conversations");
       } finally {
-        Ht(!1);
+        zt(!1);
       }
       return;
     }
-    Ht(!0);
+    zt(!0);
     try {
       try {
         const M = await j.listConversations({
@@ -11246,7 +11267,7 @@ function _g({
           limit: 100
         });
         Wt(m ? js(M, m) : M), en(
-          kf(
+          Tf(
             m ? js(M, m) : M,
             j.getState().contacts
           )
@@ -11255,9 +11276,9 @@ function _g({
         Wt([]), en([]), Xe(M instanceof Error ? M.message : "Could not load conversations");
       }
     } finally {
-      Ht(!1);
+      zt(!1);
     }
-  }, [j, de.showConversationList, de.conversationList, te, y, tn, Te == null ? void 0 : Te.virtualEmployeeId, Ge]);
+  }, [j, de.showConversationList, de.conversationList, te, y, tn, Ae == null ? void 0 : Ae.virtualEmployeeId, Ge]);
   xe.current = et, W(() => {
     de.conversationList === "drawer" && !bn || et();
   }, [et, de.conversationList, bn]), W(() => {
@@ -11265,14 +11286,14 @@ function _g({
   }, [de.showContactsTab, de.showRoomsTab]);
   const cs = ae(
     async (m) => {
-      if (Te && !ya(
+      if (Ae && !ya(
         {
           virtualEmployeeId: m.virtualEmployeeId,
           agentId: m.agentId,
           contactId: m.contactId,
           id: m.contactId
         },
-        Te.virtualEmployeeId
+        Ae.virtualEmployeeId
       ))
         return;
       de.showConversationDrawer && nn(!1);
@@ -11286,7 +11307,7 @@ function _g({
           deviceId: C.deviceId
         }
       }), he(m.id), de.showConversationDrawer && nn(!1);
-      const ee = xf(
+      const ee = wf(
         m,
         (ne) => kn(j.getState().contacts, ne)
       );
@@ -11319,7 +11340,7 @@ function _g({
           Xe(ne instanceof Error ? ne.message : "Could not open conversation");
         }
     },
-    [j, de.showConversationDrawer, te, y, Te, Pe]
+    [j, de.showConversationDrawer, te, y, Ae, Pe]
   ), Gn = ae(
     async (m, C) => {
       const M = await j.resetConversation(m, C || void 0);
@@ -11373,15 +11394,15 @@ function _g({
           be(!0);
           return;
         }
-        Mt(!0), zp(j).then(E).catch(() => E([]));
+        Mt(!0), Gp(j).then(E).catch(() => E([]));
       }
     },
     [j, de.showContactsTab, de.showRoomsTab]
-  ), Jl = ae(
+  ), Ql = ae(
     async (m) => {
       it(!0), De(null);
       try {
-        await qp(j, m.contact, { title: m.name }), be(!1), he(null), await et();
+        await Vp(j, m.contact, { title: m.name }), be(!1), he(null), await et();
       } catch (C) {
         De(C instanceof Error ? C.message : "Could not start the conversation");
       } finally {
@@ -11393,7 +11414,7 @@ function _g({
   hs.current = ue.contacts, W(() => {
     if (!Lt || !te) return;
     let m = !1;
-    return Up(te, hs.current).then((C) => {
+    return Op(te, hs.current).then((C) => {
       m || X(C);
     }).catch(() => {
       m || X([]);
@@ -11401,16 +11422,16 @@ function _g({
       m = !0;
     };
   }, [Lt, te]);
-  const Xl = pe(() => {
+  const Zl = pe(() => {
     const m = {};
-    for (const C of zt) {
+    for (const C of Ht) {
       const M = String(C.contactId || "").trim();
       if (!M || !C.conversationId) continue;
       const ee = m[M];
       (!ee || C.updatedAt > ee.updatedAt) && (m[M] = { conversationId: C.conversationId, updatedAt: C.updatedAt });
     }
     return m;
-  }, [zt]), Ql = ae(
+  }, [Ht]), ec = ae(
     async (m) => {
       it(!0), De(null);
       try {
@@ -11422,11 +11443,11 @@ function _g({
       }
     },
     [j, et]
-  ), Zl = ae(
+  ), tc = ae(
     async (m) => {
       it(!0), De(null);
       try {
-        await Hp(j, m.contact, {
+        await Yp(j, m.contact, {
           title: m.name,
           forceNew: m.forceNew
         }), Mt(!1), he(null), await et();
@@ -11437,11 +11458,11 @@ function _g({
       }
     },
     [j, et]
-  ), ec = ae(
+  ), nc = ae(
     async (m) => {
       it(!0), De(null);
       try {
-        const { roomId: C, inviteCode: M } = await Vp(j, m);
+        const { roomId: C, inviteCode: M } = await Jp(j, m);
         he(null), await et(), M ? gt({ token: M, expiresAt: "" }) : dt(!1);
       } catch (C) {
         De(C instanceof Error ? C.message : "Could not create the room");
@@ -11453,29 +11474,29 @@ function _g({
   );
   W(() => {
     const m = window.localStorage, C = Ks(m);
-    C != null && Pr(C), za(Fd(m));
+    C != null && Pr(C), Ha(zd(m));
     let M = !1;
-    return Gd().then((ee) => {
-      M || Kl(ee);
+    return Qd().then((ee) => {
+      M || Yl(ee);
     }), () => {
       M = !0;
     };
   }, []), W(() => {
     const m = !!(oe || Vt || Z), C = window.matchMedia("(max-width: 720px)").matches;
-    Od({
+    Wd({
       stored: Ks(window.localStorage),
       narrow: C,
       threadOpen: m
     }) === !0 && Pr(!0);
   }, [Vt, Z, oe]), W(() => {
     if (ce) {
-      Ar([]), En(null), Mr(null), Rn([]), Er(!1);
+      Tr([]), En(null), Mr(null), Rn([]), Er(!1);
       return;
     }
     let m = !1;
     Er(!0), En(null);
     const C = (Ne == null ? void 0 : Ne.virtualEmployeeId) || void 0;
-    return (te ? Fm(te, { employeeId: C }) : j.listAvailableModels().then(
+    return (te ? zm(te, { employeeId: C }) : j.listAvailableModels().then(
       (ee) => ee.models.map((D) => ({
         id: D.id,
         modelRef: D.modelRef,
@@ -11500,10 +11521,10 @@ function _g({
       var ge;
       if (m) return;
       const D = $e.current, Q = D ? ee.filter(D) : ee;
-      Ar(Q), En(null), Mr(((ge = ee.defaultModelId) == null ? void 0 : ge.trim()) || null);
+      Tr(Q), En(null), Mr(((ge = ee.defaultModelId) == null ? void 0 : ge.trim()) || null);
     }).catch((ee) => {
       if (!m) {
-        Ar([]), Mr(null);
+        Tr([]), Mr(null);
         const D = ee instanceof Error ? ee.message.trim() : "";
         En(D || "Models could not be loaded.");
       }
@@ -11572,20 +11593,20 @@ function _g({
   }, [u, ue.contacts]), W(() => {
     if (!u) return;
     let m = null;
-    return m = _o({
+    return m = Io({
       postToHost: u,
       onFromHost: (C) => {
         var M, ee;
         if (C.type === "theme" && Mn(C.theme), C.type === "locale" && Je(C.locale), C.type === "route" && (Ke(C.route === "scene" ? "scene" : "chat"), C.route === "scene" && lt(!0)), C.type === "appRoute" && j.setAppRouteContext(C.context), C.type === "wakeUnlock" && ((M = j.setWakeUnlocked) == null || M.call(j, C.unlocked)), C.type === "openContact" && C.contactId) {
-          if (Te && C.contactId !== Te.virtualEmployeeId) return;
+          if (Ae && C.contactId !== Ae.virtualEmployeeId) return;
           cn(j, C.contactId).then((D) => {
             const Q = D.lastModelId ?? null, ne = Q ? Ba.current.find((ge) => ge.id === Q || ge.modelRef === Q) : null;
             $t((ne == null ? void 0 : ne.id) ?? Q);
           });
         }
         if (C.type === "prefillComposer") {
-          const D = (ee = C.contactId) == null ? void 0 : ee.trim(), Q = Te && D && D !== Te.virtualEmployeeId ? { ...C, contactId: void 0 } : C;
-          ud({
+          const D = (ee = C.contactId) == null ? void 0 : ee.trim(), Q = Ae && D && D !== Ae.virtualEmployeeId ? { ...C, contactId: void 0 } : C;
+          md({
             chat: j,
             message: Q,
             ensureChatRoute: () => Ke("chat"),
@@ -11594,7 +11615,7 @@ function _g({
         }
       }
     }), () => m == null ? void 0 : m.dispose();
-  }, [Ja, j, Te, u]);
+  }, [Ja, j, Ae, u]);
   const In = ae((m) => {
     const C = `${m.id}:${m.name}`;
     ja((M) => M.some((ee) => ee.tabId === C) ? M : [...M, { ...m, tabId: C }]), Ln(C);
@@ -11606,22 +11627,22 @@ function _g({
         return ee !== m ? ee : ((D = M[M.length - 1]) == null ? void 0 : D.tabId) || null;
       }), M;
     });
-  }, []), tc = ae(async () => {
+  }, []), rc = ae(async () => {
     Ne && await Gn(Ne, oe);
-  }, [Ne, oe, Gn]), ms = Pe.find((m) => m.id === Ze) || null, nc = ug(Pe, Ze, jl), We = Bd({
+  }, [Ne, oe, Gn]), ms = Pe.find((m) => m.id === Ze) || null, ac = mg(Pe, Ze, ql), We = Fd({
     prefs: wt,
-    phoneAvailable: Ha,
-    models: [...Pe, ...Fl],
+    phoneAvailable: za,
+    models: [...Pe, ...Wl],
     directSupported: Vs(ms),
     preferWorkload: (wt == null ? void 0 : wt.method) !== "phone"
-  }), ps = Ou(We.sttModel), Yn = ba(Pe), Jn = (m) => {
-    za(m), qd(window.localStorage, m);
-  }, rc = () => {
+  }), ps = Fu(We.sttModel), Yn = ba(Pe), Jn = (m) => {
+    Ha(m), Vd(window.localStorage, m);
+  }, sc = () => {
     Pr((m) => {
       const C = !m;
-      return Dd(window.localStorage, C), C;
+      return qd(window.localStorage, C), C;
     });
-  }, gs = a == null ? void 0 : a.header, ys = a == null ? void 0 : a.headerActions, bs = a == null ? void 0 : a.empty, ac = Ae.adminPanels && Ee === "admin", Br = (Ss = F == null ? void 0 : F.turns) != null && Ss.length ? F.turns : ue.turns, vs = de.showConversationDrawer && bn && !o ? /* @__PURE__ */ i("div", { className: "nexus-chat__past-backdrop", role: "presentation", onClick: () => nn(!1), children: /* @__PURE__ */ d(
+  }, gs = a == null ? void 0 : a.header, ys = a == null ? void 0 : a.headerActions, bs = a == null ? void 0 : a.empty, ic = Te.adminPanels && Ee === "admin", Br = (Ss = F == null ? void 0 : F.turns) != null && Ss.length ? F.turns : ue.turns, vs = de.showConversationDrawer && bn && !o ? /* @__PURE__ */ i("div", { className: "nexus-chat__past-backdrop", role: "presentation", onClick: () => nn(!1), children: /* @__PURE__ */ d(
     "aside",
     {
       className: "nexus-chat__past-dialog",
@@ -11658,7 +11679,7 @@ function _g({
       ]
     }
   ) }) : null, _s = qe.mountGrants && Va.length ? /* @__PURE__ */ i(
-    Ml,
+    Rl,
     {
       prompts: Va,
       client: te,
@@ -11689,11 +11710,11 @@ function _g({
                 children: "Past conversations"
               }
             ) : /* @__PURE__ */ i("span", {}),
-            /* @__PURE__ */ i(ig, { panel: F, chat: j, conversationId: oe })
+            /* @__PURE__ */ i(ug, { panel: F, chat: j, conversationId: oe })
           ] }),
           vs,
           /* @__PURE__ */ d("div", { className: "nexus-chat__column-thread", children: [
-            Hn.length || me && me.length ? /* @__PURE__ */ i(Xi, { runs: Hn, ledger: me }) : null,
+            zn.length || me && me.length ? /* @__PURE__ */ i(Xi, { runs: zn, ledger: me }) : null,
             Vn && !Fs(Vn) ? /* @__PURE__ */ d("details", { className: "nexus-chat__permission-card", children: [
               /* @__PURE__ */ i("summary", { className: "nexus-chat__chip", children: "What this agent can do" }),
               /* @__PURE__ */ i(Qi, { ...ie || {} })
@@ -11702,7 +11723,7 @@ function _g({
             qe.mountGrants ? /* @__PURE__ */ d("div", { "data-nexus-surface": "grants", children: [
               /* @__PURE__ */ i(Ui, { info: Ka }),
               Dn ? /* @__PURE__ */ i(
-                Ai,
+                Ti,
                 {
                   request: Dn,
                   chat: j,
@@ -11730,10 +11751,10 @@ function _g({
                   }
                 }
               ) : null,
-              z ? /* @__PURE__ */ i(
+              H ? /* @__PURE__ */ i(
                 Ni,
                 {
-                  question: z,
+                  question: H,
                   chat: j,
                   conversationId: oe,
                   onAnswered: w
@@ -11771,7 +11792,7 @@ function _g({
             ] })
           ] }),
           /* @__PURE__ */ d("div", { className: "nexus-chat__model-row", children: [
-            Ae.modelPicker ? /* @__PURE__ */ i(
+            Te.modelPicker ? /* @__PURE__ */ i(
               mr,
               {
                 models: Pe,
@@ -11781,7 +11802,7 @@ function _g({
               }
             ) : null,
             /* @__PURE__ */ i(
-              $l,
+              Dl,
               {
                 levels: Bt,
                 value: Kn,
@@ -11797,12 +11818,12 @@ function _g({
               }
             ) : null
           ] }),
-          Tr ? /* @__PURE__ */ i("p", { className: "nexus-chat__muted", role: "alert", children: Tr }) : null,
+          Ar ? /* @__PURE__ */ i("p", { className: "nexus-chat__muted", role: "alert", children: Ar }) : null,
           p ? /* @__PURE__ */ i(
             ai,
             {
               gate: Ft,
-              onSelectFunding: (m) => Tt((C) => qs(C, m))
+              onSelectFunding: (m) => At((C) => qs(C, m))
             }
           ) : null,
           _s,
@@ -11834,32 +11855,32 @@ function _g({
               reasoningLevels: Bt,
               onReasoningEffort: Pn,
               showModelPicker: !1,
-              autoVoice: zn,
+              autoVoice: Hn,
               onToggleAutoVoice: os,
-              ttsEnabled: Ae.tts,
+              ttsEnabled: Te.tts,
               idleTimeoutMs: R,
               speakFallback: O,
               chunkingConfig: L ?? void 0,
               voiceInterruptPolicy: P,
               textScaleDelta: _t,
               onTextScaleDelta: ls,
-              dictationEnabled: Ae.dictation,
+              dictationEnabled: Te.dictation,
               dictationMethod: We.method,
-              sttModelId: ((As = We.sttModel) == null ? void 0 : As.id) || ((Ts = We.sttModel) == null ? void 0 : Ts.modelRef) || null,
+              sttModelId: ((Ts = We.sttModel) == null ? void 0 : Ts.id) || ((As = We.sttModel) == null ? void 0 : As.modelRef) || null,
               sttLive: ps,
               grantMissing: !!ce,
               dictationNote: We.note,
               commandClient: te,
               onOpenFile: In,
               hideCompact: !0,
-              callsEnabled: Ae.calls,
+              callsEnabled: Te.calls,
               onRegisterDraftSetter: Ya
             }
           )
         ]
       }
     );
-  const Dr = Ae.voice && (ot || Ee === "scene"), sc = !!(o || Ee === "scene"), Xn = !o && Ee !== "scene";
+  const Dr = Te.voice && (ot || Ee === "scene"), oc = !!(o || Ee === "scene"), Xn = !o && Ee !== "scene";
   return /* @__PURE__ */ d(
     "div",
     {
@@ -11886,7 +11907,7 @@ function _g({
               className: "nexus-chat__btn",
               "aria-label": Bn ? "Show conversations" : "Hide conversations",
               "aria-expanded": !Bn,
-              onClick: rc,
+              onClick: sc,
               children: Bn ? "Chats" : "Hide"
             }
           ) : null,
@@ -11928,7 +11949,7 @@ function _g({
           ) : null,
           ys ? /* @__PURE__ */ i(ys, { chat: j, contact: Ne }) : null,
           /* @__PURE__ */ i("button", { type: "button", className: "nexus-chat__btn", "aria-label": "Config", onClick: () => $a(!0), children: "Config" }),
-          Ae.adminPanels ? /* @__PURE__ */ i(
+          Te.adminPanels ? /* @__PURE__ */ i(
             "button",
             {
               type: "button",
@@ -11956,7 +11977,7 @@ function _g({
           ] }),
           _e ? /* @__PURE__ */ i("a", { href: _e, target: "_blank", rel: "noopener", children: "Grant in Nexus" }) : null
         ] }) : null,
-        ac ? /* @__PURE__ */ i(im, {}) : /* @__PURE__ */ d("div", { className: "nexus-chat__shell", children: [
+        ic ? /* @__PURE__ */ i(um, {}) : /* @__PURE__ */ d("div", { className: "nexus-chat__shell", children: [
           de.showSidebar && !o && !Bn ? /* @__PURE__ */ d("aside", { className: "nexus-chat__sidebar", children: [
             de.showContactsTab || de.showRoomsTab ? /* @__PURE__ */ d("div", { className: "nexus-chat__tabs", children: [
               de.showContactsTab ? /* @__PURE__ */ i(
@@ -12004,7 +12025,7 @@ function _g({
               }
             ),
             at === "contacts" && de.showNewDm ? /* @__PURE__ */ i("div", { className: "nexus-chat__sidebar-entry", "aria-label": "Contacts", children: /* @__PURE__ */ i(
-              yd,
+              xd,
               {
                 chat: j,
                 contacts: ue.contacts,
@@ -12015,7 +12036,7 @@ function _g({
                 onActionSheet: de.showContactSheet ? (m) => ve(m) : void 0
               }
             ) }) : null,
-            at === "rooms" && de.showRoomsTab ? /* @__PURE__ */ i("div", { className: "nexus-chat__sidebar-entry", "aria-label": "Rooms", children: /* @__PURE__ */ i(Of, { chat: j }) }) : null
+            at === "rooms" && de.showRoomsTab ? /* @__PURE__ */ i("div", { className: "nexus-chat__sidebar-entry", "aria-label": "Rooms", children: /* @__PURE__ */ i(Wf, { chat: j }) }) : null
           ] }) : null,
           vs,
           /* @__PURE__ */ d("main", { className: "nexus-chat__main", children: [
@@ -12057,7 +12078,7 @@ function _g({
             qe.mountGrants ? /* @__PURE__ */ d("div", { "data-nexus-surface": "grants", children: [
               /* @__PURE__ */ i(Ui, { info: Ka }),
               Dn ? /* @__PURE__ */ i(
-                Ai,
+                Ti,
                 {
                   request: Dn,
                   chat: j,
@@ -12085,10 +12106,10 @@ function _g({
                   }
                 }
               ) : null,
-              z ? /* @__PURE__ */ i(
+              H ? /* @__PURE__ */ i(
                 Ni,
                 {
-                  question: z,
+                  question: H,
                   chat: j,
                   conversationId: oe,
                   onAnswered: w
@@ -12097,7 +12118,7 @@ function _g({
             ] }) : null,
             U ? /* @__PURE__ */ i(Si, { plan: wi(U) }) : null,
             qe.mountApprovals ? /* @__PURE__ */ i(li, { chat: j, turns: (F == null ? void 0 : F.turns) || ue.turns }) : null,
-            Hn.length || me && me.length ? /* @__PURE__ */ i(Xi, { runs: Hn, ledger: me }) : null,
+            zn.length || me && me.length ? /* @__PURE__ */ i(Xi, { runs: zn, ledger: me }) : null,
             qe.mountSubagents ? /* @__PURE__ */ i(
               di,
               {
@@ -12109,7 +12130,7 @@ function _g({
             /* @__PURE__ */ d("div", { className: "nexus-chat__thread-row", children: [
               qe.mountToolTimeline ? /* @__PURE__ */ i("div", { "data-nexus-surface": "tool-timeline", hidden: !0 }) : null,
               Dr ? /* @__PURE__ */ i("div", { style: Ut === "background" ? { display: "none" } : void 0, children: /* @__PURE__ */ i(
-                Df,
+                qf,
                 {
                   chat: j,
                   client: te,
@@ -12117,15 +12138,15 @@ function _g({
                   conversationId: oe,
                   turns: (F == null ? void 0 : F.turns) || [],
                   streaming: (F == null ? void 0 : F.streaming) || ue.streaming,
-                  collapsed: sc,
+                  collapsed: oc,
                   view: Ut,
                   autoStart: !0,
                   autoSpeak: Ut !== "background",
-                  ttsEnabled: Ae.tts,
+                  ttsEnabled: Te.tts,
                   idleTimeoutMs: R,
                   speakFallback: O,
                   chunkingConfig: L ?? void 0,
-                  vrmEnabled: Ae.companionVrm,
+                  vrmEnabled: Te.companionVrm,
                   onView: Sr,
                   onVoiceActive: (m) => u == null ? void 0 : u({ type: "voiceActive", active: m }),
                   onVoiceState: (m) => u == null ? void 0 : u({
@@ -12178,14 +12199,14 @@ function _g({
               ai,
               {
                 gate: Ft,
-                onSelectFunding: (m) => Tt((C) => qs(C, m))
+                onSelectFunding: (m) => At((C) => qs(C, m))
               }
             ) : null,
             Xn ? /* @__PURE__ */ i(
-              fg,
+              yg,
               {
                 panel: F,
-                models: Ae.modelPicker ? Pe : [],
+                models: Te.modelPicker ? Pe : [],
                 modelsLoading: yn,
                 selectedModelId: Ze,
                 onSelectModel: $t,
@@ -12194,8 +12215,8 @@ function _g({
                 onReasoningEffort: Pn,
                 unavailable: ce,
                 nexusLogin: G,
-                effectiveModel: nc,
-                modelsError: Tr,
+                effectiveModel: ac,
+                modelsError: Ar,
                 chat: j,
                 conversationId: oe
               }
@@ -12228,10 +12249,10 @@ function _g({
                 reasoningEffort: Kn,
                 reasoningLevels: Bt,
                 onReasoningEffort: Pn,
-                showModelPicker: Wd(),
-                autoVoice: zn,
+                showModelPicker: Kd(),
+                autoVoice: Hn,
                 onToggleAutoVoice: os,
-                ttsEnabled: Ae.tts,
+                ttsEnabled: Te.tts,
                 idleTimeoutMs: R,
                 speakFallback: O,
                 chunkingConfig: L ?? void 0,
@@ -12239,7 +12260,7 @@ function _g({
                 voiceInterruptPolicy: P,
                 textScaleDelta: _t,
                 onTextScaleDelta: ls,
-                dictationEnabled: Ae.dictation,
+                dictationEnabled: Te.dictation,
                 dictationMethod: We.method,
                 sttModelId: ((Es = We.sttModel) == null ? void 0 : Es.id) || ((Rs = We.sttModel) == null ? void 0 : Rs.modelRef) || null,
                 sttLive: ps,
@@ -12248,14 +12269,14 @@ function _g({
                 commandClient: te,
                 onOpenFile: In,
                 hideCompact: !0,
-                callsEnabled: Ae.calls,
+                callsEnabled: Te.calls,
                 onRegisterDraftSetter: Ya
               }
             ) : null
           ] })
         ] }),
         de.showContactSheet && Qa ? /* @__PURE__ */ i(
-          wf,
+          Af,
           {
             contact: Qa,
             chat: j,
@@ -12264,14 +12285,14 @@ function _g({
           }
         ) : null,
         /* @__PURE__ */ i(
-          cp,
+          fp,
           {
-            open: Hl,
+            open: Kl,
             client: te,
             conversationId: oe,
-            workspace: ql,
-            loading: Wl,
-            error: zl,
+            workspace: Hl,
+            loading: zl,
+            error: Vl,
             onClose: () => Rr(!1),
             onChanged: () => void $r(),
             onError: (m) => $n(m),
@@ -12287,7 +12308,7 @@ function _g({
             }
           }
         ),
-        Ol ? /* @__PURE__ */ d("div", { className: "nexus-chat__sheet", role: "dialog", "aria-label": "Chat options", children: [
+        Fl ? /* @__PURE__ */ d("div", { className: "nexus-chat__sheet", role: "dialog", "aria-label": "Chat options", children: [
           /* @__PURE__ */ i("div", { className: "nexus-chat__sheet-handle" }),
           /* @__PURE__ */ d("fieldset", { className: "nexus-chat__dictation", children: [
             /* @__PURE__ */ i("legend", { children: "Voice input" }),
@@ -12298,7 +12319,7 @@ function _g({
                   type: "radio",
                   name: "dictation-method",
                   checked: We.method === "phone",
-                  disabled: !Ha,
+                  disabled: !za,
                   onChange: () => Jn({ method: "phone", sttModelId: (wt == null ? void 0 : wt.sttModelId) || null })
                 }
               ),
@@ -12348,9 +12369,9 @@ function _g({
             We.note ? /* @__PURE__ */ i("p", { className: "nexus-chat__hint", children: We.note }) : null
           ] }),
           /* @__PURE__ */ i("button", { type: "button", className: "nexus-chat__btn", onClick: () => Wa(!0), children: "Avatar config" }),
-          Ne ? /* @__PURE__ */ i("button", { type: "button", className: "nexus-chat__btn", onClick: () => void tc(), children: "Reset conversation" }) : null,
+          Ne ? /* @__PURE__ */ i("button", { type: "button", className: "nexus-chat__btn", onClick: () => void rc(), children: "Reset conversation" }) : null,
           /* @__PURE__ */ i("button", { type: "button", className: "nexus-chat__btn", onClick: () => Rr(!0), children: "Workspace" }),
-          Ae.modelPicker ? /* @__PURE__ */ i(
+          Te.modelPicker ? /* @__PURE__ */ i(
             mr,
             {
               models: Pe,
@@ -12360,7 +12381,7 @@ function _g({
             }
           ) : null,
           /* @__PURE__ */ i(
-            sm,
+            cm,
             {
               panel: F,
               chat: j,
@@ -12373,9 +12394,9 @@ function _g({
           /* @__PURE__ */ i("button", { type: "button", className: "nexus-chat__btn", onClick: () => $a(!1), children: "Close" })
         ] }) : null,
         /* @__PURE__ */ i(
-          _p,
+          kp,
           {
-            open: Vl,
+            open: Gl,
             onClose: () => Wa(!1),
             client: te,
             isAdmin: b,
@@ -12390,12 +12411,12 @@ function _g({
             contacts: ue.contacts,
             allowName: !0,
             apps: V,
-            lastByContactId: Xl,
-            onOpenLast: (m) => void Ql(m),
+            lastByContactId: Zl,
+            onOpenLast: (m) => void ec(m),
             saving: kt,
             error: vt,
             onClose: () => be(!1),
-            onSelect: (m) => void Jl(m)
+            onSelect: (m) => void Ql(m)
           }
         ),
         /* @__PURE__ */ i(
@@ -12409,11 +12430,11 @@ function _g({
             saving: kt,
             error: vt,
             onClose: () => Mt(!1),
-            onSelect: (m) => void Zl(m)
+            onSelect: (m) => void tc(m)
           }
         ),
         /* @__PURE__ */ i(
-          Fp,
+          zp,
           {
             open: je,
             contacts: ue.contacts,
@@ -12427,7 +12448,7 @@ function _g({
             onDone: () => {
               dt(!1), gt(null);
             },
-            onSubmit: (m) => void ec(m)
+            onSubmit: (m) => void nc(m)
           }
         )
       ]
@@ -12446,7 +12467,7 @@ const Et = {
 function ht(e, t, n) {
   return Math.min(n, Math.max(t, e));
 }
-function Bl(e, t, n, r, a, s) {
+function Ol(e, t, n, r, a, s) {
   if (typeof window > "u") return { x: 48, y: 48, width: e, height: t };
   const o = ht(e, n, window.innerWidth * a), l = ht(t, r, window.innerHeight * s);
   return {
@@ -12456,13 +12477,13 @@ function Bl(e, t, n, r, a, s) {
     height: l
   };
 }
-function xg(e, t, n, r, a) {
-  const s = Bl(Et.width, Et.height, t, n, r, a);
+function wg(e, t, n, r, a) {
+  const s = Ol(Et.width, Et.height, t, n, r, a);
   if (!e) return s;
   const o = ht(Number(e.width) || s.width, t, typeof window > "u" ? s.width : window.innerWidth * r), l = ht(Number(e.height) || s.height, n, typeof window > "u" ? s.height : window.innerHeight * a), c = ht(Number(e.x) || s.x, 8, typeof window > "u" ? s.x : Math.max(8, window.innerWidth - o - 8)), u = ht(Number(e.y) || s.y, 8, typeof window > "u" ? s.y : Math.max(8, window.innerHeight - l - 8));
   return { x: c, y: u, width: o, height: l };
 }
-function Vg({
+function Xg({
   title: e = "Nexus chat",
   storageKey: t = "nexus-chat-widget-shell-v1",
   defaultMode: n = "floating",
@@ -12477,14 +12498,14 @@ function Vg({
   ...h
 }) {
   const [b, x] = I(!1), [y, p] = I(n), [N, g] = I(
-    () => Bl(r, a, s, o, l, c)
-  ), [S, v] = I(() => ht(u, 0.22, 0.7)), [_, k] = I(null), A = Y(null);
+    () => Ol(r, a, s, o, l, c)
+  ), [S, v] = I(() => ht(u, 0.22, 0.7)), [_, k] = I(null), T = Y(null);
   W(() => {
     try {
       const w = localStorage.getItem(t);
       if (!w) return;
       const P = JSON.parse(w);
-      (P.mode === "floating" || P.mode === "split") && p(P.mode), P.layout && g(xg(P.layout, s, o, l, c)), typeof P.splitRatio == "number" && v(ht(P.splitRatio, 0.22, 0.7));
+      (P.mode === "floating" || P.mode === "split") && p(P.mode), P.layout && g(wg(P.layout, s, o, l, c)), typeof P.splitRatio == "number" && v(ht(P.splitRatio, 0.22, 0.7));
     } catch {
     }
   }, [t, s, o, l, c]), W(() => {
@@ -12498,9 +12519,9 @@ function Vg({
       p(w), f == null || f(w);
     },
     [f]
-  ), z = ae(
+  ), H = ae(
     (w, P) => {
-      P.preventDefault(), A.current = {
+      P.preventDefault(), T.current = {
         startX: P.clientX,
         startY: P.clientY,
         startLayout: N,
@@ -12512,17 +12533,17 @@ function Vg({
   W(() => {
     if (!_) return;
     const w = (R) => {
-      const O = A.current;
+      const O = T.current;
       if (!O || typeof window > "u") return;
-      const L = R.clientX - O.startX, T = R.clientY - O.startY;
+      const L = R.clientX - O.startX, A = R.clientY - O.startY;
       _ === "move" ? g(($) => ({
         ...$,
         x: ht(O.startLayout.x + L, 8, Math.max(8, window.innerWidth - $.width - 8)),
-        y: ht(O.startLayout.y + T, 8, Math.max(8, window.innerHeight - $.height - 8))
+        y: ht(O.startLayout.y + A, 8, Math.max(8, window.innerHeight - $.height - 8))
       })) : _ === "resize" ? g(($) => ({
         ...$,
         width: ht(O.startLayout.width + L, s, window.innerWidth * l),
-        height: ht(O.startLayout.height + T, o, window.innerHeight * c)
+        height: ht(O.startLayout.height + A, o, window.innerHeight * c)
       })) : _ === "split" && v(ht(O.startRatio - L / window.innerWidth, 0.22, 0.7));
     }, P = () => k(null);
     return window.addEventListener("pointermove", w), window.addEventListener("pointerup", P), () => {
@@ -12555,7 +12576,7 @@ function Vg({
             {
               className: "nexus-chat-widget-shell__bar",
               onPointerDown: (w) => {
-                y === "floating" && z("move", w);
+                y === "floating" && H("move", w);
               },
               children: [
                 /* @__PURE__ */ i("strong", { children: e }),
@@ -12572,20 +12593,20 @@ function Vg({
               ]
             }
           ),
-          /* @__PURE__ */ i("div", { className: "nexus-chat-widget-shell__body", children: /* @__PURE__ */ i(_g, { ...h }) }),
+          /* @__PURE__ */ i("div", { className: "nexus-chat-widget-shell__body", children: /* @__PURE__ */ i(kg, { ...h }) }),
           y === "floating" ? /* @__PURE__ */ i(
             "div",
             {
               className: "nexus-chat-widget-shell__resize",
               title: "Resize",
-              onPointerDown: (w) => z("resize", w)
+              onPointerDown: (w) => H("resize", w)
             }
           ) : /* @__PURE__ */ i(
             "div",
             {
               className: "nexus-chat-widget-shell__split-handle",
               title: "Resize split",
-              onPointerDown: (w) => z("split", w)
+              onPointerDown: (w) => H("split", w)
             }
           )
         ]
@@ -12593,7 +12614,7 @@ function Vg({
     ) : null
   ] });
 }
-async function Ig(e) {
+async function Ng(e) {
   try {
     const t = await import(
       /* webpackChunkName: "nexus-wake-word" */
@@ -12609,11 +12630,11 @@ async function Ig(e) {
     return null;
   }
 }
-async function Kg() {
-  return !!await Ig({});
+async function Qg() {
+  return !!await Ng({});
 }
 const io = va("nexus-chat-react");
-function Gg({ subjectId: e, initial: t, onSave: n }) {
+function Zg({ subjectId: e, initial: t, onSave: n }) {
   var l;
   const r = pe(
     () => cr(io.get(e), t || { v: 1 }),
@@ -12693,11 +12714,11 @@ function Gg({ subjectId: e, initial: t, onSave: n }) {
     /* @__PURE__ */ i("p", { style: { fontSize: 12, color: "var(--nx-chat-muted)", margin: 0 }, children: "Persists locally and emits a profile patch (`presence` + `vrmUrl` / `avatar3dUrl`) for existing update commands. Portal ClusterEditor reads the same fields." })
   ] });
 }
-function Cg(e) {
+function Sg(e) {
   const t = String(e.mimeType || "").toLowerCase(), n = String(e.label || "");
   return t.startsWith("image/") || /\.(png|jpe?g|gif|webp)$/i.test(n) ? "🖼" : t.includes("pdf") || /\.pdf$/i.test(n) ? "📄" : "📎";
 }
-function Yg({
+function ey({
   items: e,
   loading: t,
   error: n,
@@ -12717,7 +12738,7 @@ function Yg({
         title: o.label || o.fileId || o.id,
         onClick: () => a(o),
         children: [
-          /* @__PURE__ */ i("span", { "aria-hidden": !0, children: Cg(o) }),
+          /* @__PURE__ */ i("span", { "aria-hidden": !0, children: Sg(o) }),
           /* @__PURE__ */ i("span", { className: "nexus-chat__workspace-name", children: o.label || o.fileId || o.id }),
           /* @__PURE__ */ i(
             "span",
@@ -12743,15 +12764,15 @@ function Yg({
 function sr() {
   return `chat-cache-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
-const kg = 15e3;
-function Jg(e) {
+const Tg = 15e3;
+function ty(e) {
   const t = /* @__PURE__ */ new Map(), n = e.onResult((s) => {
     const o = t.get(s.requestId);
     o && (t.delete(s.requestId), clearTimeout(o.timer), o.resolve(s));
   }), r = (s) => new Promise((o) => {
     const l = setTimeout(() => {
       t.has(s.requestId) && (t.delete(s.requestId), o({ type: "chatCacheResult", requestId: s.requestId, ok: !1 }));
-    }, kg);
+    }, Tg);
     t.set(s.requestId, { resolve: o, timer: l });
     try {
       e.send(s);
@@ -12809,7 +12830,7 @@ const oo = [
     parameters: { type: "object", properties: {}, required: [] }
   }
 ];
-function Xg(e) {
+function ny(e) {
   const t = () => {
     var r;
     return ((r = e.getScreen()) == null ? void 0 : r.tools) || [];
@@ -12825,8 +12846,8 @@ function Xg(e) {
       return n.has(r) ? !0 : t().some((a) => a.name === r) && typeof e.runHostTool == "function";
     },
     async execute(r, a) {
-      if (r === "anx.page.search") return wg(e.getSitemap(), a);
-      if (r === "anx.page.understand") return Sg(e.getScreen());
+      if (r === "anx.page.search") return Ag(e.getSitemap(), a);
+      if (r === "anx.page.understand") return Eg(e.getScreen());
       if (r === "anx.page.navigate") {
         const s = String(a.path || "").trim();
         return s ? e.navigate ? (await e.navigate(s), { ok: !0, path: s, navigated: !0 }) : { ok: !1, error: "navigation is not available in this host" } : { ok: !1, error: "path is required" };
@@ -12842,16 +12863,16 @@ function Xg(e) {
     }
   };
 }
-function wg(e, t) {
+function Ag(e, t) {
   const n = String(t.query || "").trim().toLowerCase(), r = typeof t.limit == "number" && t.limit > 0 ? t.limit : 10;
-  return n ? { ok: !0, hits: e.map((s) => ({ page: s, score: Ng(s, n) })).filter((s) => s.score > 0).sort((s, o) => o.score - s.score).slice(0, r).map((s) => s.page) } : { ok: !1, hits: [] };
+  return n ? { ok: !0, hits: e.map((s) => ({ page: s, score: Mg(s, n) })).filter((s) => s.score > 0).sort((s, o) => o.score - s.score).slice(0, r).map((s) => s.page) } : { ok: !1, hits: [] };
 }
-function Ng(e, t) {
+function Mg(e, t) {
   const n = (e.title || "").toLowerCase(), r = (e.path || "").toLowerCase(), a = (e.summary || "").toLowerCase();
   let s = 0;
   return (n === t || r === t) && (s += 100), n.includes(t) && (s += 40), r.includes(t) && (s += 25), a.includes(t) && (s += 10), s;
 }
-function Sg(e) {
+function Eg(e) {
   return e ? {
     ok: !0,
     instructions: e.instructions || `App screen ${e.title} (${e.path}). No per-screen instructions registered.`,
@@ -12859,7 +12880,7 @@ function Sg(e) {
     commands: []
   } : { ok: !0, instructions: "No app screen is registered.", commands: [] };
 }
-function Qg() {
+function ry() {
   let e = [];
   return {
     list: () => [...e],
@@ -12884,7 +12905,7 @@ function Qg() {
     }
   };
 }
-function Zg(e) {
+function ay(e) {
   const t = e.fetchFn || fetch;
   let n = { ...e.identity }, r = e.apiBaseUrl.replace(/\/$/, "");
   return {
@@ -12902,7 +12923,7 @@ function Zg(e) {
         },
         responseExpected: !0,
         timestamp: (/* @__PURE__ */ new Date()).toISOString()
-      }, c = Ag() ? await Mg(l) : await Tg(t, r, n.token, l), u = Number(c.responseCode ?? c.status ?? 0), f = c.responseObject ?? c.data ?? c;
+      }, c = Rg() ? await Lg(l) : await Pg(t, r, n.token, l), u = Number(c.responseCode ?? c.status ?? 0), f = c.responseObject ?? c.data ?? c;
       return {
         ok: u >= 200 && u < 300,
         data: f,
@@ -12919,11 +12940,11 @@ function Zg(e) {
     ...e.fetchAudio ? { fetchAudio: e.fetchAudio } : {}
   };
 }
-function Ag() {
+function Rg() {
   var e;
   return typeof window < "u" && typeof ((e = window.ReactNativeWebView) == null ? void 0 : e.postMessage) == "function";
 }
-async function Tg(e, t, n, r) {
+async function Pg(e, t, n, r) {
   const a = await e(`${t}/command`, {
     method: "POST",
     headers: {
@@ -12934,7 +12955,7 @@ async function Tg(e, t, n, r) {
   }), s = await a.json().catch(() => ({}));
   return s.responseCode == null && (s.responseCode = a.status), s;
 }
-function Mg(e) {
+function Lg(e) {
   const t = String(e.requestId || "");
   return new Promise((n, r) => {
     var o;
@@ -12956,159 +12977,164 @@ function Mg(e) {
   });
 }
 export {
-  im as AdminRoutes,
+  um as AdminRoutes,
   li as ApprovalsStrip,
   Ni as AskUserChoiceWidget,
-  bd as CHAT_MARKDOWN_ROOT_CLASS,
+  Id as CHAT_MARKDOWN_ROOT_CLASS,
   Pt as CachedAvatarImage,
-  wd as CheckBackCard,
-  Ai as ClientToolGrantCard,
+  Ad as CheckBackCard,
+  Ti as ClientToolGrantCard,
   ei as Composer,
-  _p as ConfigSheet,
-  wf as ContactActionSheet,
-  yd as ContactList,
-  ny as DEFAULT_FEATURES,
-  Hu as DEFAULT_REACT_FEATURES,
-  qu as DEFAULT_THEME,
+  kp as ConfigSheet,
+  Af as ContactActionSheet,
+  xd as ContactList,
+  Hu as DARK_THEME,
+  oy as DEFAULT_FEATURES,
+  Yu as DEFAULT_REACT_FEATURES,
+  yo as DEFAULT_THEME,
   Ei as DataAccessPromptCard,
-  Nd as ExplainActionChip,
-  ll as FALLBACK_VOICE_VRM,
+  Md as ExplainActionChip,
+  ul as FALLBACK_VOICE_VRM,
   Ci as FileViewer,
   ai as FundingQuickSelect,
-  af as GuestContinue,
+  cf as GuestContinue,
   oo as HOST_GENERIC_PAGE_TOOLS,
-  Xu as HOST_PREFILL_TEXT_MAX,
-  Wm as HTML_PURIFY_CONFIG,
-  zm as HTML_VIEWER_CSP,
+  td as HOST_PREFILL_TEXT_MAX,
+  Km as HTML_PURIFY_CONFIG,
+  Gm as HTML_VIEWER_CSP,
+  zu as LIGHT_THEME,
   mr as ModelPicker,
   gi as ModelPickerRow,
-  _g as NexusChatApp,
-  Vg as NexusChatWidgetShell,
+  Vu as NEXUS_THEME_PRESETS,
+  kg as NexusChatApp,
+  Xg as NexusChatWidgetShell,
   Le as PREVIEW_KIND,
   ki as PendingPauseCardView,
-  Wg as PermissionElevationCard,
-  Ml as PermissionElevationDock,
+  Gg as PermissionElevationCard,
+  Rl as PermissionElevationDock,
   Qi as PermissionSummaryCard,
   Si as PlanCardView,
-  Sd as PrecedentUsedChip,
-  Gg as PresenceStudio,
-  Of as RoomsPanel,
+  Ed as PrecedentUsedChip,
+  Zg as PresenceStudio,
+  Wf as RoomsPanel,
   Ui as ScaRequiredBanner,
-  sm as SpendChip,
+  cm as SpendChip,
   di as SubAgentsStrip,
-  gh as TTS_DIALOG_TEST_PHRASE,
+  _h as TTS_DIALOG_TEST_PHRASE,
   ur as ThreadView,
-  Ad as ToolTimelineRow,
-  $o as TtsSettingsDialog,
-  Fg as UNTITLED_CONVERSATION_LABEL,
+  Rd as ToolTimelineRow,
+  Do as TtsSettingsDialog,
+  Vg as UNTITLED_CONVERSATION_LABEL,
   on as UsageBars,
-  xp as VoiceActivityIcon,
-  ry as VoiceActivityStore,
-  Mf as VoiceAvatarCanvas,
-  Df as VoiceLayout,
-  Ef as WAKE_NOT_AUTH_COPY,
-  $f as WakeMicIndicator,
+  wp as VoiceActivityIcon,
+  ly as VoiceActivityStore,
+  Lf as VoiceAvatarCanvas,
+  qf as VoiceLayout,
+  Uf as WAKE_NOT_AUTH_COPY,
+  jf as WakeMicIndicator,
   Xi as WorkingOnStrip,
-  cp as WorkspacePopup,
-  Yg as WorkspaceStrip,
-  hd as applyClientToolsProps,
-  fd as applyPageToolsProp,
-  zu as applyThemeToElement,
-  dd as applyToolsProps,
-  th as blobToInlineAudio,
-  qm as buildModelOverride,
-  ay as buildPermissionSummary,
-  sy as buildWorkingOnSummary,
-  am as contextUsagePercent,
-  Zo as conversationTitleOf,
-  Ku as coreFeaturesFromReact,
-  mh as createAutoSpeakQueue,
-  _o as createHostBridge,
-  Xg as createHostPageTools,
-  iy as createNexusChat,
-  oy as createPresenceStore,
-  Zg as createRegionCommandClient,
-  Qg as createSendQueue,
-  ly as createVoiceModeState,
-  Jg as createWebViewChatCacheAdapter,
-  np as detectPreviewKind,
-  sd as drainStashedHostMessages,
-  Nf as embodimentLipSyncEnabled,
-  cy as explainHasReason,
-  uy as explainInputFromRun,
-  dy as explainLastAction,
-  hy as findChatContact,
+  fp as WorkspacePopup,
+  ey as WorkspaceStrip,
+  gd as applyClientToolsProps,
+  yd as applyPageToolsProp,
+  qg as applyThemePresetToElement,
+  bo as applyThemeToElement,
+  pd as applyToolsProps,
+  sh as blobToInlineAudio,
+  Vm as buildModelOverride,
+  cy as buildPermissionSummary,
+  uy as buildWorkingOnSummary,
+  lm as contextUsagePercent,
+  tl as conversationTitleOf,
+  Xu as coreFeaturesFromReact,
+  bh as createAutoSpeakQueue,
+  Io as createHostBridge,
+  ny as createHostPageTools,
+  dy as createNexusChat,
+  hy as createPresenceStore,
+  ay as createRegionCommandClient,
+  ry as createSendQueue,
+  fy as createVoiceModeState,
+  ty as createWebViewChatCacheAdapter,
+  ip as detectPreviewKind,
+  cd as drainStashedHostMessages,
+  Mf as embodimentLipSyncEnabled,
+  my as explainHasReason,
+  py as explainInputFromRun,
+  gy as explainLastAction,
+  yy as findChatContact,
   hi as formatContextTokensLabel,
-  xl as hostingBadges,
-  Ti as isDataAccessAppForbidden,
-  pd as isPictureCatalogAsset,
-  Dg as listenWindowMessages,
-  bo as loadConversationHistory,
-  Fm as loadPickerModels,
-  Ig as loadWakeEngine,
-  fy as maskAudience,
-  Dm as mergeEntitledModelsForPicker,
-  my as mergeParticipantPresenceV1,
-  Mm as mergePickerModels,
-  Vu as mergeReactFeatures,
-  py as modeLabel,
-  Km as normalizeSheetView,
-  uh as normalizeVoiceInterruptPolicy,
+  Cl as hostingBadges,
+  Ai as isDataAccessAppForbidden,
+  vd as isPictureCatalogAsset,
+  Wg as listenWindowMessages,
+  _o as loadConversationHistory,
+  zm as loadPickerModels,
+  Ng as loadWakeEngine,
+  by as maskAudience,
+  qm as mergeEntitledModelsForPicker,
+  vy as mergeParticipantPresenceV1,
+  Lm as mergePickerModels,
+  Ju as mergeReactFeatures,
+  _y as modeLabel,
+  Xm as normalizeSheetView,
+  mh as normalizeVoiceInterruptPolicy,
   cn as openContactThread,
-  Zu as parseHostMessage,
-  gy as parseModeChangedEvent,
-  yy as parseParticipantPresenceV1,
-  by as parsePendingPauseCard,
-  vy as parsePlanCard,
-  _y as parsePlanPointer,
-  xy as parseUserChoiceQuestion,
-  zg as pendingElevationPrompt,
-  El as pendingElevationPrompts,
-  Iy as permissionSummaryIsEmpty,
+  rd as parseHostMessage,
+  xy as parseModeChangedEvent,
+  Iy as parseParticipantPresenceV1,
+  Cy as parsePendingPauseCard,
+  ky as parsePlanCard,
+  wy as parsePlanPointer,
+  Ny as parseUserChoiceQuestion,
+  Yg as pendingElevationPrompt,
+  Pl as pendingElevationPrompts,
+  Sy as permissionSummaryIsEmpty,
   Mi as planDataAccessResponse,
   wi as planFromPointer,
-  Cy as planProgressLabel,
-  ol as playAssistantEmbodiment,
+  Ty as planProgressLabel,
+  cl as playAssistantEmbodiment,
   si as playSessionRoutine,
-  qg as policyBadges,
-  Og as readAutoVoice,
-  sl as readEmbodimentProfile,
-  ky as readPresenceFromProfile,
-  Uf as readWakeWordConfig,
-  Hg as removeElevationPrompt,
-  _d as renderChatMarkdown,
-  Vm as renderMarkdown,
-  il as resolveEmbodimentFace,
+  Kg as policyBadges,
+  Hg as readAutoVoice,
+  ol as readEmbodimentProfile,
+  Ay as readPresenceFromProfile,
+  Of as readWakeWordConfig,
+  Jg as removeElevationPrompt,
+  kd as renderChatMarkdown,
+  Jm as renderMarkdown,
+  ll as resolveEmbodimentFace,
   kr as resolveModelProvider,
+  Ku as resolveThemePreset,
   pa as sanitizeHtml,
   Ma as sanitizeProviderIconUrl,
-  hh as shouldClearQueueOnSend,
-  dh as shouldStopOnSend,
-  md as sortContactsForList,
-  Lo as spokenTurnKey,
-  eh as startMicCapture,
-  ad as stashHostMessage,
-  zf as subAgentChipLabel,
-  wy as summarizeArgs,
-  Wf as summarizeSubAgentChip,
-  Wu as themeToCssVars,
-  Af as unplayedAssistantTurns,
-  bp as unwrapElevationList,
+  gh as shouldClearQueueOnSend,
+  ph as shouldStopOnSend,
+  bd as sortContactsForList,
+  $o as spokenTurnKey,
+  ah as startMicCapture,
+  ld as stashHostMessage,
+  Gf as subAgentChipLabel,
+  My as summarizeArgs,
+  Kf as summarizeSubAgentChip,
+  Gu as themeToCssVars,
+  Rf as unplayedAssistantTurns,
+  Ip as unwrapElevationList,
   Bi as upsertElevationPrompt,
-  Yu as useChatPanel,
-  yo as useChatState,
-  Gu as useCompanionState,
-  Ny as useModeTransition,
+  Zu as useChatPanel,
+  vo as useChatState,
+  Qu as useCompanionState,
+  Ey as useModeTransition,
   yr as useVoiceActivity,
-  Sy as voiceActivityStore,
-  Kg as wakeEngineAvailable,
-  Pf as wakeIndicatorFacts,
-  Rf as wakeIndicatorView,
-  Lf as wakeToggleVisible,
+  Ry as voiceActivityStore,
+  Qg as wakeEngineAvailable,
+  Bf as wakeIndicatorFacts,
+  $f as wakeIndicatorView,
+  Df as wakeToggleVisible,
   $i as withElevationResumeBinding,
-  Ay as workingOnRunsFromTurns,
-  qf as worstSubAgentStatus,
+  Py as workingOnRunsFromTurns,
+  Vf as worstSubAgentStatus,
   Ii as wrapSanitizedHtmlDocument,
-  jg as writeAutoVoice,
-  Ty as writePresenceIntoProfilePatch
+  zg as writeAutoVoice,
+  Ly as writePresenceIntoProfilePatch
 };

@@ -51,16 +51,16 @@ const toolbar: CSSProperties = {
 const button: CSSProperties = {
   padding: '7px 12px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 13,
 };
 
 const sectionTitle: CSSProperties = { margin: 0, fontSize: 15 };
 
-const muted: CSSProperties = { margin: 0, color: '#9aa7b5', fontSize: 13 };
+const muted: CSSProperties = { margin: 0, color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 13 };
 
 const card: CSSProperties = {
   display: 'flex',
@@ -68,8 +68,8 @@ const card: CSSProperties = {
   gap: 8,
   padding: 14,
   borderRadius: 10,
-  border: '1px solid #2a333d',
-  background: '#151b22',
+  border: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-surface, #151b22)',
 };
 
 /** Permanent grants are yellow so they never read as a conversation request. */
@@ -85,15 +85,15 @@ const metaRow: CSSProperties = {
   gap: 12,
   flexWrap: 'wrap',
   fontSize: 12,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
 };
 
 const actions: CSSProperties = { display: 'flex', gap: 8, flexWrap: 'wrap' };
 
 const approveButton: CSSProperties = {
   ...button,
-  border: '1px solid #3f6cb0',
-  background: '#2f5c9e',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
   color: '#fff',
   fontWeight: 600,
 };
@@ -101,7 +101,7 @@ const approveButton: CSSProperties = {
 const rejectButton: CSSProperties = {
   ...button,
   border: '1px solid #b4553f',
-  color: '#e0736b',
+  color: 'var(--nx-error, #e0736b)',
 };
 
 const reviewLink: CSSProperties = {
@@ -122,7 +122,7 @@ type CommandResult = {
 };
 
 const noticeStyle: CSSProperties = { margin: 0, color: '#e0a95f', fontSize: 13 };
-const errorStyle: CSSProperties = { margin: 0, color: '#e0736b', fontSize: 13 };
+const errorStyle: CSSProperties = { margin: 0, color: 'var(--nx-error, #e0736b)', fontSize: 13 };
 
 function formatDate(value: string | null): string {
   if (!value) return '';

@@ -32,16 +32,16 @@ const section: CSSProperties = {
   gap: 12,
   padding: 18,
   borderRadius: 12,
-  background: '#151b22',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 const button: CSSProperties = {
   alignSelf: 'flex-start',
   padding: '8px 14px',
   borderRadius: 8,
-  border: '1px solid #3f6cb0',
-  background: '#2f5c9e',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
   color: '#fff',
   cursor: 'pointer',
   fontSize: 13,
@@ -50,9 +50,9 @@ const button: CSSProperties = {
 
 const ghost: CSSProperties = {
   ...button,
-  background: '#1c2430',
-  borderColor: '#3a4654',
-  color: '#e8eef4',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  borderColor: 'var(--nx-border-strong, #3a4654)',
+  color: 'var(--nx-text, #e8eef4)',
   fontWeight: 500,
   padding: '4px 10px',
 };
@@ -60,9 +60,9 @@ const ghost: CSSProperties = {
 const select: CSSProperties = {
   padding: '6px 8px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#0f1419',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 13,
   minWidth: 200,
 };
@@ -72,10 +72,10 @@ const row: CSSProperties = {
   alignItems: 'center',
   gap: 10,
   padding: '10px 0',
-  borderTop: '1px solid #222b34',
+  borderTop: '1px solid var(--nx-border-soft, #222b34)',
 };
 
-const muted: CSSProperties = { color: '#6b7784', fontSize: 12 };
+const muted: CSSProperties = { color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 };
 
 export function LocalAvatarsPanel() {
   const [config, setConfig] = useState<LocalAvatarsConfig | null>(null);
@@ -171,7 +171,7 @@ export function LocalAvatarsPanel() {
         </span>
       </div>
 
-      {error ? <span style={{ color: '#f2a1a1', fontSize: 12 }}>{error}</span> : null}
+      {error ? <span style={{ color: 'var(--nx-error, #f2a1a1)', fontSize: 12 }}>{error}</span> : null}
 
       {avatars.length === 0 ? (
         <p style={muted}>Add a model to map it to an agent below.</p>

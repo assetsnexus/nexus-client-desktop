@@ -199,8 +199,9 @@ describe('SettingsPanel shell', () => {
       const label = EN_MESSAGES[entry.labelKey];
       expect(navButton(label), `missing nav entry for ${entry.id}`).toBeTruthy();
     }
-    // One rail button per section, plus the header Done button.
-    expect(container.querySelectorAll('button').length).toBe(SETTINGS_NAV.length + 1);
+    // One rail button per section (the brand footer adds its own links outside
+    // the rail, so scope the count to the nav).
+    expect(container.querySelectorAll('nav button').length).toBe(SETTINGS_NAV.length);
   });
 
   it('opens on the default section and switches the mounted pane on nav click', async () => {

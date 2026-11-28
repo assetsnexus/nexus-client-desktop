@@ -21,8 +21,8 @@ export const settingsSection: CSSProperties = {
   gap: 12,
   padding: 18,
   borderRadius: 12,
-  background: '#151b22',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 /** A labelled control stacked label-over-input. */
@@ -31,15 +31,15 @@ export const settingsField: CSSProperties = {
   flexDirection: 'column',
   gap: 6,
   fontSize: 12,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
 };
 
 export const settingsInput: CSSProperties = {
   padding: '8px 10px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#0f1419',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 13,
 };
 
@@ -47,8 +47,8 @@ export const settingsButton: CSSProperties = {
   alignSelf: 'flex-start',
   padding: '8px 14px',
   borderRadius: 8,
-  border: '1px solid #3f6cb0',
-  background: '#2f5c9e',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
   color: '#fff',
   cursor: 'pointer',
   fontSize: 13,
@@ -58,9 +58,9 @@ export const settingsButton: CSSProperties = {
 /** Secondary action: same shape, muted fill. */
 export const settingsGhostButton: CSSProperties = {
   ...settingsButton,
-  background: '#1c2430',
-  borderColor: '#3a4654',
-  color: '#e8eef4',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  borderColor: 'var(--nx-border-strong, #3a4654)',
+  color: 'var(--nx-text, #e8eef4)',
   fontWeight: 500,
 };
 
@@ -69,12 +69,12 @@ export const settingsRow: CSSProperties = {
   alignItems: 'center',
   gap: 10,
   padding: '10px 0',
-  borderTop: '1px solid #222b34',
+  borderTop: '1px solid var(--nx-border-soft, #222b34)',
 };
 
-export const settingsMuted: CSSProperties = { color: '#6b7784', fontSize: 12 };
+export const settingsMuted: CSSProperties = { color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 };
 
-export const settingsHint: CSSProperties = { color: '#6b7784', fontSize: 12 };
+export const settingsHint: CSSProperties = { color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 };
 
 /** A checkbox + label pair laid out as a single clickable row. */
 export const settingsCheckbox: CSSProperties = {
@@ -85,7 +85,7 @@ export const settingsCheckbox: CSSProperties = {
 };
 
 const sectionTitle: CSSProperties = { margin: 0, fontSize: 16 };
-const sectionHelp: CSSProperties = { margin: 0, color: '#6b7784', fontSize: 12, lineHeight: 1.5 };
+const sectionHelp: CSSProperties = { margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12, lineHeight: 1.5 };
 
 /**
  * One settings section: a card with a title, optional help paragraph, and body.
@@ -152,7 +152,7 @@ export function CheckboxField({
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
       />
-      <span style={{ color: '#e8eef4' }}>
+      <span style={{ color: 'var(--nx-text, #e8eef4)' }}>
         {label}
         {hint ? <span style={settingsHint}> {hint}</span> : null}
       </span>
@@ -167,15 +167,15 @@ export function Hint({ children }: { children: ReactNode }) {
 
 /** Availability chip colours keyed by the health string the main process reports. */
 const healthColors: Record<string, string> = {
-  healthy: '#4ade80',
-  available: '#4ade80',
-  unreachable: '#f2a1a1',
-  error: '#f2a1a1',
-  disabled: '#8b95a1',
-  stopped: '#8b95a1',
-  checking: '#fbbf24',
-  starting: '#fbbf24',
-  unknown: '#8b95a1',
+  healthy: 'var(--nx-success, #4ade80)',
+  available: 'var(--nx-success, #4ade80)',
+  unreachable: 'var(--nx-error, #f2a1a1)',
+  error: 'var(--nx-error, #f2a1a1)',
+  disabled: 'var(--nx-text-muted, #8b95a1)',
+  stopped: 'var(--nx-text-muted, #8b95a1)',
+  checking: 'var(--nx-warning, #fbbf24)',
+  starting: 'var(--nx-warning, #fbbf24)',
+  unknown: 'var(--nx-text-muted, #8b95a1)',
 };
 
 /**
@@ -184,7 +184,7 @@ const healthColors: Record<string, string> = {
  * the same health vocabulary from the main process.
  */
 export function HealthChip({ health }: { health: string }) {
-  const color = healthColors[health] ?? '#8b95a1';
+  const color = healthColors[health] ?? 'var(--nx-text-muted, #8b95a1)';
   return (
     <span
       style={{
@@ -210,10 +210,10 @@ export const settingsChip: CSSProperties = {
   gap: 6,
   padding: '2px 8px',
   borderRadius: 999,
-  background: '#1c2430',
-  border: '1px solid #3a4654',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
   fontSize: 11,
-  color: '#cbd5e1',
+  color: 'var(--nx-text-soft, #cbd5e1)',
 };
 
 /** A compact secondary button (per-row actions like Remove / Revoke). */

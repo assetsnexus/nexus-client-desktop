@@ -32,8 +32,8 @@ const panelStyle: CSSProperties = {
   width: 360,
   maxWidth: 'calc(100% - 24px)',
   overflowY: 'auto',
-  background: '#151b22',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
   borderRadius: 12,
   padding: 14,
   zIndex: 20,
@@ -50,16 +50,16 @@ const rowStyle: CSSProperties = {
   gap: 8,
   padding: '8px 10px',
   borderRadius: 8,
-  border: '1px solid #2a333d',
-  background: '#0f1419',
+  border: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-bg, #0f1419)',
 };
 
 const btnStyle: CSSProperties = {
   padding: '5px 10px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 12,
 };
@@ -67,9 +67,9 @@ const btnStyle: CSSProperties = {
 const inputStyle: CSSProperties = {
   padding: '7px 10px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#0b1015',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-bg-deep, #0b1015)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 12,
   width: '100%',
   boxSizing: 'border-box',
@@ -95,7 +95,7 @@ function Spinner({ size = 12 }: { size?: number }) {
         flexShrink: 0,
         display: 'inline-block',
         borderRadius: '50%',
-        border: '2px solid #3a4654',
+        border: '2px solid var(--nx-border-strong, #3a4654)',
         borderTopColor: '#7aa2e0',
         animation: 'nexus-spin 0.7s linear infinite',
       }}
@@ -134,9 +134,9 @@ function OrgAvatar({
     justifyContent: 'center',
     overflow: 'hidden',
     borderRadius: round ? '50%' : 6,
-    border: '1px solid #2a333d',
-    background: '#243244',
-    color: '#9aa7b5',
+    border: '1px solid var(--nx-border, #2a333d)',
+    background: 'var(--nx-surface-raised, #243244)',
+    color: 'var(--nx-text-secondary, #9aa7b5)',
     fontSize: size <= 24 ? 10 : 11,
     fontWeight: 600,
     letterSpacing: 0.3,
@@ -337,18 +337,18 @@ export function IdentitySwitcher({
           Close
         </button>
       </div>
-      <p style={{ margin: 0, color: '#6b7784', fontSize: 11 }}>
+      <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>
         One private identity plus one per org membership; switch the active identity the way the app
         and portal do.
       </p>
 
       {ui.error ? (
-        <p style={{ margin: 0, color: '#f2a1a1', fontSize: 12, flexShrink: 0 }}>{ui.error}</p>
+        <p style={{ margin: 0, color: 'var(--nx-error, #f2a1a1)', fontSize: 12, flexShrink: 0 }}>{ui.error}</p>
       ) : null}
 
       {ui.pendingKey ? (
         <p
-          style={{ margin: 0, color: '#fbbf24', fontSize: 12, display: 'flex', gap: 6, alignItems: 'center', flexShrink: 0 }}
+          style={{ margin: 0, color: 'var(--nx-warning, #fbbf24)', fontSize: 12, display: 'flex', gap: 6, alignItems: 'center', flexShrink: 0 }}
         >
           <Spinner />
           Switching to {ui.pendingLabel ?? 'identity'}…
@@ -356,7 +356,7 @@ export function IdentitySwitcher({
       ) : null}
 
       {!snapshot ? (
-        <p style={{ color: '#6b7784', fontSize: 12 }}>Loading…</p>
+        <p style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>Loading…</p>
       ) : (
         snapshot.accounts.map((account) => (
           <div key={account.userId} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -366,7 +366,7 @@ export function IdentitySwitcher({
               </strong>
               <span style={{ flex: 1 }} />
               {account.active ? (
-                <span style={{ fontSize: 10, color: '#4ade80' }}>ACTIVE</span>
+                <span style={{ fontSize: 10, color: 'var(--nx-success, #4ade80)' }}>ACTIVE</span>
               ) : snapshot.accountSwitcherEnabled ? (
                 <button
                   type="button"
@@ -397,9 +397,9 @@ export function IdentitySwitcher({
                 <div key={identity.key} style={rowStyle}>
                   <OrgAvatar name={name} logoUrl={logoUrl} round={identity.kind === 'private'} />
                   <span style={labelStyle}>{name}</span>
-                  <span style={{ fontSize: 10, color: '#6b7784' }}>{identity.role ?? ''}</span>
+                  <span style={{ fontSize: 10, color: 'var(--nx-text-muted, #6b7784)' }}>{identity.role ?? ''}</span>
                   {identity.active ? (
-                    <span style={{ fontSize: 10, color: '#4ade80' }}>●</span>
+                    <span style={{ fontSize: 10, color: 'var(--nx-success, #4ade80)' }}>●</span>
                   ) : (
                     <button
                       type="button"
@@ -440,7 +440,7 @@ export function IdentitySwitcher({
 
       <div
         style={{
-          borderTop: '1px solid #2a333d',
+          borderTop: '1px solid var(--nx-border, #2a333d)',
           paddingTop: 10,
           display: 'flex',
           flexDirection: 'column',
@@ -465,7 +465,7 @@ export function IdentitySwitcher({
             <div key={m.membershipId} style={rowStyle}>
               <OrgAvatar name={name} logoUrl={logoUrl} />
               <span style={labelStyle}>{name}</span>
-              <span style={{ fontSize: 10, color: '#6b7784' }}>{m.role ?? ''}</span>
+              <span style={{ fontSize: 10, color: 'var(--nx-text-muted, #6b7784)' }}>{m.role ?? ''}</span>
               <button
                 type="button"
                 style={{ ...btnStyle, display: 'inline-flex', gap: 6, alignItems: 'center' }}
@@ -479,10 +479,10 @@ export function IdentitySwitcher({
           );
         })}
         {memberships && memberships.length === 0 ? (
-          <p style={{ margin: 0, color: '#6b7784', fontSize: 11 }}>No org memberships.</p>
+          <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>No org memberships.</p>
         ) : null}
         {!memberships && loadingMemberships ? (
-          <p style={{ margin: 0, color: '#6b7784', fontSize: 11 }}>Loading memberships…</p>
+          <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>Loading memberships…</p>
         ) : null}
       </div>
 
@@ -494,20 +494,20 @@ export function IdentitySwitcher({
           preferredMaxHeight={460}
         >
           <strong style={{ fontSize: 15 }}>Two-factor verification</strong>
-          <p style={{ margin: 0, color: '#8b95a1', fontSize: 12, lineHeight: 1.5 }}>
+          <p style={{ margin: 0, color: 'var(--nx-text-muted, #8b95a1)', fontSize: 12, lineHeight: 1.5 }}>
             Finishing the switch into <strong>{pendingEmail || 'the organisation'}</strong> needs a
             2FA code.
             {challenge.hint?.sentTo ? ` We sent it to ${challenge.hint.sentTo}.` : ''}
           </p>
 
           {challenge.biometricApprovalRequired ? (
-            <p style={{ margin: 0, color: '#fbbf24', fontSize: 12 }}>
+            <p style={{ margin: 0, color: 'var(--nx-warning, #fbbf24)', fontSize: 12 }}>
               This organisation also requires biometric approval.
             </p>
           ) : null}
 
           {challenge.complianceWarnings?.length ? (
-            <ul style={{ margin: 0, paddingLeft: 18, color: '#fbbf24', fontSize: 11 }}>
+            <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--nx-warning, #fbbf24)', fontSize: 11 }}>
               {challenge.complianceWarnings.map((w) => (
                 <li key={w.code}>{w.message}</li>
               ))}
@@ -527,7 +527,7 @@ export function IdentitySwitcher({
           />
 
           {challengeError ? (
-            <p style={{ margin: 0, color: '#f2a1a1', fontSize: 12 }}>{challengeError}</p>
+            <p style={{ margin: 0, color: 'var(--nx-error, #f2a1a1)', fontSize: 12 }}>{challengeError}</p>
           ) : null}
 
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
@@ -544,8 +544,8 @@ export function IdentitySwitcher({
               type="button"
               style={{
                 ...btnStyle,
-                border: '1px solid #3f6cb0',
-                background: '#2f5c9e',
+                border: '1px solid var(--nx-accent-border, #3f6cb0)',
+                background: 'var(--nx-accent, #2f5c9e)',
                 color: '#fff',
                 fontWeight: 600,
                 display: 'inline-flex',

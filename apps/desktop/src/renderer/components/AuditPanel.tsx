@@ -27,8 +27,8 @@ const section: CSSProperties = {
   gap: 12,
   padding: 18,
   borderRadius: 12,
-  background: '#151b22',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 const field: CSSProperties = {
@@ -36,15 +36,15 @@ const field: CSSProperties = {
   flexDirection: 'column',
   gap: 6,
   fontSize: 12,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
 };
 
 const input: CSSProperties = {
   padding: '8px 10px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#0f1419',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 13,
 };
 
@@ -53,13 +53,13 @@ const row: CSSProperties = {
   alignItems: 'center',
   gap: 10,
   padding: '10px 0',
-  borderTop: '1px solid #222b34',
+  borderTop: '1px solid var(--nx-border-soft, #222b34)',
 };
 
 const mono: CSSProperties = {
   fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
   fontSize: 11,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
   whiteSpace: 'pre-wrap',
   wordBreak: 'break-word',
   margin: 0,
@@ -153,11 +153,11 @@ export function AuditPanel() {
   return (
     <section style={section}>
       <h2 style={{ margin: 0, fontSize: 16 }}>{t('settings.audit')}</h2>
-      <p style={{ margin: 0, color: '#6b7784', fontSize: 12 }}>{t('settings.audit.help')}</p>
+      <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>{t('settings.audit.help')}</p>
 
       {retention ? (
         <>
-          <h3 style={{ margin: 0, fontSize: 13, color: '#e8eef4' }}>{t('settings.audit.retention')}</h3>
+          <h3 style={{ margin: 0, fontSize: 13, color: 'var(--nx-text, #e8eef4)' }}>{t('settings.audit.retention')}</h3>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <RetentionSelect
               label={t('settings.audit.maxEntries')}
@@ -188,10 +188,10 @@ export function AuditPanel() {
           ) : null}
         </>
       ) : (
-        <p style={{ color: '#6b7784', fontSize: 12 }}>Loading…</p>
+        <p style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>Loading…</p>
       )}
 
-      <h3 style={{ margin: 0, fontSize: 13, color: '#e8eef4' }}>{t('settings.audit.title')}</h3>
+      <h3 style={{ margin: 0, fontSize: 13, color: 'var(--nx-text, #e8eef4)' }}>{t('settings.audit.title')}</h3>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
         <label style={{ ...field, flex: 1, minWidth: 140 }}>
           <span>{t('settings.audit.agent')}</span>
@@ -246,12 +246,12 @@ export function AuditPanel() {
         onChange={(e) => applyFilter({ query: e.target.value || null })}
       />
 
-      <span style={{ color: '#6b7784', fontSize: 12 }}>
+      <span style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>
         {busy ? '…' : showing}
       </span>
 
       {entries.length === 0 ? (
-        <p style={{ color: '#6b7784', fontSize: 12 }}>{t('settings.audit.empty')}</p>
+        <p style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>{t('settings.audit.empty')}</p>
       ) : (
         entries.map((entry) => (
           <div key={entry.id} style={{ display: 'flex', flexDirection: 'column' }}>
@@ -260,8 +260,8 @@ export function AuditPanel() {
                 style={{
                   fontSize: 11,
                   fontWeight: 600,
-                  color: entry.outcome === 'ok' ? '#4ade80' : '#f2a1a1',
-                  border: `1px solid ${entry.outcome === 'ok' ? '#4ade80' : '#f2a1a1'}`,
+                  color: entry.outcome === 'ok' ? 'var(--nx-success, #4ade80)' : 'var(--nx-error, #f2a1a1)',
+                  border: `1px solid ${entry.outcome === 'ok' ? 'var(--nx-success, #4ade80)' : 'var(--nx-error, #f2a1a1)'}`,
                   borderRadius: 999,
                   padding: '2px 8px',
                   textTransform: 'uppercase',
@@ -271,10 +271,10 @@ export function AuditPanel() {
                 {entry.outcome === 'ok' ? t('settings.audit.outcomeOk') : t('settings.audit.outcomeError')}
               </span>
               <strong style={{ fontSize: 13 }}>{entry.tool}</strong>
-              <span style={{ color: '#6b7784', fontSize: 12 }}>
+              <span style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>
                 {entry.agentId ?? '—'}
               </span>
-              <span style={{ color: '#6b7784', fontSize: 12 }}>{formatAuditTime(entry.at)}</span>
+              <span style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>{formatAuditTime(entry.at)}</span>
               <span style={{ flex: 1 }} />
               {entry.conversationId ? (
                 <button
@@ -282,9 +282,9 @@ export function AuditPanel() {
                   style={{
                     padding: '4px 10px',
                     borderRadius: 8,
-                    border: '1px solid #3a4654',
-                    background: '#1c2430',
-                    color: '#e8eef4',
+                    border: '1px solid var(--nx-border-strong, #3a4654)',
+                    background: 'var(--nx-surface-raised, #1c2430)',
+                    color: 'var(--nx-text, #e8eef4)',
                     cursor: 'pointer',
                     fontSize: 12,
                   }}
@@ -299,9 +299,9 @@ export function AuditPanel() {
                 style={{
                   padding: '4px 10px',
                   borderRadius: 8,
-                  border: '1px solid #3a4654',
-                  background: '#1c2430',
-                  color: '#e8eef4',
+                  border: '1px solid var(--nx-border-strong, #3a4654)',
+                  background: 'var(--nx-surface-raised, #1c2430)',
+                  color: 'var(--nx-text, #e8eef4)',
                   cursor: 'pointer',
                   fontSize: 12,
                 }}
@@ -317,7 +317,7 @@ export function AuditPanel() {
                   flexDirection: 'column',
                   gap: 8,
                   padding: '8px 0 12px',
-                  borderTop: '1px solid #222b34',
+                  borderTop: '1px solid var(--nx-border-soft, #222b34)',
                 }}
               >
                 {entry.conversationId ? (
@@ -338,7 +338,7 @@ export function AuditPanel() {
                 ) : (
                   <div>
                     <span style={{ ...field, fontSize: 11 }}>{t('settings.audit.error')}</span>
-                    <p style={{ ...mono, color: '#f2a1a1' }}>{entry.error ?? ''}</p>
+                    <p style={{ ...mono, color: 'var(--nx-error, #f2a1a1)' }}>{entry.error ?? ''}</p>
                   </div>
                 )}
               </div>

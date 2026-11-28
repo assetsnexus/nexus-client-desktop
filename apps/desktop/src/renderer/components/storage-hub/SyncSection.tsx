@@ -330,7 +330,7 @@ export function SyncSection() {
           {t('storage.sync.add')}
         </button>
 
-        {error ? <p style={{ color: '#f2a1a1', fontSize: 12, margin: 0 }}>{error}</p> : null}
+        {error ? <p style={{ color: 'var(--nx-error, #f2a1a1)', fontSize: 12, margin: 0 }}>{error}</p> : null}
       </SectionCard>
 
       {bindings.length === 0 ? (
@@ -382,7 +382,7 @@ function BindingCard({
 
   return (
     <SectionCard title={binding.name}>
-      <p style={{ margin: 0, color: '#9aa7b5', fontSize: 12 }}>
+      <p style={{ margin: 0, color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 12 }}>
         {binding.workspaceName ?? binding.workspaceId}
         {binding.remoteFolderPath} → {binding.localDir}
       </p>
@@ -392,10 +392,10 @@ function BindingCard({
             fontSize: 11,
             color:
               run?.status === 'error'
-                ? '#f2a1a1'
+                ? 'var(--nx-error, #f2a1a1)'
                 : run?.status === 'running'
-                  ? '#e6c07b'
-                  : '#8fbf7f',
+                  ? 'var(--nx-warning, #e6c07b)'
+                  : 'var(--nx-success, #8fbf7f)',
           }}
         >
           {runLabel}
@@ -434,7 +434,7 @@ function BindingCard({
       </div>
 
       {run?.conflicts?.length ? (
-        <ul style={{ margin: '8px 0 0', paddingLeft: 18, color: '#e6c07b', fontSize: 11 }}>
+        <ul style={{ margin: '8px 0 0', paddingLeft: 18, color: 'var(--nx-warning, #e6c07b)', fontSize: 11 }}>
           {run.conflicts.slice(0, 8).map((c) => (
             <li key={c.relPath}>
               {c.relPath} — {c.reason}

@@ -111,7 +111,7 @@ export function SecuritySection() {
               onChange={(e) => setPinDraft(e.target.value.replace(/[^0-9]/g, ''))}
             />
           </Field>
-          {pinError ? <span style={{ color: '#f2a1a1', fontSize: 12 }}>{pinError}</span> : null}
+          {pinError ? <span style={{ color: 'var(--nx-error, #f2a1a1)', fontSize: 12 }}>{pinError}</span> : null}
 
           <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
             <button
@@ -128,7 +128,7 @@ export function SecuritySection() {
               </button>
             ) : null}
             {appLock.armed ? (
-              <span style={{ color: '#4ade80', fontSize: 12 }}>
+              <span style={{ color: 'var(--nx-success, #4ade80)', fontSize: 12 }}>
                 {t('settings.appLock.armed', { minutes: appLock.settings.timeoutMinutes })}
               </span>
             ) : (

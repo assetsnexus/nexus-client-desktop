@@ -340,7 +340,7 @@ export function MountsSection({
           {t('storage.mounts.add')}
         </button>
 
-        {error ? <p style={{ color: '#f2a1a1', fontSize: 12, margin: 0 }}>{error}</p> : null}
+        {error ? <p style={{ color: 'var(--nx-error, #f2a1a1)', fontSize: 12, margin: 0 }}>{error}</p> : null}
       </SectionCard>
 
       {sessions.length === 0 ? (
@@ -379,7 +379,7 @@ function MountCard({
   const expiresLabel = formatExpiry(session.expiresAt);
   return (
     <SectionCard title={session.workspaceName ?? session.workspaceId}>
-      <p style={{ margin: 0, color: '#9aa7b5', fontSize: 12 }}>
+      <p style={{ margin: 0, color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 12 }}>
         {session.remoteFolderPath} → {session.mountpoint}
       </p>
       <div style={settingsRow}>
@@ -399,7 +399,7 @@ function MountCard({
         <span style={{ flex: 1 }} />
       </div>
       {session.error ? (
-        <p style={{ margin: '6px 0 0', color: '#f2a1a1', fontSize: 11 }}>{session.error}</p>
+        <p style={{ margin: '6px 0 0', color: 'var(--nx-error, #f2a1a1)', fontSize: 11 }}>{session.error}</p>
       ) : null}
       <div style={rowActions}>
         {running ? (

@@ -98,9 +98,9 @@ export function CertTrustPrompt() {
           width: 'min(560px, 92vw)',
           maxHeight: '86vh',
           overflow: 'auto',
-          background: '#141a21',
-          color: '#e8eef4',
-          border: '1px solid #3a4654',
+          background: 'var(--nx-bg, #141a21)',
+          color: 'var(--nx-text, #e8eef4)',
+          border: '1px solid var(--nx-border-strong, #3a4654)',
           borderRadius: 12,
           padding: 20,
           display: 'flex',
@@ -117,10 +117,10 @@ export function CertTrustPrompt() {
 
         <div
           style={{
-            border: '1px solid #2a333d',
+            border: '1px solid var(--nx-border, #2a333d)',
             borderRadius: 8,
             padding: '10px 12px',
-            background: '#0f1419',
+            background: 'var(--nx-bg, #0f1419)',
             fontFamily: 'monospace',
             fontSize: 12,
             lineHeight: 1.6,
@@ -128,13 +128,13 @@ export function CertTrustPrompt() {
         >
           {rows.map(([label, value]) => (
             <div key={label} style={{ display: 'flex', gap: 8 }}>
-              <span style={{ color: '#6b7784', minWidth: 84 }}>{label}</span>
+              <span style={{ color: 'var(--nx-text-muted, #6b7784)', minWidth: 84 }}>{label}</span>
               <span style={{ wordBreak: 'break-all' }}>{value}</span>
             </div>
           ))}
         </div>
 
-        <p style={{ margin: 0, fontSize: 12, color: '#f2a1a1', lineHeight: 1.5 }}>
+        <p style={{ margin: 0, fontSize: 12, color: 'var(--nx-error, #f2a1a1)', lineHeight: 1.5 }}>
           If you trust this certificate, the app will accept exactly this certificate for{' '}
           <strong>{info.host}</strong> from now on. If this is not your own server (or you did not
           expect a custom certificate), a third party could be intercepting your connection and read
@@ -149,9 +149,9 @@ export function CertTrustPrompt() {
             style={{
               padding: '8px 14px',
               borderRadius: 8,
-              border: '1px solid #3a4654',
-              background: '#1c2430',
-              color: '#e8eef4',
+              border: '1px solid var(--nx-border-strong, #3a4654)',
+              background: 'var(--nx-surface-raised, #1c2430)',
+              color: 'var(--nx-text, #e8eef4)',
               cursor: busy ? 'default' : 'pointer',
               fontSize: 13,
             }}

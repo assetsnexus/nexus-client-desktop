@@ -17,8 +17,8 @@ export const section: CSSProperties = {
   gap: 10,
   padding: 14,
   borderRadius: 12,
-  background: '#151b22',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 export const field: CSSProperties = {
@@ -26,15 +26,15 @@ export const field: CSSProperties = {
   flexDirection: 'column',
   gap: 4,
   fontSize: 12,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
 };
 
 export const input: CSSProperties = {
   padding: '6px 9px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#0f1419',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 13,
 };
 
@@ -49,8 +49,8 @@ export const button: CSSProperties = {
   alignSelf: 'flex-start',
   padding: '5px 11px',
   borderRadius: 8,
-  border: '1px solid #3f6cb0',
-  background: '#2f5c9e',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
   color: '#fff',
   cursor: 'pointer',
   fontSize: 12,
@@ -59,9 +59,9 @@ export const button: CSSProperties = {
 
 export const ghostButton: CSSProperties = {
   ...button,
-  background: '#1c2430',
-  borderColor: '#3a4654',
-  color: '#e8eef4',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  borderColor: 'var(--nx-border-strong, #3a4654)',
+  color: 'var(--nx-text, #e8eef4)',
   fontWeight: 500,
 };
 
@@ -83,8 +83,8 @@ export const card: CSSProperties = {
   gap: 8,
   padding: 10,
   borderRadius: 10,
-  background: '#0f1419',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-bg, #0f1419)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 export const chip: CSSProperties = {
@@ -93,17 +93,17 @@ export const chip: CSSProperties = {
   gap: 6,
   padding: '2px 8px',
   borderRadius: 999,
-  background: '#1c2430',
-  border: '1px solid #3a4654',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
   fontSize: 11,
-  color: '#cbd5e1',
+  color: 'var(--nx-text-soft, #cbd5e1)',
 };
 
 export const linkButton: CSSProperties = {
   padding: 0,
   border: 'none',
   background: 'none',
-  color: '#7fb2ff',
+  color: 'var(--nx-accent-soft, #7fb2ff)',
   cursor: 'pointer',
   fontSize: 11,
   textDecoration: 'underline',

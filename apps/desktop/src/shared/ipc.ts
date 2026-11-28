@@ -304,6 +304,8 @@ export type StorageHubSectionId =
  */
 export type UiSettings = {
   locale: string | null;
+  /** UI colour theme; `system` follows the OS preference. Defaults to dark. */
+  theme: UiThemeMode;
   notifications: NotificationSettings;
   /**
    * Last home country picked on the login screen (ISO 3166-1 alpha-2), so the
@@ -363,6 +365,16 @@ export type UiSettings = {
    */
   autostartCompanion: AutostartCompanionSettings | null;
 };
+
+/**
+ * UI colour theme mode. `system` follows the desktop OS preference at runtime.
+ * Phase one ships `light` and `dark`; extra themes add new values later.
+ */
+export type UiThemeMode = 'light' | 'dark' | 'system';
+
+export function normalizeUiThemeMode(raw: unknown): UiThemeMode {
+  return raw === 'light' || raw === 'system' || raw === 'dark' ? raw : 'dark';
+}
 
 /**
  * Whether this OS lets the app register itself to start at sign-in, and the

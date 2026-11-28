@@ -164,7 +164,7 @@ export function ConnectionSection({
           <button type="button" style={settingsButton} onClick={onSave} disabled={saving}>
             {saving ? t('settings.connection.saving') : t('settings.connection.save')}
           </button>
-          {saved ? <span style={{ color: '#4ade80', fontSize: 12 }}>{t('settings.connection.saved')}</span> : null}
+          {saved ? <span style={{ color: 'var(--nx-success, #4ade80)', fontSize: 12 }}>{t('settings.connection.saved')}</span> : null}
           <span style={{ flex: 1 }} />
           <button type="button" style={settingsGhostButton} onClick={onClose}>
             {t('settings.done')}
@@ -182,7 +182,7 @@ export function ConnectionSection({
                 disabled={runnerBusy}
                 onChange={(e) => void patchRunner({ enabled: e.target.checked })}
               />
-              <span style={{ color: '#e8eef4' }}>{t('settings.connection.runner.enabled')}</span>
+              <span style={{ color: 'var(--nx-text, #e8eef4)' }}>{t('settings.connection.runner.enabled')}</span>
             </label>
 
             <Field label={t('settings.connection.runner.name')}>
@@ -231,7 +231,7 @@ export function ConnectionSection({
                 {runner.endpointUrl ?? runner.detail ?? t('settings.connection.runner.notRunning')}
               </span>
               <span style={{ flex: 1 }} />
-              <span style={{ color: '#6b7784', fontSize: 11 }}>
+              <span style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>
                 {runner.registered
                   ? runner.providerId
                     ? t('settings.connection.runner.registeredWith', { id: runner.providerId })
@@ -241,7 +241,7 @@ export function ConnectionSection({
             </div>
 
             {runner.certFingerprint ? (
-              <p style={{ margin: 0, color: '#6b7784', fontSize: 11, fontFamily: 'monospace' }}>
+              <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 11, fontFamily: 'monospace' }}>
                 {t('settings.connection.runner.cert', {
                   fingerprint: runner.certFingerprint.slice(0, 32),
                   expires: runner.certNotAfter || '—',

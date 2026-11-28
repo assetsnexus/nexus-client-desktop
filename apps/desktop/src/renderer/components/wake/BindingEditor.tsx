@@ -95,23 +95,23 @@ export function BindingEditor({
             disabled={busy}
             onChange={(e) => onChange({ ...binding, enabled: e.target.checked })}
           />
-          <span style={{ color: '#e8eef4', fontWeight: 600 }}>
+          <span style={{ color: 'var(--nx-text, #e8eef4)', fontWeight: 600 }}>
             {binding.phrase || 'New wake word'}
           </span>
         </label>
         {auto ? (
-          <span style={{ ...chip, borderColor: '#6a3f9e', color: '#d8a5ff' }} title="From the agent's name">
+          <span style={{ ...chip, borderColor: 'var(--nx-violet, #6a3f9e)', color: 'var(--nx-violet, #d8a5ff)' }} title="From the agent's name">
             auto
           </span>
         ) : null}
         {sttChosen ? (
-          <span style={{ ...chip, borderColor: '#2f5c9e', color: '#7fb2ff' }} title="Matched by on-device speech recognition">
+          <span style={{ ...chip, borderColor: 'var(--nx-accent, #2f5c9e)', color: 'var(--nx-accent-soft, #7fb2ff)' }} title="Matched by on-device speech recognition">
             any phrase
           </span>
         ) : null}
         {sttChosen && binding.aliases.length ? (
           <span
-            style={{ ...chip, borderColor: '#2f5c9e', color: '#7fb2ff' }}
+            style={{ ...chip, borderColor: 'var(--nx-accent, #2f5c9e)', color: 'var(--nx-accent-soft, #7fb2ff)' }}
             title={`Also wakes on: ${bindingPhrases(binding).slice(1).join(', ')}`}
           >
             +{binding.aliases.length} alias{binding.aliases.length === 1 ? '' : 'es'}
@@ -127,7 +127,7 @@ export function BindingEditor({
         <label style={{ ...field, flex: 1, minWidth: 190 }}>
           <span>
             Spoken phrase
-            {missingPhrase ? <span style={{ color: '#fbbf24' }}> · required</span> : null}
+            {missingPhrase ? <span style={{ color: 'var(--nx-warning, #fbbf24)' }}> · required</span> : null}
           </span>
           <input
             style={missingPhrase ? inputNeedsAttention : input}
@@ -147,7 +147,7 @@ export function BindingEditor({
         <label style={{ ...field, flex: 1, minWidth: 190 }}>
           <span>
             Activates agent
-            {missingAgent ? <span style={{ color: '#fbbf24' }}> · suggested</span> : null}
+            {missingAgent ? <span style={{ color: 'var(--nx-warning, #fbbf24)' }}> · suggested</span> : null}
           </span>
           <select
             style={missingAgent ? inputNeedsAttention : input}
@@ -185,7 +185,7 @@ export function BindingEditor({
         <label style={{ ...field, flex: 1, minWidth: 190 }}>
           <span>
             Engine
-            {missingModel ? <span style={{ color: '#fbbf24' }}> · required</span> : null}
+            {missingModel ? <span style={{ color: 'var(--nx-warning, #fbbf24)' }}> · required</span> : null}
           </span>
 
           <select
@@ -221,20 +221,20 @@ export function BindingEditor({
             ) : null}
           </select>
           {binding.sampleFingerprint ? (
-            <span style={{ color: '#6b7784' }}>Using your recorded sample instead of a model.</span>
+            <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>Using your recorded sample instead of a model.</span>
           ) : sttChosen ? (
-            <span style={{ color: '#7fb2ff' }}>
+            <span style={{ color: 'var(--nx-accent-soft, #7fb2ff)' }}>
               Transcribes on this machine and matches the phrase as text — works for any phrase,
               including this agent&apos;s name.
             </span>
           ) : missingModel ? (
-            <span style={{ color: '#fbbf24' }}>
+            <span style={{ color: 'var(--nx-warning, #fbbf24)' }}>
               Pick a speech model to wake on any phrase, or install a wake-word model.
             </span>
           ) : modelNeedsInstall ? (
-            <span style={{ color: '#fbbf24' }}>Download the chosen model above to use it.</span>
+            <span style={{ color: 'var(--nx-warning, #fbbf24)' }}>Download the chosen model above to use it.</span>
           ) : (
-            <span style={{ color: '#6b7784' }}>
+            <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
               A wake-word model only fires on its own phrase. Pick a speech model to wake on any phrase.
             </span>
           )}
@@ -252,7 +252,7 @@ export function BindingEditor({
             disabled={busy}
             onChange={(e) => onChange({ ...binding, sensitivity: Number(e.target.value) })}
           />
-          <span style={{ color: '#6b7784' }}>{binding.sensitivity.toFixed(2)} · higher fires more easily</span>
+          <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>{binding.sensitivity.toFixed(2)} · higher fires more easily</span>
         </label>
       </div>
 
@@ -267,7 +267,7 @@ export function BindingEditor({
           </button>
         )}
         {recording ? (
-          <span style={{ color: '#fbbf24', fontSize: 11 }}>Recording… say “{binding.phrase || 'your phrase'}”.</span>
+          <span style={{ color: 'var(--nx-warning, #fbbf24)', fontSize: 11 }}>Recording… say “{binding.phrase || 'your phrase'}”.</span>
         ) : null}
         {binding.sampleFingerprint ? (
           <button
@@ -279,10 +279,10 @@ export function BindingEditor({
             Clear sample
           </button>
         ) : null}
-        {recordError ? <span style={{ color: '#f87171', fontSize: 11 }}>{recordError}</span> : null}
+        {recordError ? <span style={{ color: 'var(--nx-error, #f87171)', fontSize: 11 }}>{recordError}</span> : null}
       </div>
 
-      <span style={{ fontSize: 11, color: '#6b7784' }}>
+      <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>
         Detection runs entirely on this machine. A wake word is not sign-in: it only opens the
         agent&apos;s chat and starts dictation — it can never approve a payment or a 2FA prompt.
       </span>

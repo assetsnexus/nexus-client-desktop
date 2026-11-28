@@ -33,8 +33,8 @@ const section: CSSProperties = {
   gap: 12,
   padding: 18,
   borderRadius: 12,
-  background: '#151b22',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 const field: CSSProperties = {
@@ -42,23 +42,23 @@ const field: CSSProperties = {
   flexDirection: 'column',
   gap: 6,
   fontSize: 12,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
 };
 
 const input: CSSProperties = {
   padding: '8px 10px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#0f1419',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 13,
 };
 
 const button: CSSProperties = {
   padding: '6px 12px',
   borderRadius: 8,
-  border: '1px solid #3f6cb0',
-  background: '#2f5c9e',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
   color: '#fff',
   cursor: 'pointer',
   fontSize: 12,
@@ -67,9 +67,9 @@ const button: CSSProperties = {
 
 const ghostButton: CSSProperties = {
   ...button,
-  background: '#1c2430',
-  borderColor: '#3a4654',
-  color: '#e8eef4',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  borderColor: 'var(--nx-border-strong, #3a4654)',
+  color: 'var(--nx-text, #e8eef4)',
   fontWeight: 500,
 };
 
@@ -78,11 +78,11 @@ const row: CSSProperties = {
   alignItems: 'center',
   gap: 10,
   padding: '8px 0',
-  borderTop: '1px solid #222b34',
+  borderTop: '1px solid var(--nx-border-soft, #222b34)',
 };
 
-const hint: CSSProperties = { margin: 0, color: '#6b7784', fontSize: 12 };
-const errorText: CSSProperties = { color: '#f2a1a1', fontSize: 12 };
+const hint: CSSProperties = { margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 };
+const errorText: CSSProperties = { color: 'var(--nx-error, #f2a1a1)', fontSize: 12 };
 
 function optional<T>(fn: () => Promise<T>): Promise<T | null> {
   try {
@@ -230,7 +230,7 @@ export function NexusAppsPanel() {
               <strong style={{ fontSize: 13 }}>{app.label}</strong>
               {app.orgName ? <span style={hint}>{app.orgName}</span> : null}
               <span style={{ flex: 1 }} />
-              <span style={{ ...hint, color: isVisible(app.clientId) ? '#4ade80' : '#8b95a1' }}>
+              <span style={{ ...hint, color: isVisible(app.clientId) ? 'var(--nx-success, #4ade80)' : 'var(--nx-text-muted, #8b95a1)' }}>
                 {isVisible(app.clientId) ? 'Shown' : 'Hidden'}
               </span>
               <button
@@ -300,7 +300,7 @@ export function NexusAppsPanel() {
       <div>
         <strong style={{ fontSize: 13 }}>Tray preview</strong>
         {preview && preview.length > 0 ? (
-          <ul style={{ margin: '6px 0 0', paddingLeft: 18, color: '#9aa7b5', fontSize: 12 }}>
+          <ul style={{ margin: '6px 0 0', paddingLeft: 18, color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 12 }}>
             {preview.map((item) => (
               <li key={item.id}>
                 {item.label}

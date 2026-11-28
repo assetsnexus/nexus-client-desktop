@@ -107,7 +107,7 @@ export function AccessSection() {
             <div>
               <p style={{ ...settingsMuted, margin: '0 0 4px' }}>{t('storage.access.reachable')}</p>
               {preview.granted.map((g) => (
-                <p key={g.rootId} style={{ margin: '2px 0', fontSize: 12, color: '#cbd5e1' }}>
+                <p key={g.rootId} style={{ margin: '2px 0', fontSize: 12, color: 'var(--nx-text-soft, #cbd5e1)' }}>
                   {g.label} ({g.path}, {g.mode}) —{' '}
                   {g.everyone
                     ? t('storage.access.everyone')
@@ -116,7 +116,7 @@ export function AccessSection() {
               ))}
             </div>
           ) : (
-            <p style={{ color: '#e6c07b', fontSize: 12, margin: 0 }}>{t('storage.access.unreachable')}</p>
+            <p style={{ color: 'var(--nx-warning, #e6c07b)', fontSize: 12, margin: 0 }}>{t('storage.access.unreachable')}</p>
           )
         ) : null}
       </SectionCard>
@@ -129,7 +129,7 @@ export function AccessSection() {
             const granted = roots.filter((r) => agentIdsOf(r).includes(ANY_AGENT) || agentIdsOf(r).includes(a.contactId));
             return (
               <div key={a.contactId} style={{ display: 'flex', gap: 8, padding: '4px 0', fontSize: 12 }}>
-                <strong style={{ color: '#e8eef4', minWidth: 140 }}>{a.name}</strong>
+                <strong style={{ color: 'var(--nx-text, #e8eef4)', minWidth: 140 }}>{a.name}</strong>
                 <span style={settingsMuted}>
                   {granted.length
                     ? granted.map((r) => `${r.label} (${r.mode})`).join(', ')
@@ -152,7 +152,7 @@ export function AccessSection() {
             );
             return (
               <div key={`${p.kind}:${p.dir}`} style={{ display: 'flex', gap: 8, padding: '4px 0', fontSize: 12 }}>
-                <strong style={{ color: '#e8eef4', minWidth: 140 }}>{p.label}</strong>
+                <strong style={{ color: 'var(--nx-text, #e8eef4)', minWidth: 140 }}>{p.label}</strong>
                 <span style={settingsMuted}>
                   {p.dir} — {names.length ? [...new Set(names)].join(', ') : t('storage.access.unreachable')}
                 </span>

@@ -1,0 +1,90 @@
+/*
+ * Desktop shell theme tokens.
+ *
+ * Dark is the `:root` default (the app's historical look); `[data-nexus-theme="light"]`
+ * (set on `<html>` from `UiSettings.theme`) swaps in the portfolio-style light
+ * palette. Inline styles reference these via `var(--nx-*, <dark fallback>)`, so
+ * anything not wrapped in a themed subtree still renders correctly.
+ */
+
+:root {
+  --nx-bg: #0f1419;
+  --nx-bg-deep: #0b0f14;
+  --nx-surface: #151b22;
+  --nx-surface-alt: #12171c;
+  --nx-surface-raised: #1c2430;
+  --nx-border: #2a333d;
+  --nx-border-soft: #222b34;
+  --nx-border-strong: #3a4654;
+  --nx-text: #e8eef4;
+  --nx-text-soft: #cbd5e1;
+  --nx-text-secondary: #9aa7b5;
+  --nx-text-muted: #6b7784;
+  --nx-accent: #2f5c9e;
+  --nx-accent-soft: #7fb2ff;
+  --nx-accent-border: #3f6cb0;
+  --nx-success: #4ade80;
+  --nx-success-bg: #0f1f18;
+  --nx-warning: #fbbf24;
+  --nx-warning-bg: #2a2312;
+  --nx-error: #f2a1a1;
+  --nx-error-bg: #241314;
+  --nx-violet: #d8a5ff;
+  --nx-info: #4c8bf5;
+  --nx-on-accent: #ffffff;
+  --nx-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+:root[data-nexus-theme='light'] {
+  --nx-bg: #f6f8fb;
+  --nx-bg-deep: #eef2f7;
+  --nx-surface: #ffffff;
+  --nx-surface-alt: #eef2f7;
+  --nx-surface-raised: #e6ecf3;
+  --nx-border: #dbe2ea;
+  --nx-border-soft: #e6ecf2;
+  --nx-border-strong: #c3cdd8;
+  --nx-text: #0f172a;
+  --nx-text-soft: #334155;
+  --nx-text-secondary: #475569;
+  --nx-text-muted: #64748b;
+  --nx-accent: #2563eb;
+  --nx-accent-soft: #1d4ed8;
+  --nx-accent-border: #2563eb;
+  --nx-success: #15803d;
+  --nx-success-bg: #e7f6ec;
+  --nx-warning: #b45309;
+  --nx-warning-bg: #fdf3d8;
+  --nx-error: #b91c1c;
+  --nx-error-bg: #fdecec;
+  --nx-violet: #7c3aed;
+  --nx-info: #2563eb;
+  --nx-on-accent: #ffffff;
+  --nx-font: 'Open Sans', 'Open Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--nx-bg);
+  color: var(--nx-text);
+  font-family: var(--nx-font);
+}
+
+/*
+ * Brand wordmark: render both PNG variants and let the theme attribute pick one.
+ * Avoids a hook/state dependency in every surface that shows the logo.
+ */
+.nx-logo-light {
+  display: none;
+}
+.nx-logo-dark {
+  display: block;
+}
+:root[data-nexus-theme='light'] .nx-logo-light {
+  display: block;
+}
+:root[data-nexus-theme='light'] .nx-logo-dark {
+  display: none;
+}

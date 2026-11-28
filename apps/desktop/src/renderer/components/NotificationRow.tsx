@@ -19,17 +19,17 @@ const rowStyle = (unread: boolean): CSSProperties => ({
   gap: 12,
   padding: 14,
   borderRadius: 10,
-  border: '1px solid #2a333d',
+  border: '1px solid var(--nx-border, #2a333d)',
   // An unread row is tinted + gets a dot so it stands out without shouting.
-  background: unread ? '#1a2530' : '#151b22',
-  borderColor: unread ? '#33506b' : '#2a333d',
+  background: unread ? '#1a2530' : 'var(--nx-surface, #151b22)',
+  borderColor: unread ? '#33506b' : 'var(--nx-border, #2a333d)',
 });
 
 const dotStyle: CSSProperties = {
   width: 8,
   height: 8,
   borderRadius: '50%',
-  background: '#4c8bf5',
+  background: 'var(--nx-info, #4c8bf5)',
   flexShrink: 0,
   marginTop: 6,
 };
@@ -40,21 +40,21 @@ const avatarStyle: CSSProperties = {
   borderRadius: 8,
   flexShrink: 0,
   objectFit: 'cover',
-  background: '#0f1419',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-bg, #0f1419)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 const titleStyle: CSSProperties = {
   margin: 0,
   fontSize: 14,
   fontWeight: 600,
-  color: '#e8eef4',
+  color: 'var(--nx-text, #e8eef4)',
 };
 
 const bodyStyle: CSSProperties = {
   margin: 0,
   fontSize: 13,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
   whiteSpace: 'pre-wrap',
   wordBreak: 'break-word',
 };
@@ -64,7 +64,7 @@ const metaStyle: CSSProperties = {
   alignItems: 'center',
   gap: 8,
   fontSize: 11,
-  color: '#6b7784',
+  color: 'var(--nx-text-muted, #6b7784)',
   flexWrap: 'wrap',
 };
 
@@ -81,26 +81,26 @@ const priorityStyle = (color: string): CSSProperties => ({
 const actionStyle: CSSProperties = {
   padding: '5px 10px',
   borderRadius: 7,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 12,
 };
 
 const actionTint: Record<NotificationVisibleAction['style'], string> = {
-  primary: '#4c8bf5',
-  secondary: '#3a4654',
+  primary: 'var(--nx-info, #4c8bf5)',
+  secondary: 'var(--nx-border-strong, #3a4654)',
   danger: '#b4553f',
-  link: '#2a333d',
+  link: 'var(--nx-border, #2a333d)',
 };
 
 const PRIORITY_COLOR: Record<string, string> = {
-  highest: '#e0736b',
+  highest: 'var(--nx-error, #e0736b)',
   high: '#e0a95f',
-  normal: '#6b7784',
-  low: '#6b7784',
-  lowest: '#6b7784',
+  normal: 'var(--nx-text-muted, #6b7784)',
+  low: 'var(--nx-text-muted, #6b7784)',
+  lowest: 'var(--nx-text-muted, #6b7784)',
 };
 
 /** Relative time in the active locale, falling back to a short date. */
@@ -165,7 +165,7 @@ export function NotificationRow({
           <span style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <strong style={titleStyle}>{row.title}</strong>
             {badgeKey ? (
-              <span style={priorityStyle(PRIORITY_COLOR[row.priority] ?? '#6b7784')}>{t(badgeKey)}</span>
+              <span style={priorityStyle(PRIORITY_COLOR[row.priority] ?? 'var(--nx-text-muted, #6b7784)')}>{t(badgeKey)}</span>
             ) : null}
           </span>
           {row.body && expanded ? <span style={bodyStyle}>{row.body}</span> : null}
@@ -208,7 +208,7 @@ export function NotificationRow({
           <button
             type="button"
             disabled={busy || (!unread && !canUnmark)}
-            style={{ ...actionStyle, borderColor: '#2a333d' }}
+            style={{ ...actionStyle, borderColor: 'var(--nx-border, #2a333d)' }}
             onClick={onToggleRead}
           >
             {unread ? t('notifications.markRead') : t('notifications.markUnread')}

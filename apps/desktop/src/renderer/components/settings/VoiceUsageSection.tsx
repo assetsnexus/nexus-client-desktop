@@ -51,10 +51,10 @@ const STATUS_LABEL: Record<VoiceUsageStatus, MessageKey> = {
 };
 
 const STATUS_COLOR: Record<VoiceUsageStatus, string> = {
-  ok: '#4ade80',
-  error: '#f2a1a1',
-  cancelled: '#8b95a1',
-  live: '#fbbf24',
+  ok: 'var(--nx-success, #4ade80)',
+  error: 'var(--nx-error, #f2a1a1)',
+  cancelled: 'var(--nx-text-muted, #8b95a1)',
+  live: 'var(--nx-warning, #fbbf24)',
 };
 
 const KIND_LABEL: Record<VoiceUsageKind, MessageKey> = {
@@ -252,33 +252,33 @@ export function VoiceUsageSection() {
         gap: 6,
         padding: 12,
         borderRadius: 10,
-        border: '1px solid #2a333d',
+        border: '1px solid var(--nx-border, #2a333d)',
         background: '#111820',
       }}
     >
-      <div style={{ fontSize: 13, fontWeight: 600, color: '#e8eef4' }}>{title}</div>
-      <div style={{ fontSize: 12, color: '#9aa7b5' }}>
+      <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--nx-text, #e8eef4)' }}>{title}</div>
+      <div style={{ fontSize: 12, color: 'var(--nx-text-secondary, #9aa7b5)' }}>
         {t('settings.voiceUsage.summary.calls', { count: bucket.total })}
       </div>
       <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontSize: 12 }}>
-        <span style={{ color: '#9aa7b5' }}>
+        <span style={{ color: 'var(--nx-text-secondary, #9aa7b5)' }}>
           {t('settings.voiceUsage.location.local')}:{' '}
-          <strong style={{ color: '#e8eef4' }}>{bucket.local}</strong>
+          <strong style={{ color: 'var(--nx-text, #e8eef4)' }}>{bucket.local}</strong>
           {' · '}
           {formatDurationMs(bucket.localMs)}
         </span>
-        <span style={{ color: '#9aa7b5' }}>
+        <span style={{ color: 'var(--nx-text-secondary, #9aa7b5)' }}>
           {t('settings.voiceUsage.location.cloud')}:{' '}
-          <strong style={{ color: '#e8eef4' }}>{bucket.cloud}</strong>
+          <strong style={{ color: 'var(--nx-text, #e8eef4)' }}>{bucket.cloud}</strong>
           {' · '}
           {formatDurationMs(bucket.cloudMs)}
         </span>
       </div>
-      <div style={{ fontSize: 12, color: '#9aa7b5' }}>
+      <div style={{ fontSize: 12, color: 'var(--nx-text-secondary, #9aa7b5)' }}>
         {t('settings.voiceUsage.summary.cost')}:{' '}
-        <strong style={{ color: '#e8eef4' }}>{cost}</strong>
+        <strong style={{ color: 'var(--nx-text, #e8eef4)' }}>{cost}</strong>
         {providerCost !== '—' ? (
-          <span style={{ color: '#6b7784' }}> · {providerCost} provider</span>
+          <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}> · {providerCost} provider</span>
         ) : null}
       </div>
     </div>
@@ -302,7 +302,7 @@ export function VoiceUsageSection() {
       </div>
 
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'flex-end' }}>
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: '#9aa7b5' }}>
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: 'var(--nx-text-secondary, #9aa7b5)' }}>
           {t('settings.voiceUsage.filter.kind')}
           <select
             style={settingsInput}
@@ -314,7 +314,7 @@ export function VoiceUsageSection() {
             <option value="tts">{t('settings.voiceUsage.kind.tts')}</option>
           </select>
         </label>
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: '#9aa7b5' }}>
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: 'var(--nx-text-secondary, #9aa7b5)' }}>
           {t('settings.voiceUsage.filter.location')}
           <select
             style={settingsInput}
@@ -326,7 +326,7 @@ export function VoiceUsageSection() {
             <option value="cloud">{t('settings.voiceUsage.location.cloud')}</option>
           </select>
         </label>
-        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: '#9aa7b5' }}>
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12, color: 'var(--nx-text-secondary, #9aa7b5)' }}>
           {t('settings.voiceUsage.filter.agent')}
           <select style={settingsInput} value={agent} onChange={(e) => setAgent(e.target.value)}>
             <option value="all">{t('settings.voiceUsage.filter.all')}</option>
@@ -356,7 +356,7 @@ export function VoiceUsageSection() {
               ...settingsRow,
               ...grid,
               borderTop: 'none',
-              color: '#6b7784',
+              color: 'var(--nx-text-muted, #6b7784)',
               fontSize: 11,
               textTransform: 'uppercase',
               letterSpacing: 0.4,
@@ -385,14 +385,14 @@ export function VoiceUsageSection() {
                 : null;
             return (
               <div key={entry.id} style={{ ...settingsRow, ...grid, fontSize: 12 }}>
-                <span style={{ color: '#9aa7b5' }}>{formatWhen(entry.startedAt, locale)}</span>
+                <span style={{ color: 'var(--nx-text-secondary, #9aa7b5)' }}>{formatWhen(entry.startedAt, locale)}</span>
                 <span>
-                  <span style={badge('#3f6cb0')}>{t(KIND_LABEL[entry.kind])}</span>
+                  <span style={badge('var(--nx-accent-border, #3f6cb0)')}>{t(KIND_LABEL[entry.kind])}</span>
                 </span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
                   <span
                     style={{
-                      color: '#e8eef4',
+                      color: 'var(--nx-text, #e8eef4)',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap',
@@ -400,11 +400,11 @@ export function VoiceUsageSection() {
                   >
                     {modelLabelFor(entry, enrichment)}
                   </span>
-                  <span style={badge(entry.location === 'local' ? '#4ade80' : '#8b95a1')}>
+                  <span style={badge(entry.location === 'local' ? 'var(--nx-success, #4ade80)' : 'var(--nx-text-muted, #8b95a1)')}>
                     {t(LOCATION_LABEL[entry.location])}
                   </span>
                 </span>
-                <span style={{ color: '#9aa7b5', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <span style={{ color: 'var(--nx-text-secondary, #9aa7b5)', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {agentLabel(entry, t('settings.voiceUsage.unknownAgent'))}
                 </span>
                 <span style={{ minWidth: 0 }}>
@@ -431,22 +431,22 @@ export function VoiceUsageSection() {
                         {subscription.name}
                       </button>
                     ) : (
-                      <span style={{ color: '#9aa7b5' }}>{subscription.name}</span>
+                      <span style={{ color: 'var(--nx-text-secondary, #9aa7b5)' }}>{subscription.name}</span>
                     )
                   ) : (
-                    <span style={{ color: '#6b7784' }}>—</span>
+                    <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>—</span>
                   )}
                 </span>
-                <span style={{ color: '#9aa7b5' }}>
+                <span style={{ color: 'var(--nx-text-secondary, #9aa7b5)' }}>
                   {formatDurationMs(entry.durationMs)}
                   {entry.kind === 'stt' && entry.audioMs != null ? (
-                    <span style={{ color: '#6b7784' }}> · {formatDurationMs(entry.audioMs)} audio</span>
+                    <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}> · {formatDurationMs(entry.audioMs)} audio</span>
                   ) : null}
                 </span>
-                <span style={{ color: '#9aa7b5' }}>
+                <span style={{ color: 'var(--nx-text-secondary, #9aa7b5)' }}>
                   {entry.kind === 'tts' ? formatDurationMs(entry.playbackMs) : '—'}
                 </span>
-                <span style={{ color: '#9aa7b5' }}>
+                <span style={{ color: 'var(--nx-text-secondary, #9aa7b5)' }}>
                   {entry.location === 'local'
                     ? '—'
                     : entry.costCents && entry.costCents > 0

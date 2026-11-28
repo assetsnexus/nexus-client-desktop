@@ -185,7 +185,7 @@ function RootRow({
   const ids = agentIdsOf(root);
   const everyone = ids.includes(ANY_AGENT);
   return (
-    <div style={{ borderTop: '1px solid #222b34', paddingTop: 8 }}>
+    <div style={{ borderTop: '1px solid var(--nx-border-soft, #222b34)', paddingTop: 8 }}>
       <div style={settingsRow}>
         <strong style={{ fontSize: 13 }}>{root.label}</strong>
         <span style={settingsMuted}>{root.path}</span>
@@ -227,7 +227,7 @@ function AgentPicker({
   };
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, margin: '4px 0' }}>
-      <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: '#e8eef4' }}>
+      <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: 'var(--nx-text, #e8eef4)' }}>
         <input
           type="checkbox"
           checked={everyone}
@@ -239,7 +239,7 @@ function AgentPicker({
         ? agents.map((a) => (
             <label
               key={a.contactId}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: '#cbd5e1' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: 'var(--nx-text-soft, #cbd5e1)' }}
             >
               <input
                 type="checkbox"

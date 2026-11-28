@@ -129,15 +129,15 @@ const tableStyle: CSSProperties = {
 const thStyle: CSSProperties = {
   textAlign: 'left',
   padding: '6px 8px',
-  borderBottom: '1px solid #2a333d',
-  color: '#6b7784',
+  borderBottom: '1px solid var(--nx-border, #2a333d)',
+  color: 'var(--nx-text-muted, #6b7784)',
   fontWeight: 600,
 };
 
 const tdStyle: CSSProperties = {
   padding: '7px 8px',
   borderBottom: '1px solid #1e2630',
-  color: '#cbd5e1',
+  color: 'var(--nx-text-soft, #cbd5e1)',
   verticalAlign: 'top',
 };
 
@@ -361,12 +361,12 @@ export function AuditSection() {
         <p style={settingsMuted}>{t('storage.collections.signedOut')}</p>
       ) : null}
 
-      {revokeNotice ? <p style={{ ...settingsMuted, color: '#4ade80' }}>{revokeNotice}</p> : null}
+      {revokeNotice ? <p style={{ ...settingsMuted, color: 'var(--nx-success, #4ade80)' }}>{revokeNotice}</p> : null}
 
       {/* Failed state: never rendered as the empty state. */}
       {error ? (
         <div>
-          <p style={{ ...settingsMuted, color: '#f0a4a4' }}>
+          <p style={{ ...settingsMuted, color: 'var(--nx-error, #f0a4a4)' }}>
             {t('storage.collections.error', { error })}
           </p>
           <button type="button" style={smallButton} onClick={retry} disabled={loading}>
@@ -406,16 +406,16 @@ export function AuditSection() {
                     <td style={tdStyle}>
                       <div>{row.operation || '—'}</div>
                       {row.operationClass ? (
-                        <div style={{ color: '#6b7784' }}>{t(DIRECTION_KEY[row.operationClass])}</div>
+                        <div style={{ color: 'var(--nx-text-muted, #6b7784)' }}>{t(DIRECTION_KEY[row.operationClass])}</div>
                       ) : null}
                     </td>
                     <td style={tdStyle}>
                       {accessor.unattributed ? (
-                        <span style={{ color: '#e6c07b' }}>{t('storage.audit.accessor.unattributed')}</span>
+                        <span style={{ color: 'var(--nx-warning, #e6c07b)' }}>{t('storage.audit.accessor.unattributed')}</span>
                       ) : (
                         <>
                           <div>{accessor.label ?? t(ACCESSOR_KEY[accessor.kind])}</div>
-                          {accessor.id ? <div style={{ color: '#6b7784' }}>{accessor.id}</div> : null}
+                          {accessor.id ? <div style={{ color: 'var(--nx-text-muted, #6b7784)' }}>{accessor.id}</div> : null}
                         </>
                       )}
                     </td>
@@ -423,12 +423,12 @@ export function AuditSection() {
                     <td style={tdStyle}>
                       <div>{row.path ?? (row.fileId ? shortenId(row.fileId) : '—')}</div>
                       {row.query ? (
-                        <div style={{ color: '#6b7784' }}>
+                        <div style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
                           “{row.query}”
                         </div>
                       ) : null}
                       {grouped ? (
-                        <div style={{ color: '#6b7784' }}>
+                        <div style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
                           {t('storage.audit.grouped', { count: auditRowCount(row) })}
                           {auditRowTouchedFileCount(row) > 0
                             ? ` · ${t('storage.audit.groupedFiles', { count: auditRowTouchedFileCount(row) })}`
@@ -481,12 +481,12 @@ export function AuditSection() {
 
       {revokeTarget ? (
         <Modal title={t('storage.audit.revoke')} onClose={() => (revoking ? undefined : setRevokeTarget(null))}>
-          <p style={{ margin: 0, fontSize: 13, color: '#cbd5e1' }}>
+          <p style={{ margin: 0, fontSize: 13, color: 'var(--nx-text-soft, #cbd5e1)' }}>
             {t('storage.audit.revoke.confirm', {
               kind: t(GRANT_KEY[revokeTarget.grantKind]),
             })}
           </p>
-          {revokeError ? <p style={{ ...settingsMuted, color: '#f0a4a4' }}>{revokeError}</p> : null}
+          {revokeError ? <p style={{ ...settingsMuted, color: 'var(--nx-error, #f0a4a4)' }}>{revokeError}</p> : null}
           <div style={{ display: 'flex', gap: 10 }}>
             <button
               type="button"

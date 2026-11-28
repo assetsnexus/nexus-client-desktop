@@ -74,7 +74,7 @@ export function IntegrationsSection() {
                   <HealthChip health={m.routeKind === 'intranet' ? 'available' : 'healthy'} />
                   <span style={{ flex: 1 }} />
                   {m.hostsRooms ? (
-                    <span style={{ color: '#6b7784', fontSize: 11 }}>{t('settings.integrations.lanAgents.hostsRooms')}</span>
+                    <span style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>{t('settings.integrations.lanAgents.hostsRooms')}</span>
                   ) : null}
                 </div>
               ))
@@ -92,7 +92,7 @@ export function IntegrationsSection() {
                 {assetBusy ? t('settings.integrations.lanAgents.scanning') : t('settings.integrations.lanAgents.scan')}
               </button>
               {assetAgents.region ? (
-                <span style={{ color: '#6b7784', fontSize: 11 }}>
+                <span style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>
                   {assetAgents.rejectedForeignRegion
                     ? t('settings.integrations.lanAgents.regionForeign', {
                         region: assetAgents.region,

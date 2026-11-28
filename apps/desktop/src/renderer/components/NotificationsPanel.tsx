@@ -43,9 +43,9 @@ const toolbar: CSSProperties = {
 const button: CSSProperties = {
   padding: '7px 12px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 13,
 };
@@ -64,7 +64,7 @@ const zenBanner: CSSProperties = {
 const emptyStyle: CSSProperties = {
   padding: 40,
   textAlign: 'center',
-  color: '#6b7784',
+  color: 'var(--nx-text-muted, #6b7784)',
   fontSize: 13,
 };
 
@@ -226,8 +226,8 @@ export function NotificationsPanel({
                 marginLeft: 8,
                 padding: '1px 8px',
                 borderRadius: 999,
-                background: '#4c8bf5',
-                color: '#0b0f14',
+                background: 'var(--nx-info, #4c8bf5)',
+                color: 'var(--nx-bg-deep, #0b0f14)',
                 fontSize: 12,
               }}
             >
@@ -238,7 +238,7 @@ export function NotificationsPanel({
         <span style={{ flex: 1 }} />
         <button
           type="button"
-          style={{ ...button, background: state?.unreadOnly ? '#243244' : '#1c2430' }}
+          style={{ ...button, background: state?.unreadOnly ? 'var(--nx-surface-raised, #243244)' : 'var(--nx-surface-raised, #1c2430)' }}
           onClick={() => void service.setUnreadOnly(!state?.unreadOnly)}
         >
           {t('notifications.unreadOnly')}
@@ -262,7 +262,7 @@ export function NotificationsPanel({
       ) : null}
 
       {state?.error ? (
-        <p style={{ margin: 0, color: '#e0736b', fontSize: 13 }}>{state.error}</p>
+        <p style={{ margin: 0, color: 'var(--nx-error, #e0736b)', fontSize: 13 }}>{state.error}</p>
       ) : null}
 
       {noBridge ? (
@@ -303,7 +303,7 @@ export function NotificationsPanel({
 
       {confirm ? (
         <Modal title={confirm.title} onClose={() => setConfirm(null)}>
-          <p style={{ margin: 0, color: '#9aa7b5', fontSize: 13 }}>
+          <p style={{ margin: 0, color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 13 }}>
             {confirm.body ?? t('notifications.confirm.body')}
           </p>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>

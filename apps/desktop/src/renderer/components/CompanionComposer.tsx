@@ -26,8 +26,8 @@ const wrapStyle: CSSProperties = {
   flexDirection: 'column',
   gap: 6,
   padding: '8px 12px',
-  borderTop: '1px solid #1e2731',
-  background: '#0f141a',
+  borderTop: '1px solid var(--nx-border-soft, #1e2731)',
+  background: 'var(--nx-bg, #0f141a)',
   flexShrink: 0,
 };
 
@@ -37,9 +37,9 @@ const fieldStyle: CSSProperties = {
   resize: 'vertical',
   padding: '7px 9px',
   borderRadius: 10,
-  background: '#0b0f14',
-  border: '1px solid #2a333d',
-  color: '#e8eef4',
+  background: 'var(--nx-bg-deep, #0b0f14)',
+  border: '1px solid var(--nx-border, #2a333d)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 13,
   lineHeight: 1.4,
   whiteSpace: 'pre-wrap',
@@ -50,8 +50,8 @@ const fieldStyle: CSSProperties = {
 const button: CSSProperties = {
   padding: '5px 11px',
   borderRadius: 8,
-  border: '1px solid #3f6cb0',
-  background: '#2f5c9e',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
   color: '#fff',
   cursor: 'pointer',
   fontSize: 12,
@@ -60,9 +60,9 @@ const button: CSSProperties = {
 
 const ghost: CSSProperties = {
   ...button,
-  background: '#1c2430',
-  borderColor: '#3a4654',
-  color: '#e8eef4',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  borderColor: 'var(--nx-border-strong, #3a4654)',
+  color: 'var(--nx-text, #e8eef4)',
   fontWeight: 500,
 };
 
@@ -88,7 +88,7 @@ function Soundwave({ live }: { live: boolean }) {
             width: 2,
             height: 14,
             borderRadius: 2,
-            background: live ? 'linear-gradient(180deg,#4ade80,#2f7d5f)' : '#3a4654',
+            background: live ? 'linear-gradient(180deg,var(--nx-success, #4ade80),#2f7d5f)' : 'var(--nx-border-strong, #3a4654)',
             transformOrigin: 'center',
             animation: live
               ? `nexus-companion-wave ${(0.6 + (i % 5) * 0.1).toFixed(2)}s ease-in-out infinite`
@@ -168,17 +168,17 @@ export function CompanionComposer({ contactId, getTurnContext }: CompanionCompos
       <style>{KEYFRAMES}</style>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <Soundwave live={live} />
-        <span style={{ fontSize: 12, color: live ? '#4ade80' : '#9aa7b5' }}>
+        <span style={{ fontSize: 12, color: live ? 'var(--nx-success, #4ade80)' : 'var(--nx-text-secondary, #9aa7b5)' }}>
           {STATUS_COPY[view.status]}
         </span>
         {view.engineLabel ? (
-          <span style={{ fontSize: 10, color: '#6b7784' }} data-nexus-wake-engine={view.engineLabel}>
+          <span style={{ fontSize: 10, color: 'var(--nx-text-muted, #6b7784)' }} data-nexus-wake-engine={view.engineLabel}>
             · {view.engineLabel}
           </span>
         ) : null}
         <span style={{ flex: 1 }} />
         {view.cloudTranscription && !done ? (
-          <span style={{ fontSize: 10, color: '#ffd479' }} title="Speech is streamed to region inference">
+          <span style={{ fontSize: 10, color: 'var(--nx-warning, #ffd479)' }} title="Speech is streamed to region inference">
             ☁︎ cloud STT
           </span>
         ) : null}
@@ -199,7 +199,7 @@ export function CompanionComposer({ contactId, getTurnContext }: CompanionCompos
         style={fieldStyle}
       />
 
-      {view.message ? <span style={{ fontSize: 11, color: '#fbbf24' }}>{view.message}</span> : null}
+      {view.message ? <span style={{ fontSize: 11, color: 'var(--nx-warning, #fbbf24)' }}>{view.message}</span> : null}
 
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
         <button type="button" style={button} disabled={!canSend} onClick={() => send('submit')}>

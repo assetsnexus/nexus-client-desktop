@@ -26,7 +26,7 @@ import {
   type VoiceAvailabilityInputs,
 } from '../meetings/scene-occupants.js';
 
-const hint: CSSProperties = { margin: 0, color: '#9aa7b5', fontSize: 12 };
+const hint: CSSProperties = { margin: 0, color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 12 };
 
 /** Presence projection: room presence rows → the meetings-core presence map. */
 function presenceMap(room: MeetingRoomRow): MeetingPresenceMap {

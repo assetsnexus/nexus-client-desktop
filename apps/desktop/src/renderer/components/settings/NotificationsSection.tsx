@@ -148,14 +148,14 @@ export function NotificationsSection() {
       <div style={{ ...settingsField, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <button
           type="button"
-          style={{ ...settingsButton, background: '#1c2430', borderColor: '#3a4654' }}
+          style={{ ...settingsButton, background: 'var(--nx-surface-raised, #1c2430)', borderColor: 'var(--nx-border-strong, #3a4654)' }}
           onClick={() => void sendTest()}
           disabled={busy}
         >
           {t('settings.notifications.test')}
         </button>
         {testSent ? (
-          <span style={{ color: '#4ade80', fontSize: 12 }}>
+          <span style={{ color: 'var(--nx-success, #4ade80)', fontSize: 12 }}>
             {t('settings.notifications.testSent')}
           </span>
         ) : null}

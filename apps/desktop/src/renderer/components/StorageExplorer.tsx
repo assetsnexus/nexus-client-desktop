@@ -37,14 +37,14 @@ const panelStyle: CSSProperties = {
   height: '100%',
   display: 'flex',
   flexDirection: 'column',
-  background: '#0f1419',
+  background: 'var(--nx-bg, #0f1419)',
 };
 
 const sidebarStyle: CSSProperties = {
   width: 240,
   flexShrink: 0,
-  borderRight: '1px solid #2a333d',
-  background: '#12171c',
+  borderRight: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-surface-alt, #12171c)',
   overflowY: 'auto',
   padding: 8,
 };
@@ -52,9 +52,9 @@ const sidebarStyle: CSSProperties = {
 const btnStyle: CSSProperties = {
   padding: '6px 12px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 13,
 };
@@ -73,8 +73,8 @@ const DETAIL_LAYOUT_BREAKPOINT = 1000;
 const detailColumnStyle: CSSProperties = {
   width: DETAIL_COLUMN_WIDTH,
   flexShrink: 0,
-  borderLeft: '1px solid #2a333d',
-  background: '#12171c',
+  borderLeft: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-surface-alt, #12171c)',
   display: 'flex',
   flexDirection: 'column',
   minHeight: 0,
@@ -758,7 +758,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
             alignItems: 'center',
             justifyContent: 'center',
             background: 'rgba(15,20,25,0.82)',
-            border: '2px dashed #3f7fd6',
+            border: '2px dashed var(--nx-accent, #3f7fd6)',
             borderRadius: 8,
             pointerEvents: 'none',
           }}
@@ -770,13 +770,13 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
       ) : null}
       <div style={{ display: 'flex', flex: 1, minHeight: 0, position: 'relative' }}>
         <aside style={sidebarStyle}>
-          <div style={{ color: '#6b7784', fontSize: 11, padding: '6px 6px', textTransform: 'uppercase' }}>
+          <div style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 11, padding: '6px 6px', textTransform: 'uppercase' }}>
             Workspaces
           </div>
           {workspaces.length === 0 && !busy ? (
             workspacesError ? (
               <div style={{ padding: 6 }}>
-                <p style={{ color: '#f2a1a1', fontSize: 12, margin: '0 0 6px' }}>
+                <p style={{ color: 'var(--nx-error, #f2a1a1)', fontSize: 12, margin: '0 0 6px' }}>
                   Could not load workspaces.
                 </p>
                 <button type="button" style={{ ...btnStyle, width: '100%' }} onClick={() => void loadWorkspaces()}>
@@ -784,7 +784,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                 </button>
               </div>
             ) : (
-              <p style={{ color: '#6b7784', fontSize: 12, padding: 6 }}>No storage workspaces.</p>
+              <p style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 12, padding: 6 }}>No storage workspaces.</p>
             )
           ) : null}
           {workspaces.map((w) => {
@@ -817,8 +817,8 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                   width: '100%',
                   textAlign: 'left',
                   marginBottom: 4,
-                  background: active ? '#243244' : '#1c2430',
-                  borderColor: active ? '#3f7fd6' : '#3a4654',
+                  background: active ? 'var(--nx-surface-raised, #243244)' : 'var(--nx-surface-raised, #1c2430)',
+                  borderColor: active ? 'var(--nx-accent, #3f7fd6)' : 'var(--nx-border-strong, #3a4654)',
                 }}
               >
                 {w.isOrg ? (
@@ -833,8 +833,8 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                         flexShrink: 0,
                         objectFit: 'cover',
                         borderRadius: 5,
-                        border: '1px solid #2a333d',
-                        background: '#0b1015',
+                        border: '1px solid var(--nx-border, #2a333d)',
+                        background: 'var(--nx-bg-deep, #0b1015)',
                       }}
                     />
                   ) : (
@@ -879,7 +879,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                       style={{
                         display: 'block',
                         fontSize: 10,
-                        color: '#8a97a5',
+                        color: 'var(--nx-text-secondary, #8a97a5)',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         whiteSpace: 'nowrap',
@@ -892,7 +892,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
               </button>
             );
           })}
-          <div style={{ marginTop: 12, borderTop: '1px solid #2a333d', paddingTop: 8 }}>
+          <div style={{ marginTop: 12, borderTop: '1px solid var(--nx-border, #2a333d)', paddingTop: 8 }}>
             <button
               type="button"
               style={{ ...btnStyle, width: '100%', marginBottom: 4 }}
@@ -925,7 +925,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
               alignItems: 'center',
               gap: 8,
               padding: 10,
-              borderBottom: '1px solid #2a333d',
+              borderBottom: '1px solid var(--nx-border, #2a333d)',
             }}
           >
             <input
@@ -936,9 +936,9 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                 flex: 1,
                 padding: '7px 10px',
                 borderRadius: 8,
-                border: '1px solid #3a4654',
-                background: '#0b1015',
-                color: '#e8eef4',
+                border: '1px solid var(--nx-border-strong, #3a4654)',
+                background: 'var(--nx-bg-deep, #0b1015)',
+                color: 'var(--nx-text, #e8eef4)',
               }}
             />
             {mode === 'active' ? (
@@ -989,13 +989,13 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
           </div>
 
           {caps ? (
-            <div style={{ padding: '6px 12px', color: '#6b7784', fontSize: 11 }}>
+            <div style={{ padding: '6px 12px', color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>
               backend {caps.presignPut ? 'presign+PUT' : 'base64'} · {caps.presignGet ? 'sign GET' : 'proxy GET'}
               {caps.shareLinks ? ' · share links' : ''}
             </div>
           ) : null}
 
-          {error ? <p style={{ padding: '0 12px', color: '#f2a1a1', fontSize: 12 }}>{error}</p> : null}
+          {error ? <p style={{ padding: '0 12px', color: 'var(--nx-error, #f2a1a1)', fontSize: 12 }}>{error}</p> : null}
 
           <div
             style={{ flex: 1, overflowY: 'auto', padding: 8 }}
@@ -1016,7 +1016,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
             */}
             {items.length === 0 && listingPending ? (
               <div data-testid="storage-listing-skeleton" aria-busy="true" style={{ padding: 4 }}>
-                <span style={{ color: '#6b7784', fontSize: 12, display: 'block', padding: '0 8px 8px' }}>
+                <span style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 12, display: 'block', padding: '0 8px 8px' }}>
                   Loading files…
                 </span>
                 {SKELETON_ROWS.map((row) => (
@@ -1026,7 +1026,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                       height: 34,
                       marginBottom: 4,
                       borderRadius: 8,
-                      background: 'linear-gradient(90deg, #161d25 0%, #1d2732 50%, #161d25 100%)',
+                      background: 'linear-gradient(90deg, var(--nx-surface, #161d25) 0%, var(--nx-border-soft, #1d2732) 50%, var(--nx-surface, #161d25) 100%)',
                       width: row.width,
                     }}
                   />
@@ -1057,7 +1057,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                       marginBottom: 4,
                       borderRadius: 8,
                       border: '1px solid transparent',
-                      color: '#e8eef4',
+                      color: 'var(--nx-text, #e8eef4)',
                     }}
                   >
                     <button
@@ -1076,7 +1076,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                         minWidth: 0,
                         background: 'transparent',
                         border: 'none',
-                        color: '#e8eef4',
+                        color: 'var(--nx-text, #e8eef4)',
                         cursor: 'pointer',
                         padding: 0,
                         textAlign: 'left',
@@ -1092,7 +1092,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
               : null}
             {items.length === 0 && !listingPending && listingError ? (
               <div data-testid="storage-listing-error" style={{ padding: 12 }}>
-                <p style={{ color: '#f2a1a1', fontSize: 12, margin: '0 0 8px' }}>
+                <p style={{ color: 'var(--nx-error, #f2a1a1)', fontSize: 12, margin: '0 0 8px' }}>
                   {t('storage.browse.loadFailed')}
                 </p>
                 <button type="button" style={btnStyle} data-testid="storage-listing-retry" onClick={refresh}>
@@ -1101,7 +1101,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
               </div>
             ) : null}
             {items.length === 0 && !listingPending && !listingError && !(mode === 'active' && folders.length) ? (
-              <p data-testid="storage-listing-empty" style={{ color: '#6b7784', padding: 12 }}>
+              <p data-testid="storage-listing-empty" style={{ color: 'var(--nx-text-muted, #6b7784)', padding: 12 }}>
                 {mode === 'trash' ? 'Trash is empty.' : 'No files yet.'}
               </p>
             ) : null}
@@ -1146,7 +1146,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                     : selected?.id === f.id
                       ? '#1c2733'
                       : 'transparent',
-                  color: '#e8eef4',
+                  color: 'var(--nx-text, #e8eef4)',
                   cursor: downloads.draggingId === f.id ? 'grabbing' : 'pointer',
                 }}
               >
@@ -1179,7 +1179,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                     minWidth: 0,
                     background: 'transparent',
                     border: 'none',
-                    color: '#e8eef4',
+                    color: 'var(--nx-text, #e8eef4)',
                     cursor: 'pointer',
                     padding: 0,
                     textAlign: 'left',
@@ -1198,8 +1198,8 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                         flexShrink: 0,
                         objectFit: 'cover',
                         borderRadius: 4,
-                        border: '1px solid #2a333d',
-                        background: '#0b1015',
+                        border: '1px solid var(--nx-border, #2a333d)',
+                        background: 'var(--nx-bg-deep, #0b1015)',
                       }}
                     />
                   ) : null}
@@ -1207,9 +1207,9 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                     {f.name}
                   </span>
                   {f.encryptionTier && f.encryptionTier !== 'none' ? (
-                    <span style={{ fontSize: 10, color: '#8fbf7f' }}>🔒 {f.encryptionTier}</span>
+                    <span style={{ fontSize: 10, color: 'var(--nx-success, #8fbf7f)' }}>🔒 {f.encryptionTier}</span>
                   ) : null}
-                  <span style={{ fontSize: 11, color: '#6b7784', width: 70, textAlign: 'right' }}>
+                  <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)', width: 70, textAlign: 'right' }}>
                     {formatBytes(f.sizeBytes)}
                   </span>
                 </button>
@@ -1243,17 +1243,17 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                 alignItems: 'flex-start',
                 gap: 8,
                 padding: 10,
-                borderBottom: '1px solid #2a333d',
+                borderBottom: '1px solid var(--nx-border, #2a333d)',
               }}
             >
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div
                   data-testid="storage-detail-name"
-                  style={{ fontSize: 13, color: '#e8eef4', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                  style={{ fontSize: 13, color: 'var(--nx-text, #e8eef4)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
                 >
                   {selected.name}
                 </div>
-                <div style={{ fontSize: 11, color: '#6b7784', marginTop: 2, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <div style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)', marginTop: 2, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   <span>rev {selected.revisionNo ?? '—'}</span>
                   <span>{selected.status}</span>
                   <span>{formatBytes(selected.sizeBytes)}</span>
@@ -1273,7 +1273,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
               ) : null}
             </div>
 
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: 10, borderBottom: '1px solid #2a333d' }}>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: 10, borderBottom: '1px solid var(--nx-border, #2a333d)' }}>
               {mode === 'active' ? (
                 <>
                   <button
@@ -1317,18 +1317,18 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
             ) : null}
 
             {mode === 'active' ? (
-              <div style={{ borderTop: '1px solid #2a333d', padding: 10, flex: 1, overflowY: 'auto' }}>
-                <div style={{ color: '#6b7784', fontSize: 11, textTransform: 'uppercase', marginBottom: 6 }}>
+              <div style={{ borderTop: '1px solid var(--nx-border, #2a333d)', padding: 10, flex: 1, overflowY: 'auto' }}>
+                <div style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 11, textTransform: 'uppercase', marginBottom: 6 }}>
                   Revision history {revisionsBusy ? '· loading…' : ''}
                 </div>
                 {revisionsUnsupported ? (
-                  <p style={{ color: '#8a97a5', fontSize: 12 }}>
+                  <p style={{ color: 'var(--nx-text-secondary, #8a97a5)', fontSize: 12 }}>
                     Revision history is not available on this region.
                   </p>
                 ) : null}
                 {revisionsTransportError ? (
                   <div data-testid="storage-revisions-transport-error">
-                    <p style={{ color: '#f2a1a1', fontSize: 12, margin: '0 0 6px' }}>
+                    <p style={{ color: 'var(--nx-error, #f2a1a1)', fontSize: 12, margin: '0 0 6px' }}>
                       {revisionsTransportError}
                     </p>
                     <button
@@ -1342,7 +1342,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                   </div>
                 ) : null}
                 {!revisionsUnsupported && !revisionsTransportError && revisions && revisions.items.length === 0 ? (
-                  <p style={{ color: '#6b7784', fontSize: 12 }}>No recorded revisions yet.</p>
+                  <p style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>No recorded revisions yet.</p>
                 ) : null}
                 {(revisionsUnsupported || revisionsTransportError ? [] : revisions?.items ?? []).map((r) => (
                   <div
@@ -1356,13 +1356,13 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                     }}
                   >
                     <span style={{ fontSize: 12, color: '#c7d2de', width: 52 }}>rev {r.revisionNo}</span>
-                    <span style={{ fontSize: 11, color: '#8a97a5', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <span style={{ fontSize: 11, color: 'var(--nx-text-secondary, #8a97a5)', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {r.command}
                       {r.reason ? ` · ${r.reason}` : ''}
                     </span>
-                    <span style={{ fontSize: 11, color: '#6b7784', whiteSpace: 'nowrap' }}>{r.sizeBytes} B</span>
+                    <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)', whiteSpace: 'nowrap' }}>{r.sizeBytes} B</span>
                     {r.revisionNo === revisions?.currentRevisionNo ? (
-                      <span style={{ fontSize: 11, color: '#8fd08f' }}>current</span>
+                      <span style={{ fontSize: 11, color: 'var(--nx-success, #8fd08f)' }}>current</span>
                     ) : (
                       <button type="button" style={btnStyle} onClick={() => void onRevert(selected, r.revisionNo)}>
                         Restore
@@ -1381,8 +1381,8 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
             }}
             data-testid="storage-detail-empty"
           >
-            <div style={{ padding: 16, color: '#6b7784', fontSize: 12 }}>
-              <div style={{ fontSize: 13, color: '#8a97a5', marginBottom: 6 }}>No file selected</div>
+            <div style={{ padding: 16, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>
+              <div style={{ fontSize: 13, color: 'var(--nx-text-secondary, #8a97a5)', marginBottom: 6 }}>No file selected</div>
               Select a file to preview it and see its revision history.
             </div>
           </aside>
@@ -1417,19 +1417,19 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
               minWidth: 190,
               padding: 4,
               borderRadius: 8,
-              border: '1px solid #3a4654',
-              background: '#161d25',
+              border: '1px solid var(--nx-border-strong, #3a4654)',
+              background: 'var(--nx-surface, #161d25)',
               boxShadow: '0 12px 28px rgba(0,0,0,0.5)',
               display: 'flex',
               flexDirection: 'column',
             }}
           >
             {contextMenu.file ? (
-              <div style={{ padding: '6px 10px', color: '#8a97a5', fontSize: 11 }}>
+              <div style={{ padding: '6px 10px', color: 'var(--nx-text-secondary, #8a97a5)', fontSize: 11 }}>
                 {contextMenu.file.name}
               </div>
             ) : (
-              <div style={{ padding: '6px 10px', color: '#8a97a5', fontSize: 11 }}>
+              <div style={{ padding: '6px 10px', color: 'var(--nx-text-secondary, #8a97a5)', fontSize: 11 }}>
                 {activeWorkspace?.name ?? 'This folder'}
               </div>
             )}
@@ -1444,7 +1444,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                   border: 'none',
                   textAlign: 'left',
                   background: 'transparent',
-                  color: DESTRUCTIVE_ACTIONS.includes(action) ? '#f2a1a1' : '#e8eef4',
+                  color: DESTRUCTIVE_ACTIONS.includes(action) ? 'var(--nx-error, #f2a1a1)' : 'var(--nx-text, #e8eef4)',
                 }}
                 onClick={() => {
                   const target = contextMenu.file;

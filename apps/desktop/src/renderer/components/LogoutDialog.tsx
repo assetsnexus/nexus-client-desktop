@@ -33,16 +33,16 @@ const card: CSSProperties = {
   gap: 14,
   padding: 22,
   borderRadius: 14,
-  background: '#151b22',
-  border: '1px solid #2a333d',
-  color: '#e8eef4',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
+  color: 'var(--nx-text, #e8eef4)',
 };
 
 const primary: CSSProperties = {
   padding: '10px 14px',
   borderRadius: 10,
-  border: '1px solid #3f6cb0',
-  background: '#2f5c9e',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
   color: '#fff',
   cursor: 'pointer',
   fontSize: 13,
@@ -52,9 +52,9 @@ const primary: CSSProperties = {
 const secondary: CSSProperties = {
   padding: '10px 14px',
   borderRadius: 10,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 13,
 };
@@ -111,7 +111,7 @@ export function LogoutDialog({
 
         {!report ? (
           <>
-            <p style={{ margin: 0, color: '#8b95a1', fontSize: 12 }}>
+            <p style={{ margin: 0, color: 'var(--nx-text-muted, #8b95a1)', fontSize: 12 }}>
               How would you like to sign out? Your local data can be kept for the next person on
               this machine, or removed entirely.
             </p>
@@ -123,8 +123,8 @@ export function LogoutDialog({
                 gap: 10,
                 padding: '10px 12px',
                 borderRadius: 10,
-                border: '1px solid #2a333d',
-                background: '#12171c',
+                border: '1px solid var(--nx-border, #2a333d)',
+                background: 'var(--nx-surface-alt, #12171c)',
               }}
             >
               <input
@@ -135,7 +135,7 @@ export function LogoutDialog({
               />
               <span style={{ fontSize: 13 }}>
                 Unmount local drives and stop syncing
-                <span style={{ color: '#6b7784' }}> (keeps files and accounts)</span>
+                <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}> (keeps files and accounts)</span>
               </span>
             </label>
 
@@ -157,7 +157,7 @@ export function LogoutDialog({
             </button>
             <button
               type="button"
-              style={{ ...secondary, background: 'none', border: 'none', color: '#8b95a1' }}
+              style={{ ...secondary, background: 'none', border: 'none', color: 'var(--nx-text-muted, #8b95a1)' }}
               disabled={busy}
               onClick={onClose}
             >
@@ -167,19 +167,19 @@ export function LogoutDialog({
         ) : (
           <>
             {report.ok ? (
-              <p style={{ margin: 0, color: '#4ade80', fontSize: 13 }}>
+              <p style={{ margin: 0, color: 'var(--nx-success, #4ade80)', fontSize: 13 }}>
                 {report.choice.kind === 'permanent'
                   ? 'Permanent logout complete. All local data was cleared.'
                   : 'Switched out. Your local data was kept.'}
               </p>
             ) : (
-              <p style={{ margin: 0, color: '#f2a1a1', fontSize: 13 }}>
+              <p style={{ margin: 0, color: 'var(--nx-error, #f2a1a1)', fontSize: 13 }}>
                 Some steps could not be completed. You can retry them.
               </p>
             )}
-            <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: '#9aa7b5' }}>
+            <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12, color: 'var(--nx-text-secondary, #9aa7b5)' }}>
               {report.results.map((r) => (
-                <li key={r.step} style={{ color: r.ok ? '#9aa7b5' : '#f2a1a1' }}>
+                <li key={r.step} style={{ color: r.ok ? 'var(--nx-text-secondary, #9aa7b5)' : 'var(--nx-error, #f2a1a1)' }}>
                   {stepLabel(r.step)}
                   {r.ok ? ' — done' : ` — failed (${r.error ?? 'unknown reason'})`}
                 </li>

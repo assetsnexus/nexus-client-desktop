@@ -1163,13 +1163,13 @@ export function ChatHost({
   );
 
   if (error) {
-    return <p style={{ padding: 24, color: '#f2a1a1' }}>{error}</p>;
+    return <p style={{ padding: 24, color: 'var(--nx-error, #f2a1a1)' }}>{error}</p>;
   }
   if (!apiBaseUrl) {
-    return <p style={{ padding: 24, color: '#9aa7b5' }}>Configure a region node in settings.</p>;
+    return <p style={{ padding: 24, color: 'var(--nx-text-secondary, #9aa7b5)' }}>Configure a region node in settings.</p>;
   }
   if (!chat) {
-    return <p style={{ padding: 24, color: '#9aa7b5' }}>Starting chat…</p>;
+    return <p style={{ padding: 24, color: 'var(--nx-text-secondary, #9aa7b5)' }}>Starting chat…</p>;
   }
 
   return (

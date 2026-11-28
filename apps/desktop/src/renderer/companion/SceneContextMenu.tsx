@@ -56,10 +56,10 @@ const card: CSSProperties = {
   minWidth: 208,
   padding: 6,
   borderRadius: 10,
-  border: '1px solid #2a333d',
+  border: '1px solid var(--nx-border, #2a333d)',
   background: 'rgba(15,20,26,0.98)',
   boxShadow: '0 12px 34px rgba(0,0,0,0.5)',
-  color: '#e8eef4',
+  color: 'var(--nx-text, #e8eef4)',
   fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif',
 };
 
@@ -88,7 +88,7 @@ const rowBase: CSSProperties = {
 
 const rowActive: CSSProperties = {
   ...rowBase,
-  border: '1px solid #3f6cb0',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
   background: '#22314a',
 };
 

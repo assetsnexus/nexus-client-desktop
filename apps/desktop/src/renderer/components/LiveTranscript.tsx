@@ -27,7 +27,7 @@ const wrap: CSSProperties = {
 };
 
 const heardLabel: CSSProperties = {
-  color: '#6b7784',
+  color: 'var(--nx-text-muted, #6b7784)',
   flexShrink: 0,
 };
 
@@ -41,19 +41,19 @@ const words: CSSProperties = {
 };
 
 const word: CSSProperties = {
-  color: '#cbd5e1',
+  color: 'var(--nx-text-soft, #cbd5e1)',
 };
 
 const wakeWord: CSSProperties = {
-  color: '#0f1419',
-  background: '#d8a5ff',
+  color: 'var(--nx-bg, #0f1419)',
+  background: 'var(--nx-violet, #d8a5ff)',
   borderRadius: 4,
   padding: '0 4px',
   fontWeight: 700,
 };
 
 const empty: CSSProperties = {
-  color: '#6b7784',
+  color: 'var(--nx-text-muted, #6b7784)',
   fontStyle: 'italic',
 };
 

@@ -38,7 +38,7 @@ const panel: CSSProperties = {
   overflowY: 'auto',
   padding: 10,
   borderRadius: 10,
-  border: '1px solid #2a333d',
+  border: '1px solid var(--nx-border, #2a333d)',
   background: 'rgba(15,20,26,0.98)',
   boxShadow: '0 8px 30px rgba(0,0,0,0.45)',
 };
@@ -46,17 +46,17 @@ const panel: CSSProperties = {
 const btn: CSSProperties = {
   padding: '4px 9px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 12,
 };
 
 const btnActive: CSSProperties = {
   ...btn,
-  border: '1px solid #3f6cb0',
-  background: '#2f5c9e',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
   color: '#fff',
 };
 
@@ -68,7 +68,7 @@ const tile: CSSProperties = {
   justifyContent: 'flex-start',
 };
 
-const muted: CSSProperties = { fontSize: 10, color: '#9aa7b5' };
+const muted: CSSProperties = { fontSize: 10, color: 'var(--nx-text-secondary, #9aa7b5)' };
 
 const thumb = (active: boolean): CSSProperties => ({
   width: 32,
@@ -77,8 +77,8 @@ const thumb = (active: boolean): CSSProperties => ({
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  background: '#0f141a',
-  border: active ? '1px solid #3f6cb0' : '1px solid #2a333d',
+  background: 'var(--nx-bg, #0f141a)',
+  border: active ? '1px solid var(--nx-accent-border, #3f6cb0)' : '1px solid var(--nx-border, #2a333d)',
   flexShrink: 0,
 });
 
@@ -219,7 +219,7 @@ export function CompanionAvatarGallery({
       ) : null}
 
       {error ? (
-        <p style={{ fontSize: 11, color: '#f2a1a1', margin: '0 0 8px' }}>{error}</p>
+        <p style={{ fontSize: 11, color: 'var(--nx-error, #f2a1a1)', margin: '0 0 8px' }}>{error}</p>
       ) : null}
 
       {choices.length === 0 ? (
@@ -300,7 +300,7 @@ export function CompanionAvatarGallery({
         style={{
           marginTop: 10,
           paddingTop: 8,
-          borderTop: '1px solid #222b34',
+          borderTop: '1px solid var(--nx-border-soft, #222b34)',
           display: 'flex',
           alignItems: 'center',
           gap: 8,

@@ -30,9 +30,9 @@ const card: CSSProperties = {
   gap: 14,
   padding: 28,
   borderRadius: 16,
-  background: '#151b22',
-  border: '1px solid #2a333d',
-  color: '#e8eef4',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
+  color: 'var(--nx-text, #e8eef4)',
   textAlign: 'center',
 };
 
@@ -78,7 +78,7 @@ export function AppLockGate({
     <div style={overlay} role="dialog" aria-modal="true" aria-label="App locked">
       <div style={card}>
         <strong style={{ fontSize: 16 }}>App locked</strong>
-        <p style={{ margin: 0, color: '#8b95a1', fontSize: 12 }}>
+        <p style={{ margin: 0, color: 'var(--nx-text-muted, #8b95a1)', fontSize: 12 }}>
           Enter your PIN to continue. You can also switch user or sign out below if you have
           forgotten it — that clears the PIN.
         </p>
@@ -98,15 +98,15 @@ export function AppLockGate({
           style={{
             padding: '12px 14px',
             borderRadius: 10,
-            border: '1px solid #3a4654',
-            background: '#0f1419',
-            color: '#e8eef4',
+            border: '1px solid var(--nx-border-strong, #3a4654)',
+            background: 'var(--nx-bg, #0f1419)',
+            color: 'var(--nx-text, #e8eef4)',
             fontSize: 20,
             letterSpacing: 6,
             textAlign: 'center',
           }}
         />
-        {error ? <span style={{ color: '#f2a1a1', fontSize: 12 }}>{error}</span> : null}
+        {error ? <span style={{ color: 'var(--nx-error, #f2a1a1)', fontSize: 12 }}>{error}</span> : null}
         <button
           type="button"
           disabled={busy || pin.length === 0}
@@ -114,8 +114,8 @@ export function AppLockGate({
           style={{
             padding: '10px 14px',
             borderRadius: 10,
-            border: '1px solid #3f6cb0',
-            background: '#2f5c9e',
+            border: '1px solid var(--nx-accent-border, #3f6cb0)',
+            background: 'var(--nx-accent, #2f5c9e)',
             color: '#fff',
             cursor: pin.length ? 'pointer' : 'not-allowed',
             fontSize: 14,
@@ -130,7 +130,7 @@ export function AppLockGate({
           style={{
             background: 'none',
             border: 'none',
-            color: '#8b95a1',
+            color: 'var(--nx-text-muted, #8b95a1)',
             cursor: 'pointer',
             fontSize: 12,
             textDecoration: 'underline',

@@ -36,9 +36,9 @@ const button = (muted: boolean): CSSProperties => ({
   width: 26,
   height: 26,
   borderRadius: 8,
-  border: `1px solid ${muted ? '#7a3b3b' : '#3a4654'}`,
-  background: muted ? '#2a1414' : '#1c2430',
-  color: muted ? '#f2a1a1' : '#9fe3c0',
+  border: `1px solid ${muted ? '#7a3b3b' : 'var(--nx-border-strong, #3a4654)'}`,
+  background: muted ? '#2a1414' : 'var(--nx-surface-raised, #1c2430)',
+  color: muted ? 'var(--nx-error, #f2a1a1)' : 'var(--nx-success, #9fe3c0)',
   cursor: 'pointer',
   padding: 0,
   flexShrink: 0,
@@ -57,7 +57,7 @@ const barStyle = (value: number, muted: boolean): CSSProperties => ({
   width: 2,
   height: `${Math.max(2, Math.round(value * 20))}px`,
   borderRadius: 1,
-  background: muted ? '#3a4654' : 'linear-gradient(180deg,#4ade80,#2f7d5f)',
+  background: muted ? 'var(--nx-border-strong, #3a4654)' : 'linear-gradient(180deg,var(--nx-success, #4ade80),#2f7d5f)',
   transition: 'height 0.08s linear',
 });
 
@@ -67,17 +67,17 @@ function MicGlyph({ muted }: { muted: boolean }) {
     <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden focusable="false">
       <path
         d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"
-        fill={muted ? '#f2a1a1' : '#9fe3c0'}
+        fill={muted ? 'var(--nx-error, #f2a1a1)' : 'var(--nx-success, #9fe3c0)'}
       />
       <path
         d="M5 11a7 7 0 0 0 14 0M12 18v3"
         fill="none"
-        stroke={muted ? '#f2a1a1' : '#9fe3c0'}
+        stroke={muted ? 'var(--nx-error, #f2a1a1)' : 'var(--nx-success, #9fe3c0)'}
         strokeWidth="1.8"
         strokeLinecap="round"
       />
       {muted ? (
-        <path d="M4 4l16 16" fill="none" stroke="#f2a1a1" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M4 4l16 16" fill="none" stroke="var(--nx-error, #f2a1a1)" strokeWidth="1.8" strokeLinecap="round" />
       ) : null}
     </svg>
   );

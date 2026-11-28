@@ -36,7 +36,7 @@ const wrap: CSSProperties = {
   height: '100%',
   display: 'flex',
   flexDirection: 'column',
-  background: '#0f1419',
+  background: 'var(--nx-bg, #0f1419)',
 };
 
 const head: CSSProperties = {
@@ -44,17 +44,17 @@ const head: CSSProperties = {
   alignItems: 'center',
   gap: 10,
   padding: '10px 14px',
-  borderBottom: '1px solid #2a333d',
-  background: '#12171c',
+  borderBottom: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-surface-alt, #12171c)',
   flexShrink: 0,
 };
 
 const btn: CSSProperties = {
   padding: '5px 10px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 12,
 };
@@ -506,14 +506,14 @@ export function MeetingRoomPanel({
         >
           {vrActive ? 'Exit VR headset' : 'Preview in VR headset'}
         </button>
-        {vr ? <span style={{ fontSize: 11, color: '#6b7784' }}>{vr.status}</span> : null}
+        {vr ? <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>{vr.status}</span> : null}
         {voiceView?.errorMessage ? (
-          <span style={{ fontSize: 11, color: '#f2a1a1' }}>{voiceView.errorMessage}</span>
+          <span style={{ fontSize: 11, color: 'var(--nx-error, #f2a1a1)' }}>{voiceView.errorMessage}</span>
         ) : null}
       </div>
     </div>
   ) : (
-    <p style={{ color: '#9aa7b5', fontSize: 13, margin: 0 }}>Loading the room scene…</p>
+    <p style={{ color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 13, margin: 0 }}>Loading the room scene…</p>
   );
 
   const videoSlot = (
@@ -551,7 +551,7 @@ export function MeetingRoomPanel({
           }}
         />
         {!cameraOn && !sharing ? (
-          <p style={{ color: '#9aa7b5', fontSize: 13, margin: 0 }}>
+          <p style={{ color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 13, margin: 0 }}>
             Your camera and screen are off.
           </p>
         ) : null}
@@ -564,8 +564,8 @@ export function MeetingRoomPanel({
               fontSize: 11,
               padding: '2px 6px',
               borderRadius: 6,
-              background: '#1c2430',
-              color: '#7fb2ff',
+              background: 'var(--nx-surface-raised, #1c2430)',
+              color: 'var(--nx-accent-soft, #7fb2ff)',
             }}
           >
             Sharing screen
@@ -580,8 +580,8 @@ export function MeetingRoomPanel({
               fontSize: 11,
               padding: '3px 8px',
               borderRadius: 999,
-              background: '#1c2430',
-              color: p.transport === 'none' ? '#6b7784' : '#e8eef4',
+              background: 'var(--nx-surface-raised, #1c2430)',
+              color: p.transport === 'none' ? 'var(--nx-text-muted, #6b7784)' : 'var(--nx-text, #e8eef4)',
             }}
           >
             {p.displayName}
@@ -618,9 +618,9 @@ export function MeetingRoomPanel({
     <div style={wrap}>
       <header style={head}>
         <strong style={{ fontSize: 13 }}>{title}</strong>
-        <span style={{ fontSize: 11, color: '#6b7784' }}>{roomId}</span>
+        <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>{roomId}</span>
         {voiceView?.mode ? (
-          <span style={{ fontSize: 11, color: '#7fb2ff' }}>
+          <span style={{ fontSize: 11, color: 'var(--nx-accent-soft, #7fb2ff)' }}>
             {voiceView.mode === 'realtime' ? 'realtime' : 'STT/TTS'}
           </span>
         ) : null}
@@ -634,8 +634,8 @@ export function MeetingRoomPanel({
           </button>
         ) : null}
       </header>
-      {error ? <p style={{ padding: '8px 14px', color: '#f2a1a1', fontSize: 12 }}>{error}</p> : null}
-      {notice ? <p style={{ padding: '8px 14px', color: '#fbbf24', fontSize: 12 }}>{notice}</p> : null}
+      {error ? <p style={{ padding: '8px 14px', color: 'var(--nx-error, #f2a1a1)', fontSize: 12 }}>{error}</p> : null}
+      {notice ? <p style={{ padding: '8px 14px', color: 'var(--nx-warning, #fbbf24)', fontSize: 12 }}>{notice}</p> : null}
       <div style={{ flex: 1, minHeight: 0 }}>
         {card && session ? (
           <MeetingView
@@ -646,7 +646,7 @@ export function MeetingRoomPanel({
             onModerate={onModerate}
           />
         ) : (
-          <p style={{ padding: 24, color: '#9aa7b5' }}>Loading room…</p>
+          <p style={{ padding: 24, color: 'var(--nx-text-secondary, #9aa7b5)' }}>Loading room…</p>
         )}
       </div>
     </div>

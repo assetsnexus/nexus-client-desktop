@@ -43,7 +43,7 @@ export function AliasEditor({
             “{a}”
             <button
               type="button"
-              style={{ border: 'none', background: 'transparent', color: '#f2a1a1', cursor: 'pointer', fontSize: 12 }}
+              style={{ border: 'none', background: 'transparent', color: 'var(--nx-error, #f2a1a1)', cursor: 'pointer', fontSize: 12 }}
               disabled={busy}
               onClick={() => onChange(aliases.filter((x) => x !== a))}
             >
@@ -51,7 +51,7 @@ export function AliasEditor({
             </button>
           </span>
         ))}
-        {!aliases.length ? <span style={{ color: '#6b7784' }}>None</span> : null}
+        {!aliases.length ? <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>None</span> : null}
       </div>
       <div style={{ display: 'flex', gap: 6 }}>
         <input
@@ -71,7 +71,7 @@ export function AliasEditor({
           Add
         </button>
       </div>
-      <span style={{ color: '#6b7784' }}>
+      <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
         {enabled
           ? 'Any of these phrases wakes the same agent. Matched by on-device speech recognition.'
           : 'Aliases need a speech model — a wake-word model only fires on its own fixed phrase.'}

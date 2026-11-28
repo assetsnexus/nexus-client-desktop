@@ -142,8 +142,8 @@ export function PrivacySection() {
         fontSize: 11,
         borderRadius: 999,
         padding: '2px 10px',
-        border: `1px solid ${muted ? '#3a4654' : '#3f6cb0'}`,
-        color: muted ? '#8b95a1' : '#e8eef4',
+        border: `1px solid ${muted ? 'var(--nx-border-strong, #3a4654)' : 'var(--nx-accent-border, #3f6cb0)'}`,
+        color: muted ? 'var(--nx-text-muted, #8b95a1)' : 'var(--nx-text, #e8eef4)',
       }}
     >
       {label}
@@ -158,7 +158,7 @@ export function PrivacySection() {
       >
         {stages.map((stage) => (
           <div key={stage.id} style={{ ...settingsRow, justifyContent: 'space-between' }}>
-            <span style={{ color: '#e8eef4', fontSize: 13 }}>{t(STAGE_LABEL[stage.id])}</span>
+            <span style={{ color: 'var(--nx-text, #e8eef4)', fontSize: 13 }}>{t(STAGE_LABEL[stage.id])}</span>
             {stage.location ? (
               <span style={{ display: 'flex', gap: 6 }}>
                 {chip(t(LOCATION_LABEL[stage.location]), stage.location === 'unknown')}

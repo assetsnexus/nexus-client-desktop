@@ -62,9 +62,9 @@ function LocalCommandRow({ skill }: { skill: LocalCommandSkill }) {
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       <div style={settingsRow}>
         <strong style={{ fontSize: 14 }}>{skill.title}</strong>
-        <span style={{ color: '#9aa7b5', fontSize: 12 }}>{skill.oneLiner}</span>
+        <span style={{ color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 12 }}>{skill.oneLiner}</span>
       </div>
-      <ul style={{ margin: '0 0 8px', paddingLeft: 18, color: '#6b7784', fontSize: 12 }}>
+      <ul style={{ margin: '0 0 8px', paddingLeft: 18, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>
         {skill.commands.map((c) => (
           <li key={c.id}>
             <code>{c.os}</code> · {c.access}

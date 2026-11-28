@@ -250,7 +250,7 @@ export function WakeSettingsPanel() {
     return (
       <section style={section}>
         <h2 style={{ margin: 0, fontSize: 15 }}>Wake words</h2>
-        <p style={{ margin: 0, color: '#6b7784', fontSize: 12 }}>Loading…</p>
+        <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>Loading…</p>
       </section>
     );
   }
@@ -323,7 +323,7 @@ export function WakeSettingsPanel() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <h2 style={{ margin: 0, fontSize: 15 }}>Wake words</h2>
         <span style={{ flex: 1 }} />
-        {saved ? <span style={{ color: '#4ade80', fontSize: 12 }}>Saved</span> : null}
+        {saved ? <span style={{ color: 'var(--nx-success, #4ade80)', fontSize: 12 }}>Saved</span> : null}
       </div>
       <WakeReadinessDashboard
         settings={settings}
@@ -332,7 +332,7 @@ export function WakeSettingsPanel() {
         binary={binary}
         gpuStt={gpuStt}
       />
-      <p style={{ margin: 0, color: '#6b7784', fontSize: 11, lineHeight: 1.5 }}>
+      <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 11, lineHeight: 1.5 }}>
         Say a phrase to open an agent&apos;s chat and start dictation. Detection runs{' '}
         <strong>entirely on this device</strong> — nothing is reported, not even that a word fired.
         Install a speech model in “Local speech models” above to wake on <em>any</em> phrase
@@ -346,10 +346,10 @@ export function WakeSettingsPanel() {
           disabled={busy}
           onChange={(e) => void persist({ ...settings, enabled: e.target.checked })}
         />
-        <span style={{ color: '#e8eef4' }}>Listen for wake words on this device</span>
+        <span style={{ color: 'var(--nx-text, #e8eef4)' }}>Listen for wake words on this device</span>
         <span style={{ flex: 1 }} />
         {binary ? (
-          <span style={{ fontSize: 11, color: binary.installed ? '#4ade80' : '#6b7784' }}>
+          <span style={{ fontSize: 11, color: binary.installed ? 'var(--nx-success, #4ade80)' : 'var(--nx-text-muted, #6b7784)' }}>
             engine {binary.installed ? 'ready' : 'not installed'}
           </span>
         ) : null}
@@ -418,7 +418,7 @@ export function WakeSettingsPanel() {
             </option>
           ))}
         </select>
-        <span style={{ color: '#6b7784' }}>
+        <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
           {ACTIVATION_MODES.find((m) => m.id === settings.activationMode)?.help}
         </span>
       </label>
@@ -439,7 +439,7 @@ export function WakeSettingsPanel() {
             </option>
           ))}
         </select>
-        <span style={{ color: '#6b7784' }}>
+        <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
           {CAPTURE_MODES.find((m) => m.id === settings.captureMode)?.help}
         </span>
       </label>
@@ -504,7 +504,7 @@ export function WakeSettingsPanel() {
               </option>
             ))}
           </select>
-          <span style={{ color: '#6b7784' }}>
+          <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
             {UNSENT_POLICIES.find((p) => p.id === settings.unsentPolicy)?.help}
           </span>
         </label>
@@ -518,7 +518,7 @@ export function WakeSettingsPanel() {
             disabled={busy}
             onChange={(e) => void persist({ ...settings, autoMapAgents: e.target.checked })}
           />
-          <span style={{ color: '#e8eef4' }}>
+          <span style={{ color: 'var(--nx-text, #e8eef4)' }}>
             Auto-map agents to wake words (each agent&apos;s chat name)
           </span>
         </label>
@@ -528,7 +528,7 @@ export function WakeSettingsPanel() {
               <span>
                 Auto-map engine
                 {!settings.autoMapModelId && installedStt.length ? (
-                  <span style={{ color: '#fbbf24' }}> · selecting…</span>
+                  <span style={{ color: 'var(--nx-warning, #fbbf24)' }}> · selecting…</span>
                 ) : null}
               </span>
               <select
@@ -551,7 +551,7 @@ export function WakeSettingsPanel() {
                   </option>
                 )}
               </select>
-              <span style={{ color: '#6b7784' }}>
+              <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
                 An agent is woken by its own name, so auto-mapped agents use a speech model that
                 transcribes locally and matches the name as text.
               </span>
@@ -589,10 +589,10 @@ export function WakeSettingsPanel() {
                     );
                   })
                 ) : (
-                  <span style={{ color: '#6b7784' }}>Sign in to list agents.</span>
+                  <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>Sign in to list agents.</span>
                 )}
               </div>
-              <span style={{ color: '#6b7784' }}>
+              <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
                 {settings.autoMapMode === 'blocklist'
                   ? 'Checked agents are excluded from auto-mapping.'
                   : 'Only checked agents are auto-mapped.'}
@@ -611,7 +611,7 @@ export function WakeSettingsPanel() {
       />
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <strong style={{ fontSize: 12, color: '#9aa7b5' }}>Your wake words</strong>
+        <strong style={{ fontSize: 12, color: 'var(--nx-text-secondary, #9aa7b5)' }}>Your wake words</strong>
         <span style={{ flex: 1 }} />
         <ExternalWakeLinks />
       </div>
@@ -630,7 +630,7 @@ export function WakeSettingsPanel() {
           />
         ))
       ) : (
-        <span style={{ fontSize: 11, color: '#6b7784' }}>
+        <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>
           No custom wake words yet. Add one below, or turn on auto-mapping to use each agent&apos;s
           name.
         </span>
@@ -648,26 +648,26 @@ export function WakeSettingsPanel() {
           {showTrainingHelp ? 'Hide training guide' : 'Train your own wake word'}
         </button>
         {!patternModels.length ? (
-          <span style={{ color: '#fbbf24', fontSize: 11 }}>
+          <span style={{ color: 'var(--nx-warning, #fbbf24)', fontSize: 11 }}>
             No wake or speech models in the catalog yet — use “Refresh catalog” in Local speech models.
           </span>
         ) : installedStt.length === 0 && wakeModels.every((m) => m.installState !== 'installed') ? (
-          <span style={{ color: '#fbbf24', fontSize: 11 }}>
+          <span style={{ color: 'var(--nx-warning, #fbbf24)', fontSize: 11 }}>
             Install a speech model (any phrase) or a wake-word model above to arm a wake word.
           </span>
         ) : null}
       </div>
 
       {showTrainingHelp ? (
-        <div style={{ ...card, background: '#101823' }}>
-          <strong style={{ fontSize: 12, color: '#e8eef4' }}>Custom wake words</strong>
-          <p style={{ margin: 0, fontSize: 11, color: '#9aa7b5', lineHeight: 1.55 }}>
+        <div style={{ ...card, background: 'var(--nx-surface, #101823)' }}>
+          <strong style={{ fontSize: 12, color: 'var(--nx-text, #e8eef4)' }}>Custom wake words</strong>
+          <p style={{ margin: 0, fontSize: 11, color: 'var(--nx-text-secondary, #9aa7b5)', lineHeight: 1.55 }}>
             A wake word is just text by default: any phrase (an agent name, a nickname) is matched by
             on-device speech recognition — no training needed. Optionally, you can bring your own
             trained <strong>openWakeWord</strong> keyword model for a fixed phrase; it fires faster
             on low-power machines.
           </p>
-          <ol style={{ margin: 0, paddingLeft: 16, fontSize: 11, color: '#9aa7b5', lineHeight: 1.6 }}>
+          <ol style={{ margin: 0, paddingLeft: 16, fontSize: 11, color: 'var(--nx-text-secondary, #9aa7b5)', lineHeight: 1.6 }}>
             <li>
               Text-only (recommended): install a speech model above, add a wake word, and choose the
               speech model as its engine.
@@ -688,7 +688,7 @@ export function WakeSettingsPanel() {
       ) : null}
 
       {!agents.length ? (
-        <span style={{ color: '#6b7784', fontSize: 11 }}>
+        <span style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>
           Sign in to list the agents a wake word can activate.
         </span>
       ) : null}

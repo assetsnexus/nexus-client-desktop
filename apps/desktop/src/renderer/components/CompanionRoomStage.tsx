@@ -56,7 +56,7 @@ const hint: CSSProperties = {
   height: '100%',
   margin: 0,
   padding: 16,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
   fontSize: 13,
   textAlign: 'center',
 };

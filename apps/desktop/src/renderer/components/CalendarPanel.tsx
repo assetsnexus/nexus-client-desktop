@@ -10,7 +10,7 @@ const wrap: CSSProperties = {
   height: '100%',
   display: 'flex',
   flexDirection: 'column',
-  background: '#0f1419',
+  background: 'var(--nx-bg, #0f1419)',
 };
 
 const head: CSSProperties = {
@@ -18,29 +18,29 @@ const head: CSSProperties = {
   alignItems: 'center',
   gap: 10,
   padding: '10px 14px',
-  borderBottom: '1px solid #2a333d',
-  background: '#12171c',
+  borderBottom: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-surface-alt, #12171c)',
   flexShrink: 0,
 };
 
 const btn: CSSProperties = {
   padding: '5px 10px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 12,
 };
 
-const primaryBtn: CSSProperties = { ...btn, border: '1px solid #3f6cb0', background: '#2f5c9e', color: '#fff', fontWeight: 600 };
+const primaryBtn: CSSProperties = { ...btn, border: '1px solid var(--nx-accent-border, #3f6cb0)', background: 'var(--nx-accent, #2f5c9e)', color: '#fff', fontWeight: 600 };
 
 const input: CSSProperties = {
   padding: '7px 9px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#0f1419',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 13,
 };
 
@@ -48,7 +48,7 @@ const kindColors: Record<CalendarMeetingKind, string> = {
   nexus: '#7aa2f7',
   zoom: '#4a9eff',
   teams: '#8b8bf5',
-  google_meet: '#4ade80',
+  google_meet: 'var(--nx-success, #4ade80)',
   webex: '#38bdf8',
   custom: '#a78bfa',
   in_person: '#94a3b8',
@@ -227,14 +227,14 @@ export function CalendarPanel() {
           Today
         </button>
         <span style={{ flex: 1 }} />
-        {busy ? <span style={{ fontSize: 11, color: '#6b7784' }}>Loading…</span> : null}
+        {busy ? <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>Loading…</span> : null}
         <button type="button" style={primaryBtn} onClick={() => setComposing((v) => !v)}>
           {composing ? 'Close' : 'New meeting'}
         </button>
       </div>
 
       {composing ? (
-        <div style={{ padding: 12, borderBottom: '1px solid #2a333d', display: 'grid', gap: 8 }}>
+        <div style={{ padding: 12, borderBottom: '1px solid var(--nx-border, #2a333d)', display: 'grid', gap: 8 }}>
           <input style={input} placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <input
@@ -279,8 +279,8 @@ export function CalendarPanel() {
         </div>
       ) : null}
 
-      {error ? <p style={{ padding: '8px 14px', color: '#f2a1a1', fontSize: 12 }}>{error}</p> : null}
-      {notice ? <p style={{ padding: '8px 14px', color: '#fbbf24', fontSize: 12 }}>{notice}</p> : null}
+      {error ? <p style={{ padding: '8px 14px', color: 'var(--nx-error, #f2a1a1)', fontSize: 12 }}>{error}</p> : null}
+      {notice ? <p style={{ padding: '8px 14px', color: 'var(--nx-warning, #fbbf24)', fontSize: 12 }}>{notice}</p> : null}
 
       <div style={{ flex: 1, minHeight: 0, display: 'flex', overflow: 'hidden' }}>
         <div style={{ flex: 1, display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', overflow: 'hidden' }}>
@@ -292,13 +292,13 @@ export function CalendarPanel() {
               <div
                 key={key}
                 style={{
-                  borderRight: '1px solid #1e2731',
+                  borderRight: '1px solid var(--nx-border-soft, #1e2731)',
                   padding: 6,
                   overflowY: 'auto',
                   background: isToday ? '#131b24' : 'transparent',
                 }}
               >
-                <div style={{ fontSize: 11, color: '#6b7784', marginBottom: 6 }}>
+                <div style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)', marginBottom: 6 }}>
                   {day.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric' })}
                 </div>
                 {dayEvents.map((row) => (
@@ -330,7 +330,7 @@ function EventCard({
     <div
       style={{
         borderLeft: `3px solid ${kindColors[row.meetingKind]}`,
-        background: '#151b22',
+        background: 'var(--nx-surface, #151b22)',
         borderRadius: 6,
         padding: '6px 8px',
         marginBottom: 6,
@@ -339,7 +339,7 @@ function EventCard({
       }}
     >
       <div style={{ fontSize: 12, fontWeight: 600 }}>{row.title}</div>
-      <div style={{ fontSize: 11, color: '#6b7784' }}>
+      <div style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>
         {row.allDay ? 'All day' : time} · {kindLabels[row.meetingKind]}
       </div>
       {row.myStatus === 'needs_action' ? (

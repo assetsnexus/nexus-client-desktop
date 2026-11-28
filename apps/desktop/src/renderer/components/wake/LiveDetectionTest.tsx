@@ -69,10 +69,10 @@ export function LiveDetectionTest({
   }, [test]);
 
   return (
-    <div style={{ ...card, background: '#101823' }}>
+    <div style={{ ...card, background: 'var(--nx-surface, #101823)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <strong style={{ fontSize: 12, color: '#e8eef4' }}>Test detection</strong>
-        <span style={{ fontSize: 11, color: '#6b7784' }}>
+        <strong style={{ fontSize: 12, color: 'var(--nx-text, #e8eef4)' }}>Test detection</strong>
+        <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>
           runs on this machine; nothing is sent and nothing opens
         </span>
         <span style={{ flex: 1 }} />
@@ -91,12 +91,12 @@ export function LiveDetectionTest({
           </button>
         )}
       </div>
-      {blockedReason ? <span style={{ fontSize: 11, color: '#ffd479' }}>{blockedReason}</span> : null}
+      {blockedReason ? <span style={{ fontSize: 11, color: 'var(--nx-warning, #ffd479)' }}>{blockedReason}</span> : null}
       {test ? (
         <span
           style={{
             fontSize: 11,
-            color: state === 'unavailable' ? '#fbbf24' : state === 'fired' ? '#4ade80' : '#9aa7b5',
+            color: state === 'unavailable' ? 'var(--nx-warning, #fbbf24)' : state === 'fired' ? 'var(--nx-success, #4ade80)' : 'var(--nx-text-secondary, #9aa7b5)',
           }}
         >
           {state === 'unavailable'
@@ -111,8 +111,8 @@ export function LiveDetectionTest({
           position: 'relative',
           height: 6,
           borderRadius: 999,
-          background: '#0f1419',
-          border: '1px solid #2a333d',
+          background: 'var(--nx-bg, #0f1419)',
+          border: '1px solid var(--nx-border, #2a333d)',
           overflow: 'hidden',
         }}
         aria-hidden
@@ -121,12 +121,12 @@ export function LiveDetectionTest({
           style={{
             height: '100%',
             width: `${Math.round(Math.min(1, Math.max(0, score)) * 100)}%`,
-            background: 'linear-gradient(90deg,#2f7d5f,#4ade80)',
+            background: 'linear-gradient(90deg,#2f7d5f,var(--nx-success, #4ade80))',
             transition: 'width 0.08s linear',
           }}
         />
       </div>
-      {error ? <span style={{ color: '#f87171', fontSize: 11 }}>{error}</span> : null}
+      {error ? <span style={{ color: 'var(--nx-error, #f87171)', fontSize: 11 }}>{error}</span> : null}
     </div>
   );
 }

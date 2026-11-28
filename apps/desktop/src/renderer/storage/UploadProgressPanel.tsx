@@ -16,8 +16,8 @@ import { formatBytes, transferPercent } from '../../shared/storage-transfer.js';
 import type { UploadItem, UploadQueueSnapshot } from './upload-queue.js';
 
 const panelStyle: CSSProperties = {
-  borderTop: '1px solid #2a333d',
-  background: '#12171c',
+  borderTop: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-surface-alt, #12171c)',
   padding: '8px 10px',
   maxHeight: 200,
   overflowY: 'auto',
@@ -26,18 +26,18 @@ const panelStyle: CSSProperties = {
 const btnStyle: CSSProperties = {
   padding: '3px 8px',
   borderRadius: 6,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 11,
 };
 
 const STATE_COLOR: Record<UploadItem['state'], string> = {
-  queued: '#8a97a5',
+  queued: 'var(--nx-text-secondary, #8a97a5)',
   uploading: '#6fa8dc',
-  done: '#8fd08f',
-  failed: '#f2a1a1',
+  done: 'var(--nx-success, #8fd08f)',
+  failed: 'var(--nx-error, #f2a1a1)',
   cancelled: '#c9a227',
 };
 
@@ -61,8 +61,8 @@ export function UploadProgressPanel(props: UploadProgressPanelProps) {
   return (
     <div style={panelStyle} data-testid="upload-progress-panel">
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-        <span style={{ fontSize: 11, color: '#9aa7b5', textTransform: 'uppercase' }}>Uploads</span>
-        <span style={{ fontSize: 11, color: '#6b7784' }} data-testid="upload-aggregate">
+        <span style={{ fontSize: 11, color: 'var(--nx-text-secondary, #9aa7b5)', textTransform: 'uppercase' }}>Uploads</span>
+        <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }} data-testid="upload-aggregate">
           {snapshot.counts.done}/{snapshot.items.length} done · {formatBytes(snapshot.sentBytes)} /{' '}
           {formatBytes(snapshot.totalBytes)}
           {snapshot.indeterminate ? ' (some sizes are estimates)' : aggregate != null ? ` · ${aggregate}%` : ''}
@@ -121,7 +121,7 @@ export function UploadRow({
         {label}
       </span>
 
-      <span style={{ width: 130, height: 6, background: '#0b1015', borderRadius: 3, overflow: 'hidden', flexShrink: 0 }}>
+      <span style={{ width: 130, height: 6, background: 'var(--nx-bg-deep, #0b1015)', borderRadius: 3, overflow: 'hidden', flexShrink: 0 }}>
         {item.state === 'uploading' && percent == null ? (
           // Honestly indeterminate: no byte granularity from the transport.
           <span

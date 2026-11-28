@@ -40,7 +40,7 @@ const shell: CSSProperties = {
   minHeight: 0,
   display: 'flex',
   flexDirection: 'column',
-  background: '#0d1218',
+  background: 'var(--nx-bg-deep, #0d1218)',
 };
 
 const header: CSSProperties = {
@@ -48,7 +48,7 @@ const header: CSSProperties = {
   alignItems: 'center',
   gap: 10,
   padding: '14px 20px',
-  borderBottom: '1px solid #222b34',
+  borderBottom: '1px solid var(--nx-border-soft, #222b34)',
   flexShrink: 0,
 };
 
@@ -63,7 +63,7 @@ const nav: CSSProperties = {
   flexShrink: 0,
   boxSizing: 'border-box',
   padding: '10px 8px',
-  borderRight: '1px solid #222b34',
+  borderRight: '1px solid var(--nx-border-soft, #222b34)',
   overflowY: 'auto',
 };
 
@@ -91,8 +91,8 @@ function navButton(active: boolean): CSSProperties {
     marginBottom: 2,
     borderRadius: 8,
     border: '1px solid transparent',
-    background: active ? '#1c2836' : 'transparent',
-    color: active ? '#e8eef4' : '#9aa7b5',
+    background: active ? 'var(--nx-surface-raised, #1c2836)' : 'transparent',
+    color: active ? 'var(--nx-text, #e8eef4)' : 'var(--nx-text-secondary, #9aa7b5)',
     cursor: 'pointer',
     fontSize: 13,
     fontWeight: active ? 600 : 500,
@@ -103,9 +103,9 @@ const doneButton: CSSProperties = {
   marginLeft: 'auto',
   padding: '7px 14px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#1c2430',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  color: 'var(--nx-text, #e8eef4)',
   cursor: 'pointer',
   fontSize: 13,
 };
@@ -193,9 +193,9 @@ export function StorageHubPanel({
         style={{
           padding: '8px 10px',
           borderRadius: 8,
-          border: '1px solid #3a4654',
-          background: '#0f1419',
-          color: '#e8eef4',
+          border: '1px solid var(--nx-border-strong, #3a4654)',
+          background: 'var(--nx-bg, #0f1419)',
+          color: 'var(--nx-text, #e8eef4)',
           fontSize: 13,
         }}
         value={active}

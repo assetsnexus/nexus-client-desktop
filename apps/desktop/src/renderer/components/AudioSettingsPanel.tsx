@@ -23,8 +23,8 @@ const section: CSSProperties = {
   gap: 12,
   padding: 14,
   borderRadius: 12,
-  background: '#151b22',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 const field: CSSProperties = {
@@ -32,15 +32,15 @@ const field: CSSProperties = {
   flexDirection: 'column',
   gap: 4,
   fontSize: 12,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
 };
 
 const input: CSSProperties = {
   padding: '6px 9px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#0f1419',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 13,
 };
 
@@ -50,10 +50,10 @@ const chip: CSSProperties = {
   gap: 6,
   padding: '2px 8px',
   borderRadius: 999,
-  background: '#1c2430',
-  border: '1px solid #3a4654',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
   fontSize: 11,
-  color: '#cbd5e1',
+  color: 'var(--nx-text-soft, #cbd5e1)',
 };
 
 const DEFAULT_SENTINEL = '__default__';
@@ -118,7 +118,7 @@ export function AudioSettingsPanel() {
         <h2 style={{ margin: 0, fontSize: 15 }}>Audio</h2>
         <span style={{ flex: 1 }} />
         {!snapshot.hasMicPermission ? (
-          <span style={{ fontSize: 11, color: '#fbbf24' }} title="Device names appear once microphone access is granted.">
+          <span style={{ fontSize: 11, color: 'var(--nx-warning, #fbbf24)' }} title="Device names appear once microphone access is granted.">
             device names need microphone permission
           </span>
         ) : null}
@@ -126,7 +126,7 @@ export function AudioSettingsPanel() {
 
       {/* Outputs */}
       <div style={{ ...field, gap: 8 }}>
-        <strong style={{ fontSize: 12, color: '#e8eef4' }}>Output</strong>
+        <strong style={{ fontSize: 12, color: 'var(--nx-text, #e8eef4)' }}>Output</strong>
         <label style={field}>
           <span>Primary speaker for agent speech</span>
           <select
@@ -146,7 +146,7 @@ export function AudioSettingsPanel() {
           </select>
         </label>
 
-        <span style={{ color: '#9aa7b5' }}>
+        <span style={{ color: 'var(--nx-text-secondary, #9aa7b5)' }}>
           Other speakers the agent is allowed to use (it can switch to one, or
           broadcast to all of them, using its audio tools):
         </span>
@@ -167,7 +167,7 @@ export function AudioSettingsPanel() {
               );
             })
           ) : (
-            <span style={{ color: '#6b7784' }}>
+            <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
               No other speakers detected. Connect one to allow the agent to route or broadcast.
             </span>
           )}
@@ -175,8 +175,8 @@ export function AudioSettingsPanel() {
       </div>
 
       {/* Inputs */}
-      <div style={{ ...field, gap: 8, borderTop: '1px solid #222b34', paddingTop: 12 }}>
-        <strong style={{ fontSize: 12, color: '#e8eef4' }}>Input</strong>
+      <div style={{ ...field, gap: 8, borderTop: '1px solid var(--nx-border-soft, #222b34)', paddingTop: 12 }}>
+        <strong style={{ fontSize: 12, color: 'var(--nx-text, #e8eef4)' }}>Input</strong>
         <label style={field}>
           <span>Microphone for your speech (speech-to-text)</span>
           <select
@@ -196,7 +196,7 @@ export function AudioSettingsPanel() {
           </select>
         </label>
 
-        <span style={{ color: '#9aa7b5' }}>
+        <span style={{ color: 'var(--nx-text-secondary, #9aa7b5)' }}>
           Additional microphones that also listen for wake words (a phrase spoken
           near any of them activates the agent):
         </span>
@@ -217,13 +217,13 @@ export function AudioSettingsPanel() {
               );
             })
           ) : (
-            <span style={{ color: '#6b7784' }}>
+            <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
               No other microphones detected.
             </span>
           )}
         </div>
         {settings.input.wakeInputIds.length ? (
-          <span style={{ fontSize: 11, color: '#6b7784' }}>
+          <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>
             {settings.input.wakeInputIds.length} extra microphone
             {settings.input.wakeInputIds.length === 1 ? '' : 's'} will listen for wake words in
             addition to the primary one.

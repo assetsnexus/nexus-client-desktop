@@ -22,6 +22,9 @@ import { sandboxBadgeStyle } from '../sandbox/badge-style.js';
 import { useI18n, type MessageKey } from '../i18n/index.js';
 import { linkBrands } from '../i18n/brand-links.js';
 import { LanguageSelector } from './LanguageSelector.js';
+import { BrandFooter } from './BrandFooter.js';
+import nexusLogoOnLight from '../assets/nexus-logo-on-light.png';
+import nexusLogoOnDark from '../assets/nexus-logo-on-dark.png';
 
 const page: CSSProperties = {
   height: '100%',
@@ -50,8 +53,8 @@ const card: CSSProperties = {
   gap: 14,
   padding: 24,
   borderRadius: 14,
-  background: '#151b22',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 const field: CSSProperties = {
@@ -59,23 +62,23 @@ const field: CSSProperties = {
   flexDirection: 'column',
   gap: 6,
   fontSize: 12,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
 };
 
 const input: CSSProperties = {
   padding: '9px 11px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#0f1419',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 14,
 };
 
 const button: CSSProperties = {
   padding: '10px 12px',
   borderRadius: 8,
-  border: '1px solid #3f6cb0',
-  background: '#2f5c9e',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
   color: '#fff',
   cursor: 'pointer',
   fontSize: 14,
@@ -85,7 +88,7 @@ const button: CSSProperties = {
 const ghostButton: CSSProperties = {
   padding: '10px 12px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
   background: 'transparent',
   color: '#c3ceda',
   cursor: 'pointer',
@@ -93,9 +96,9 @@ const ghostButton: CSSProperties = {
   fontWeight: 600,
 };
 
-const errorText: CSSProperties = { color: '#f2a1a1', fontSize: 13, margin: 0 };
+const errorText: CSSProperties = { color: 'var(--nx-error, #f2a1a1)', fontSize: 13, margin: 0 };
 
-const hint: CSSProperties = { color: '#9aa7b5', fontSize: 13, margin: 0, textAlign: 'center' };
+const hint: CSSProperties = { color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 13, margin: 0, textAlign: 'center' };
 
 /** Row of chips letting the user pick which 2FA factor to complete with. */
 const methodPicker: CSSProperties = {
@@ -108,8 +111,8 @@ const methodPicker: CSSProperties = {
 const methodChip: CSSProperties = {
   padding: '6px 12px',
   borderRadius: 999,
-  border: '1px solid #2a333d',
-  background: '#0f1419',
+  border: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-bg, #0f1419)',
   color: '#c3cdd8',
   fontSize: 12,
   cursor: 'pointer',
@@ -144,8 +147,8 @@ const tabs: CSSProperties = {
   gap: 4,
   padding: 4,
   borderRadius: 10,
-  background: '#0f1419',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-bg, #0f1419)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 const tab = (active: boolean): CSSProperties => ({
@@ -156,8 +159,8 @@ const tab = (active: boolean): CSSProperties => ({
   cursor: 'pointer',
   fontSize: 13,
   fontWeight: 600,
-  background: active ? '#2f5c9e' : 'transparent',
-  color: active ? '#fff' : '#9aa7b5',
+  background: active ? 'var(--nx-accent, #2f5c9e)' : 'transparent',
+  color: active ? '#fff' : 'var(--nx-text-secondary, #9aa7b5)',
 });
 
 const qrFrame: CSSProperties = {
@@ -166,16 +169,16 @@ const qrFrame: CSSProperties = {
   placeItems: 'center',
   padding: 10,
   borderRadius: 12,
-  background: '#e8eef4',
+  background: 'var(--nx-text, #e8eef4)',
 };
 
 const codeBadge: CSSProperties = {
   alignSelf: 'center',
   padding: '8px 16px',
   borderRadius: 8,
-  background: '#0f1419',
-  border: '1px solid #3a4654',
-  color: '#e8eef4',
+  background: 'var(--nx-bg, #0f1419)',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  color: 'var(--nx-text, #e8eef4)',
   fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
   fontSize: 22,
   fontWeight: 700,
@@ -192,7 +195,7 @@ const footer: CSSProperties = {
   flexShrink: 0,
   borderTop: '1px solid #1e262e',
   fontSize: 12,
-  color: '#6b7784',
+  color: 'var(--nx-text-muted, #6b7784)',
 };
 
 const linkBtn: CSSProperties = {
@@ -214,7 +217,7 @@ const linkRow: CSSProperties = {
   justifyContent: 'center',
   alignItems: 'baseline',
   fontSize: 13,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
   margin: 0,
 };
 
@@ -222,9 +225,9 @@ const linkRow: CSSProperties = {
 const select: CSSProperties = {
   padding: '9px 11px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#0f1419',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 14,
   width: '100%',
 };
@@ -257,7 +260,7 @@ const sandboxNotice: CSSProperties = {
   width: 380,
   padding: '10px 12px',
   borderRadius: 10,
-  border: '1px solid #efb15a',
+  border: '1px solid var(--nx-warning, #efb15a)',
   background: '#2a2114',
   color: '#f0d9ab',
   fontSize: 12,
@@ -630,7 +633,7 @@ export function LoginForm({
           </label>
         ) : (
           <>
-            <p style={{ ...hint, color: '#9aa7b5' }}>
+            <p style={{ ...hint, color: 'var(--nx-text-secondary, #9aa7b5)' }}>
               {stepUpIsAuthenticator
                 ? t('login.twoFactor.authenticator')
                 : t(isPhone ? 'login.twoFactor.sentPhone' : 'login.twoFactor.sentEmail', {
@@ -887,7 +890,7 @@ export function LoginForm({
               // Inline SVG generated by the `qrcode` browser build.
               <div style={{ width: 220, height: 220 }} dangerouslySetInnerHTML={{ __html: qrSvg }} />
             ) : (
-              <div style={{ width: 220, height: 220, display: 'grid', placeItems: 'center', color: '#6b7784' }}>
+              <div style={{ width: 220, height: 220, display: 'grid', placeItems: 'center', color: 'var(--nx-text-muted, #6b7784)' }}>
                 {t('login.qr.generating')}
               </div>
             )}
@@ -982,6 +985,41 @@ export function LoginForm({
           </div>
         ) : null}
         {!twoFactor ? (
+          <div
+            style={{
+              width: 380,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 6,
+              marginBottom: 6,
+            }}
+          >
+            <img
+              src={nexusLogoOnLight}
+              alt="Xchange Nexus"
+              className="nx-logo-light"
+              style={{ height: 34, width: 'auto' }}
+            />
+            <img
+              src={nexusLogoOnDark}
+              alt="Xchange Nexus"
+              className="nx-logo-dark"
+              style={{ height: 34, width: 'auto' }}
+            />
+            <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>
+              Agents &amp; inference by{' '}
+              <button
+                type="button"
+                style={linkBtn}
+                onClick={() => void bridge.openExternal('https://omnibot.ai')}
+              >
+                OmniBot.OS
+              </button>
+            </span>
+          </div>
+        ) : null}
+        {!twoFactor ? (
           <div style={{ ...tabs, width: 380 }}>
             {tabLabels.map(({ id, key }) => (
               <button
@@ -1053,6 +1091,7 @@ export function LoginForm({
           })}
         </span>
       </div>
+      <BrandFooter />
     </div>
   );
 }

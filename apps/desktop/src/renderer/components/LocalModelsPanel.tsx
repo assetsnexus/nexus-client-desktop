@@ -27,8 +27,8 @@ const section: CSSProperties = {
   gap: 12,
   padding: 18,
   borderRadius: 12,
-  background: '#151b22',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-surface, #151b22)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 const field: CSSProperties = {
@@ -36,15 +36,15 @@ const field: CSSProperties = {
   flexDirection: 'column',
   gap: 6,
   fontSize: 12,
-  color: '#9aa7b5',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
 };
 
 const input: CSSProperties = {
   padding: '8px 10px',
   borderRadius: 8,
-  border: '1px solid #3a4654',
-  background: '#0f1419',
-  color: '#e8eef4',
+  border: '1px solid var(--nx-border-strong, #3a4654)',
+  background: 'var(--nx-bg, #0f1419)',
+  color: 'var(--nx-text, #e8eef4)',
   fontSize: 13,
 };
 
@@ -52,8 +52,8 @@ const button: CSSProperties = {
   alignSelf: 'flex-start',
   padding: '6px 12px',
   borderRadius: 8,
-  border: '1px solid #3f6cb0',
-  background: '#2f5c9e',
+  border: '1px solid var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
   color: '#fff',
   cursor: 'pointer',
   fontSize: 12,
@@ -62,9 +62,9 @@ const button: CSSProperties = {
 
 const ghostButton: CSSProperties = {
   ...button,
-  background: '#1c2430',
-  borderColor: '#3a4654',
-  color: '#e8eef4',
+  background: 'var(--nx-surface-raised, #1c2430)',
+  borderColor: 'var(--nx-border-strong, #3a4654)',
+  color: 'var(--nx-text, #e8eef4)',
   fontWeight: 500,
 };
 
@@ -74,20 +74,20 @@ const card: CSSProperties = {
   gap: 10,
   padding: 12,
   borderRadius: 10,
-  background: '#0f1419',
-  border: '1px solid #2a333d',
+  background: 'var(--nx-bg, #0f1419)',
+  border: '1px solid var(--nx-border, #2a333d)',
 };
 
 const healthColors: Record<string, string> = {
-  healthy: '#4ade80',
-  unreachable: '#f2a1a1',
-  disabled: '#8b95a1',
-  checking: '#fbbf24',
-  unknown: '#8b95a1',
+  healthy: 'var(--nx-success, #4ade80)',
+  unreachable: 'var(--nx-error, #f2a1a1)',
+  disabled: 'var(--nx-text-muted, #8b95a1)',
+  checking: 'var(--nx-warning, #fbbf24)',
+  unknown: 'var(--nx-text-muted, #8b95a1)',
 };
 
 function HealthChip({ health }: { health: string }) {
-  const color = healthColors[health] ?? '#8b95a1';
+  const color = healthColors[health] ?? 'var(--nx-text-muted, #8b95a1)';
   return (
     <span
       style={{
@@ -190,11 +190,11 @@ function InstanceCard({
             disabled={busy}
             onChange={(e) => setDraft({ ...draft, enabled: e.target.checked })}
           />
-          <span style={{ color: '#e8eef4', fontWeight: 600 }}>{draft.label || 'Untitled instance'}</span>
+          <span style={{ color: 'var(--nx-text, #e8eef4)', fontWeight: 600 }}>{draft.label || 'Untitled instance'}</span>
         </label>
         {shown ? <HealthChip health={shown.health} /> : null}
         {shown?.busy ? (
-          <span style={{ fontSize: 11, color: '#fbbf24' }} title="Reports in-flight work">
+          <span style={{ fontSize: 11, color: 'var(--nx-warning, #fbbf24)' }} title="Reports in-flight work">
             busy
           </span>
         ) : null}
@@ -286,14 +286,14 @@ function InstanceCard({
       ) : null}
 
       {shown?.models.length ? (
-        <ul style={{ margin: 0, paddingLeft: 18, color: '#9aa7b5', fontSize: 12 }}>
+        <ul style={{ margin: 0, paddingLeft: 18, color: 'var(--nx-text-secondary, #9aa7b5)', fontSize: 12 }}>
           {shown.models.slice(0, 12).map((m) => (
             <li key={m.id}>{m.name}</li>
           ))}
           {shown.models.length > 12 ? <li>… {shown.models.length - 12} more</li> : null}
         </ul>
       ) : shown?.detail ? (
-        <span style={{ fontSize: 11, color: '#6b7784' }}>{shown.detail}</span>
+        <span style={{ fontSize: 11, color: 'var(--nx-text-muted, #6b7784)' }}>{shown.detail}</span>
       ) : null}
 
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -308,7 +308,7 @@ function InstanceCard({
         <button type="button" style={ghostButton} disabled={busy || testing} onClick={() => void runTest()}>
           {testing ? 'Testing…' : 'Test'}
         </button>
-        {dirty ? <span style={{ fontSize: 11, color: '#fbbf24' }}>Unsaved changes</span> : null}
+        {dirty ? <span style={{ fontSize: 11, color: 'var(--nx-warning, #fbbf24)' }}>Unsaved changes</span> : null}
       </div>
     </div>
   );
@@ -353,7 +353,7 @@ export function LocalModelsPanel() {
     return (
       <section style={section}>
         <h2 style={{ margin: 0, fontSize: 16 }}>Local models</h2>
-        <p style={{ margin: 0, color: '#6b7784', fontSize: 12 }}>Loading…</p>
+        <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>Loading…</p>
       </section>
     );
   }
@@ -372,7 +372,7 @@ export function LocalModelsPanel() {
           Refresh
         </button>
       </div>
-      <p style={{ margin: 0, color: '#6b7784', fontSize: 12 }}>
+      <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>
         Ollama and ComfyUI instances on this machine or your own network. Add as many as you like;
         jobs are routed across the healthy, idle ones. Each instance can use a self-signed{' '}
         <code>https</code> endpoint with an explicit TLS opt-in or a custom CA.
@@ -396,14 +396,14 @@ export function LocalModelsPanel() {
             </option>
           ))}
         </select>
-        <span style={{ color: '#6b7784' }}>
+        <span style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
           {POLICIES.find((p) => p.id === config.policy)?.help}
         </span>
       </label>
 
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
         <HealthChip health={routed ? 'healthy' : 'disabled'} />
-        <span style={{ color: '#6b7784', fontSize: 12 }}>
+        <span style={{ color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>
           {routed ? `Next job routes to “${routed.label}”` : 'No healthy instance to route to'}
         </span>
       </div>
@@ -420,7 +420,7 @@ export function LocalModelsPanel() {
       ))}
 
       {!config.instances.length ? (
-        <p style={{ margin: 0, color: '#6b7784', fontSize: 12 }}>
+        <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 12 }}>
           No instances configured. ComfyUI is a preview: Ollama exposes model listing and load
           state, ComfyUI exposes health and its queue.
         </p>
@@ -435,7 +435,7 @@ export function LocalModelsPanel() {
         >
           Add an instance
         </button>
-        {error ? <span style={{ color: '#f87171', fontSize: 12 }}>{error}</span> : null}
+        {error ? <span style={{ color: 'var(--nx-error, #f87171)', fontSize: 12 }}>{error}</span> : null}
       </div>
     </section>
   );
