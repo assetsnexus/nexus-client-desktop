@@ -2238,6 +2238,16 @@ function pickAudioUrl(data) {
   }
   return null;
 }
+async function resolvePlayableAudioUrl(client, url) {
+  if (!url || /^(data|blob):/i.test(url)) return url;
+  if (typeof client.fetchAudio !== "function") return url;
+  try {
+    const playable = await client.fetchAudio(url);
+    return playable || url;
+  } catch {
+    return url;
+  }
+}
 async function createAndPollTts(client, input, pollOpts) {
   const trimmed3 = input.text.trim().slice(0, 4e3);
   if (!trimmed3) {
@@ -2277,7 +2287,7 @@ async function createAndPollTts(client, input, pollOpts) {
   }
   const immediate = pickAudioUrl(started);
   if (immediate) {
-    return { ok: true, audioUrl: immediate, workloadId };
+    return { ok: true, audioUrl: await resolvePlayableAudioUrl(client, immediate), workloadId };
   }
   try {
     const done = await pollWorkload(client, workloadId, pollOpts);
@@ -2302,7 +2312,7 @@ async function createAndPollTts(client, input, pollOpts) {
         workloadId
       };
     }
-    return { ok: true, audioUrl, workloadId };
+    return { ok: true, audioUrl: await resolvePlayableAudioUrl(client, audioUrl), workloadId };
   } catch (err) {
     return {
       ok: false,

@@ -1619,6 +1619,12 @@ type CommandClient$1 = {
     send: (command: string, payload?: Record<string, unknown>, opts?: {
         requestId?: string;
     }) => Promise<SendResult$1 | unknown>;
+    /**
+     * Optional host hook: fetch a JWT-gated audio URL with the host's auth and
+     * return a playable (`data:`/`blob:`) URL. Region TTS results are served from
+     * an authenticated endpoint the renderer cannot play directly.
+     */
+    fetchAudio?: (url: string) => Promise<string | null>;
 };
 type AudioModalityFilter = 'stt' | 'tts' | 'both';
 type AudioModalityTransport = 'stt_batch' | 'stt_stream' | 'tts_batch' | 'tts_stream' | 'realtime_duplex';

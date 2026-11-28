@@ -2069,6 +2069,12 @@ export type NexusBridge = {
    */
   fetchAsset(url: string): Promise<AssetFetchResult>;
   /**
+   * Fetch a region audio result (TTS) with the session token and custom-CA
+   * trust. The renderer cannot play a JWT-gated `resultServeUrl` directly, so
+   * main fetches it and returns the bytes for a `data:` URL.
+   */
+  fetchAudio(url: string): Promise<AssetFetchResult>;
+  /**
    * Absolute OS path for a dropped `File`. Electron 32+ removed the `file.path`
    * property; `webUtils.getPathForFile` (preload-only) is the supported API and
    * is exposed here because the sandboxed renderer cannot reach `webUtils`.
@@ -2443,6 +2449,7 @@ export const IPC = {
   storageReleaseDrag: 'nexus:storage:release-drag',
   storagePreviewBytes: 'nexus:storage:preview-bytes',
   fetchAsset: 'nexus:fetch-asset',
+  fetchAudio: 'nexus:fetch-audio',
   syncGetState: 'nexus:sync:get-state',
   syncListRemoteFolders: 'nexus:sync:list-remote-folders',
   syncAddBinding: 'nexus:sync:add-binding',

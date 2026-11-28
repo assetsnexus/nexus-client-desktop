@@ -151,6 +151,11 @@ export function MeetingRoomPanel({
           apiBaseUrl,
           identity,
           fetchFn: createIpcFetch(),
+          fetchAudio: async (url) => {
+            const res = await bridge.fetchAudio(url);
+            if (!res.ok || !res.base64) return null;
+            return `data:${res.contentType || 'audio/mpeg'};base64,${res.base64}`;
+          },
         }),
       );
       const chat = createNexusChat({
@@ -245,6 +250,11 @@ export function MeetingRoomPanel({
         apiBaseUrl,
         identity,
         fetchFn: createIpcFetch(),
+        fetchAudio: async (url) => {
+          const res = await bridge.fetchAudio(url);
+          if (!res.ok || !res.base64) return null;
+          return `data:${res.contentType || 'audio/mpeg'};base64,${res.base64}`;
+        },
       }),
     );
     const host = createMeetingVoiceHost({

@@ -1821,6 +1821,37 @@ function registerIpc(): void {
       };
     }
   });
+  // TTS results are JWT-gated region URLs; the renderer cannot play them with
+  // `new Audio(url)` (no Authorization header, CORS). Main resolves a relative
+  // serve path against the region and fetches it with the session token.
+  ipcMain.handle(IPC.fetchAudio, async (_e, url: unknown) => {
+    const raw = typeof url === 'string' ? url.trim() : '';
+    if (!raw) return { ok: false, status: 0, error: 'No audio URL' };
+    const base = settings.getConnectionConfig().regionUrl.replace(/\/+$/, '');
+    const target = /^https?:\/\//i.test(raw)
+      ? raw
+      : `${base}${raw.startsWith('/') ? '' : '/'}${raw}`;
+    try {
+      const token = await getAuthManager().getToken();
+      const res = await regionFetch()(target, {
+        redirect: 'follow',
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
+      const buf = Buffer.from(await res.arrayBuffer());
+      return {
+        ok: res.ok,
+        status: res.status,
+        contentType: res.headers.get('content-type') || 'audio/mpeg',
+        base64: buf.toString('base64'),
+      };
+    } catch (err) {
+      return {
+        ok: false,
+        status: 0,
+        error: err instanceof Error ? err.message : 'Audio fetch failed',
+      };
+    }
+  });
   ipcMain.handle(IPC.authLogin, (_e, req: LoginRequest) => getAuthManager().login(req));
   ipcMain.handle(IPC.authTwoFactor, (_e, req: TwoFactorRequest) =>
     getAuthManager().submitTwoFactor(req),

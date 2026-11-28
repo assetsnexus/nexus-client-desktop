@@ -12432,7 +12432,8 @@ function Eg(e) {
     },
     updateAuth(a) {
       a.apiBaseUrl && (r = a.apiBaseUrl.replace(/\/$/, "")), a.identity && (n = { ...n, ...a.identity });
-    }
+    },
+    ...e.fetchAudio ? { fetchAudio: e.fetchAudio } : {}
   };
 }
 function sg() {

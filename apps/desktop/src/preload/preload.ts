@@ -150,6 +150,7 @@ const bridge: NexusBridge = {
   storageReleaseDrag: (fileId) => ipcRenderer.invoke(IPC.storageReleaseDrag, fileId),
   storagePreviewBytes: (fileId, identityKey) => ipcRenderer.invoke(IPC.storagePreviewBytes, fileId, identityKey),
   fetchAsset: (url) => ipcRenderer.invoke(IPC.fetchAsset, url),
+  fetchAudio: (url) => ipcRenderer.invoke(IPC.fetchAudio, url),
   // Electron 32+ removed the `File.path` augmentation; `webUtils.getPathForFile`
   // is the supported replacement and only exists in the (preload) renderer
   // process, so it is exposed here rather than read directly by the sandboxed
