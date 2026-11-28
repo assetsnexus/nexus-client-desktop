@@ -28,12 +28,13 @@ portfolio (`web-nexus-portfolio`) identity.
    tokens (light/dark) + a Settings → General switcher. Neutral palette hexes
    replaced with `var(--nx-*, <current fallback>)` so light mode applies broadly.
 3. Desktop rebrand: header logo (light/dark), login, Settings footer.
-4. `anx-app`: light palette + `themeMode` foundation and the branding/logo footer;
-   full per-screen conversion is **phase two** (screens import the static `colors`
-   object today).
+4. `anx-app`: light palette (`lightColors`) resolved through `ThemeContext`
+   (screens already use `useTheme().colors`), a Light/Dark/System switcher in the
+   profile screen, Xchange Nexus logo + brand footer on login. Remaining gap:
+   the 3 files that still import the static `colors` object, plus per-screen
+   light polish.
 
 ## Deferred
 
 - 3rd/4th switchable themes (per-SDK-user / partner theme packages).
-- Full anx-app screen conversion to the resolved palette.
-- Per-panel light polish (status chips that need context-aware bg/border tokens).
+- anx-app: the 3 remaining static `colors` imports and per-screen light polish.
