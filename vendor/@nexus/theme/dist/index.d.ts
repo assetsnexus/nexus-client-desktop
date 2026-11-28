@@ -68,6 +68,72 @@ declare const NEXUS_CHAT_DARK: NexusChatThemeTokens;
 /** Chat light palette. */
 declare const NEXUS_CHAT_LIGHT: NexusChatThemeTokens;
 declare const NEXUS_CHAT_THEMES: Record<ResolvedTheme, NexusChatThemeTokens>;
+/**
+ * A selectable theme. `baseMode` decides the contrast family (so hosts can pick
+ * the right logo / fallbacks); `id` is what the schedule stores.
+ *
+ * Phase one ships `light` and `dark`; a partner/SDK-user theme appends another
+ * definition here (or the host passes its own list — see `findThemeDefinition`).
+ */
+type NexusThemeDefinition = {
+    id: string;
+    label: string;
+    baseMode: ResolvedTheme;
+    tokens: NexusThemeTokens;
+    chat: NexusChatThemeTokens;
+};
+declare const NEXUS_THEME_DEFINITIONS: NexusThemeDefinition[];
+/** Derive a chat palette from app tokens (used by `defineTheme`). */
+declare function chatFromTokens(tokens: NexusThemeTokens): NexusChatThemeTokens;
+/** Build a theme definition; `chat` is derived from `tokens` when omitted. */
+declare function defineTheme(input: {
+    id: string;
+    label: string;
+    baseMode?: ResolvedTheme;
+    tokens: NexusThemeTokens;
+    chat?: NexusChatThemeTokens;
+}): NexusThemeDefinition;
+declare function getThemeDefinitions(): NexusThemeDefinition[];
+declare function registerThemes(definitions: NexusThemeDefinition[]): void;
+declare function addTheme(definition: NexusThemeDefinition): void;
+declare function resetThemes(): void;
+/** Look up a theme definition; unknown/absent falls back to the dark theme. */
+declare function findThemeDefinition(id: string | null | undefined, definitions?: readonly NexusThemeDefinition[]): NexusThemeDefinition;
+/**
+ * How the client picks a theme.
+ *  - `auto`: by the user's local clock (light between `lightStartHour` and
+ *    `lightEndHour`), using `lightThemeId` / `darkThemeId`;
+ *  - manual: `manualThemeId`.
+ */
+type ThemeSchedule = {
+    auto: boolean;
+    /** Local hour (0-23) the light period starts. */
+    lightStartHour: number;
+    /** Local hour (0-23) the light period ends (exclusive). */
+    lightEndHour: number;
+    /** Theme id used when `auto` is off. */
+    manualThemeId: string;
+    /** Which loaded theme is the "light" one (used by auto mode). */
+    lightThemeId: string;
+    /** Which loaded theme is the "dark" one (used by auto mode). */
+    darkThemeId: string;
+};
+declare const DEFAULT_THEME_SCHEDULE: ThemeSchedule;
+/**
+ * Coerce a persisted/patched schedule. Accepts the legacy `theme` string
+ * (`light` | `dark` | `system`) so an older settings file migrates cleanly:
+ * `system` becomes auto-by-time, an explicit theme becomes manual.
+ */
+declare function normalizeThemeSchedule(raw: unknown): ThemeSchedule;
+/** True when the local wall-clock hour is inside the light window. */
+declare function isDaylight(now: Date, lightStartHour: number, lightEndHour: number): boolean;
+/** The theme id the schedule picks at `now`. */
+declare function resolveScheduledThemeId(schedule: ThemeSchedule, now?: Date): string;
+/**
+ * Definitions ordered for the manual picker: the configured dark theme first,
+ * then the configured light theme, then the rest.
+ */
+declare function orderedThemeDefinitions(lightThemeId: string, darkThemeId: string, definitions?: readonly NexusThemeDefinition[]): NexusThemeDefinition[];
 /** Normalize a stored/incoming mode. Defaults to dark (the app's historical look). */
 declare function normalizeThemeMode(raw: unknown): ThemeMode;
 /** Resolve `system` against the OS preference. */
@@ -78,6 +144,8 @@ declare function themeTokens(theme: ResolvedTheme): NexusThemeTokens;
 declare function chatThemeTokens(theme: ResolvedTheme): NexusChatThemeTokens;
 /** `bg` → `--nx-bg`, `surfaceRaised` → `--nx-surface-raised`. */
 declare function themeVarName(key: string): string;
+/** The `--nx-*` CSS variables for a token set (any theme, built-in or custom). */
+declare function tokensToCssVars(tokens: NexusThemeTokens): Record<string, string>;
 /** The `--nx-*` CSS variables for a resolved theme. */
 declare function themeCssVars(theme: ResolvedTheme): Record<string, string>;
 /**
@@ -86,4 +154,4 @@ declare function themeCssVars(theme: ResolvedTheme): Record<string, string>;
  */
 declare function themeCssBlock(theme: ResolvedTheme, selector: string): string;
 
-export { NEXUS_CHAT_DARK, NEXUS_CHAT_LIGHT, NEXUS_CHAT_THEMES, NEXUS_DARK_TOKENS, NEXUS_LIGHT_TOKENS, NEXUS_THEME_TOKENS, type NexusChatThemeTokens, type NexusThemeTokens, type ResolvedTheme, type ThemeMode, chatThemeTokens, normalizeThemeMode, resolveThemeMode, themeCssBlock, themeCssVars, themeTokens, themeVarName };
+export { DEFAULT_THEME_SCHEDULE, NEXUS_CHAT_DARK, NEXUS_CHAT_LIGHT, NEXUS_CHAT_THEMES, NEXUS_DARK_TOKENS, NEXUS_LIGHT_TOKENS, NEXUS_THEME_DEFINITIONS, NEXUS_THEME_TOKENS, type NexusChatThemeTokens, type NexusThemeDefinition, type NexusThemeTokens, type ResolvedTheme, type ThemeMode, type ThemeSchedule, addTheme, chatFromTokens, chatThemeTokens, defineTheme, findThemeDefinition, getThemeDefinitions, isDaylight, normalizeThemeMode, normalizeThemeSchedule, orderedThemeDefinitions, registerThemes, resetThemes, resolveScheduledThemeId, resolveThemeMode, themeCssBlock, themeCssVars, themeTokens, themeVarName, tokensToCssVars };

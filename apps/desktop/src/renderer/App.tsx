@@ -65,11 +65,14 @@ const btnStyle: CSSProperties = {
   fontSize: 13,
 };
 
-/** The Xchange Nexus wordmark in the header (light/dark variants). */
+/**
+ * The Xchange Nexus wordmark in the header. Visibility is driven entirely by the
+ * `nx-logo-light` / `nx-logo-dark` classes in `theme.css` (so it tracks the
+ * active theme) — do NOT set `display` here or it wins over those rules.
+ */
 const brandWordmark: CSSProperties = {
   height: 24,
   width: 'auto',
-  display: 'block',
   flexShrink: 0,
 };
 

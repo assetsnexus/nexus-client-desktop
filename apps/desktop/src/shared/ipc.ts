@@ -304,8 +304,8 @@ export type StorageHubSectionId =
  */
 export type UiSettings = {
   locale: string | null;
-  /** UI colour theme; `system` follows the OS preference. Defaults to dark. */
-  theme: UiThemeMode;
+  /** Appearance: auto-by-time or a manual theme, with light/dark mappings. */
+  theme: ThemeSettings;
   notifications: NotificationSettings;
   /**
    * Last home country picked on the login screen (ISO 3166-1 alpha-2), so the
@@ -367,13 +367,56 @@ export type UiSettings = {
 };
 
 /**
- * UI colour theme mode. `system` follows the desktop OS preference at runtime.
- * Phase one ships `light` and `dark`; extra themes add new values later.
+ * Appearance settings. `auto` switches by the user's local clock (light between
+ * `lightStartHour` and `lightEndHour`); otherwise `manualThemeId` is shown.
+ * `lightThemeId` / `darkThemeId` say which loaded theme fills each role, so a
+ * client with more than two themes can map its own.
  */
-export type UiThemeMode = 'light' | 'dark' | 'system';
+export type ThemeSettings = {
+  auto: boolean;
+  lightStartHour: number;
+  lightEndHour: number;
+  manualThemeId: string;
+  lightThemeId: string;
+  darkThemeId: string;
+};
 
-export function normalizeUiThemeMode(raw: unknown): UiThemeMode {
-  return raw === 'light' || raw === 'system' || raw === 'dark' ? raw : 'dark';
+export const DEFAULT_THEME_SETTINGS: ThemeSettings = {
+  auto: true,
+  lightStartHour: 6,
+  lightEndHour: 20,
+  manualThemeId: 'dark',
+  lightThemeId: 'light',
+  darkThemeId: 'dark',
+};
+
+function clampHour(raw: unknown, fallback: number): number {
+  const n = typeof raw === 'number' ? raw : Number(raw);
+  return Number.isFinite(n) ? Math.min(23, Math.max(0, Math.round(n))) : fallback;
+}
+
+function themeId(raw: unknown, fallback: string): string {
+  return typeof raw === 'string' && raw.trim() ? raw.trim() : fallback;
+}
+
+/**
+ * Coerce a persisted theme block. Accepts the legacy `light`/`dark`/`system`
+ * string so an older settings file migrates cleanly (`system` → auto-by-time).
+ */
+export function normalizeThemeSettings(raw: unknown): ThemeSettings {
+  if (raw === 'system') return { ...DEFAULT_THEME_SETTINGS, auto: true };
+  if (raw === 'light' || raw === 'dark') {
+    return { ...DEFAULT_THEME_SETTINGS, auto: false, manualThemeId: raw };
+  }
+  const value = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  return {
+    auto: typeof value.auto === 'boolean' ? value.auto : DEFAULT_THEME_SETTINGS.auto,
+    lightStartHour: clampHour(value.lightStartHour, DEFAULT_THEME_SETTINGS.lightStartHour),
+    lightEndHour: clampHour(value.lightEndHour, DEFAULT_THEME_SETTINGS.lightEndHour),
+    manualThemeId: themeId(value.manualThemeId, DEFAULT_THEME_SETTINGS.manualThemeId),
+    lightThemeId: themeId(value.lightThemeId, DEFAULT_THEME_SETTINGS.lightThemeId),
+    darkThemeId: themeId(value.darkThemeId, DEFAULT_THEME_SETTINGS.darkThemeId),
+  };
 }
 
 /**

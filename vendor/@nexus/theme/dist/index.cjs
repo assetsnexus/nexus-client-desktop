@@ -20,19 +20,33 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 // src/index.ts
 var index_exports = {};
 __export(index_exports, {
+  DEFAULT_THEME_SCHEDULE: () => DEFAULT_THEME_SCHEDULE,
   NEXUS_CHAT_DARK: () => NEXUS_CHAT_DARK,
   NEXUS_CHAT_LIGHT: () => NEXUS_CHAT_LIGHT,
   NEXUS_CHAT_THEMES: () => NEXUS_CHAT_THEMES,
   NEXUS_DARK_TOKENS: () => NEXUS_DARK_TOKENS,
   NEXUS_LIGHT_TOKENS: () => NEXUS_LIGHT_TOKENS,
+  NEXUS_THEME_DEFINITIONS: () => NEXUS_THEME_DEFINITIONS,
   NEXUS_THEME_TOKENS: () => NEXUS_THEME_TOKENS,
+  addTheme: () => addTheme,
+  chatFromTokens: () => chatFromTokens,
   chatThemeTokens: () => chatThemeTokens,
+  defineTheme: () => defineTheme,
+  findThemeDefinition: () => findThemeDefinition,
+  getThemeDefinitions: () => getThemeDefinitions,
+  isDaylight: () => isDaylight,
   normalizeThemeMode: () => normalizeThemeMode,
+  normalizeThemeSchedule: () => normalizeThemeSchedule,
+  orderedThemeDefinitions: () => orderedThemeDefinitions,
+  registerThemes: () => registerThemes,
+  resetThemes: () => resetThemes,
+  resolveScheduledThemeId: () => resolveScheduledThemeId,
   resolveThemeMode: () => resolveThemeMode,
   themeCssBlock: () => themeCssBlock,
   themeCssVars: () => themeCssVars,
   themeTokens: () => themeTokens,
-  themeVarName: () => themeVarName
+  themeVarName: () => themeVarName,
+  tokensToCssVars: () => tokensToCssVars
 });
 module.exports = __toCommonJS(index_exports);
 var NEXUS_DARK_TOKENS = {
@@ -115,6 +129,95 @@ var NEXUS_CHAT_THEMES = {
   light: NEXUS_CHAT_LIGHT,
   dark: NEXUS_CHAT_DARK
 };
+var NEXUS_THEME_DEFINITIONS = [
+  { id: "light", label: "Light", baseMode: "light", tokens: NEXUS_LIGHT_TOKENS, chat: NEXUS_CHAT_LIGHT },
+  { id: "dark", label: "Dark", baseMode: "dark", tokens: NEXUS_DARK_TOKENS, chat: NEXUS_CHAT_DARK }
+];
+function chatFromTokens(tokens) {
+  return {
+    bg: tokens.bg,
+    surface: tokens.surface,
+    text: tokens.text,
+    muted: tokens.textMuted,
+    accent: tokens.accent,
+    border: tokens.border,
+    fontFamily: tokens.fontFamily
+  };
+}
+function defineTheme(input) {
+  const baseMode = input.baseMode ?? "dark";
+  return {
+    id: input.id,
+    label: input.label,
+    baseMode,
+    tokens: input.tokens,
+    chat: input.chat ?? chatFromTokens(input.tokens)
+  };
+}
+var registry = [...NEXUS_THEME_DEFINITIONS];
+function getThemeDefinitions() {
+  return registry;
+}
+function registerThemes(definitions) {
+  registry = definitions.length ? [...definitions] : [...NEXUS_THEME_DEFINITIONS];
+}
+function addTheme(definition) {
+  registry = [...registry.filter((d) => d.id !== definition.id), definition];
+}
+function resetThemes() {
+  registry = [...NEXUS_THEME_DEFINITIONS];
+}
+function findThemeDefinition(id, definitions = getThemeDefinitions()) {
+  const match = definitions.find((d) => d.id === id);
+  return match ?? definitions.find((d) => d.id === "dark") ?? definitions[0] ?? NEXUS_THEME_DEFINITIONS[1];
+}
+var DEFAULT_THEME_SCHEDULE = {
+  auto: true,
+  lightStartHour: 6,
+  lightEndHour: 20,
+  manualThemeId: "dark",
+  lightThemeId: "light",
+  darkThemeId: "dark"
+};
+function hour(value, fallback) {
+  const n = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(n) ? Math.min(23, Math.max(0, Math.round(n))) : fallback;
+}
+function themeId(value, fallback) {
+  return typeof value === "string" && value.trim() ? value.trim() : fallback;
+}
+function normalizeThemeSchedule(raw) {
+  if (raw === "system") return { ...DEFAULT_THEME_SCHEDULE, auto: true };
+  if (raw === "light" || raw === "dark") {
+    return { ...DEFAULT_THEME_SCHEDULE, auto: false, manualThemeId: raw };
+  }
+  const value = raw && typeof raw === "object" ? raw : {};
+  return {
+    auto: typeof value.auto === "boolean" ? value.auto : DEFAULT_THEME_SCHEDULE.auto,
+    lightStartHour: hour(value.lightStartHour, DEFAULT_THEME_SCHEDULE.lightStartHour),
+    lightEndHour: hour(value.lightEndHour, DEFAULT_THEME_SCHEDULE.lightEndHour),
+    manualThemeId: themeId(value.manualThemeId, DEFAULT_THEME_SCHEDULE.manualThemeId),
+    lightThemeId: themeId(value.lightThemeId, DEFAULT_THEME_SCHEDULE.lightThemeId),
+    darkThemeId: themeId(value.darkThemeId, DEFAULT_THEME_SCHEDULE.darkThemeId)
+  };
+}
+function isDaylight(now, lightStartHour, lightEndHour) {
+  const h = now.getHours();
+  const start = hour(lightStartHour, DEFAULT_THEME_SCHEDULE.lightStartHour);
+  const end = hour(lightEndHour, DEFAULT_THEME_SCHEDULE.lightEndHour);
+  if (start === end) return false;
+  return start < end ? h >= start && h < end : h >= start || h < end;
+}
+function resolveScheduledThemeId(schedule, now = /* @__PURE__ */ new Date()) {
+  if (!schedule.auto) return schedule.manualThemeId;
+  return isDaylight(now, schedule.lightStartHour, schedule.lightEndHour) ? schedule.lightThemeId : schedule.darkThemeId;
+}
+function orderedThemeDefinitions(lightThemeId, darkThemeId, definitions = getThemeDefinitions()) {
+  const first = findThemeDefinition(darkThemeId, definitions);
+  const second = findThemeDefinition(lightThemeId, definitions);
+  const rest = definitions.filter((d) => d.id !== first.id && d.id !== second.id);
+  return [first, ...second.id === first.id ? [] : [second], ...rest];
+}
 function normalizeThemeMode(raw) {
   return raw === "light" || raw === "system" || raw === "dark" ? raw : "dark";
 }
@@ -132,13 +235,15 @@ function chatThemeTokens(theme) {
 function themeVarName(key) {
   return `--nx-${key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`;
 }
-function themeCssVars(theme) {
-  const tokens = themeTokens(theme);
+function tokensToCssVars(tokens) {
   const out = {};
   for (const [key, value] of Object.entries(tokens)) {
     out[themeVarName(key)] = value;
   }
   return out;
+}
+function themeCssVars(theme) {
+  return tokensToCssVars(themeTokens(theme));
 }
 function themeCssBlock(theme, selector) {
   const vars = themeCssVars(theme);
@@ -149,17 +254,31 @@ ${body}
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
+  DEFAULT_THEME_SCHEDULE,
   NEXUS_CHAT_DARK,
   NEXUS_CHAT_LIGHT,
   NEXUS_CHAT_THEMES,
   NEXUS_DARK_TOKENS,
   NEXUS_LIGHT_TOKENS,
+  NEXUS_THEME_DEFINITIONS,
   NEXUS_THEME_TOKENS,
+  addTheme,
+  chatFromTokens,
   chatThemeTokens,
+  defineTheme,
+  findThemeDefinition,
+  getThemeDefinitions,
+  isDaylight,
   normalizeThemeMode,
+  normalizeThemeSchedule,
+  orderedThemeDefinitions,
+  registerThemes,
+  resetThemes,
+  resolveScheduledThemeId,
   resolveThemeMode,
   themeCssBlock,
   themeCssVars,
   themeTokens,
-  themeVarName
+  themeVarName,
+  tokensToCssVars
 });

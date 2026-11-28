@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { app } from 'electron';
 import { resolveConnectionConfig, type DesktopConnectionConfig } from '@nexus/node-core';
-import { DEFAULT_NOTIFICATION_SETTINGS, normalizeCompanionDebugSettings, normalizeCompanionAvatarSettings, DEFAULT_COMPANION_AVATAR_SETTINGS, normalizeCompanionPlacementSettings, DEFAULT_COMPANION_PLACEMENT_SETTINGS, normalizeContactOverrides, normalizeVoiceModeSettings, DEFAULT_VOICE_MODE_SETTINGS, normalizeTrayBadgeSettings, normalizeAutostartCompanion, normalizeUiThemeMode, type NotificationSettings, type CompanionDebugSettings, type CompanionAvatarSettings, type CompanionPlacementSettings, type ContactOverrides, type VoiceModeSettings, type TrayBadgeSettings, type AutostartCompanionSettings, type UiThemeMode } from '../shared/ipc.js';
+import { DEFAULT_NOTIFICATION_SETTINGS, normalizeCompanionDebugSettings, normalizeCompanionAvatarSettings, DEFAULT_COMPANION_AVATAR_SETTINGS, normalizeCompanionPlacementSettings, DEFAULT_COMPANION_PLACEMENT_SETTINGS, normalizeContactOverrides, normalizeVoiceModeSettings, DEFAULT_VOICE_MODE_SETTINGS, normalizeTrayBadgeSettings, normalizeAutostartCompanion, normalizeThemeSettings, type NotificationSettings, type CompanionDebugSettings, type CompanionAvatarSettings, type CompanionPlacementSettings, type ContactOverrides, type VoiceModeSettings, type TrayBadgeSettings, type AutostartCompanionSettings, type ThemeSettings } from '../shared/ipc.js';
 import {
   DEFAULT_APP_DEFAULT_TTS,
   normalizeAppDefaultTts,
@@ -37,7 +37,7 @@ import {
 export type UiSettings = {
   locale: string | null;
   /** UI colour theme. */
-  theme: UiThemeMode;
+  theme: ThemeSettings;
   notifications: NotificationSettings;
   /** Last picked home country on the login screen (ISO 3166-1 alpha-2). */
   loginCountry: string | null;
@@ -103,7 +103,7 @@ export function createSettingsStore(filePath?: string): SettingsStore {
     const ui = raw.ui ?? {};
     return {
       locale: typeof ui.locale === 'string' && ui.locale.trim() ? ui.locale.trim() : null,
-      theme: normalizeUiThemeMode(ui.theme),
+      theme: normalizeThemeSettings(ui.theme),
       notifications: readNotificationSettings(ui.notifications),
       loginCountry:
         typeof ui.loginCountry === 'string' && /^[A-Za-z]{2}$/.test(ui.loginCountry.trim())
