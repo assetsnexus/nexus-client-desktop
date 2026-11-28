@@ -2582,6 +2582,15 @@ function contactTtsNeedsSetup(view) {
   return !view?.effectiveTtsModelId;
 }
 var SPEAK_NEEDS_SETUP_MESSAGE = "Configure a TTS model to speak replies.";
+async function resolveSubscriptionTtsModel(client) {
+  try {
+    const models = await listAudioModels(client, "tts");
+    const model = models.find((m) => m.runnable !== false);
+    return model?.id ?? null;
+  } catch {
+    return null;
+  }
+}
 async function probeSpeakSetup(client, input) {
   const contact = input.agentId ? await tryFetchContactTts(client, input.agentId, input.virtualAgentId) : null;
   if (contact?.effectiveTtsModelId) {
@@ -2589,6 +2598,10 @@ async function probeSpeakSetup(client, input) {
   }
   const fallback = input.fallbackModelId?.trim() || null;
   if (fallback) return { ready: true, modelId: fallback, source: "fallback", contact };
+  const subscription = await resolveSubscriptionTtsModel(client);
+  if (subscription) {
+    return { ready: true, modelId: subscription, source: "subscription", contact };
+  }
   return { ready: false, modelId: null, source: "none", contact };
 }
 async function setContactTts(client, input) {
@@ -2690,6 +2703,7 @@ function createSpeakTurnController(opts) {
     }
   };
   let cachedContactView;
+  let cachedSubscriptionModel;
   async function resolveVoiceSettings() {
     let modelId = opts.fallbackModelId || null;
     const usingFallback = Boolean(modelId);
@@ -2717,6 +2731,17 @@ function createSpeakTurnController(opts) {
       }
       if (contactView?.effectiveVoiceSampleTranscript) {
         voiceSampleTranscript = contactView.effectiveVoiceSampleTranscript;
+      }
+    }
+    if (!modelId) {
+      if (cachedSubscriptionModel === void 0) {
+        cachedSubscriptionModel = await resolveSubscriptionTtsModel(opts.client);
+      }
+      if (cachedSubscriptionModel) {
+        modelId = cachedSubscriptionModel;
+        voice = null;
+        voiceSampleRef = null;
+        voiceSampleTranscript = null;
       }
     }
     return { modelId, voice, voiceSampleRef, voiceSampleTranscript };

@@ -718,12 +718,12 @@ declare function contactTtsNeedsSetup(view: ContactTtsView | null): boolean;
 declare const SPEAK_NEEDS_SETUP_MESSAGE = "Configure a TTS model to speak replies.";
 /** Result of {@link probeSpeakSetup}: whether a speak turn can run, and why. */
 type SpeakSetupProbe = {
-    /** True when at least one model (contact override or host default) resolves. */
+    /** True when at least one model (contact override, host default, or subscription) resolves. */
     ready: boolean;
     /** The model that would be used, or null. */
     modelId: string | null;
     /** Where the model came from, for the UI to explain the state. */
-    source: 'contact' | 'fallback' | 'none';
+    source: 'contact' | 'fallback' | 'subscription' | 'none';
     /** The contact view when the lookup returned one (null on 404/transport error). */
     contact: ContactTtsView | null;
 };
