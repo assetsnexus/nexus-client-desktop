@@ -34,6 +34,13 @@ const notificationsCore = resolve(
   repoRoot,
   'anx-npm-modules/packages/notifications-core/src/index.ts',
 );
+/**
+ * `@nexus/theme` is the canonical palette. Resolve the sibling SDK source when
+ * present (local multi-repo dev), else the vendored build committed under
+ * `vendor/@nexus/theme` (a clean clone).
+ */
+const themeSource = resolve(repoRoot, 'anx-npm-modules/packages/theme/src/index.ts');
+const themeVendored = resolve(__dirname, 'vendor/@nexus/theme/dist/index.js');
 
 /**
  * Renderer build. Mirrors `chat-react/vite.webview.config.ts` aliasing so the
@@ -54,6 +61,10 @@ addAlias('@nexus/character-kit', characterKit);
 addAlias('@nexus/cluster-scene-react', clusterSceneReact);
 addAlias('@nexus/scene-client', sceneClient);
 addAlias('@nexus/notifications-core', notificationsCore);
+// Always resolve the theme package (source when the sibling exists, else the
+// vendored build) so neither a local multi-repo nor a clean clone needs a
+// declared workspace dependency for it.
+alias['@nexus/theme'] = existsSync(themeSource) ? themeSource : themeVendored;
 
 export default defineConfig({
   plugins: [react()],

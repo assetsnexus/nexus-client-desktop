@@ -9,6 +9,7 @@
 
 import type { UiThemeMode } from '../../shared/ipc.js';
 import { resolveThemeMode, type ResolvedTheme } from './tokens.js';
+import { themeCssVars } from '@nexus/theme';
 
 /** Window event fired after the user picks a theme in Settings. */
 export const THEME_CHANGED_EVENT = 'nexus:theme-changed';
@@ -22,7 +23,13 @@ function prefersDark(): boolean {
 export function applyThemeMode(mode: UiThemeMode): ResolvedTheme {
   const resolved = resolveThemeMode(mode, prefersDark());
   if (typeof document !== 'undefined') {
-    document.documentElement.dataset.nexusTheme = resolved;
+    const el = document.documentElement;
+    el.dataset.nexusTheme = resolved;
+    // Override the static CSS floor with the canonical `@nexus/theme` values, so
+    // the runtime can never drift from the shared palette.
+    for (const [name, value] of Object.entries(themeCssVars(resolved))) {
+      el.style.setProperty(name, value);
+    }
   }
   return resolved;
 }
