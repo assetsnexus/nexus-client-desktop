@@ -2292,12 +2292,12 @@ function ti({
   onRegisterDraftSetter: me
 }) {
   var pt, gt, qt;
-  const [ye, _e] = I(""), [re, ut] = I([]), [It, J] = I(null), [Ce, we] = I(null), [Ue, tt] = I("idle"), ke = Y(null), Te = Y(null), Zt = Y(null), bt = Y({
+  const [ye, _e] = I(""), [re, ut] = I([]), [It, J] = I(null), [Ce, we] = I(null), [$e, tt] = I("idle"), ke = Y(null), Te = Y(null), Zt = Y(null), bt = Y({
     agentId: null,
     virtualEmployeeId: null
   }), Tt = Y(P);
   Tt.current = P;
-  const nt = Y(null), $e = Y(null), Ae = Y(null);
+  const nt = Y(null), Be = Y(null), Ae = Y(null);
   W(() => {
     if (me)
       return me((E) => {
@@ -2314,7 +2314,7 @@ function ti({
   }, [t, It]), ze = (E) => {
     const V = E.match(/@([^\s@[]*)$/);
     J(V ? V[1] : null);
-  }, Be = ae(async (E = !1) => {
+  }, De = ae(async (E = !1) => {
     var ot;
     const V = ye.trim();
     if (!V && !re.length) return;
@@ -2392,7 +2392,7 @@ function ti({
     const V = E.trim();
     V && _e((X) => X ? `${X} ${V}` : V);
   }, []), Ve = ae(async () => {
-    if (!$e.current) {
+    if (!Be.current) {
       if (z) {
         we("Sign in with Nexus to chat.");
         return;
@@ -2402,7 +2402,7 @@ function ti({
         if (A === "phone" && (sa() || Ao()))
           if (sa()) {
             const V = nh(typeof navigator < "u" ? navigator.language : "en-US");
-            $e.current = {
+            Be.current = {
               cancel: () => V.abort(),
               finish: async (X) => {
                 if (!X) {
@@ -2426,7 +2426,7 @@ function ti({
             const V = `stt_${Date.now()}`, X = rh(V);
             X.catch((fe) => {
               console.warn("anx.chat.dictation native speech ended", fe);
-            }), $e.current = {
+            }), Be.current = {
               cancel: () => Xs(V),
               finish: async (fe) => {
                 if (!fe) {
@@ -2469,7 +2469,7 @@ function ti({
             const fe = await oh({
               onChunk: X ? (ve) => X == null ? void 0 : X.send(ve) : void 0
             });
-            $e.current = {
+            Be.current = {
               cancel: () => {
                 fe.cancel(), X == null || X.close();
               },
@@ -2498,7 +2498,7 @@ function ti({
                   return;
                 }
                 if (ot.action === "send-audio") {
-                  const Je = await lh(Ke, "voice-message.webm"), Oe = await e.sendMessage("Voice message", {
+                  const Je = await lh(Ke, "voice-message.webm"), Pe = await e.sendMessage("Voice message", {
                     conversationId: n || void 0,
                     contactId: r || void 0,
                     attachments: [Je],
@@ -2506,7 +2506,7 @@ function ti({
                     ...g ? { reasoningEffort: g } : {},
                     bypassFallback: !0
                   });
-                  if (!Oe.ok) throw new Error(Oe.message || "Could not send the recording.");
+                  if (!Pe.ok) throw new Error(Pe.message || "Could not send the recording.");
                   return;
                 }
                 tt("working");
@@ -2517,8 +2517,8 @@ function ti({
                     audioBlob: Ke
                   });
                 } catch (Je) {
-                  const Oe = ei(Je);
-                  throw console.warn("anx.chat.dictation transcribe failed", Oe), new Rt(nu(Je));
+                  const Pe = ei(Je);
+                  throw console.warn("anx.chat.dictation transcribe failed", Pe), new Rt(nu(Je));
                 }
                 if (!((ct = lt.text) != null && ct.trim())) throw new Rt("no-transcript");
                 rt(lt.text);
@@ -2527,12 +2527,12 @@ function ti({
           }
         }
         const E = Ae.current;
-        if (E && $e.current) {
-          const V = $e.current;
-          $e.current = null, await V.finish(E === "commit"), tt("idle");
+        if (E && Be.current) {
+          const V = Be.current;
+          Be.current = null, await V.finish(E === "commit"), tt("idle");
         }
       } catch (E) {
-        $e.current = null, tt("idle");
+        Be.current = null, tt("idle");
         const V = ei(E) || "Could not start the microphone.";
         console.warn("anx.chat.dictation start failed", V), we(V);
       }
@@ -2551,8 +2551,8 @@ function ti({
     K,
     $
   ]), xe = ae(async (E) => {
-    const V = $e.current;
-    if ($e.current = null, !V) {
+    const V = Be.current;
+    if (Be.current = null, !V) {
       Ae.current = E ? "commit" : "cancel", tt("idle");
       return;
     }
@@ -2575,7 +2575,7 @@ function ti({
       Ve();
     }
   }, At = (E) => {
-    if (Ue !== "recording" && Ue !== "cancel") return;
+    if ($e !== "recording" && $e !== "cancel") return;
     const V = E.currentTarget.getBoundingClientRect(), X = Ys(V, E.clientX, E.clientY);
     tt(X ? "cancel" : "recording");
   }, ue = (E) => {
@@ -2663,7 +2663,7 @@ function ti({
       remove: (E) => ut((V) => V.filter((X, fe) => fe !== E))
     },
     dictation: {
-      phase: Ue,
+      phase: $e,
       note: ce,
       onPointerDown: Ft,
       onPointerMove: At,
@@ -2686,7 +2686,7 @@ function ti({
       /* @__PURE__ */ i("button", { type: "button", className: "nexus-chat__btn", onClick: () => h == null ? void 0 : h(), children: "Retry" }),
       /* @__PURE__ */ i("button", { type: "button", className: "nexus-chat__btn", "aria-label": "Cancel queued messages", onClick: () => b == null ? void 0 : b(), children: "Cancel" })
     ] })
-  ] }) : null, De = /* @__PURE__ */ i(
+  ] }) : null, Oe = /* @__PURE__ */ i(
     "input",
     {
       ref: ke,
@@ -2706,12 +2706,12 @@ function ti({
           chat: e,
           text: ye,
           setText: _e,
-          send: Be,
+          send: De,
           streaming: a,
           controls: it
         }
       ),
-      De
+      Oe
     ] });
   }
   return /* @__PURE__ */ d("div", { className: "nexus-chat__composer", children: [
@@ -2748,7 +2748,7 @@ function ti({
         },
         E.id
       )) }) : null,
-      Ue === "recording" || Ue === "cancel" ? /* @__PURE__ */ i("div", { className: "nexus-chat__record", role: "status", children: Ue === "cancel" ? "Release to cancel" : "Recording… release to insert, slide off to cancel" }) : null,
+      $e === "recording" || $e === "cancel" ? /* @__PURE__ */ i("div", { className: "nexus-chat__record", role: "status", children: $e === "cancel" ? "Release to cancel" : "Recording… release to insert, slide off to cancel" }) : null,
       /* @__PURE__ */ d("div", { className: "nexus-chat__composer-box", children: [
         /* @__PURE__ */ i(
           "textarea",
@@ -2762,7 +2762,7 @@ function ti({
               _e(E.target.value), ze(E.target.value);
             },
             onKeyDown: (E) => {
-              E.key === "Enter" && !E.shiftKey && (E.preventDefault(), Be(E.metaKey || E.ctrlKey));
+              E.key === "Enter" && !E.shiftKey && (E.preventDefault(), De(E.metaKey || E.ctrlKey));
             }
           }
         ),
@@ -2787,10 +2787,10 @@ function ti({
               {
                 ref: Te,
                 type: "button",
-                className: `nexus-chat__icon-btn nexus-chat__hold${Ue === "recording" ? " nexus-chat__hold--recording" : ""}${Ue === "cancel" ? " nexus-chat__hold--cancel" : ""}`,
+                className: `nexus-chat__icon-btn nexus-chat__hold${$e === "recording" ? " nexus-chat__hold--recording" : ""}${$e === "cancel" ? " nexus-chat__hold--cancel" : ""}`,
                 "aria-label": "Hold to talk",
-                title: Ue === "recording" ? "Recording… release to insert" : "Hold to talk",
-                disabled: Ue === "working",
+                title: $e === "recording" ? "Recording… release to insert" : "Hold to talk",
+                disabled: $e === "working",
                 onPointerDown: Ft,
                 onPointerMove: At,
                 onPointerUp: ue,
@@ -2904,7 +2904,7 @@ function ti({
                 "aria-label": a ? "Queue message" : "Send message",
                 title: a ? "Queue message (⌘/Ctrl+Enter to send now)" : "Send message",
                 disabled: !ye.trim() && !re.length,
-                onClick: () => void Be(),
+                onClick: () => void De(),
                 children: a ? /* @__PURE__ */ i(uh, {}) : /* @__PURE__ */ i(Qs, {})
               }
             ),
@@ -2915,7 +2915,7 @@ function ti({
                 className: "nexus-chat__send nexus-chat__send--force",
                 "aria-label": "Send now and interrupt",
                 title: "Send now — interrupts the running turn",
-                onClick: () => void Be(!0),
+                onClick: () => void De(!0),
                 children: /* @__PURE__ */ i(Qs, {})
               }
             ) : null
@@ -2949,7 +2949,7 @@ function ti({
         fallbackVoiceSampleTranscript: (U == null ? void 0 : U.voiceSampleTranscript) ?? null
       }
     ),
-    De
+    Oe
   ] });
 }
 var Tn = {}, wh = function() {
@@ -5235,7 +5235,7 @@ function zf({
     }),
     [e]
   );
-  const [Ue, tt] = I(null);
+  const [$e, tt] = I(null);
   W(() => {
     if (typeof e.subscribeWakeState != "function") return;
     const B = e.subscribeWakeState(tt);
@@ -5253,11 +5253,11 @@ function zf({
     const B = qf(ke);
     e.configureWake(B ?? null);
   }, [e, ke == null ? void 0 : ke.wakeWord]);
-  const Te = Y(null), Zt = Y(/* @__PURE__ */ new Set()), [bt, Tt] = I(0), nt = cl(ke), $e = Y(
+  const Te = Y(null), Zt = Y(/* @__PURE__ */ new Set()), [bt, Tt] = I(0), nt = cl(ke), Be = Y(
     null
   ), Ae = ae(
     (B) => {
-      Te.current = B, $e.current = B ? Lf(B, { face: nt }) : null, Tt((Z) => Z + 1), R == null || R(B);
+      Te.current = B, Be.current = B ? Lf(B, { face: nt }) : null, Tt((Z) => Z + 1), R == null || R(B);
     },
     [R, nt]
   );
@@ -5271,7 +5271,7 @@ function zf({
   const de = td(e);
   W(() => {
     var B;
-    (B = $e.current) == null || B.call($e, de);
+    (B = Be.current) == null || B.call(Be, de);
   }, [de, bt]), W(() => {
     var B;
     (B = e.setCompanionDefaultMood) == null || B.call(e, (ke == null ? void 0 : ke.defaultMood) ?? null);
@@ -5283,24 +5283,24 @@ function zf({
     const Z = re.status === "live" || re.status === "connecting";
     Z && !ze.current ? ii(B, "greeting", { face: nt }) : !Z && ze.current && ii(B, "farewell", { face: nt }), ze.current = Z;
   }, [re.status, bt, nt]);
-  const Be = ae(
+  const De = ae(
     (B, Z) => {
       J(B), we(Z.audioContext ?? null), v == null || v(B, Z);
     },
     [v]
-  ), j = Y(Be);
-  j.current = Be;
+  ), j = Y(De);
+  j.current = De;
   const te = Y("");
   te.current = (t == null ? void 0 : t.agentId) || (t == null ? void 0 : t.id) || "", W(() => {
     if (typeof e.subscribeRemotePlaybackStream == "function")
       return e.subscribeRemotePlaybackStream((B, Z) => {
-        Be(B, {
+        De(B, {
           agentId: Z.agentId,
           conversationId: Z.conversationId,
           source: "webrtc"
         });
       });
-  }, [e, Be]);
+  }, [e, De]);
   const [rt, Ve] = I(null), [xe, Ft] = I({
     phase: "idle",
     errorMessage: null,
@@ -5322,7 +5322,7 @@ function zf({
       fallbackVoiceSampleRef: (l == null ? void 0 : l.voiceSampleRef) ?? null,
       fallbackVoiceSampleTranscript: (l == null ? void 0 : l.voiceSampleTranscript) ?? null,
       onPlaybackStream: (le, Qe) => {
-        Be(le, {
+        De(le, {
           agentId: B,
           conversationId: e.getState().conversationId,
           audioContext: Qe,
@@ -5335,7 +5335,7 @@ function zf({
     return () => {
       he(), Z.dispose(), st.current === Z && (st.current = null);
     };
-  }, [e, Lt, Be]);
+  }, [e, Lt, De]);
   const be = xe.phase === "processing" || xe.phase === "playing";
   W(() => {
     xe.phase === "playing" || xe.phase === "processing" || at.current !== null && (at.current = null, Ct(null));
@@ -5416,7 +5416,7 @@ function zf({
         virtualAgentId: t.virtualEmployeeId || null
       });
       const le = typeof e.getRemotePlaybackStream == "function" ? e.getRemotePlaybackStream() : null;
-      le && Be(le, { agentId: B, conversationId: Z, source: "webrtc" });
+      le && De(le, { agentId: B, conversationId: Z, source: "webrtc" });
     } catch {
       Ve("The call could not start. Speaking the last reply instead."), _ == null || _(!1), G.set({ active: !1 });
       const le = [...n].reverse().find((Ge) => {
@@ -5427,7 +5427,7 @@ function zf({
         agentId: B,
         virtualAgentId: t.virtualEmployeeId || null,
         onPlaybackStream: (Fe, _t) => {
-          Be(Fe, {
+          De(Fe, {
             agentId: B,
             conversationId: Z,
             audioContext: _t,
@@ -5439,7 +5439,7 @@ function zf({
         agentId: B,
         virtualAgentId: t.virtualEmployeeId || null,
         onPlaybackStream: (Fe, _t) => {
-          Be(Fe, {
+          De(Fe, {
             agentId: B,
             conversationId: Z,
             audioContext: _t,
@@ -5448,7 +5448,7 @@ function zf({
         }
       }).speak(Qe);
     }
-  }, [e, s, t, Be, _, n, G, $]), it = Y(!1);
+  }, [e, s, t, De, _, n, G, $]), it = Y(!1);
   W(() => {
     !k || it.current || $ && (it.current = !0, wt());
   }, [k, wt, $]), W(() => {
@@ -5469,13 +5469,13 @@ function zf({
   }, [e, t, T, _, re.callSid]);
   const vt = Y(q);
   vt.current = q;
-  const De = Y(_);
-  De.current = _;
+  const Oe = Y(_);
+  Oe.current = _;
   const pt = Y(null);
   W(() => {
     var Ge, Fe;
     const B = re.status === "live" || re.status === "connecting", Z = rt || re.errorMessage || null, he = !!re.muted, le = `${B}|${he}|${re.status}|${Z ?? ""}`;
-    le !== pt.current && (pt.current = le, (Ge = vt.current) == null || Ge.call(vt, { active: B, muted: he, status: re.status, errorMessage: Z }), (Fe = De.current) == null || Fe.call(De, B)), G.get().active !== B && G.set({ active: B });
+    le !== pt.current && (pt.current = le, (Ge = vt.current) == null || Ge.call(vt, { active: B, muted: he, status: re.status, errorMessage: Z }), (Fe = Oe.current) == null || Fe.call(Oe, B)), G.get().active !== B && G.set({ active: B });
   }, [rt, re.errorMessage, re.muted, re.status, G]);
   const gt = Y(H);
   gt.current = H;
@@ -5553,10 +5553,10 @@ function zf({
       style: { maxHeight: "100%", width: "100%", height: "100%", objectFit: "contain", borderRadius: 12 },
       fallback: "🎙️"
     }
-  ) : "🎙️") }), Je = re.status === "live" || re.status === "paused" || re.status === "connecting", Oe = [...n].reverse().find((B) => {
+  ) : "🎙️") }), Je = re.status === "live" || re.status === "paused" || re.status === "connecting", Pe = [...n].reverse().find((B) => {
     var Z;
     return B.role === "assistant" && ((Z = B.text) == null ? void 0 : Z.trim());
-  }), Mn = typeof e.createSpeakTurn == "function", Nr = !!(Oe != null && Oe.text) && Mn, Wt = xe.phase === "needs_setup" ? {
+  }), Mn = typeof e.createSpeakTurn == "function", Nr = !!(Pe != null && Pe.text) && Mn, Wt = xe.phase === "needs_setup" ? {
     message: xe.errorMessage || "Set up a voice (TTS) model to speak replies.",
     cta: c ? "setup" : null
   } : xe.phase === "error" ? { message: xe.errorMessage || "Voice playback failed.", cta: null } : null, pn = /* @__PURE__ */ i(
@@ -5579,10 +5579,10 @@ function zf({
       ] }) : rt || re.errorMessage || `Status: ${re.status}`
     }
   ), Xe = /* @__PURE__ */ d("div", { className: "nexus-chat__voice-bar", role: "group", "aria-label": "Voice controls", children: [
-    !A && Ue ? /* @__PURE__ */ i(
+    !A && $e ? /* @__PURE__ */ i(
       Wf,
       {
-        snapshot: Ue,
+        snapshot: $e,
         onOptIn: () => {
           var B;
           (B = e.optInWake) == null || B.call(e);
@@ -5637,13 +5637,13 @@ function zf({
             B == null || B.cancel(), Ve(null);
             return;
           }
-          if (!(Oe != null && Oe.text) || !B) {
+          if (!(Pe != null && Pe.text) || !B) {
             Ve(
               Mn ? "Nothing to speak yet — send or receive a reply first." : "Text-to-speech is unavailable in this build."
             );
             return;
           }
-          Ve(null), at.current = Oe.id, Ct(Oe.id), B.speak(Oe.text);
+          Ve(null), at.current = Pe.id, Ct(Pe.id), B.speak(Pe.text);
         },
         children: [
           /* @__PURE__ */ i(ia, {}),
@@ -7578,7 +7578,7 @@ function ep(e = {}) {
     sheets: t
   };
 }
-const Le = Object.freeze({
+const Ue = Object.freeze({
   TEXT: "text",
   MARKDOWN: "markdown",
   HTML: "html",
@@ -7604,9 +7604,9 @@ const Le = Object.freeze({
 ]);
 function cp(e, t) {
   const n = String(e || "").toLowerCase().split(";")[0].trim(), r = String(t || "");
-  return tp.test(n) || /\.(png|jpe?g|gif|webp|svg|bmp|tiff?)$/i.test(r) ? Le.IMAGE : np.test(n) || /\.pdf$/i.test(r) ? Le.PDF : rp.test(n) || /\.html?$/i.test(r) ? Le.HTML : ap.test(n) || /\.md$/i.test(r) ? Le.MARKDOWN : ip.has(n) || /\.(docx|doc|odt)$/i.test(r) ? Le.OFFICE_WORD : op.has(n) || /\.(xlsx|xls|ods|csv)$/i.test(r) ? n === "text/csv" || /\.csv$/i.test(r) ? Le.TEXT : Le.OFFICE_SHEET : lp.has(n) || /\.(pptx|ppt|odp)$/i.test(r) ? Le.OFFICE_SLIDE : sp.test(n) || /\.(txt|json|csv|xml|log|ya?ml|js|mjs|cjs|ts|tsx|jsx|css|vue|toml|py|sh|bash|rb|go|rs|java|c|cpp|h|hpp)$/i.test(
+  return tp.test(n) || /\.(png|jpe?g|gif|webp|svg|bmp|tiff?)$/i.test(r) ? Ue.IMAGE : np.test(n) || /\.pdf$/i.test(r) ? Ue.PDF : rp.test(n) || /\.html?$/i.test(r) ? Ue.HTML : ap.test(n) || /\.md$/i.test(r) ? Ue.MARKDOWN : ip.has(n) || /\.(docx|doc|odt)$/i.test(r) ? Ue.OFFICE_WORD : op.has(n) || /\.(xlsx|xls|ods|csv)$/i.test(r) ? n === "text/csv" || /\.csv$/i.test(r) ? Ue.TEXT : Ue.OFFICE_SHEET : lp.has(n) || /\.(pptx|ppt|odp)$/i.test(r) ? Ue.OFFICE_SLIDE : sp.test(n) || /\.(txt|json|csv|xml|log|ya?ml|js|mjs|cjs|ts|tsx|jsx|css|vue|toml|py|sh|bash|rb|go|rs|java|c|cpp|h|hpp)$/i.test(
     r
-  ) ? Le.TEXT : Le.OTHER;
+  ) ? Ue.TEXT : Ue.OTHER;
 }
 const ta = 2e5;
 function up(e) {
@@ -7631,11 +7631,11 @@ async function dp(e) {
 }
 async function hp(e, t) {
   const n = cp(e.mimeType, e.name), r = e.url || e.downloadUrl || null;
-  if (!r && n !== Le.OTHER)
+  if (!r && n !== Ue.OTHER)
     return { kind: "other", downloadUrl: null, message: "No URL available for this file." };
-  if (n === Le.IMAGE && r)
+  if (n === Ue.IMAGE && r)
     return { kind: "image", objectUrl: r };
-  if (n === Le.PDF && r)
+  if (n === Ue.PDF && r)
     return { kind: "pdf", objectUrl: r };
   if (!r)
     return { kind: "other", downloadUrl: null, message: "No preview available." };
@@ -7643,21 +7643,21 @@ async function hp(e, t) {
   if (!a.ok)
     throw new Error(`Failed to fetch file (${a.status})`);
   const s = await a.arrayBuffer();
-  if (n === Le.TEXT)
+  if (n === Ue.TEXT)
     return { kind: "text", text: new TextDecoder().decode(s).slice(0, ta) };
-  if (n === Le.MARKDOWN) {
+  if (n === Ue.MARKDOWN) {
     const o = new TextDecoder().decode(s).slice(0, ta);
     return { kind: "markdown", html: Zm(o, { parse: t.parseMarkdown, purify: t.purify }) };
   }
-  if (n === Le.HTML) {
+  if (n === Ue.HTML) {
     const o = new TextDecoder().decode(s).slice(0, ta), l = pa(o, t.purify);
     return { kind: "html", srcdoc: Ci(l) };
   }
-  if (n === Le.OFFICE_WORD) {
+  if (n === Ue.OFFICE_WORD) {
     const o = await import("./index-aTRBWGVt.js").then((f) => f.i), c = await (o.default || o).convertToHtml({ arrayBuffer: s }), u = pa((c == null ? void 0 : c.value) || "", t.purify);
     return { kind: "office-word", srcdoc: Ci(u) };
   }
-  if (n === Le.OFFICE_SHEET) {
+  if (n === Ue.OFFICE_SHEET) {
     const o = await import("./xlsx-sGWAEn_t.js"), l = o.read(s, { type: "array", cellDates: !0 }), c = l.SheetNames || [], u = c[0], f = u ? l.Sheets[u] : null, h = f ? o.utils.sheet_to_json(f, { header: 1, defval: "" }) : [], b = ep({
       sheetName: u || "Sheet",
       rows: h,
@@ -7670,7 +7670,7 @@ async function hp(e, t) {
       sheets: c
     };
   }
-  if (n === Le.OFFICE_SLIDE)
+  if (n === Ue.OFFICE_SLIDE)
     try {
       return { kind: "office-slide", slides: await dp(s), downloadUrl: r };
     } catch {
@@ -10821,8 +10821,8 @@ function Sg({
   const J = Y(null), Ce = Y(A), we = Y(() => {
   });
   Ce.current = A;
-  const Ue = Y(ye);
-  Ue.current = ye;
+  const $e = Y(ye);
+  $e.current = ye;
   const tt = Y(null), ke = Y(""), Te = pe(
     () => Zu(s),
     [
@@ -10848,8 +10848,8 @@ function Sg({
   Tt.current = w;
   const nt = Y(T);
   nt.current = T;
-  const $e = Y(se);
-  $e.current = se;
+  const Be = Y(se);
+  Be.current = se;
   const Ae = pe(() => {
     const m = N ?? (t == null ? void 0 : t.lockedAgent) ?? (e == null ? void 0 : e.lockedAgent) ?? null;
     if (!m) return null;
@@ -10878,7 +10878,7 @@ function Sg({
       highlightAgentId: g
     }),
     [Te.contacts, Te.groups, Ae, S, g]
-  ), ze = Y({}), Be = Y({
+  ), ze = Y({}), De = Y({
     presence: "offline",
     nexusReplyDelivered: !1,
     sessionError: null
@@ -10917,7 +10917,7 @@ function Sg({
       onError: (D) => {
         var Me, rn, Qn;
         (rn = (Me = t == null ? void 0 : t.hooks) == null ? void 0 : Me.onError) == null || rn.call(Me, D);
-        const Q = ug(D), ne = Be.current, ge = Wu({
+        const Q = ug(D), ne = De.current, ge = Wu({
           current: ne.sessionError,
           message: Q.message,
           code: Q.code,
@@ -10945,7 +10945,7 @@ function Sg({
     j.setHostPageContext(v ?? null);
   }, [j, v]), W(() => {
     var m;
-    (m = Ue.current) == null || m.call(Ue, j);
+    (m = $e.current) == null || m.call($e, j);
   }, [j]), W(() => {
     _d(j, nt.current ?? null);
   }, [j, T]), W(() => {
@@ -10970,14 +10970,14 @@ function Sg({
       m = !0;
     };
   }, [te, p]);
-  const { state: ue, panel: F } = nd(j), Ct = ue.pendingPause ?? null, [at, st] = I("none"), [Lt, be] = I(!1), [Re, Mt] = I(!1), [je, dt] = I(!1), [wt, it] = I(!1), [vt, De] = I(null), [pt, gt] = I(null), [qt, E] = I([]), [V, X] = I([]), [fe, ve] = I(null), [Ee, Ke] = I("chat"), [ot, lt] = I(!1), [ct, Je] = I(h || "en"), [Oe, Mn] = I(r), [Nr, Wt] = I([]), [pn, Xe] = I(null), [Ht, en] = I([]), [gn, zt] = I(!1), [tn, B] = I([]), [Z, he] = I(null), [le, Qe] = I(null), [Ge, Fe] = I(!1), [_t, Fl] = I(() => sg(0)), [Ut, Sr] = I("background"), [ql, Ba] = I(!1), [Pe, Tr] = I([]), Da = Y([]);
-  Da.current = Pe;
+  const { state: ue, panel: F } = nd(j), Ct = ue.pendingPause ?? null, [at, st] = I("none"), [Lt, be] = I(!1), [Re, Mt] = I(!1), [je, dt] = I(!1), [wt, it] = I(!1), [vt, Oe] = I(null), [pt, gt] = I(null), [qt, E] = I([]), [V, X] = I([]), [fe, ve] = I(null), [Ee, Ke] = I("chat"), [ot, lt] = I(!1), [ct, Je] = I(h || "en"), [Pe, Mn] = I(r), [Nr, Wt] = I([]), [pn, Xe] = I(null), [Ht, en] = I([]), [gn, zt] = I(!1), [tn, B] = I([]), [Z, he] = I(null), [le, Qe] = I(null), [Ge, Fe] = I(!1), [_t, Fl] = I(() => sg(0)), [Ut, Sr] = I("background"), [ql, Ba] = I(!1), [Le, Tr] = I([]), Da = Y([]);
+  Da.current = Le;
   const [Ar, En] = I(null), [Wl, Mr] = I(null), [Hl, Rn] = I([]), [yn, Er] = I(!1), [Ze, $t] = I(null);
   W(() => {
-    if (!Ze || Pe.some((C) => C.id === Ze)) return;
-    const m = Pe.find((C) => C.modelRef === Ze);
+    if (!Ze || Le.some((C) => C.id === Ze)) return;
+    const m = Le.find((C) => C.modelRef === Ze);
     m && $t(m.id);
-  }, [Pe, Ze]);
+  }, [Le, Ze]);
   const [Oa, Pn] = I("xhigh"), [ja, Fa] = I([]), [qa, Ln] = I(null), [zl, Un] = I(null), [Vl, Wa] = I(!1), [Kl, $n] = I(null), [Gl, Rr] = I(!1), [Yl, Ha] = I(!1), [Bn, Pr] = I(!1), [bn, nn] = I(!1), [kt, za] = I(null), [Va, Jl] = I(!0), [Dn, On] = I(null), [jn, Fn] = I(null), [Ka, vn] = I([]), [Ga, Xl] = I(
     null
   ), [_n, Ya] = I(null);
@@ -11059,13 +11059,13 @@ function Sg({
     hostAvatarUrl: K,
     fallback: ce
   }), Bt = pe(() => {
-    const m = Pe.find((C) => C.id === Ze);
+    const m = Le.find((C) => C.id === Ze);
     return m ? Ou(
       m.externalModelId || m.id,
       m.category,
       m.capabilities
     ) ?? [] : null;
-  }, [Pe, Ze]), zn = pe(
+  }, [Le, Ze]), zn = pe(
     () => ju((F == null ? void 0 : F.turns) || ue.turns),
     [F == null ? void 0 : F.turns, ue.turns]
   ), Vn = pe(
@@ -11075,8 +11075,8 @@ function Sg({
     () => Bt && !Bt.length ? null : Uo(Oa, Bt),
     [Oa, Bt]
   ), ss = pe(
-    () => Ym(Ze, Pe),
-    [Ze, Pe]
+    () => Ym(Ze, Le),
+    [Ze, Le]
   ), Ur = !!(F != null && F.streaming || ue.streaming), is = Y(null);
   is.current = oe ?? null;
   const os = Y(null);
@@ -11144,7 +11144,7 @@ function Sg({
     fallbackTransport: z,
     onInboxEvent: Ql
   });
-  Be.current = {
+  De.current = {
     presence: Se.presence,
     nexusReplyDelivered: Se.nexusReplyDelivered,
     sessionError: _n
@@ -11229,8 +11229,8 @@ function Sg({
       Object.assign(m, C);
     };
   }, [t, Yt]), W(() => {
-    J.current && vo(J.current, Oe || {});
-  }, [Oe]), W(() => {
+    J.current && Pe && vo(J.current, Pe);
+  }, [Pe]), W(() => {
     og(J.current, _t);
   }, [_t]);
   const ls = ae(() => {
@@ -11327,7 +11327,7 @@ function Sg({
         conversationId: m.conversationId || null,
         roomId: m.roomId
       });
-      const D = m.lastModelId ?? null, Q = D ? Pe.find((ne) => ne.id === D || ne.modelRef === D) : null;
+      const D = m.lastModelId ?? null, Q = D ? Le.find((ne) => ne.id === D || ne.modelRef === D) : null;
       if ($t((Q == null ? void 0 : Q.id) ?? D), m.roomId && !m.conversationId) {
         j.rehydrateTurns([], { roomId: m.roomId, detachStream: !0 });
         try {
@@ -11349,7 +11349,7 @@ function Sg({
           Xe(ne instanceof Error ? ne.message : "Could not open conversation");
         }
     },
-    [j, de.showConversationDrawer, te, y, Ae, Pe]
+    [j, de.showConversationDrawer, te, y, Ae, Le]
   ), Gn = ae(
     async (m, C) => {
       const M = await j.resetConversation(m, C || void 0);
@@ -11393,7 +11393,7 @@ function Sg({
     [j, te, y, et, Gn]
   ), hs = ae(
     (m) => {
-      if (De(null), gt(null), m === "new-group") {
+      if (Oe(null), gt(null), m === "new-group") {
         if (!de.showRoomsTab) return;
         dt(!0);
         return;
@@ -11409,11 +11409,11 @@ function Sg({
     [j, de.showContactsTab, de.showRoomsTab]
   ), Zl = ae(
     async (m) => {
-      it(!0), De(null);
+      it(!0), Oe(null);
       try {
         await Yp(j, m.contact, { title: m.name }), be(!1), he(null), await et();
       } catch (C) {
-        De(C instanceof Error ? C.message : "Could not start the conversation");
+        Oe(C instanceof Error ? C.message : "Could not start the conversation");
       } finally {
         it(!1);
       }
@@ -11442,11 +11442,11 @@ function Sg({
     return m;
   }, [Ht]), tc = ae(
     async (m) => {
-      it(!0), De(null);
+      it(!0), Oe(null);
       try {
         await cn(j, m.id, m, { forceNew: !1 }), be(!1), he(null), await et();
       } catch (C) {
-        De(C instanceof Error ? C.message : "Could not open the conversation");
+        Oe(C instanceof Error ? C.message : "Could not open the conversation");
       } finally {
         it(!1);
       }
@@ -11454,14 +11454,14 @@ function Sg({
     [j, et]
   ), nc = ae(
     async (m) => {
-      it(!0), De(null);
+      it(!0), Oe(null);
       try {
         await Qp(j, m.contact, {
           title: m.name,
           forceNew: m.forceNew
         }), Mt(!1), he(null), await et();
       } catch (C) {
-        De(C instanceof Error ? C.message : "Could not start the direct message");
+        Oe(C instanceof Error ? C.message : "Could not start the direct message");
       } finally {
         it(!1);
       }
@@ -11469,12 +11469,12 @@ function Sg({
     [j, et]
   ), rc = ae(
     async (m) => {
-      it(!0), De(null);
+      it(!0), Oe(null);
       try {
         const { roomId: C, inviteCode: M } = await Zp(j, m);
         he(null), await et(), M ? gt({ token: M, expiresAt: "" }) : dt(!1);
       } catch (C) {
-        De(C instanceof Error ? C.message : "Could not create the room");
+        Oe(C instanceof Error ? C.message : "Could not create the room");
       } finally {
         it(!1);
       }
@@ -11529,7 +11529,7 @@ function Sg({
     )).then((ee) => {
       var ge;
       if (m) return;
-      const D = $e.current, Q = D ? ee.filter(D) : ee;
+      const D = Be.current, Q = D ? ee.filter(D) : ee;
       Tr(Q), En(null), Mr(((ge = ee.defaultModelId) == null ? void 0 : ge.trim()) || null);
     }).catch((ee) => {
       if (!m) {
@@ -11638,13 +11638,13 @@ function Sg({
     });
   }, []), ac = ae(async () => {
     Ne && await Gn(Ne, oe);
-  }, [Ne, oe, Gn]), ps = Pe.find((m) => m.id === Ze) || null, sc = yg(Pe, Ze, Wl), We = Hd({
+  }, [Ne, oe, Gn]), ps = Le.find((m) => m.id === Ze) || null, sc = yg(Le, Ze, Wl), We = Hd({
     prefs: kt,
     phoneAvailable: Va,
-    models: [...Pe, ...Hl],
+    models: [...Le, ...Hl],
     directSupported: Ks(ps),
     preferWorkload: (kt == null ? void 0 : kt.method) !== "phone"
-  }), gs = qu(We.sttModel), Yn = ba(Pe), Jn = (m) => {
+  }), gs = qu(We.sttModel), Yn = ba(Le), Jn = (m) => {
     za(m), Yd(window.localStorage, m);
   }, ic = () => {
     Pr((m) => {
@@ -11804,7 +11804,7 @@ function Sg({
             Te.modelPicker ? /* @__PURE__ */ i(
               mr,
               {
-                models: Pe,
+                models: Le,
                 value: Ze,
                 loading: yn,
                 onChange: $t
@@ -11855,7 +11855,7 @@ function Sg({
               onQueued: Se.noteQueued,
               onNexusReply: Se.noteNexusReply,
               onTransportFailure: Se.noteTransportFailure,
-              models: Pe,
+              models: Le,
               modelsLoading: yn,
               selectedModelId: Ze,
               onSelectModel: $t,
@@ -12215,7 +12215,7 @@ function Sg({
               _g,
               {
                 panel: F,
-                models: Te.modelPicker ? Pe : [],
+                models: Te.modelPicker ? Le : [],
                 modelsLoading: yn,
                 selectedModelId: Ze,
                 onSelectModel: $t,
@@ -12250,7 +12250,7 @@ function Sg({
                 onQueued: Se.noteQueued,
                 onNexusReply: Se.noteNexusReply,
                 onTransportFailure: Se.noteTransportFailure,
-                models: Pe,
+                models: Le,
                 modelsLoading: yn,
                 selectedModelId: Ze,
                 onSelectModel: $t,
@@ -12383,7 +12383,7 @@ function Sg({
           Te.modelPicker ? /* @__PURE__ */ i(
             mr,
             {
-              models: Pe,
+              models: Le,
               value: Ze,
               loading: yn,
               onChange: $t
@@ -12452,7 +12452,7 @@ function Sg({
             inviteToken: pt == null ? void 0 : pt.token,
             inviteExpiresAt: pt == null ? void 0 : pt.expiresAt,
             onCancel: () => {
-              dt(!1), gt(null), De(null);
+              dt(!1), gt(null), Oe(null);
             },
             onDone: () => {
               dt(!1), gt(null);
@@ -13017,7 +13017,7 @@ export {
   Yu as NEXUS_THEME_PRESETS,
   Sg as NexusChatApp,
   ey as NexusChatWidgetShell,
-  Le as PREVIEW_KIND,
+  Ue as PREVIEW_KIND,
   ki as PendingPauseCardView,
   Xg as PermissionElevationCard,
   Pl as PermissionElevationDock,

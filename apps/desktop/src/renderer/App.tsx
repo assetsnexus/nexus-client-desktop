@@ -76,25 +76,6 @@ const brandWordmark: CSSProperties = {
   flexShrink: 0,
 };
 
-/** Sun glyph shown in dark mode (click → light). */
-function SunGlyph() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-    </svg>
-  );
-}
-
-/** Moon glyph shown in light mode (click → dark). */
-function MoonGlyph() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" />
-    </svg>
-  );
-}
-
 /**
  * Desktop shell root: routes between login, chat, and settings. Auth + settings
  * are owned by the main process; the renderer only reads/writes via the bridge.
@@ -345,6 +326,9 @@ export function App() {
   // `auth.status` is re-checked (rather than only read through `shellView`) so
   // TypeScript narrows `auth` to the signed-in variant for the panels below.
   const signedIn = shellView === 'signed_in' && auth.status === 'signed_in';
+  // Portfolio-style account chip: the signed-in email + role badge (never a raw id).
+  const accountEmail = auth.status === 'signed_in' ? auth.identity.email ?? null : null;
+  const accountRole = auth.status === 'signed_in' ? auth.identity.role ?? null : null;
 
   // Sandbox badge in the signed-in chrome. The region answer is authoritative;
   // unknown/null fails closed (no badge), so a production instance is never
@@ -459,7 +443,7 @@ export function App() {
         {signedIn ? (
           <button
             type="button"
-            style={btnStyle}
+            className="nx-btn nx-btn--sm nx-btn--ghost"
             onClick={() => setShowIdentities((v) => !v)}
           >
             {t('shell.identities')}
@@ -467,7 +451,7 @@ export function App() {
         ) : null}
         <button
           type="button"
-          style={btnStyle}
+          className="nx-btn nx-btn--sm nx-btn--ghost"
           onClick={() => {
             // A manual open must not replay an old deep-link — clear it so the
             // panel keeps its own last-used section.
@@ -477,20 +461,26 @@ export function App() {
         >
           {showSettings ? t('shell.settingsClose') : t('shell.settings')}
         </button>
+        {signedIn && (accountEmail || accountRole) ? (
+          <div className="nx-auth-chip" title="Signed in">
+            {accountEmail ? <span className="nx-auth-chip__email">{accountEmail}</span> : null}
+            {accountRole ? <span className="nx-badge">{accountRole}</span> : null}
+          </div>
+        ) : null}
         {signedIn ? (
-          <button type="button" style={btnStyle} onClick={onLogout}>
+          <button type="button" className="nx-btn nx-btn--sm nx-btn--ghost" onClick={onLogout}>
             {t('shell.signOut')}
           </button>
         ) : null}
         <button
           type="button"
-          style={{ ...btnStyle, padding: '6px 8px', display: 'inline-flex', alignItems: 'center' }}
+          className="nx-theme-toggle"
           aria-label={theme.baseMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           title={theme.baseMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           onClick={theme.toggleLightDark}
           data-nexus-theme-toggle={theme.baseMode}
         >
-          {theme.baseMode === 'dark' ? <SunGlyph /> : <MoonGlyph />}
+          {theme.baseMode === 'dark' ? '☀' : '☾'}
         </button>
       </header>
 

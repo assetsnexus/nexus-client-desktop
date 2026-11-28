@@ -144,6 +144,16 @@ declare function themeTokens(theme: ResolvedTheme): NexusThemeTokens;
 declare function chatThemeTokens(theme: ResolvedTheme): NexusChatThemeTokens;
 /** `bg` → `--nx-bg`, `surfaceRaised` → `--nx-surface-raised`. */
 declare function themeVarName(key: string): string;
+/**
+ * App-chrome CSS (portfolio header style): pill buttons, account chip, role
+ * badge, and the round theme toggle. Token-driven (`--nx-*`), so a host that
+ * applies `themeCssVars` gets the matching look. Inject once, then use the
+ * `nx-*` classes. Kept as a string so a framework-agnostic package can ship it.
+ */
+declare const NEXUS_CHROME_CSS: string;
+declare const NEXUS_LOGO_CSS: string;
+/** Fonts used by the light palette (informational; hosts load their own). */
+declare const NEXUS_THEME_FONT_HINT = "The light theme uses 'Open Sans' when available and falls back to the system UI font.";
 /** The `--nx-*` CSS variables for a token set (any theme, built-in or custom). */
 declare function tokensToCssVars(tokens: NexusThemeTokens): Record<string, string>;
 /** The `--nx-*` CSS variables for a resolved theme. */
@@ -154,4 +164,4 @@ declare function themeCssVars(theme: ResolvedTheme): Record<string, string>;
  */
 declare function themeCssBlock(theme: ResolvedTheme, selector: string): string;
 
-export { DEFAULT_THEME_SCHEDULE, NEXUS_CHAT_DARK, NEXUS_CHAT_LIGHT, NEXUS_CHAT_THEMES, NEXUS_DARK_TOKENS, NEXUS_LIGHT_TOKENS, NEXUS_THEME_DEFINITIONS, NEXUS_THEME_TOKENS, type NexusChatThemeTokens, type NexusThemeDefinition, type NexusThemeTokens, type ResolvedTheme, type ThemeMode, type ThemeSchedule, addTheme, chatFromTokens, chatThemeTokens, defineTheme, findThemeDefinition, getThemeDefinitions, isDaylight, normalizeThemeMode, normalizeThemeSchedule, orderedThemeDefinitions, registerThemes, resetThemes, resolveScheduledThemeId, resolveThemeMode, themeCssBlock, themeCssVars, themeTokens, themeVarName, tokensToCssVars };
+export { DEFAULT_THEME_SCHEDULE, NEXUS_CHAT_DARK, NEXUS_CHAT_LIGHT, NEXUS_CHAT_THEMES, NEXUS_CHROME_CSS, NEXUS_DARK_TOKENS, NEXUS_LIGHT_TOKENS, NEXUS_LOGO_CSS, NEXUS_THEME_DEFINITIONS, NEXUS_THEME_FONT_HINT, NEXUS_THEME_TOKENS, type NexusChatThemeTokens, type NexusThemeDefinition, type NexusThemeTokens, type ResolvedTheme, type ThemeMode, type ThemeSchedule, addTheme, chatFromTokens, chatThemeTokens, defineTheme, findThemeDefinition, getThemeDefinitions, isDaylight, normalizeThemeMode, normalizeThemeSchedule, orderedThemeDefinitions, registerThemes, resetThemes, resolveScheduledThemeId, resolveThemeMode, themeCssBlock, themeCssVars, themeTokens, themeVarName, tokensToCssVars };
