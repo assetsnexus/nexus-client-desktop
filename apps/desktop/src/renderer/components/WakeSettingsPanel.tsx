@@ -49,6 +49,7 @@ import { AgentAliasesEditor } from './wake/AgentAliasesEditor.js';
 import { BindingEditor } from './wake/BindingEditor.js';
 import { LiveDetectionTest } from './wake/LiveDetectionTest.js';
 import { SpeechModelReadiness } from './wake/SpeechModelReadiness.js';
+import { WakeReadinessDashboard } from './wake/WakeReadinessDashboard.js';
 import { SubmitPhraseEditor } from './wake/SubmitPhraseEditor.js';
 import {
   SUGGESTED_PHRASES,
@@ -158,6 +159,7 @@ export function WakeSettingsPanel() {
   const voice = snapshot.state;
   const sttStatus: WakeSttStatus | null = snapshot.wakeStt;
   const binary = snapshot.binary;
+  const gpuStt = snapshot.gpuStt;
 
   const refreshSettings = useCallback(async () => {
     setSettings(await bridge.wakeGetSettings());
@@ -323,6 +325,13 @@ export function WakeSettingsPanel() {
         <span style={{ flex: 1 }} />
         {saved ? <span style={{ color: '#4ade80', fontSize: 12 }}>Saved</span> : null}
       </div>
+      <WakeReadinessDashboard
+        settings={settings}
+        voice={voice}
+        sttStatus={sttStatus}
+        binary={binary}
+        gpuStt={gpuStt}
+      />
       <p style={{ margin: 0, color: '#6b7784', fontSize: 11, lineHeight: 1.5 }}>
         Say a phrase to open an agent&apos;s chat and start dictation. Detection runs{' '}
         <strong>entirely on this device</strong> — nothing is reported, not even that a word fired.

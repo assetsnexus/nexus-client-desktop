@@ -117,6 +117,28 @@ function engineLabel(status: {
   return 'STT: CPU';
 }
 
+/**
+ * True when a director message is a *configuration* problem the user can fix in
+ * Settings (a missing model, an uninstalled runner, nothing armed) rather than a
+ * transient runtime state (muted, capture failed). Those get a settings link.
+ */
+function isConfigMessage(message: string): boolean {
+  return /choose|install|configure|model|not installed|no local|no wake/i.test(message);
+}
+
+/** A small inline text button used for the settings deep-links. */
+const linkButton: CSSProperties = {
+  border: 0,
+  background: 'transparent',
+  color: '#7fb2ff',
+  cursor: 'pointer',
+  font: 'inherit',
+  fontSize: 12,
+  padding: 0,
+  textDecoration: 'underline',
+  flexShrink: 0,
+};
+
 /** Keyframes for the pulsing dot, injected once. */
 const KEYFRAMES = '@keyframes nexus-wake-pulse{0%,100%{opacity:1}50%{opacity:.45}}';
 
@@ -141,13 +163,38 @@ export function WakeBottomBar() {
       cancelled = true;
     };
   }, [state.enabled, state.listening]);
-  // Hidden entirely unless the user has wake words enabled.
-  if (!state.enabled) return null;
+  // Keep the bar visible even when wake words are off: hiding it made the
+  // feature look absent, and a disabled strip is the honest "this exists, turn
+  // it on" affordance.
+  if (!state.enabled) {
+    return (
+      <div
+        style={bar}
+        data-nexus-surface="wake-bar"
+        data-wake-live="false"
+        data-wake-enabled="false"
+      >
+        <div style={statusRow}>
+          <span style={dot(false)} aria-hidden />
+          <span style={{ color: '#9aa7b5', fontWeight: 600, flexShrink: 0 }}>Wake words are off</span>
+          <span style={{ color: '#6b7784', minWidth: 0 }}>
+            Turn on “Listen for wake words on this device” to use them.
+          </span>
+          <span style={{ flex: 1 }} />
+          <button type="button" style={linkButton} onClick={() => void bridge.openSettings('wake')}>
+            Open wake settings
+          </button>
+        </div>
+      </div>
+    );
+  }
   const live = state.listening;
   // While capturing, detection is suppressed so the agent's own name spoken
   // inside an instruction is not a new wake. Say so, instead of leaving the bar
   // claiming to listen when detectors are intentionally paused.
   const capturing = state.capturing;
+  // The meter may only open a stream while detection or a capture is live.
+  const metering = live || capturing;
 
   return (
     <div
@@ -159,7 +206,7 @@ export function WakeBottomBar() {
       <style>{KEYFRAMES}</style>
       <div style={statusRow}>
         {/* Microphone mute toggle + live soundwave, immediately left of the status. */}
-        <MicToggleBar />
+        <MicToggleBar metering={metering} />
         <span style={dot(live && !capturing)} aria-hidden />
         <span style={{ color: '#e8eef4', fontWeight: 600, flexShrink: 0 }}>
           {capturing
@@ -187,9 +234,20 @@ export function WakeBottomBar() {
           </span>
         ) : null}
         {state.message ? (
-          <span style={{ color: '#fbbf24', maxWidth: 380 }} title={state.message}>
-            {state.message}
-          </span>
+          isConfigMessage(state.message) ? (
+            <button
+              type="button"
+              style={{ ...linkButton, color: '#fbbf24', maxWidth: 380, textAlign: 'left' }}
+              title="Open wake settings to fix this"
+              onClick={() => void bridge.openSettings('wake')}
+            >
+              {state.message} →
+            </button>
+          ) : (
+            <span style={{ color: '#fbbf24', maxWidth: 380 }} title={state.message}>
+              {state.message}
+            </span>
+          )
         ) : null}
       </div>
 
