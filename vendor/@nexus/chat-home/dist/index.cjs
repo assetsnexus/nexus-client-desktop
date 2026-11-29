@@ -1176,6 +1176,132 @@ var workWidget = {
   }
 };
 
+// src/widgets/workspaces.ts
+var WORKSPACE_VARIANTS = [
+  { id: "workspaces", titleKey: "home.workspaces.workspaces" },
+  { id: "canvases", titleKey: "home.workspaces.canvases" }
+];
+var MARKDOWN_MIME = /^text\/(x-)?markdown\b/i;
+var MARKDOWN_FILE = /\.md$/i;
+var PLAN_FILE = /\.plan\.md$/i;
+function isMarkdown(item) {
+  const label = firstStr(item.label, item.title, item.fileName) ?? "";
+  const mime = str(item.mimeType) ?? "";
+  return MARKDOWN_FILE.test(label) || MARKDOWN_MIME.test(mime);
+}
+function workspaceOf(raw, identity) {
+  const rec = asRecord(raw);
+  const id = firstStr(rec.id, rec._id, rec.workspaceId);
+  const name = firstStr(rec.name, rec.title);
+  if (!id || !name) return null;
+  const items = listFrom(rec, "items").filter(
+    (entry) => Boolean(entry && typeof entry === "object")
+  );
+  return {
+    id,
+    name,
+    updatedAt: iso(rec.updatedAt) ?? iso(rec.createdAt),
+    accessMode: firstStr(rec.accessMode, rec.ownerScope),
+    itemCount: num(rec.itemCount) ?? items.length,
+    items,
+    identityKey: identity.key,
+    identityLabel: identity.label
+  };
+}
+async function loadWorkspaces(ctx) {
+  const identities = appletIdentities(ctx, "all");
+  const out = await fanOutIdentities(identities, async (identity) => {
+    const payload = unwrapCommandResult(
+      await sendAsIdentity(ctx, identity, "anx.workspace.list.all", {
+        limit: 20,
+        offset: 0,
+        visibility: "all"
+      })
+    );
+    return listFrom(payload, "workspaces").map((raw) => workspaceOf(raw, identity)).filter((row) => row !== null);
+  });
+  if (!out.items.length && out.failed === identities.length && out.error) throw out.error;
+  return sortByDateDesc(dedupeBy(out.items, (row) => row.id), (row) => row.updatedAt);
+}
+async function loadWorkspaceTab(ctx) {
+  const workspaces = await loadWorkspaces(ctx);
+  const items = workspaces.slice(0, 8).map((row) => ({
+    id: row.id,
+    kind: "workspace",
+    title: row.name,
+    subtitle: [row.accessMode, `${row.itemCount} item${row.itemCount === 1 ? "" : "s"}`].filter(Boolean).join(" \xB7 "),
+    updatedAt: row.updatedAt,
+    itemCount: row.itemCount,
+    accessMode: row.accessMode,
+    workspaceId: row.id,
+    workspaceName: row.name,
+    identityKey: row.identityKey,
+    identityLabel: row.identityLabel
+  }));
+  const stats = [
+    {
+      id: "workspaces",
+      labelKey: "home.workspaces.count",
+      value: workspaces.length,
+      tone: workspaces.length ? "muted" : "muted"
+    }
+  ];
+  return items.length ? { status: "ok", data: items, stats } : { status: "empty", data: [], stats };
+}
+async function loadCanvasTab(ctx) {
+  const workspaces = await loadWorkspaces(ctx);
+  const canvases = [];
+  for (const workspace of workspaces) {
+    for (const item of workspace.items) {
+      if (!isMarkdown(item)) continue;
+      const fileId = firstStr(item.fileId);
+      if (!fileId) continue;
+      const fileName = firstStr(item.label, item.title, item.fileName) ?? "canvas.md";
+      const plan = PLAN_FILE.test(fileName);
+      canvases.push({
+        id: `${workspace.id}:${fileId}`,
+        kind: "canvas",
+        title: fileName.replace(/\.plan\.md$/i, "").replace(/\.md$/i, ""),
+        subtitle: `${workspace.name}${plan ? " \xB7 plan" : " \xB7 markdown"}`,
+        updatedAt: workspace.updatedAt,
+        workspaceId: workspace.id,
+        workspaceName: workspace.name,
+        fileId,
+        fileName,
+        mimeType: firstStr(item.mimeType) ?? "text/markdown",
+        plan,
+        identityKey: workspace.identityKey,
+        identityLabel: workspace.identityLabel
+      });
+    }
+  }
+  const sorted = sortByDateDesc(
+    canvases.sort((a, b) => Number(Boolean(b.plan)) - Number(Boolean(a.plan))),
+    (item) => item.updatedAt
+  ).slice(0, 8);
+  const stats = [
+    {
+      id: "canvases",
+      labelKey: "home.workspaces.canvasCount",
+      value: sorted.length,
+      tone: "muted"
+    }
+  ];
+  return sorted.length ? { status: "ok", data: sorted, stats } : { status: "empty", data: [], stats };
+}
+var workspacesWidget = {
+  id: "workspaces",
+  titleKey: "home.workspaces.title",
+  order: 35,
+  defaultVariant: "workspaces",
+  variants: WORKSPACE_VARIANTS.map((v) => ({ id: v.id, titleKey: v.titleKey })),
+  refreshOn: ["workspace", "file", "storage"],
+  async load(ctx, opts) {
+    const variant = opts?.variant === "canvases" ? "canvases" : "workspaces";
+    return variant === "canvases" ? loadCanvasTab(ctx) : loadWorkspaceTab(ctx);
+  }
+};
+
 // src/widgets/recent-files.ts
 function toItem2(raw) {
   const rec = asRecord(raw);
@@ -1351,6 +1477,7 @@ var NATIVE_HOME_WIDGETS = [
   recentMessagesWidget,
   appsWidget,
   workWidget,
+  workspacesWidget,
   recentFilesWidget,
   actionInboxWidget
 ];
@@ -1367,6 +1494,7 @@ exports.HomeCommandError = HomeCommandError;
 exports.NATIVE_HOME_APPLETS = NATIVE_HOME_APPLETS;
 exports.NATIVE_HOME_WIDGETS = NATIVE_HOME_WIDGETS;
 exports.RECENT_MESSAGE_VARIANTS = RECENT_MESSAGE_VARIANTS;
+exports.WORKSPACE_VARIANTS = WORKSPACE_VARIANTS;
 exports.WORK_VARIANTS = WORK_VARIANTS;
 exports.actionInboxWidget = actionInboxWidget;
 exports.appletCacheScope = appletCacheScope;
@@ -1422,6 +1550,7 @@ exports.sortByDateDesc = sortByDateDesc;
 exports.str = str;
 exports.unwrapCommandResult = unwrapCommandResult;
 exports.workWidget = workWidget;
+exports.workspacesWidget = workspacesWidget;
 exports.writeCachedHomeApplet = writeCachedHomeWidget;
 exports.writeCachedHomeWidget = writeCachedHomeWidget;
 //# sourceMappingURL=index.cjs.map

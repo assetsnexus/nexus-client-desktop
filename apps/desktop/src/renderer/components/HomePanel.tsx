@@ -256,6 +256,7 @@ export function HomePanel({
         onOpenConversation={(_conversationId, agentId) => {
           if (agentId) onOpenAgent(agentId);
         }}
+        onOpenWorkspace={() => onOpenView('storage')}
         onOpenWidget={(widgetId) => {
           if (widgetId === 'notifications') onOpenView('notifications');
         }}

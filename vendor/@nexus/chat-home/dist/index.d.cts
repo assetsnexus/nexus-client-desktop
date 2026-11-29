@@ -534,6 +534,41 @@ declare const WORK_VARIANTS: readonly [{
  */
 declare const workWidget: HomeWidgetDefinition<HomeWorkItem[]>;
 
+type WorkspaceAppletKind = 'workspace' | 'canvas';
+type WorkspaceAppletItem = {
+    id: string;
+    kind: WorkspaceAppletKind;
+    title: string;
+    subtitle?: string;
+    updatedAt?: string;
+    itemCount?: number;
+    accessMode?: string;
+    /** Workspace rows: the workspace to open. */
+    workspaceId?: string;
+    workspaceName?: string;
+    /** Canvas rows: the markdown file to open in the viewer. */
+    fileId?: string;
+    fileName?: string;
+    mimeType?: string;
+    /** Canvas rows: `.plan.md` (an agent/plan doc) rather than a plain markdown canvas. */
+    plan?: boolean;
+    identityKey?: string;
+    identityLabel?: string;
+};
+declare const WORKSPACE_VARIANTS: readonly [{
+    readonly id: "workspaces";
+    readonly titleKey: "home.workspaces.workspaces";
+}, {
+    readonly id: "canvases";
+    readonly titleKey: "home.workspaces.canvases";
+}];
+/**
+ * Workspaces applet: the caller's own and shared-with-them conversation
+ * workspaces (most recent first), and the markdown/plan canvases linked in them.
+ * One bounded `anx.workspace.list.all` per identity; no per-workspace reads.
+ */
+declare const workspacesWidget: HomeWidgetDefinition<WorkspaceAppletItem[]>;
+
 type HomeFileSource = 'storage' | 'workspace' | 'data_room';
 type HomeRecentFileItem = {
     id: string;
@@ -596,4 +631,4 @@ declare function registerNativeHomeWidgets(): void;
 /** Applet-named alias for registering the native set. */
 declare function registerNativeHomeApplets(): void;
 
-export { type AppletIdentityScope, HOME_CACHE_TTL_MS, type HomeActionItem, type HomeAppAgent, type HomeAppItem, type HomeAppletContext, type HomeAppletDefinition, type HomeAppletItemAction, type HomeAppletLayoutConfig, type HomeAppletLoadResult, type HomeAppletResult, type HomeAppletSnapshot, type HomeAppletStat, type HomeAppletVariant, type HomeCache, type HomeCommandClient, HomeCommandError, type HomeFileRef, type HomeFileSource, type HomeIdentity, type HomeIdentityRef, type HomeLayoutConfig, type HomeNotificationItem, type HomePermissionGap, type HomeRecentFileItem, type HomeWidgetContext, type HomeWidgetDefinition, type HomeWidgetItemAction, type HomeWidgetLoadResult, type HomeWidgetResult, type HomeWidgetReview, type HomeWidgetSnapshot, type HomeWidgetStat, type HomeWidgetStatus, type HomeWidgetVariant, type HomeWorkItem, type HomeWorkKind, type HomeWorkVariant, type KeyValueCacheAdapter, NATIVE_HOME_APPLETS, NATIVE_HOME_WIDGETS, RECENT_MESSAGE_VARIANTS, type RecentMessageItem, type RecentMessageKind, WORK_VARIANTS, actionInboxWidget, appletCacheScope, appletIdentities, appsWidget, asArray, asRecord, bool, dedupeBy, defineHomeWidget as defineHomeApplet, defineHomeWidget, errorCode, errorMessage, fanOutIdentities, firstStr, getHomeWidgets as getHomeApplets, getHomeWidgets, homeCacheKey as homeAppletCacheKey, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget as loadHomeApplet, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget as readCachedHomeApplet, readCachedHomeWidget, recentFilesWidget, recentMessagesWidget, registerHomeWidget as registerHomeApplet, registerHomeWidgets as registerHomeApplets, registerHomeWidget, registerHomeWidgets, registerNativeHomeApplets, registerNativeHomeWidgets, resetHomeWidgets as resetHomeApplets, resetHomeWidgets, resolveHomeLayout as resolveHomeAppletLayout, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget as runHomeApplet, runHomeWidget, sendAsIdentity, sendAsIdentityKey, sortByDateDesc, str, unwrapCommandResult, workWidget, writeCachedHomeWidget as writeCachedHomeApplet, writeCachedHomeWidget };
+export { type AppletIdentityScope, HOME_CACHE_TTL_MS, type HomeActionItem, type HomeAppAgent, type HomeAppItem, type HomeAppletContext, type HomeAppletDefinition, type HomeAppletItemAction, type HomeAppletLayoutConfig, type HomeAppletLoadResult, type HomeAppletResult, type HomeAppletSnapshot, type HomeAppletStat, type HomeAppletVariant, type HomeCache, type HomeCommandClient, HomeCommandError, type HomeFileRef, type HomeFileSource, type HomeIdentity, type HomeIdentityRef, type HomeLayoutConfig, type HomeNotificationItem, type HomePermissionGap, type HomeRecentFileItem, type HomeWidgetContext, type HomeWidgetDefinition, type HomeWidgetItemAction, type HomeWidgetLoadResult, type HomeWidgetResult, type HomeWidgetReview, type HomeWidgetSnapshot, type HomeWidgetStat, type HomeWidgetStatus, type HomeWidgetVariant, type HomeWorkItem, type HomeWorkKind, type HomeWorkVariant, type KeyValueCacheAdapter, NATIVE_HOME_APPLETS, NATIVE_HOME_WIDGETS, RECENT_MESSAGE_VARIANTS, type RecentMessageItem, type RecentMessageKind, WORKSPACE_VARIANTS, WORK_VARIANTS, type WorkspaceAppletItem, type WorkspaceAppletKind, actionInboxWidget, appletCacheScope, appletIdentities, appsWidget, asArray, asRecord, bool, dedupeBy, defineHomeWidget as defineHomeApplet, defineHomeWidget, errorCode, errorMessage, fanOutIdentities, firstStr, getHomeWidgets as getHomeApplets, getHomeWidgets, homeCacheKey as homeAppletCacheKey, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget as loadHomeApplet, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget as readCachedHomeApplet, readCachedHomeWidget, recentFilesWidget, recentMessagesWidget, registerHomeWidget as registerHomeApplet, registerHomeWidgets as registerHomeApplets, registerHomeWidget, registerHomeWidgets, registerNativeHomeApplets, registerNativeHomeWidgets, resetHomeWidgets as resetHomeApplets, resetHomeWidgets, resolveHomeLayout as resolveHomeAppletLayout, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget as runHomeApplet, runHomeWidget, sendAsIdentity, sendAsIdentityKey, sortByDateDesc, str, unwrapCommandResult, workWidget, workspacesWidget, writeCachedHomeWidget as writeCachedHomeApplet, writeCachedHomeWidget };
