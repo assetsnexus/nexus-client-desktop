@@ -1,15 +1,20 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ChatHome, createRegionCommandClient } from '@nexus/chat-react';
-import { homeCacheFromAdapter, type HomeCache } from '@nexus/chat-home';
+import { homeCacheFromAdapter, type HomeCache, type HomeIdentityRef } from '@nexus/chat-home';
 import type { CommandClient } from '@nexus/chat-core';
-import { bridge, type AuthState, type DesktopConnectionConfig } from '../bridge.js';
+import {
+  bridge,
+  hasBridgeMethod,
+  type AuthState,
+  type DesktopConnectionConfig,
+} from '../bridge.js';
 import { createDesktopChatCacheAdapter } from '../chat-cache-adapter.js';
 import { createIpcFetch } from '../ipc-fetch.js';
 
 /**
- * Desktop "Home" tab: the same `ChatHome` widgets the chat's empty state shows,
+ * Desktop "Home" tab: the same `ChatHome` applets the chat's empty state shows,
  * rendered as a standalone shell view. The chat itself reuses the identical
- * component, so a widget or permission rule can never drift between the two.
+ * component, so an applet or permission rule can never drift between the two.
  */
 export function HomePanel({
   auth,
@@ -23,10 +28,8 @@ export function HomePanel({
   connection: DesktopConnectionConfig | null;
   /** Open an app agent in the Chat tab. */
   onOpenAgent: (agentId: string) => void;
-  /** Switch the shell view (home widget "Show all"). */
+  /** Switch the shell view (home applet "Show all"). */
   onOpenView: (view: string) => void;
-  /** Refresh the shell notification badge after a mark-read. */
-  onNotificationsChanged: () => void;
   /** Open a recent file in the Chat tab's file viewer. */
   onOpenFile: (file: {
     id: string;
@@ -35,10 +38,24 @@ export function HomePanel({
     url?: string | null;
     downloadUrl?: string | null;
   }) => void;
+  /** Refresh the shell notification badge after a mark-read. */
+  onNotificationsChanged: () => void;
 }) {
   const apiBaseUrl = connection?.regionUrl ?? '';
   const portalUrl = connection?.portalUrl ?? null;
   const [client, setClient] = useState<CommandClient | null>(null);
+  /** Every identity the main process manages (private + org memberships). */
+  const [sessions, setSessions] = useState<
+    Array<{
+      key: string;
+      label: string;
+      userId: string;
+      orgId: string | null;
+      role: string | null;
+      deviceId: string | null;
+      token: string;
+    }> | null
+  >(null);
 
   const identity = useMemo(
     () => ({
@@ -69,13 +86,89 @@ export function HomePanel({
     }
   }, [apiBaseUrl, identity]);
 
+  useEffect(() => {
+    if (!hasBridgeMethod(bridge, 'identityChatSessions')) {
+      setSessions([]);
+      return;
+    }
+    let cancelled = false;
+    void bridge
+      .identityChatSessions()
+      .then((rows) => {
+        if (!cancelled) setSessions(rows);
+      })
+      .catch(() => {
+        if (!cancelled) setSessions([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [auth.token]);
+
+  const userId = auth.identity.userId ?? 'anon';
+  const orgId = auth.identity.orgId ?? undefined;
+
+  /** One command client per identity, so org applets read the right tenant. */
+  const clients = useMemo(() => {
+    const map = new Map<string, CommandClient>();
+    if (!apiBaseUrl) return map;
+    for (const row of sessions ?? []) {
+      try {
+        map.set(
+          row.key,
+          createRegionCommandClient({
+            apiBaseUrl,
+            identity: {
+              token: row.token,
+              userId: row.userId,
+              orgId: row.orgId,
+              role: row.role,
+              deviceId: row.deviceId,
+            },
+            fetchFn: createIpcFetch(),
+          }) as unknown as CommandClient,
+        );
+      } catch {
+        /* skip an unusable session; the fallback client still serves the rest */
+      }
+    }
+    return map;
+  }, [apiBaseUrl, sessions]);
+
+  const identities = useMemo<HomeIdentityRef[]>(() => {
+    const rows = (sessions ?? []).map((row) => ({
+      key: row.key,
+      label: row.label,
+      userId: row.userId,
+      orgId: row.orgId ?? undefined,
+      role: row.role ?? undefined,
+      kind: (row.orgId ? 'org' : 'private') as 'org' | 'private',
+    }));
+    if (rows.length) return rows;
+    return [
+      {
+        key: `${userId}:${orgId ?? 'personal'}`,
+        label: orgId ? 'Organisation' : 'Private',
+        userId,
+        orgId,
+        kind: orgId ? 'org' : 'private',
+      },
+    ];
+  }, [sessions, userId, orgId]);
+
+  const sendAs = useCallback(
+    async (key: string, command: string, payload?: Record<string, unknown>) => {
+      const hit = clients.get(key) ?? client;
+      if (!hit) throw new Error('The region client is not connected');
+      return hit.send(command, payload);
+    },
+    [clients, client],
+  );
+
   const cache = useMemo<HomeCache>(
     () => homeCacheFromAdapter(createDesktopChatCacheAdapter()),
     [],
   );
-
-  const userId = auth.identity.userId ?? 'anon';
-  const orgId = auth.identity.orgId ?? undefined;
 
   const openUrl = (url: string) => {
     if (/^https?:\/\//i.test(url)) void bridge.openExternal(url);
@@ -85,13 +178,17 @@ export function HomePanel({
     openUrl(`${portalUrl.replace(/\/+$/, '')}${path}`);
   };
 
-  if (!client) return null;
+  // Wait for the identity list so the first paint already fans out over every
+  // membership (otherwise the cache scope would change mid-flight).
+  if (!client || sessions === null) return null;
 
   return (
     <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
       <ChatHome
         client={client}
         identity={{ key: `${userId}:${orgId ?? 'personal'}`, userId, orgId }}
+        identities={identities}
+        sendAs={sendAs}
         cache={cache}
         publicFilesBaseUrl={apiBaseUrl}
         onOpenAgent={onOpenAgent}

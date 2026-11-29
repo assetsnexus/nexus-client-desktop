@@ -290,6 +290,80 @@ async function resolveLogoUrl(ref, opts) {
   return resolvePublicAssetUrl(value, opts.baseUrl);
 }
 
+// src/identities.ts
+function dedupeIdentities(rows) {
+  const seen = /* @__PURE__ */ new Set();
+  return rows.filter((row) => {
+    if (!row?.key || seen.has(row.key)) return false;
+    seen.add(row.key);
+    return true;
+  });
+}
+function appletIdentities(ctx, scope = "all") {
+  const all = ctx.identities?.length ? ctx.identities : [
+    {
+      key: ctx.identity.key,
+      label: ctx.identity.orgId ? "Organisation" : "Private",
+      userId: ctx.identity.userId,
+      orgId: ctx.identity.orgId,
+      kind: ctx.identity.orgId ? "org" : "private"
+    }
+  ];
+  const filtered = scope === "all" ? all : all.filter(
+    (row) => scope === "org" ? row.kind === "org" || Boolean(row.orgId) : row.kind === "private" && !row.orgId
+  );
+  return dedupeIdentities(filtered);
+}
+function appletCacheScope(ctx) {
+  const rows = ctx.identities?.length ? ctx.identities : [];
+  if (!rows.length) return ctx.identity.key;
+  return rows.map((row) => row.key).sort().join(",");
+}
+async function sendAsIdentity(ctx, identity, command, payload) {
+  if (ctx.sendAs) return ctx.sendAs(identity.key, command, payload);
+  return ctx.command.send(command, payload);
+}
+async function sendAsIdentityKey(ctx, identityKey, command, payload) {
+  const hit = identityKey ? ctx.identities?.find((row) => row.key === identityKey) : void 0;
+  if (hit) return sendAsIdentity(ctx, hit, command, payload);
+  return ctx.command.send(command, payload);
+}
+async function fanOutIdentities(identities, load) {
+  const settled = await Promise.all(
+    identities.map(async (identity) => {
+      try {
+        return { ok: true, items: await load(identity) };
+      } catch (error) {
+        return { ok: false, items: [], error };
+      }
+    })
+  );
+  return {
+    items: settled.flatMap((row) => row.items),
+    failed: settled.filter((row) => !row.ok).length,
+    error: settled.find((row) => !row.ok)?.error
+  };
+}
+function dedupeBy(items, key) {
+  const seen = /* @__PURE__ */ new Set();
+  return items.filter((item) => {
+    const id = key(item);
+    if (!id || seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+function sortByDateDesc(items, date) {
+  return [...items].sort((a, b) => {
+    const at = Date.parse(date(a) ?? "");
+    const bt = Date.parse(date(b) ?? "");
+    if (Number.isNaN(at) && Number.isNaN(bt)) return 0;
+    if (Number.isNaN(at)) return 1;
+    if (Number.isNaN(bt)) return -1;
+    return bt - at;
+  });
+}
+
 // src/registry.ts
 var registry = /* @__PURE__ */ new Map();
 function defineHomeWidget(def) {
@@ -420,7 +494,7 @@ function markReadAction(item) {
       id: "mark-read",
       titleKey: "home.notifications.markRead",
       async perform(ctx) {
-        await ctx.command.send("anx.notification.mark-read", {
+        await sendAsIdentityKey(ctx, item.identityKey, "anx.notification.mark-read", {
           notificationId: item.id
         });
       }
@@ -434,16 +508,45 @@ var notificationsWidget = {
   refreshOn: ["notification", "notification:unread"],
   itemActions: (item) => markReadAction(item),
   async load(ctx) {
-    const payload = unwrapCommandResult(
-      await ctx.command.send("anx.notification.list", { limit: 4 })
+    const identities = appletIdentities(ctx, "all");
+    const merged = [];
+    let total = 0;
+    let failed = 0;
+    let firstError;
+    await Promise.all(
+      identities.map(async (identity) => {
+        try {
+          const payload = unwrapCommandResult(
+            await sendAsIdentity(ctx, identity, "anx.notification.list", { limit: 4 })
+          );
+          const rows = listFrom(payload, "notifications").map(toItem).filter((item) => item !== null).map((item) => ({
+            ...item,
+            identityKey: identity.key,
+            identityLabel: identity.label
+          }));
+          merged.push(...rows);
+          total += num(asRecord(payload).total) ?? rows.length;
+        } catch (error) {
+          failed += 1;
+          if (!firstError) firstError = error;
+        }
+      })
     );
-    const items = (await hydrateSourceAvatars(
-      listFrom(payload, "notifications").map(toItem).filter((item) => item !== null),
-      ctx
-    )).slice(0, 4);
-    const total = num(asRecord(payload).total);
-    if (!items.length) return { status: "empty", data: [], total: 0 };
-    return { status: "ok", data: items, ...total !== void 0 ? { total } : {} };
+    const items = sortByDateDesc(
+      dedupeBy(merged, (item) => item.id),
+      (item) => item.createdAt
+    ).slice(0, 4);
+    const hydrated = await hydrateSourceAvatars(items, ctx);
+    if (!hydrated.length) {
+      if (firstError && failed === identities.length) throw firstError;
+      return { status: "empty", data: [], total: 0, partial: failed > 0 };
+    }
+    return {
+      status: "ok",
+      data: hydrated,
+      total: Math.max(total, hydrated.length),
+      partial: failed > 0
+    };
   }
 };
 
@@ -493,65 +596,108 @@ var appsWidget = {
   order: 20,
   refreshOn: ["app-install", "app-grant", "agent"],
   async load(ctx) {
-    const grants = unwrapCommandResult(
-      await ctx.command.send("anx.oauth2.grants.list", {
-        status: "active",
-        limit: 100
+    const identities = appletIdentities(ctx, "all");
+    const appsById = /* @__PURE__ */ new Map();
+    let failed = 0;
+    let anyAgentRailFailed = false;
+    let firstError;
+    await Promise.all(
+      identities.map(async (identity) => {
+        let grantsRaw;
+        try {
+          grantsRaw = unwrapCommandResult(
+            await sendAsIdentity(ctx, identity, "anx.oauth2.grants.list", {
+              status: "active",
+              limit: 100
+            })
+          );
+        } catch (error) {
+          failed += 1;
+          if (!firstError) firstError = error;
+          return;
+        }
+        const [orgAgents, publicAgents, installs] = await Promise.all([
+          settle(
+            () => sendAsIdentity(ctx, identity, "anx.ai-agents.virtual-employees.list", {}).then(
+              unwrapCommandResult
+            )
+          ),
+          settle(
+            () => sendAsIdentity(ctx, identity, "anx.ai-agents.virtual-employees.list-public", {}).then(
+              unwrapCommandResult
+            )
+          ),
+          settle(
+            () => sendAsIdentity(ctx, identity, "anx.ai-agents.app-installs.list", {}).then(
+              unwrapCommandResult
+            )
+          )
+        ]);
+        if (!orgAgents.ok || !publicAgents.ok || !installs.ok) anyAgentRailFailed = true;
+        const agentsById = /* @__PURE__ */ new Map();
+        for (const rail of [orgAgents, publicAgents]) {
+          if (!rail.ok) continue;
+          for (const raw of listFrom(rail.value, "virtualEmployees", "employees", "agents")) {
+            const rec = asRecord(raw);
+            const agent = agentOf(rec);
+            if (!agent) continue;
+            const key = agent.employeeId || agent.id;
+            if (agentsById.has(key)) continue;
+            agentsById.set(key, {
+              ...agent,
+              oauthClientId: firstStr(rec.oauthClientId, rec.appClientId)
+            });
+          }
+        }
+        const installsByApp = /* @__PURE__ */ new Map();
+        if (installs.ok) {
+          for (const raw of listFrom(installs.value, "installs")) {
+            const rec = asRecord(raw);
+            if (rec.enabled === false) continue;
+            const clientId = firstStr(rec.oauthClientId, rec.clientId);
+            const target = asRecord(rec.target);
+            const agentId = firstStr(target.veId, target.systemKey, rec.targetKey);
+            if (!clientId) continue;
+            const bucket = installsByApp.get(clientId) ?? [];
+            if (agentId && !bucket.includes(agentId)) bucket.push(agentId);
+            installsByApp.set(clientId, bucket);
+          }
+        }
+        for (const raw of listFrom(grantsRaw, "items", "grants")) {
+          const base = appOf(raw);
+          if (!base) continue;
+          const current = appsById.get(base.clientId) ?? {
+            ...base,
+            agents: /* @__PURE__ */ new Map(),
+            installedOnAgentIds: /* @__PURE__ */ new Set()
+          };
+          if (!current.logoUrl && base.logoUrl) current.logoUrl = base.logoUrl;
+          if (!current.homepageUrl && base.homepageUrl) current.homepageUrl = base.homepageUrl;
+          if (!current.tagline && base.tagline) current.tagline = base.tagline;
+          for (const agent of agentsById.values()) {
+            if (agent.oauthClientId !== base.clientId) continue;
+            const key = agent.employeeId || agent.id;
+            if (!current.agents.has(key)) {
+              const { oauthClientId: _drop, ...rest } = agent;
+              current.agents.set(key, rest);
+            }
+          }
+          for (const agentId of installsByApp.get(base.clientId) ?? []) {
+            current.installedOnAgentIds.add(agentId);
+          }
+          appsById.set(base.clientId, current);
+        }
       })
     );
-    const [orgAgents, publicAgents, installs] = await Promise.all([
-      settle(
-        () => ctx.command.send("anx.ai-agents.virtual-employees.list", {}).then(unwrapCommandResult)
-      ),
-      settle(
-        () => ctx.command.send("anx.ai-agents.virtual-employees.list-public", {}).then(unwrapCommandResult)
-      ),
-      settle(
-        () => ctx.command.send("anx.ai-agents.app-installs.list", {}).then(unwrapCommandResult)
-      )
-    ]);
-    const agentsById = /* @__PURE__ */ new Map();
-    for (const rail of [orgAgents, publicAgents]) {
-      if (!rail.ok) continue;
-      for (const raw of listFrom(rail.value, "virtualEmployees", "employees", "agents")) {
-        const rec = asRecord(raw);
-        const agent = agentOf(rec);
-        if (!agent) continue;
-        const key = agent.employeeId || agent.id;
-        if (agentsById.has(key)) continue;
-        agentsById.set(key, {
-          ...agent,
-          oauthClientId: firstStr(rec.oauthClientId, rec.appClientId)
-        });
-      }
-    }
-    const installsByApp = /* @__PURE__ */ new Map();
-    if (installs.ok) {
-      for (const raw of listFrom(installs.value, "installs")) {
-        const rec = asRecord(raw);
-        if (rec.enabled === false) continue;
-        const clientId = firstStr(rec.oauthClientId, rec.clientId);
-        const target = asRecord(rec.target);
-        const agentId = firstStr(target.veId, target.systemKey, rec.targetKey);
-        if (!clientId) continue;
-        const bucket = installsByApp.get(clientId) ?? [];
-        if (agentId && !bucket.includes(agentId)) bucket.push(agentId);
-        installsByApp.set(clientId, bucket);
-      }
-    }
-    const seen = /* @__PURE__ */ new Set();
-    const apps = [];
-    for (const raw of listFrom(grants, "items", "grants")) {
-      const base = appOf(raw);
-      if (!base || seen.has(base.clientId)) continue;
-      seen.add(base.clientId);
-      const agents = Array.from(agentsById.values()).filter((agent) => agent.oauthClientId === base.clientId).map(({ oauthClientId: _drop, ...agent }) => agent);
-      apps.push({
-        ...base,
-        agents,
-        installedOnAgentIds: installsByApp.get(base.clientId) ?? []
-      });
-    }
+    const apps = Array.from(appsById.values()).map((app) => ({
+      clientId: app.clientId,
+      name: app.name,
+      logoUrl: app.logoUrl,
+      homepageUrl: app.homepageUrl,
+      tagline: app.tagline,
+      agents: Array.from(app.agents.values()),
+      installedOnAgentIds: Array.from(app.installedOnAgentIds)
+    }));
     const withLogos = await Promise.all(
       apps.map(async (app) => ({
         ...app,
@@ -561,11 +707,15 @@ var appsWidget = {
         })
       }))
     );
-    return withLogos.length ? {
+    if (!withLogos.length) {
+      if (firstError && failed === identities.length) throw firstError;
+      return { status: "empty", data: [], partial: failed > 0 };
+    }
+    return {
       status: "ok",
       data: withLogos,
-      partial: !orgAgents.ok || !publicAgents.ok || !installs.ok
-    } : { status: "empty", data: [] };
+      partial: failed > 0 || anyAgentRailFailed
+    };
   }
 };
 
@@ -634,13 +784,16 @@ function crmOf(raw) {
     deepLink: deepLinkOf2(rec)
   };
 }
+function withIdentity(item, identity) {
+  return { ...item, identityKey: identity.key, identityLabel: identity.label };
+}
 function orgGap(kind) {
   return {
     status: "permission",
     data: [],
     gap: {
       kind: "org_access",
-      message: `${kind} are only available inside an organisation.`
+      message: `${kind} need an organisation membership on this client.`
     }
   };
 }
@@ -654,31 +807,48 @@ var workWidget = {
   async load(ctx, opts) {
     const variant = opts?.variant || "tasks";
     if (variant === "notes") {
-      const payload2 = unwrapCommandResult(
-        await ctx.command.send("anx.notes.list", { limit: 6 })
+      const identities2 = appletIdentities(ctx, "all");
+      const out2 = await fanOutIdentities(identities2, async (identity) => {
+        const payload = unwrapCommandResult(
+          await sendAsIdentity(ctx, identity, "anx.notes.list", { limit: 6 })
+        );
+        return listFrom(payload).map(noteOf).filter((item) => item !== null).map((item) => withIdentity(item, identity));
+      });
+      const items2 = sortByDateDesc(dedupeBy(out2.items, (item) => item.id), (item) => item.updatedAt).slice(
+        0,
+        6
       );
-      const items2 = listFrom(payload2).map(noteOf).filter((item) => item !== null).slice(0, 6);
-      return items2.length ? { status: "ok", data: items2 } : { status: "empty", data: [] };
+      if (!items2.length && out2.failed === identities2.length && out2.error) throw out2.error;
+      return items2.length ? { status: "ok", data: items2, partial: out2.failed > 0 } : { status: "empty", data: [], partial: out2.failed > 0 };
     }
-    if (!ctx.identity.orgId) return orgGap(variant);
-    if (variant === "crm") {
-      const payload2 = unwrapCommandResult(
-        await ctx.command.send("anx.crm.interaction.recent", {
-          orgId: ctx.identity.orgId,
+    const identities = appletIdentities(ctx, "org");
+    if (!identities.length) return orgGap(variant);
+    const command = variant === "crm" ? "anx.crm.interaction.recent" : "anx.tasks.list";
+    const out = await fanOutIdentities(identities, async (identity) => {
+      const payload = unwrapCommandResult(
+        await sendAsIdentity(ctx, identity, command, {
+          ...identity.orgId ? { orgId: identity.orgId } : {},
           limit: 6
         })
       );
-      const items2 = listFrom(payload2).map(crmOf).filter((item) => item !== null).slice(0, 6);
-      return items2.length ? { status: "ok", data: items2 } : { status: "empty", data: [] };
+      return listFrom(payload).map(variant === "crm" ? crmOf : taskOf).filter((item) => item !== null).map((item) => withIdentity(item, identity));
+    });
+    if (!out.items.length && out.failed === identities.length) {
+      if (out.error) throw out.error;
+      return {
+        status: "permission",
+        data: [],
+        gap: {
+          kind: "org_access",
+          message: `Could not read ${variant} for your organisations.`
+        }
+      };
     }
-    const payload = unwrapCommandResult(
-      await ctx.command.send("anx.tasks.list", {
-        orgId: ctx.identity.orgId,
-        limit: 6
-      })
-    );
-    const items = listFrom(payload).map(taskOf).filter((item) => item !== null).slice(0, 6);
-    return items.length ? { status: "ok", data: items } : { status: "empty", data: [] };
+    const items = sortByDateDesc(
+      dedupeBy(out.items, (item) => item.id),
+      (item) => item.updatedAt ?? item.dueAt
+    ).slice(0, 6);
+    return items.length ? { status: "ok", data: items, partial: out.failed > 0 } : { status: "empty", data: [], partial: out.failed > 0 };
   }
 };
 
@@ -709,25 +879,32 @@ async function settle2(fn) {
     return null;
   }
 }
-async function loadSourceNames(ctx) {
+async function loadSourceNames(ctx, identity) {
   const map = /* @__PURE__ */ new Map();
   const [workspaces, rooms] = await Promise.all([
     settle2(
-      () => ctx.command.send("anx.workspace.list.all", { limit: 100, visibility: "all" }).then(unwrapCommandResult)
+      () => sendAsIdentity(ctx, identity, "anx.workspace.list.all", {
+        limit: 100,
+        visibility: "all"
+      }).then(unwrapCommandResult)
     ),
-    settle2(() => ctx.command.send("anx.data-room.list", { limit: 100 }).then(unwrapCommandResult))
+    settle2(
+      () => sendAsIdentity(ctx, identity, "anx.data-room.list", {
+        limit: 100
+      }).then(unwrapCommandResult)
+    )
   ]);
   for (const raw of listFrom(workspaces, "workspaces")) {
     const rec = asRecord(raw);
     const id = firstStr(rec.id, rec._id, rec.workspaceId);
     const name = firstStr(rec.name, rec.title);
-    if (id && name) map.set(id, { kind: "workspace", name });
+    if (id && name) map.set(`${identity.key}|${id}`, { kind: "workspace", name });
   }
   for (const raw of listFrom(rooms, "dataRooms", "rooms")) {
     const rec = asRecord(raw);
     const id = firstStr(rec.id, rec._id, rec.dataRoomId);
     const name = firstStr(rec.name, rec.title);
-    if (id && name) map.set(id, { kind: "data_room", name });
+    if (id && name) map.set(`${identity.key}|${id}`, { kind: "data_room", name });
   }
   return map;
 }
@@ -737,16 +914,39 @@ var recentFilesWidget = {
   order: 40,
   refreshOn: ["file", "storage"],
   async load(ctx) {
-    const payload = unwrapCommandResult(
-      await ctx.command.send("anx.file.list", { limit: 6 })
+    const identities = appletIdentities(ctx, "all");
+    const out = await fanOutIdentities(identities, async (identity) => {
+      const payload = unwrapCommandResult(
+        await sendAsIdentity(ctx, identity, "anx.file.list", { limit: 6 })
+      );
+      return listFrom(payload).map(toItem2).filter((item) => item !== null).map((item) => ({
+        ...item,
+        identityKey: identity.key,
+        identityLabel: identity.label
+      }));
+    });
+    const items = sortByDateDesc(
+      dedupeBy(out.items, (item) => item.id),
+      (item) => item.updatedAt
+    ).slice(0, 6);
+    if (!items.length) {
+      if (out.failed === identities.length && out.error) throw out.error;
+      return { status: "empty", data: [], partial: out.failed > 0 };
+    }
+    const identityByKey = new Map(identities.map((identity) => [identity.key, identity]));
+    const workspaceKeys = Array.from(
+      new Set(items.filter((item) => item.workspaceId).map((item) => item.identityKey))
+    ).filter((key) => Boolean(key));
+    const sourceMaps = /* @__PURE__ */ new Map();
+    await Promise.all(
+      workspaceKeys.map(async (key) => {
+        const identity = identityByKey.get(key);
+        if (identity) sourceMaps.set(key, await loadSourceNames(ctx, identity));
+      })
     );
-    const items = listFrom(payload).map(toItem2).filter((item) => item !== null).slice(0, 6);
-    if (!items.length) return { status: "empty", data: [] };
-    const needsLookup = items.some((item) => item.workspaceId);
-    const names = needsLookup ? await loadSourceNames(ctx) : /* @__PURE__ */ new Map();
     const labelled = items.map((item) => {
-      if (!item.workspaceId) return item;
-      const hit = names.get(item.workspaceId);
+      if (!item.workspaceId || !item.identityKey) return item;
+      const hit = sourceMaps.get(item.identityKey)?.get(`${item.identityKey}|${item.workspaceId}`);
       return {
         ...item,
         source: hit?.kind ?? "workspace",
@@ -758,7 +958,9 @@ var recentFilesWidget = {
         try {
           const body = asRecord(
             unwrapCommandResult(
-              await ctx.command.send("anx.file.display-url", { fileId: item.id })
+              await sendAsIdentityKey(ctx, item.identityKey, "anx.file.display-url", {
+                fileId: item.id
+              })
             )
           );
           const url = firstStr(body.url, body.publicUrl, body.downloadUrl);
@@ -768,7 +970,7 @@ var recentFilesWidget = {
         }
       })
     );
-    return { status: "ok", data: withUrls };
+    return { status: "ok", data: withUrls, partial: out.failed > 0 };
   }
 };
 
@@ -799,11 +1001,20 @@ var actionInboxWidget = {
   defaultVisible: false,
   refreshOn: ["approval", "notification", "security"],
   async load(ctx) {
-    const payload = unwrapCommandResult(
-      await ctx.command.send("anx.action-inbox.list", { limit: 6 })
-    );
-    const items = listFrom(payload).map(toItem3).filter((item) => item !== null).slice(0, 6);
-    return items.length ? { status: "ok", data: items } : { status: "empty", data: [] };
+    const identities = appletIdentities(ctx, "all");
+    const out = await fanOutIdentities(identities, async (identity) => {
+      const payload = unwrapCommandResult(
+        await sendAsIdentity(ctx, identity, "anx.action-inbox.list", { limit: 6 })
+      );
+      return listFrom(payload).map(toItem3).filter((item) => item !== null).map((item) => ({
+        ...item,
+        identityKey: identity.key,
+        identityLabel: identity.label
+      }));
+    });
+    const items = dedupeBy(out.items, (item) => `${item.source}:${item.id}`).slice(0, 6);
+    if (!items.length && out.failed === identities.length && out.error) throw out.error;
+    return items.length ? { status: "ok", data: items, partial: out.failed > 0 } : { status: "empty", data: [], partial: out.failed > 0 };
   }
 };
 
@@ -815,24 +1026,36 @@ var NATIVE_HOME_WIDGETS = [
   recentFilesWidget,
   actionInboxWidget
 ];
+var NATIVE_HOME_APPLETS = NATIVE_HOME_WIDGETS;
 function registerNativeHomeWidgets() {
   registerHomeWidgets(NATIVE_HOME_WIDGETS);
+}
+function registerNativeHomeApplets() {
+  registerNativeHomeWidgets();
 }
 
 exports.HOME_CACHE_TTL_MS = HOME_CACHE_TTL_MS;
 exports.HomeCommandError = HomeCommandError;
+exports.NATIVE_HOME_APPLETS = NATIVE_HOME_APPLETS;
 exports.NATIVE_HOME_WIDGETS = NATIVE_HOME_WIDGETS;
 exports.WORK_VARIANTS = WORK_VARIANTS;
 exports.actionInboxWidget = actionInboxWidget;
+exports.appletCacheScope = appletCacheScope;
+exports.appletIdentities = appletIdentities;
 exports.appsWidget = appsWidget;
 exports.asArray = asArray;
 exports.asRecord = asRecord;
 exports.bool = bool;
+exports.dedupeBy = dedupeBy;
+exports.defineHomeApplet = defineHomeWidget;
 exports.defineHomeWidget = defineHomeWidget;
 exports.errorCode = errorCode;
 exports.errorMessage = errorMessage;
+exports.fanOutIdentities = fanOutIdentities;
 exports.firstStr = firstStr;
+exports.getHomeApplets = getHomeWidgets;
 exports.getHomeWidgets = getHomeWidgets;
+exports.homeAppletCacheKey = homeCacheKey;
 exports.homeCacheFromAdapter = homeCacheFromAdapter;
 exports.homeCacheKey = homeCacheKey;
 exports.isDirectAssetUrl = isDirectAssetUrl;
@@ -840,23 +1063,35 @@ exports.isFileIdRef = isFileIdRef;
 exports.isPermissionError = isPermissionError;
 exports.iso = iso;
 exports.listFrom = listFrom;
+exports.loadHomeApplet = loadHomeWidget;
 exports.loadHomeWidget = loadHomeWidget;
 exports.normalizePermissionGap = normalizePermissionGap;
 exports.notificationNeedsAttention = notificationNeedsAttention;
 exports.notificationsWidget = notificationsWidget;
 exports.num = num;
+exports.readCachedHomeApplet = readCachedHomeWidget;
 exports.readCachedHomeWidget = readCachedHomeWidget;
 exports.recentFilesWidget = recentFilesWidget;
+exports.registerHomeApplet = registerHomeWidget;
+exports.registerHomeApplets = registerHomeWidgets;
 exports.registerHomeWidget = registerHomeWidget;
 exports.registerHomeWidgets = registerHomeWidgets;
+exports.registerNativeHomeApplets = registerNativeHomeApplets;
 exports.registerNativeHomeWidgets = registerNativeHomeWidgets;
+exports.resetHomeApplets = resetHomeWidgets;
 exports.resetHomeWidgets = resetHomeWidgets;
+exports.resolveHomeAppletLayout = resolveHomeLayout;
 exports.resolveHomeLayout = resolveHomeLayout;
 exports.resolveLogoUrl = resolveLogoUrl;
 exports.resolvePublicAssetUrl = resolvePublicAssetUrl;
+exports.runHomeApplet = runHomeWidget;
 exports.runHomeWidget = runHomeWidget;
+exports.sendAsIdentity = sendAsIdentity;
+exports.sendAsIdentityKey = sendAsIdentityKey;
+exports.sortByDateDesc = sortByDateDesc;
 exports.str = str;
 exports.unwrapCommandResult = unwrapCommandResult;
 exports.workWidget = workWidget;
+exports.writeCachedHomeApplet = writeCachedHomeWidget;
 exports.writeCachedHomeWidget = writeCachedHomeWidget;
 //# sourceMappingURL=index.cjs.map

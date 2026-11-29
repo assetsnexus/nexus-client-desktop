@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   bridge,
+  hasBridgeMethod,
   type IdentitySnapshot,
   type MembershipRow,
   type MembershipLoginStart,
@@ -364,6 +365,12 @@ export function IdentitySwitcher({
   const switchChallengeMethod = useCallback(
     async (next: string) => {
       if (!challenge?.loginToken || verifying || next === method) return;
+      if (!hasBridgeMethod(bridge, 'identitySwitchMembershipTwoFactor')) {
+        // A preload built before this method existed: the renderer is newer.
+        // A restart refreshes the preload; never throw a raw TypeError here.
+        setChallengeError('Restart the app to switch verification methods.');
+        return;
+      }
       setVerifying(true);
       setChallengeError(null);
       setCode('');

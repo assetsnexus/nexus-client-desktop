@@ -28,10 +28,30 @@ type HomeIdentity = {
     membershipId?: string;
     locale?: string;
 };
+/** One identity the client manages (private context or an org membership). */
+type HomeIdentityRef = {
+    key: string;
+    label: string;
+    userId?: string;
+    orgId?: string;
+    role?: string;
+    kind: 'private' | 'org';
+};
 type HomeWidgetContext = {
     command: HomeCommandClient;
     cache: HomeCache;
     identity: HomeIdentity;
+    /**
+     * Every identity the client manages (private + each org membership).
+     * Org-scoped applets fan out over the `org` entries; a personal-only client
+     * leaves this empty and falls back to `identity`.
+     */
+    identities?: HomeIdentityRef[];
+    /**
+     * Send a command as one of `identities` (the host updates its auth rail
+     * before the call). Falls back to `command.send` when absent.
+     */
+    sendAs?: (identityKey: string, command: string, payload?: Record<string, unknown>) => Promise<unknown>;
     /**
      * Region/gateway base URL used to absolutize `/public-files/...` assets. An
      * app origin would turn a relative path into an HTML history fallback, which
@@ -159,6 +179,15 @@ type HomeWidgetSnapshot<D = unknown> = {
     fresh: HomeWidgetResult<D>;
     cacheKey: string;
 };
+/** A home **applet**: one card on the dashboard (notifications, apps, work…). */
+type HomeAppletDefinition<D = unknown> = HomeWidgetDefinition<D>;
+type HomeAppletContext = HomeWidgetContext;
+type HomeAppletResult<D = unknown> = HomeWidgetResult<D>;
+type HomeAppletLoadResult<D = unknown> = HomeWidgetLoadResult<D>;
+type HomeAppletItemAction = HomeWidgetItemAction;
+type HomeAppletLayoutConfig = HomeLayoutConfig;
+type HomeAppletVariant = HomeWidgetVariant;
+type HomeAppletSnapshot<D = unknown> = HomeWidgetSnapshot<D>;
 
 /**
  * Command envelope helpers.
@@ -294,6 +323,35 @@ declare function resolveLogoUrl(ref: string | undefined, opts: {
     command?: HomeCommandClient;
 }): Promise<string | undefined>;
 
+type AppletIdentityScope = 'all' | 'private' | 'org';
+/**
+ * Identities an applet should query.
+ *
+ * Nexus clients manage several identities at once: the private context plus one
+ * per org membership. A personal-only client has no `identities` list, so the
+ * active identity is the single fallback (never "no org → nothing").
+ */
+declare function appletIdentities(ctx: HomeWidgetContext, scope?: AppletIdentityScope): HomeIdentityRef[];
+/** Stable cache scope for a multi-identity applet result. */
+declare function appletCacheScope(ctx: HomeWidgetContext): string;
+/** Run a command as one identity. Falls back to the active client. */
+declare function sendAsIdentity(ctx: HomeWidgetContext, identity: HomeIdentityRef, command: string, payload?: Record<string, unknown>): Promise<unknown>;
+/** Run a command as the identity with `key` (falls back to the active client). */
+declare function sendAsIdentityKey(ctx: HomeWidgetContext, identityKey: string | undefined, command: string, payload?: Record<string, unknown>): Promise<unknown>;
+/**
+ * Fan a loader out over several identities. One failing identity never hides
+ * the others; `failed` lets the applet report a partial answer.
+ */
+declare function fanOutIdentities<T>(identities: HomeIdentityRef[], load: (identity: HomeIdentityRef) => Promise<T[]>): Promise<{
+    items: T[];
+    failed: number;
+    error?: unknown;
+}>;
+/** Dedupe merged rows by a stable id, keeping the first. */
+declare function dedupeBy<T>(items: T[], key: (item: T) => string): T[];
+/** Sort newest first by an ISO date accessor. */
+declare function sortByDateDesc<T>(items: T[], date: (item: T) => string | undefined): T[];
+
 /** Typed factory so host apps get inference on their own widget definitions. */
 declare function defineHomeWidget<D = unknown>(def: HomeWidgetDefinition<D>): HomeWidgetDefinition<D>;
 /** Register (or replace) a single widget. Later registrations win. */
@@ -332,14 +390,16 @@ type HomeNotificationItem = {
     deepLink?: string;
     appId?: string;
     actionCount?: number;
+    /** Identity (private context / org membership) the row came from. */
+    identityKey?: string;
+    identityLabel?: string;
 };
 /** True when an unread notification is at or above the `high`/warning band. */
 declare function notificationNeedsAttention(priority: string | undefined, urgent?: boolean): boolean;
 /**
- * Latest notifications for the active identity, portal-style (priority badge,
- * source, body, mark read). Only the newest four are shown; `total` drives the
- * renderer's "Show all" footer. The region scopes the org/user rail from the
- * caller identity, so this never enumerates another org's inbox.
+ * Latest notifications across every identity the client manages (private + org
+ * memberships), portal-style (priority badge, source, body, mark read). Only the
+ * newest four are shown; `total` drives the renderer's "Show all" footer.
  */
 declare const notificationsWidget: HomeWidgetDefinition<HomeNotificationItem[]>;
 
@@ -363,15 +423,9 @@ type HomeAppItem = {
     installedOnAgentIds: string[];
 };
 /**
- * Installed Nexus apps with their app-owned agents.
- *
- * - `anx.oauth2.grants.list` is the installed-app rail and carries the app
- *   branding (name, logo, homepage) the block renders.
- * - Agents come from the org list UNION `list-public`, deduped by id (a private
- *   app agent is only visible to its owner; a global public one only through
- *   `list-public`).
- * - `app-installs.list` is advisory: it tells us which of the caller's agents
- *   have the app enabled, and a failure there must not hide the app list.
+ * Installed Nexus apps with their app-owned agents, merged across every
+ * identity the client manages so an app installed in an org membership is not
+ * invisible while the private identity is active.
  */
 declare const appsWidget: HomeWidgetDefinition<HomeAppItem[]>;
 
@@ -387,6 +441,9 @@ type HomeWorkItem = {
     dueAt?: string;
     updatedAt?: string;
     deepLink?: string;
+    /** Identity (private context / org membership) the row came from. */
+    identityKey?: string;
+    identityLabel?: string;
 };
 declare const WORK_VARIANTS: readonly [{
     readonly id: "tasks";
@@ -399,9 +456,9 @@ declare const WORK_VARIANTS: readonly [{
     readonly titleKey: "home.work.crm";
 }];
 /**
- * Tabbed "work" block: recent tasks, notes and CRM activity. Each variant hits
- * the module that owns the data; the future object-type rail replaces the tasks
- * variant's source with `anx.objects.list` without changing the renderer.
+ * Tabbed "work" applet. Org-scoped reads fan out over every org membership the
+ * client manages (the user is not "no org" just because the private identity is
+ * active); notes fan out over private + org so both scopes contribute.
  */
 declare const workWidget: HomeWidgetDefinition<HomeWorkItem[]>;
 
@@ -422,11 +479,13 @@ type HomeRecentFileItem = {
     url?: string;
     /** Agent-recognisable open path (`bfstorage://<workspaceId>/<fileId>`). */
     openPath?: string;
+    /** Identity (private context / org membership) the file belongs to. */
+    identityKey?: string;
+    identityLabel?: string;
 };
 /**
- * Recently touched files for the caller's storage, each labelled with its
- * source (plain storage / workspace / data room) so the row can say where it
- * lives. The list command is tenant-scoped from the identity.
+ * Recently touched files across the caller's private storage and every org
+ * membership, each labelled with its source (storage / workspace / data room).
  */
 declare const recentFilesWidget: HomeWidgetDefinition<HomeRecentFileItem[]>;
 
@@ -440,6 +499,8 @@ type HomeActionItem = {
     dueAt?: string;
     deepLink?: string;
     actions: string[];
+    identityKey?: string;
+    identityLabel?: string;
 };
 /**
  * Pending actions across the modules that publish them (proof requests,
@@ -453,10 +514,14 @@ declare const actionInboxWidget: HomeWidgetDefinition<HomeActionItem[]>;
  * widgets through `registerHomeWidgets`; the host decides which are visible.
  */
 declare const NATIVE_HOME_WIDGETS: HomeWidgetDefinition[];
+/** Applet-named alias for the native set. */
+declare const NATIVE_HOME_APPLETS: HomeWidgetDefinition[];
 /**
  * Idempotently register the native set. Hosts that want a fully custom home can
  * register their own widgets instead and never call this.
  */
 declare function registerNativeHomeWidgets(): void;
+/** Applet-named alias for registering the native set. */
+declare function registerNativeHomeApplets(): void;
 
-export { HOME_CACHE_TTL_MS, type HomeActionItem, type HomeAppAgent, type HomeAppItem, type HomeCache, type HomeCommandClient, HomeCommandError, type HomeFileRef, type HomeFileSource, type HomeIdentity, type HomeLayoutConfig, type HomeNotificationItem, type HomePermissionGap, type HomeRecentFileItem, type HomeWidgetContext, type HomeWidgetDefinition, type HomeWidgetItemAction, type HomeWidgetLoadResult, type HomeWidgetResult, type HomeWidgetSnapshot, type HomeWidgetStatus, type HomeWidgetVariant, type HomeWorkItem, type HomeWorkKind, type HomeWorkVariant, type KeyValueCacheAdapter, NATIVE_HOME_WIDGETS, WORK_VARIANTS, actionInboxWidget, appsWidget, asArray, asRecord, bool, defineHomeWidget, errorCode, errorMessage, firstStr, getHomeWidgets, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget, recentFilesWidget, registerHomeWidget, registerHomeWidgets, registerNativeHomeWidgets, resetHomeWidgets, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget, str, unwrapCommandResult, workWidget, writeCachedHomeWidget };
+export { type AppletIdentityScope, HOME_CACHE_TTL_MS, type HomeActionItem, type HomeAppAgent, type HomeAppItem, type HomeAppletContext, type HomeAppletDefinition, type HomeAppletItemAction, type HomeAppletLayoutConfig, type HomeAppletLoadResult, type HomeAppletResult, type HomeAppletSnapshot, type HomeAppletVariant, type HomeCache, type HomeCommandClient, HomeCommandError, type HomeFileRef, type HomeFileSource, type HomeIdentity, type HomeIdentityRef, type HomeLayoutConfig, type HomeNotificationItem, type HomePermissionGap, type HomeRecentFileItem, type HomeWidgetContext, type HomeWidgetDefinition, type HomeWidgetItemAction, type HomeWidgetLoadResult, type HomeWidgetResult, type HomeWidgetSnapshot, type HomeWidgetStatus, type HomeWidgetVariant, type HomeWorkItem, type HomeWorkKind, type HomeWorkVariant, type KeyValueCacheAdapter, NATIVE_HOME_APPLETS, NATIVE_HOME_WIDGETS, WORK_VARIANTS, actionInboxWidget, appletCacheScope, appletIdentities, appsWidget, asArray, asRecord, bool, dedupeBy, defineHomeWidget as defineHomeApplet, defineHomeWidget, errorCode, errorMessage, fanOutIdentities, firstStr, getHomeWidgets as getHomeApplets, getHomeWidgets, homeCacheKey as homeAppletCacheKey, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget as loadHomeApplet, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget as readCachedHomeApplet, readCachedHomeWidget, recentFilesWidget, registerHomeWidget as registerHomeApplet, registerHomeWidgets as registerHomeApplets, registerHomeWidget, registerHomeWidgets, registerNativeHomeApplets, registerNativeHomeWidgets, resetHomeWidgets as resetHomeApplets, resetHomeWidgets, resolveHomeLayout as resolveHomeAppletLayout, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget as runHomeApplet, runHomeWidget, sendAsIdentity, sendAsIdentityKey, sortByDateDesc, str, unwrapCommandResult, workWidget, writeCachedHomeWidget as writeCachedHomeApplet, writeCachedHomeWidget };
