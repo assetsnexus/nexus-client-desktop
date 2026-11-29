@@ -185,6 +185,67 @@ function phaseFromPanel(panel) {
   return "idle";
 }
 
+// src/prompt-forward.ts
+var MAX_PENDING = 8;
+var forwarder = null;
+var pending = [];
+function resolvePromptTarget(request) {
+  const contactId = request.contactId?.trim();
+  if (contactId) return contactId;
+  const agentId = request.agentId?.trim();
+  if (agentId) return agentId;
+  const preferred = request.preferredAgentId?.trim();
+  return preferred || void 0;
+}
+function registerChatPromptForwarder(next) {
+  forwarder = next;
+  if (next) drainPending();
+  return () => {
+    if (forwarder === next) forwarder = null;
+  };
+}
+function drainPending() {
+  if (!forwarder) return;
+  const queued = pending;
+  pending = [];
+  for (const request of queued) {
+    try {
+      void forwarder(request);
+    } catch {
+    }
+  }
+}
+function forwardChatPrompt(request) {
+  const text = typeof request.text === "string" ? request.text : "";
+  if (!text.trim()) return { queued: false };
+  const normalized = {
+    ...request,
+    text,
+    ...resolvePromptTarget(request) ? { contactId: resolvePromptTarget(request) } : {}
+  };
+  if (forwarder) {
+    try {
+      void forwarder(normalized);
+      return { queued: false };
+    } catch {
+    }
+  }
+  pending.push(normalized);
+  if (pending.length > MAX_PENDING) pending.shift();
+  return { queued: true };
+}
+function hasChatPromptForwarder() {
+  return forwarder !== null;
+}
+function resetChatPromptForwarderForTests() {
+  forwarder = null;
+  pending = [];
+}
+function chatPromptToPrefillMessage(request) {
+  const contactId = resolvePromptTarget(request);
+  return contactId ? { type: "prefillComposer", text: request.text, contactId } : { type: "prefillComposer", text: request.text };
+}
+
 // src/stream/stream-endpoint-resolver.ts
 var StreamEndpointResolver = class {
   constructor() {
@@ -552,8 +613,8 @@ function pendingApprovalFromPayload(d) {
 function applySubAgentPhase(row, d) {
   if (d.status === "awaiting_approval") {
     row.subAgentPhase = "awaiting_approval";
-    const pending = pendingApprovalFromPayload(d);
-    if (pending) row.subAgentPendingApproval = pending;
+    const pending2 = pendingApprovalFromPayload(d);
+    if (pending2) row.subAgentPendingApproval = pending2;
   } else if (d.status === "paused") {
     row.subAgentPhase = "paused";
   } else if (d.status === "running" || d.status == null) {
@@ -2118,7 +2179,7 @@ function connectLiveSttWebSocket(params) {
   if (params.modelId) url.searchParams.set("modelId", params.modelId);
   const ws = new WebSocket(url.toString());
   ws.binaryType = "arraybuffer";
-  const pending = [];
+  const pending2 = [];
   let readyResolve = () => void 0;
   let readyReject = () => void 0;
   const ready = new Promise((resolve, reject) => {
@@ -2126,13 +2187,13 @@ function connectLiveSttWebSocket(params) {
     readyReject = reject;
   });
   ws.onopen = () => {
-    for (const frame of pending) {
+    for (const frame of pending2) {
       try {
         ws.send(frame);
       } catch {
       }
     }
-    pending.length = 0;
+    pending2.length = 0;
     readyResolve();
   };
   ws.onmessage = (ev) => {
@@ -2156,7 +2217,7 @@ function connectLiveSttWebSocket(params) {
   return {
     send(audioFrame) {
       if (ws.readyState === WebSocket.OPEN) ws.send(audioFrame);
-      else pending.push(audioFrame);
+      else pending2.push(audioFrame);
     },
     close() {
       if (ws.readyState === WebSocket.OPEN) {
@@ -9458,17 +9519,17 @@ function mapVeAgents(rows, opts) {
   }).filter(Boolean);
 }
 async function hydrateAgentAvatars(contacts, client, publicFilesBaseUrl) {
-  const pending = contacts.filter(
+  const pending2 = contacts.filter(
     (c) => c.type === "agent" && !c.avatarUrl && c.avatarRef?.kind === "deferred"
   );
-  if (!pending.length) return contacts;
+  if (!pending2.length) return contacts;
   const srcById = /* @__PURE__ */ new Map();
   let cursor = 0;
   const worker = async () => {
-    while (cursor < pending.length) {
+    while (cursor < pending2.length) {
       const idx = cursor;
       cursor += 1;
-      const contact = pending[idx];
+      const contact = pending2[idx];
       const id = contact.virtualEmployeeId || contact.id;
       try {
         const result = await client.send("anx.ai-agents.virtual-employees.media.get", {
@@ -9489,7 +9550,7 @@ async function hydrateAgentAvatars(contacts, client, publicFilesBaseUrl) {
       }
     }
   };
-  const n = Math.min(4, pending.length);
+  const n = Math.min(4, pending2.length);
   await Promise.all(Array.from({ length: n }, () => worker()));
   if (!srcById.size) return contacts;
   return contacts.map((c) => srcById.has(c.id) ? { ...c, avatarUrl: srcById.get(c.id) || null } : c);
@@ -12603,9 +12664,9 @@ function createNexusChat(opts) {
   return controller;
   async function ensureLockedAgentConversation(locked) {
     const key = locked.virtualEmployeeId;
-    const pending = lockedOpenInflight.get(key);
-    if (pending) {
-      const shared = await pending;
+    const pending2 = lockedOpenInflight.get(key);
+    if (pending2) {
+      const shared = await pending2;
       await adoptLockedConversation(locked, shared);
       return { conversationId: shared.conversationId, created: false };
     }
@@ -12964,6 +13025,7 @@ export {
   chatContactIdentityKeys,
   chatContactsAreSameIdentity,
   chatModelPriceLevel,
+  chatPromptToPrefillMessage,
   checkBackProgress,
   checkBackRemainingMs,
   checkBackWakeAtMs,
@@ -13038,6 +13100,7 @@ export {
   formatTurnSenderLine,
   formatTurnTime,
   formatUsageTokensLabel,
+  forwardChatPrompt,
   fundingQuickSelectModel,
   getAgentRun,
   getAgentRunPlan,
@@ -13045,6 +13108,7 @@ export {
   getContactTts,
   getSttJobResult,
   guestContinuePresentation,
+  hasChatPromptForwarder,
   hashContent,
   historyForContact,
   humanAgentLabel,
@@ -13171,7 +13235,9 @@ export {
   readPresenceFromProfile,
   recognitionFailureCode,
   reduceReachLatch,
+  registerChatPromptForwarder,
   rehydrateToolRunsFromHistory,
+  resetChatPromptForwarderForTests,
   resolveClientToolEntry,
   resolveConversationAvatarUrl,
   resolveConversationLabel,
@@ -13180,6 +13246,7 @@ export {
   resolveHostingFallback,
   resolveOwnerAvatarUrl,
   resolvePlaybackSinks,
+  resolvePromptTarget,
   resolveReasoningEffortLevels,
   restoreCompanionMood,
   resumeAgentRun,

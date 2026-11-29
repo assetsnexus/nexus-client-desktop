@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { ChatHome, createRegionCommandClient, renderChatMarkdown, CHAT_MARKDOWN_ROOT_CLASS } from '@nexus/chat-react';
+import { ChatHome, createRegionCommandClient, renderChatMarkdown, CHAT_MARKDOWN_ROOT_CLASS, PromptForwardButton } from '@nexus/chat-react';
 import { CanvasViewer } from '@nexus/canvas-react';
 import { CanvasCreateDialog, type CanvasCreateResultRef } from './CanvasCreateDialog.js';
 import { homeCacheFromAdapter, type HomeCache, type HomeIdentityRef } from '@nexus/chat-home';
@@ -62,7 +62,6 @@ export function HomePanel({
     mimeType?: string;
   } | null>(null);
   const [showCreateCanvas, setShowCreateCanvas] = useState(false);
-  const [aiPrompt, setAiPrompt] = useState<string | null>(null);
   /** OS-notification rail state, mirrored into the home Notifications applet. */
   const [notificationsEnabled, setNotificationsEnabled] = useState<boolean | null>(null);
   /** Every identity the main process manages (private + org memberships). */
@@ -273,7 +272,6 @@ export function HomePanel({
         }}
         onOpenWorkspace={() => onOpenView('storage')}
         onOpenCanvas={(ref) => {
-          setAiPrompt(null);
           setCanvasRef(ref);
         }}
         onCreateCanvas={() => setShowCreateCanvas(true)}
@@ -313,43 +311,17 @@ export function HomePanel({
                   dangerouslySetInnerHTML={{ __html: renderChatMarkdown(markdown) }}
                 />
               )}
-              onEditWithAi={(prompt) => {
-                setAiPrompt(prompt);
-                void navigator.clipboard?.writeText(prompt).catch(() => undefined);
-              }}
-            />
-            {aiPrompt ? (
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  background: 'var(--nx-surface-alt, #12171c)',
-                  border: '1px solid var(--nx-border-soft, #222b34)',
-                  borderRadius: 8,
-                  padding: '6px 10px',
-                  color: 'var(--nx-text-muted, #9aa7b5)',
-                  fontSize: 12,
-                }}
-              >
-                <span style={{ flex: 1 }}>
-                  Edit prompt copied — open Chat and paste it into the composer.
-                </span>
-                <button
-                  type="button"
-                  className="nx-btn"
-                  onClick={() => {
+              renderEditAction={({ prompt }) => (
+                <PromptForwardButton
+                  prompt={prompt}
+                  source="canvas"
+                  onForwarded={() => {
                     setCanvasRef(null);
                     onOpenView('chat');
                   }}
-                >
-                  Open chat
-                </button>
-                <button type="button" className="nx-btn" onClick={() => setAiPrompt(null)}>
-                  Dismiss
-                </button>
-              </div>
-            ) : null}
+                />
+              )}
+            />
           </div>
         </div>
       ) : null}
@@ -360,7 +332,6 @@ export function HomePanel({
           onClose={() => setShowCreateCanvas(false)}
           onCreated={(ref: CanvasCreateResultRef) => {
             setShowCreateCanvas(false);
-            setAiPrompt(null);
             setCanvasRef({
               ...(ref.fileId ? { fileId: ref.fileId } : {}),
               ...(ref.folderId ? { folderId: ref.folderId } : {}),

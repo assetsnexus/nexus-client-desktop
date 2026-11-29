@@ -1118,4 +1118,3 @@ function isCanvasRef(ref) {
 }
 
 export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, CanvasErrorCollector, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, createCanvas, createCanvasHostBridge, defaultCanvasPath, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, parseCanvasManifest, slugCanvasName, validateCanvasAppDependencies };
-//# sourceMappingURL=index.js.map
