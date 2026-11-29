@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { ChatHome, createRegionCommandClient } from '@nexus/chat-react';
 import { homeCacheFromAdapter, type HomeCache, type HomeIdentityRef } from '@nexus/chat-home';
 import type { CommandClient } from '@nexus/chat-core';
@@ -10,6 +10,10 @@ import {
 } from '../bridge.js';
 import { createDesktopChatCacheAdapter } from '../chat-cache-adapter.js';
 import { createIpcFetch } from '../ipc-fetch.js';
+// Load the chat stylesheet with this view as well as the shell entry: the Home
+// tab renders `ChatHome` outside `NexusChatApp`, and a dev session that started
+// before the shell entry imported it must still paint styled applets.
+import '@nexus/chat-react/style.css';
 
 /**
  * Desktop "Home" tab: the same `ChatHome` applets the chat's empty state shows,
@@ -202,10 +206,35 @@ export function HomePanel({
 
   // Wait for the identity list so the first paint already fans out over every
   // membership (otherwise the cache scope would change mid-flight).
-  if (!client || sessions === null) return null;
+  const fill: CSSProperties = {
+    position: 'absolute',
+    inset: 0,
+    display: 'flex',
+    flexDirection: 'column',
+    minHeight: 0,
+    overflow: 'hidden',
+  };
+  if (!apiBaseUrl) {
+    return (
+      <div style={fill}>
+        <p style={{ margin: 0, padding: 24, color: 'var(--nx-text-secondary, #9aa7b5)' }}>
+          Connect to a region to see your home.
+        </p>
+      </div>
+    );
+  }
+  if (!client || sessions === null) {
+    return (
+      <div style={fill}>
+        <p style={{ margin: 0, padding: 24, color: 'var(--nx-text-secondary, #9aa7b5)' }}>
+          Loading…
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
+    <div style={fill}>
       <ChatHome
         client={client}
         identity={{ key: `${userId}:${orgId ?? 'personal'}`, userId, orgId }}

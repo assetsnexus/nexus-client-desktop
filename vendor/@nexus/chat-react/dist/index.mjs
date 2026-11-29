@@ -1,9 +1,9 @@
 import { jsxs as u, jsx as s, Fragment as It } from "react/jsx-runtime";
-import { useRef as V, useMemo as ue, useCallback as se, useState as k, useEffect as W, useSyncExternalStore as $i, useLayoutEffect as Bi, useId as Hc } from "react";
-import { findChatContact as Rn, DEFAULT_FEATURES as Wc, createOutgoingSendQueue as zc, createOutgoingQueueMetrics as Vc, StreamEndpointResolver as Kc, subscribeConversationActivity as Gc, sessionListPresence as Yc, outgoingThreadKey as Jc, fallbackTransportSelected as Xc, shouldHoldOutgoingForNexus as Qc, outgoingQueueBannerText as Zc, reduceReachLatch as fr, flushOutgoingMessages as eu, shouldAutoFlushOutgoing as tu, voiceActivityStore as Et, buildContactThreadIndex as nu, conversationHighlightsAgent as Ra, partitionTimelineRuns as ru, selectPromotedCheckBackRun as au, parseScheduleCheckBackResult as su, isCheckBackOverdue as io, isScheduleCheckBackTool as Di, isCheckBackWaiting as ou, checkBackRemainingMs as iu, isCheckBackTriggerSettledError as lu, formatCheckBackCountdown as cu, explainLastAction as uu, parsePrecedentUse as du, parseMediaImages as hu, presentToolRunRow as fu, explainHasReason as mu, explainInputFromRun as pu, isVoiceBubble as gu, isPostedFromVoice as yu, filterSttModelsForPicker as Pa, modelHasSttCapability as lo, DictationFailure as Dt, micFailureCode as bu, DEFAULT_SPEECH_CHUNKING_CONFIG as vu, hashContent as _u, splitSpeechChunks as xu, nextSpeechChunk as Iu, getContactTts as Cu, listAudioModels as Oi, listTtsVoices as ku, setContactTts as Nu, clearContactTts as co, createAndPollTts as wu, playAudioUrl as Su, parseMentions as Au, isRetryableOutgoingFailure as Tu, latestUnsentUserTurnId as Mu, decideDictationCapture as ea, createLiveSttSession as Eu, connectLiveSttWebSocket as Ru, transcribeOrNull as Pu, transcriptionFailureCode as Lu, uploadOptsForChatFileDestination as Uu, fundingQuickSelectModel as $u, guestContinuePresentation as Bu, UNTITLED_CONVERSATION_LABEL as Du, resolveConversationLabel as Fi, ownerMarkUrl as Ou, parseOwnerAttribution as Fu, conversationPartnerNameOf as ju, createPresenceStore as La, createVoiceModeState as qu, readPresenceFromProfile as Hu, createSpeakTurnController as Wu, collectSubAgentRuns as zu, visibleSubAgentStripRuns as Vu, isActiveSubAgentStripStatus as Ku, messageAgentRun as Gu, getAgentRun as Yu, cancelAgentRun as Ju, resumeAgentRun as Xu, pauseAgentRun as Qu, usageBarModel as Ua, HOSTING_BADGE_LABELS as Zu, DATA_POLICY_BADGE_LABELS as ta, modelPriceSymbols as ed, chatModelPriceLevel as td, isChatAgentPickerModel as nd, modeLabel as Pn, planProgressLabel as rd, mergeParticipantPresenceV1 as Cr, writePresenceIntoProfilePatch as ji, resolveConversationListMode as ad, parseHighlightAgentId as sd, buildWorkingOnSummary as od, buildPermissionSummary as qi, threadEmptyLabel as id, resolveDisplayAvatar as ld, lockedAgentVisibleName as cd, contextUsageModel as ud, parseLockedAgent as dd, createNexusChat as hd, initialFundingGate as fd, createAgentAccessClient as md, applyAccessDecision as pd, applyTurnFailure as gd, MemoryChatCacheAdapter as yd, resolveReasoningEffortLevels as bd, workingOnRunsFromTurns as vd, isUnreachableLabel as _d, filterConversationsForLockedAgent as uo, modelSupportsSttStream as xd, permissionSummaryIsEmpty as ho, selectFunding as fo, sessionErrorAfterFailure as Id } from "@nexus/chat-core";
-import { DEFAULT_FEATURES as nb, VoiceActivityStore as rb, buildPermissionSummary as ab, buildWorkingOnSummary as sb, createNexusChat as ob, createPresenceStore as ib, createVoiceModeState as lb, explainHasReason as cb, explainInputFromRun as ub, explainLastAction as db, findChatContact as hb, maskAudience as fb, mergeParticipantPresenceV1 as mb, modeLabel as pb, parseModeChangedEvent as gb, parseParticipantPresenceV1 as yb, parsePendingPauseCard as bb, parsePlanCard as vb, parsePlanPointer as _b, parseUserChoiceQuestion as xb, permissionSummaryIsEmpty as Ib, planProgressLabel as Cb, readPresenceFromProfile as kb, summarizeArgs as Nb, useModeTransition as wb, voiceActivityStore as Sb, workingOnRunsFromTurns as Ab, writePresenceIntoProfilePatch as Tb } from "@nexus/chat-core";
-import { registerNativeHomeWidgets as Cd, registerHomeWidgets as kd, resolveHomeLayout as Nd, homeCacheKey as wd, readCachedHomeWidget as Sd, runHomeWidget as Ad, writeCachedHomeWidget as Td, homeCacheFromAdapter as mo } from "@nexus/chat-home";
-import { shouldPersistAssetUrl as po, fetchCachedPictureObjectUrl as Md } from "@nexus/character-kit/asset-cache";
+import { Component as Hc, useRef as V, useMemo as ue, useCallback as se, useState as k, useEffect as W, useSyncExternalStore as $i, useLayoutEffect as Bi, useId as Wc } from "react";
+import { findChatContact as Rn, DEFAULT_FEATURES as zc, createOutgoingSendQueue as Vc, createOutgoingQueueMetrics as Kc, StreamEndpointResolver as Gc, subscribeConversationActivity as Yc, sessionListPresence as Jc, outgoingThreadKey as Xc, fallbackTransportSelected as Qc, shouldHoldOutgoingForNexus as Zc, outgoingQueueBannerText as eu, reduceReachLatch as fr, flushOutgoingMessages as tu, shouldAutoFlushOutgoing as nu, voiceActivityStore as Et, buildContactThreadIndex as ru, conversationHighlightsAgent as Ra, partitionTimelineRuns as au, selectPromotedCheckBackRun as su, parseScheduleCheckBackResult as ou, isCheckBackOverdue as io, isScheduleCheckBackTool as Di, isCheckBackWaiting as iu, checkBackRemainingMs as lu, isCheckBackTriggerSettledError as cu, formatCheckBackCountdown as uu, explainLastAction as du, parsePrecedentUse as hu, parseMediaImages as fu, presentToolRunRow as mu, explainHasReason as pu, explainInputFromRun as gu, isVoiceBubble as yu, isPostedFromVoice as bu, filterSttModelsForPicker as Pa, modelHasSttCapability as lo, DictationFailure as Dt, micFailureCode as vu, DEFAULT_SPEECH_CHUNKING_CONFIG as _u, hashContent as xu, splitSpeechChunks as Iu, nextSpeechChunk as Cu, getContactTts as ku, listAudioModels as Oi, listTtsVoices as Nu, setContactTts as wu, clearContactTts as co, createAndPollTts as Su, playAudioUrl as Au, parseMentions as Tu, isRetryableOutgoingFailure as Mu, latestUnsentUserTurnId as Eu, decideDictationCapture as ea, createLiveSttSession as Ru, connectLiveSttWebSocket as Pu, transcribeOrNull as Lu, transcriptionFailureCode as Uu, uploadOptsForChatFileDestination as $u, fundingQuickSelectModel as Bu, guestContinuePresentation as Du, UNTITLED_CONVERSATION_LABEL as Ou, resolveConversationLabel as Fi, ownerMarkUrl as Fu, parseOwnerAttribution as ju, conversationPartnerNameOf as qu, createPresenceStore as La, createVoiceModeState as Hu, readPresenceFromProfile as Wu, createSpeakTurnController as zu, collectSubAgentRuns as Vu, visibleSubAgentStripRuns as Ku, isActiveSubAgentStripStatus as Gu, messageAgentRun as Yu, getAgentRun as Ju, cancelAgentRun as Xu, resumeAgentRun as Qu, pauseAgentRun as Zu, usageBarModel as Ua, HOSTING_BADGE_LABELS as ed, DATA_POLICY_BADGE_LABELS as ta, modelPriceSymbols as td, chatModelPriceLevel as nd, isChatAgentPickerModel as rd, modeLabel as Pn, planProgressLabel as ad, mergeParticipantPresenceV1 as Cr, writePresenceIntoProfilePatch as ji, resolveConversationListMode as sd, parseHighlightAgentId as od, buildWorkingOnSummary as id, buildPermissionSummary as qi, threadEmptyLabel as ld, resolveDisplayAvatar as cd, lockedAgentVisibleName as ud, contextUsageModel as dd, parseLockedAgent as hd, createNexusChat as fd, initialFundingGate as md, createAgentAccessClient as pd, applyAccessDecision as gd, applyTurnFailure as yd, MemoryChatCacheAdapter as bd, resolveReasoningEffortLevels as vd, workingOnRunsFromTurns as _d, isUnreachableLabel as xd, filterConversationsForLockedAgent as uo, modelSupportsSttStream as Id, permissionSummaryIsEmpty as ho, selectFunding as fo, sessionErrorAfterFailure as Cd } from "@nexus/chat-core";
+import { DEFAULT_FEATURES as ab, VoiceActivityStore as sb, buildPermissionSummary as ob, buildWorkingOnSummary as ib, createNexusChat as lb, createPresenceStore as cb, createVoiceModeState as ub, explainHasReason as db, explainInputFromRun as hb, explainLastAction as fb, findChatContact as mb, maskAudience as pb, mergeParticipantPresenceV1 as gb, modeLabel as yb, parseModeChangedEvent as bb, parseParticipantPresenceV1 as vb, parsePendingPauseCard as _b, parsePlanCard as xb, parsePlanPointer as Ib, parseUserChoiceQuestion as Cb, permissionSummaryIsEmpty as kb, planProgressLabel as Nb, readPresenceFromProfile as wb, summarizeArgs as Sb, useModeTransition as Ab, voiceActivityStore as Tb, workingOnRunsFromTurns as Mb, writePresenceIntoProfilePatch as Eb } from "@nexus/chat-core";
+import { registerNativeHomeWidgets as kd, registerHomeWidgets as Nd, resolveHomeLayout as wd, homeCacheKey as Sd, readCachedHomeWidget as Ad, runHomeWidget as Td, writeCachedHomeWidget as Md, homeCacheFromAdapter as mo } from "@nexus/chat-home";
+import { shouldPersistAssetUrl as po, fetchCachedPictureObjectUrl as Ed } from "@nexus/character-kit/asset-cache";
 import { marked as $a } from "marked";
 import Hi from "dompurify";
 var Wi = {
@@ -14,7 +14,7 @@ var Wi = {
   accent: "#5b8def",
   border: "#2a2f3d",
   fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-}, Ed = {
+}, Rd = {
   bg: "#f6f8fb",
   surface: "#ffffff",
   text: "#0f172a",
@@ -37,12 +37,12 @@ function Ba(e) {
     density: "comfortable"
   };
 }
-const Rd = Ba(Wi), Pd = Ba(Wi), Ld = Ba(Ed), Ud = {
-  light: Ld,
-  dark: Pd
+const Pd = Ba(Wi), Ld = Ba(Wi), Ud = Ba(Rd), $d = {
+  light: Ud,
+  dark: Ld
 };
-function $d(e) {
-  return Ud[e === "light" ? "light" : "dark"];
+function Bd(e) {
+  return $d[e === "light" ? "light" : "dark"];
 }
 const go = {
   colorBg: "--nx-chat-bg",
@@ -56,8 +56,8 @@ const go = {
   radius: "--nx-chat-radius",
   density: "--nx-chat-density"
 };
-function Bd(e = {}) {
-  const t = { ...Rd, ...e }, n = {};
+function Dd(e = {}) {
+  const t = { ...Pd, ...e }, n = {};
   for (const r of Object.keys(go)) {
     const a = t[r];
     a != null && a !== "" && (n[go[r]] = String(a));
@@ -65,12 +65,12 @@ function Bd(e = {}) {
   return t.density === "compact" ? (n["--nx-chat-gap"] = "6px", n["--nx-chat-pad"] = "8px") : (n["--nx-chat-gap"] = "10px", n["--nx-chat-pad"] = "12px"), n;
 }
 function zi(e, t = {}) {
-  const n = Bd(t);
+  const n = Dd(t);
   for (const [r, a] of Object.entries(n))
     e.style.setProperty(r, a);
 }
-function By(e, t) {
-  zi(e, $d(t));
+function Oy(e, t) {
+  zi(e, Bd(t));
 }
 async function Yt(e, t, n, r) {
   const a = n || Rn(e.getState().contacts, t) || { id: t };
@@ -148,7 +148,25 @@ async function Vi(e, t, n) {
     { conversationId: n, detachStream: !0 }
   ), typeof (a == null ? void 0 : a.usage) == "object" && t.applyUsage(a.usage);
 }
-const Dd = {
+class Od extends Hc {
+  constructor() {
+    super(...arguments), this.state = { error: null };
+  }
+  static getDerivedStateFromError(t) {
+    return { error: t };
+  }
+  componentDidCatch(t, n) {
+    console.error("[nexus] applet render failed", this.props.label ?? "", t, n.componentStack);
+  }
+  render() {
+    return this.state.error ? /* @__PURE__ */ u("div", { className: "nexus-chat-applet-error", role: "alert", children: [
+      /* @__PURE__ */ s("strong", { children: this.props.label ? `${this.props.label} failed to load` : "This applet failed to load" }),
+      /* @__PURE__ */ s("span", { children: this.state.error.message }),
+      /* @__PURE__ */ s("button", { type: "button", onClick: () => this.setState({ error: null }), children: "Try again" })
+    ] }) : this.props.children;
+  }
+}
+const Fd = {
   "home.title": "Home",
   "home.refresh": "Refresh",
   "home.retry": "Retry",
@@ -199,13 +217,13 @@ function yo(e, t) {
         return;
       }
 }
-function Od(e) {
+function jd(e) {
   return Array.isArray(e) ? e.filter((t) => t && typeof t == "object") : [];
 }
 function xe(e) {
   return typeof e == "string" && e.trim() ? e : void 0;
 }
-function Fd(e) {
+function qd(e) {
   return Array.isArray(e) ? e.map((t) => xe(t)).filter((t) => !!t) : [];
 }
 function bo(e) {
@@ -214,7 +232,7 @@ function bo(e) {
   const n = t[0][0] ?? "", r = t.length > 1 ? t[t.length - 1][0] ?? "" : "";
   return `${n}${r}`.toUpperCase() || "?";
 }
-function jd({
+function Hd({
   chat: e,
   client: t,
   identity: n,
@@ -268,13 +286,13 @@ function jd({
     }),
     [n.key, n.userId, n.orgId, n.locale]
   ), ne = se(
-    (te) => N.current ? N.current(te) : Dd[te] ?? te,
+    (te) => N.current ? N.current(te) : Fd[te] ?? te,
     []
   ), [le, he] = k({}), [fe, Ie] = k([]), re = V(0), tt = JSON.stringify(c ?? {});
   W(() => {
-    m && Cd();
+    m && kd();
     const te = [...d ?? [], ...p ?? []];
-    te.length && kd(te), Ie(Nd(c));
+    te.length && Nd(te), Ie(wd(c));
   }, [tt, d, p, m]);
   const nt = ue(
     () => ({
@@ -307,11 +325,11 @@ function jd({
           [te.id]: { variant: _e, result: ((dt = $e[te.id]) == null ? void 0 : dt.result) ?? null, loading: !0 }
         };
       });
-      const Le = wd(te.id, ge, _e), Ue = await Sd(r, Le);
+      const Le = Sd(te.id, ge, _e), Ue = await Ad(r, Le);
       if (be !== re.current) return;
       Ue && he(($e) => ({ ...$e, [te.id]: { variant: _e, result: Ue, loading: !0 } }));
-      const Te = await Ad(te, nt, { variant: _e });
-      be === re.current && (await Td(r, Le, Te), he(($e) => ({ ...$e, [te.id]: { variant: _e, result: Te, loading: !1 } })));
+      const Te = await Td(te, nt, { variant: _e });
+      be === re.current && (await Md(r, Le, Te), he(($e) => ({ ...$e, [te.id]: { variant: _e, result: Te, loading: !1 } })));
     },
     [r, nt, ge]
   ), Ne = se(() => {
@@ -375,7 +393,7 @@ function jd({
     /* @__PURE__ */ s("div", { className: "nexus-chat-home__grid", children: fe.map((te) => {
       var Le, Ue, Te;
       const _e = le[te.id], be = (_e == null ? void 0 : _e.variant) || te.defaultVariant || ((Ue = (Le = te.variants) == null ? void 0 : Le[0]) == null ? void 0 : Ue.id);
-      return /* @__PURE__ */ u("section", { className: "nexus-chat-home__card", "aria-label": ne(te.titleKey), children: [
+      return /* @__PURE__ */ s(Od, { label: ne(te.titleKey), children: /* @__PURE__ */ u("section", { className: "nexus-chat-home__card", "aria-label": ne(te.titleKey), children: [
         /* @__PURE__ */ u("header", { className: "nexus-chat-home__card-head", children: [
           /* @__PURE__ */ s("h3", { children: ne(te.titleKey) }),
           te.id === "notifications" ? /* @__PURE__ */ u("div", { className: "nexus-chat-home__card-actions", children: [
@@ -423,7 +441,7 @@ function jd({
           )) }) : null
         ] }),
         /* @__PURE__ */ s(
-          qd,
+          Wd,
           {
             def: te,
             state: _e,
@@ -439,11 +457,11 @@ function jd({
             onRetry: () => void J(te, be)
           }
         )
-      ] }, te.id);
+      ] }) }, te.id);
     }) })
   ] }) : null;
 }
-function qd({
+function Wd({
   def: e,
   state: t,
   label: n,
@@ -491,7 +509,7 @@ function qd({
       /* @__PURE__ */ s("p", { children: ((_ = b.error) == null ? void 0 : _.message) || n("home.empty") }),
       /* @__PURE__ */ s("button", { type: "button", className: "nexus-chat__btn", onClick: m, children: n("home.retry") })
     ] });
-  const I = Od(b.data), v = (h) => {
+  const I = jd(b.data), v = (h) => {
     var C;
     return ((C = e.itemActions) == null ? void 0 : C.call(e, h)) ?? [];
   }, g = b.stats ?? [], S = b.total !== void 0 && b.total > I.length && !!d, y = g.length || S ? /* @__PURE__ */ u("div", { className: "nexus-chat-home__footer", children: [
@@ -525,7 +543,7 @@ function qd({
   if (e.id === "notifications")
     return /* @__PURE__ */ u(It, { children: [
       /* @__PURE__ */ s("ul", { className: "nexus-chat-home__list", children: I.map((h, C) => {
-        const A = xe(h.id) || String(C), j = h.read === !0, B = xe(h.priority), $ = xe(h.sourceLabel), N = xe(h.body), M = yo(xe(h.createdAt), r), E = Fd(h.tags), U = v(h).find((P) => P.id === "mark-read");
+        const A = xe(h.id) || String(C), j = h.read === !0, B = xe(h.priority), $ = xe(h.sourceLabel), N = xe(h.body), M = yo(xe(h.createdAt), r), E = qd(h.tags), U = v(h).find((P) => P.id === "mark-read");
         return /* @__PURE__ */ u(
           "li",
           {
@@ -665,15 +683,15 @@ function qd({
     y
   ] });
 }
-const Hd = {
-  ...Wc,
+const zd = {
+  ...zc,
   adminPanels: !1,
   homeDashboard: !0
 };
-function Wd(e) {
-  return { ...Hd, ...e || {} };
+function Vd(e) {
+  return { ...zd, ...e || {} };
 }
-function zd(e) {
+function Kd(e) {
   const { adminPanels: t, homeDashboard: n, ...r } = e;
   return r;
 }
@@ -684,14 +702,14 @@ function Ki(e) {
     () => e.getState()
   );
 }
-function Vd(e) {
+function Gd(e) {
   return $i(
     (t) => e.subscribe(t),
     () => e.getState().companionState,
     () => e.getState().companionState
   );
 }
-function Kd(e) {
+function Yd(e) {
   const t = Ki(e), n = t.panels[t.activePanelIndex] || null;
   return { state: t, panel: n };
 }
@@ -703,11 +721,11 @@ const na = {
     console.warn(e, t);
   }
 };
-function Gd(e) {
+function Jd(e) {
   var G;
   const t = V(null);
-  t.current || (t.current = zc());
-  const n = t.current, r = V(Vc({ logger: na })), [a, o] = k(0), [i, l] = k("disconnected"), [c, d] = k(!1), [p, m] = k(!1), b = V(!1), I = V(!1), v = () => o((ne) => ne + 1), {
+  t.current || (t.current = Vc());
+  const n = t.current, r = V(Kc({ logger: na })), [a, o] = k(0), [i, l] = k("disconnected"), [c, d] = k(!1), [p, m] = k(!1), b = V(!1), I = V(!1), v = () => o((ne) => ne + 1), {
     chat: g,
     client: S,
     conversationId: y,
@@ -723,8 +741,8 @@ function Gd(e) {
   const j = V(e.onInboxEvent);
   j.current = e.onInboxEvent, W(() => {
     if (!(S != null && S.send)) return;
-    const ne = new Kc();
-    return Gc({
+    const ne = new Gc();
+    return Yc({
       client: S,
       streamResolver: ne,
       isLiveConnected: () => {
@@ -744,15 +762,15 @@ function Gd(e) {
       onConnectionStatus: (le) => l(le)
     });
   }, [g, S]);
-  const B = Yc({
+  const B = Jc({
     contactStatus: _,
     activityConnectionStatus: i,
     liveStreamConnected: c
-  }), $ = Jc({ conversationId: y, contactId: w }), N = C || Xc(A), M = Qc({
+  }), $ = Xc({ conversationId: y, contactId: w }), N = C || Qc(A), M = Zc({
     hostUnavailable: N,
     presence: B,
     nexusReplyDelivered: p
-  }), E = n.listForThread($), U = Zc({
+  }), E = n.listForThread($), U = eu({
     count: E.length,
     lastError: (G = E[0]) == null ? void 0 : G.lastError,
     presence: B,
@@ -774,7 +792,7 @@ function Gd(e) {
       if (le.length) {
         I.current = !0;
         try {
-          if (await eu({
+          if (await tu({
             items: le,
             reason: ne,
             threadKey: $,
@@ -817,7 +835,7 @@ function Gd(e) {
       b.current = !1;
       return;
     }
-    tu({
+    nu({
       pending: n.listForThread($).length,
       streaming: h,
       presence: B,
@@ -874,11 +892,11 @@ function Er(e, t = Et) {
     o.conversationId === e && r(t.getState(e));
   })) : void 0, [e, t]), n;
 }
-const Yd = 4e3;
+const Xd = 4e3;
 function Nt(e) {
   return !!e && typeof e == "object";
 }
-function Jd(e) {
+function Qd(e) {
   if (!Array.isArray(e)) return;
   const t = [];
   for (const n of e) {
@@ -900,7 +918,7 @@ function Jd(e) {
   }
   return t;
 }
-function Xd(e) {
+function Zd(e) {
   let t = e;
   if (typeof e == "string")
     try {
@@ -912,7 +930,7 @@ function Xd(e) {
   switch (t.type) {
     case "auth":
       if (typeof t.token != "string") return null;
-      const n = Jd(t.identities);
+      const n = Qd(t.identities);
       return {
         type: "auth",
         token: t.token,
@@ -942,9 +960,9 @@ function Xd(e) {
     case "openContact":
       return { type: "openContact", contactId: String(t.contactId || "") };
     case "pageSitemap":
-      return { type: "pageSitemap", pages: Qd(t.pages) };
+      return { type: "pageSitemap", pages: eh(t.pages) };
     case "pageScreen":
-      return { type: "pageScreen", screen: eh(t.screen) };
+      return { type: "pageScreen", screen: nh(t.screen) };
     case "clientToolResult": {
       const r = typeof t.requestId == "string" ? t.requestId : "";
       return r ? {
@@ -966,12 +984,12 @@ function Xd(e) {
       } : null;
     }
     case "prefillComposer":
-      return th(t);
+      return rh(t);
     default:
       return null;
   }
 }
-function Qd(e) {
+function eh(e) {
   if (!Array.isArray(e)) return [];
   const t = [];
   for (const n of e) {
@@ -985,7 +1003,7 @@ function Qd(e) {
   }
   return t;
 }
-function Zd(e) {
+function th(e) {
   if (!Nt(e)) return null;
   const t = typeof e.name == "string" ? e.name.trim() : "";
   if (!t) return null;
@@ -1002,11 +1020,11 @@ function Zd(e) {
     } : {}
   };
 }
-function eh(e) {
+function nh(e) {
   if (!Nt(e)) return null;
   const t = typeof e.path == "string" ? e.path.trim() : "";
   if (!t) return null;
-  const n = Array.isArray(e.tools) ? e.tools.map(Zd).filter((r) => !!r) : [];
+  const n = Array.isArray(e.tools) ? e.tools.map(th).filter((r) => !!r) : [];
   return {
     path: t,
     title: typeof e.title == "string" ? e.title : t,
@@ -1015,9 +1033,9 @@ function eh(e) {
     ...n.length ? { tools: n } : {}
   };
 }
-function th(e) {
+function rh(e) {
   if (typeof e.text != "string") return null;
-  const t = e.text.slice(0, Yd);
+  const t = e.text.slice(0, Xd);
   if (!t.trim()) return null;
   const n = typeof e.contactId == "string" && e.contactId.trim() ? e.contactId.trim() : void 0;
   return n ? { type: "prefillComposer", text: t, contactId: n } : { type: "prefillComposer", text: t };
@@ -1033,27 +1051,27 @@ function Oa(e) {
   }
   window.__ANX_PENDING_HOST_MSGS = e;
 }
-function nh(e) {
+function ah(e) {
   if (e.type === "clientToolResult" || e.type === "chatCacheResult") return;
   const t = Da();
   Oa([...t.filter((n) => n.type !== e.type), e]);
 }
-function rh() {
+function sh() {
   const e = Da();
   return Oa(e.filter((t) => t.type === "prefillComposer")), e;
 }
-function ah(e) {
+function oh(e) {
   Oa(Da().filter((t) => t.type !== e));
 }
 function Yi(e) {
   const t = (n) => {
     if (e.targetOrigin && n.origin !== e.targetOrigin) return;
-    const r = Xd(n.data);
-    r && (nh(r), e.onFromHost(r));
+    const r = Zd(n.data);
+    r && (ah(r), e.onFromHost(r));
   };
   if (typeof window < "u") {
     window.addEventListener("message", t);
-    for (const n of rh())
+    for (const n of sh())
       e.onFromHost(n);
   }
   return {
@@ -1063,7 +1081,7 @@ function Yi(e) {
     }
   };
 }
-function Dy(e, t) {
+function Fy(e, t) {
   const n = Yi({
     postToHost: () => {
     },
@@ -1072,24 +1090,24 @@ function Dy(e, t) {
   });
   return () => n.dispose();
 }
-const sh = /* @__PURE__ */ new Set(["agent", "asset_agent"]);
-function oh(e, t) {
+const ih = /* @__PURE__ */ new Set(["agent", "asset_agent"]);
+function lh(e, t) {
   var a;
   const n = (t == null ? void 0 : t.trim()) || "";
   if (n) return n;
   const r = e.panels[e.activePanelIndex];
-  return r != null && r.contactId && r.contactType && sh.has(r.contactType) ? r.contactId : ((a = e.selectedAgentId) == null ? void 0 : a.trim()) || "";
+  return r != null && r.contactId && r.contactType && ih.has(r.contactType) ? r.contactId : ((a = e.selectedAgentId) == null ? void 0 : a.trim()) || "";
 }
-function ih(e, t) {
+function ch(e, t) {
   var a;
-  const n = oh(e, t), r = ((a = e.panels[e.activePanelIndex]) == null ? void 0 : a.contactId) || "";
+  const n = lh(e, t), r = ((a = e.panels[e.activePanelIndex]) == null ? void 0 : a.contactId) || "";
   return !n || n === r ? null : n;
 }
-function lh(e) {
+function uh(e) {
   let t = !1;
   try {
     e.ensureChatRoute(), e.applyDraft(e.message.text);
-    const n = e.chat.getState(), r = ih(n, e.message.contactId);
+    const n = e.chat.getState(), r = ch(n, e.message.contactId);
     t = !!r, r && Yt(e.chat, r).catch((a) => {
       console.warn("[nexus-chat] prefillComposer open contact failed", {
         contactId: r,
@@ -1097,7 +1115,7 @@ function lh(e) {
       });
     });
   } finally {
-    ah("prefillComposer");
+    oh("prefillComposer");
   }
   console.info("[nexus-chat] prefillComposer applied", {
     chars: e.message.text.length,
@@ -1105,12 +1123,12 @@ function lh(e) {
     openedContact: t
   });
 }
-function ch(e, t) {
+function dh(e, t) {
   var n;
   for (const r of t || [])
     (n = r == null ? void 0 : r.descriptor) != null && n.name && e.registerTool(r.descriptor, r.handler);
 }
-function uh(e, t) {
+function hh(e, t) {
   var n;
   for (const r of t || [])
     r != null && r.name && typeof r.handler == "function" && ((n = e.registerClientTool) == null || n.call(e, {
@@ -1123,13 +1141,13 @@ function uh(e, t) {
       handler: r.handler
     }));
 }
-function dh(e, t) {
+function fh(e, t) {
   var n;
   (n = e.setPageTools) == null || n.call(e, t ?? null);
 }
-function hh(e, t) {
+function mh(e, t) {
   if (t != null && t.length) {
-    const n = nu(e, t), r = new Map(n.map((a, o) => [a.contactId, o]));
+    const n = ru(e, t), r = new Map(n.map((a, o) => [a.contactId, o]));
     return [...e].sort(
       (a, o) => (r.get(a.id) ?? 999) - (r.get(o.id) ?? 999)
     );
@@ -1158,7 +1176,7 @@ function Ot({
       return;
     }
     let p = !1, m = null;
-    return d(null), Md(e, { assetId: t }).then((b) => {
+    return d(null), Ed(e, { assetId: t }).then((b) => {
       if (p) {
         URL.revokeObjectURL(b);
         return;
@@ -1171,14 +1189,14 @@ function Ot({
     };
   }, [e, t]), !c || i ? /* @__PURE__ */ s(It, { children: o }) : /* @__PURE__ */ s("img", { src: c, alt: n, className: r, style: a, onError: () => l(!0) });
 }
-function fh(e) {
+function ph(e) {
   const t = (e.kind || "").toLowerCase();
   if (t === "picture" || t === "image" || t === "portrait") return !0;
   if (t === "vrm" || t === "vrma" || t === "manifest") return !1;
   const n = e.url || "";
   return /\.(png|jpe?g|webp|gif|svg)(\?|$)/i.test(n);
 }
-function mh({
+function gh({
   contact: e,
   active: t,
   highlighted: n,
@@ -1215,7 +1233,7 @@ function mh({
     }
   );
 }
-function ph({
+function yh({
   chat: e,
   contacts: t,
   conversationRows: n,
@@ -1224,7 +1242,7 @@ function ph({
   slots: o,
   onActionSheet: i
 }) {
-  const l = hh(t, n), c = o == null ? void 0 : o.contactRow, d = async (p) => {
+  const l = mh(t, n), c = o == null ? void 0 : o.contactRow, d = async (p) => {
     await Yt(e, p.id, p);
   };
   return /* @__PURE__ */ s("div", { className: "nexus-chat__list", role: "list", children: l.map((p) => {
@@ -1237,7 +1255,7 @@ function ph({
         onOpen: () => void d(p)
       }
     ) }, p.id) : /* @__PURE__ */ s(
-      mh,
+      gh,
       {
         contact: p,
         active: m,
@@ -1261,8 +1279,8 @@ function ph({
   }) });
 }
 $a.setOptions({ gfm: !0, breaks: !0 });
-const gh = "nexus-chat-markdown";
-function yh(e) {
+const bh = "nexus-chat-markdown";
+function vh(e) {
   if (typeof document > "u" || !e.includes("<table")) return e;
   const t = document.createElement("div");
   return t.innerHTML = e, t.querySelectorAll("table").forEach((n) => {
@@ -1271,25 +1289,25 @@ function yh(e) {
     r.className = "nexus-chat-markdown-table-wrap", (a = n.parentNode) == null || a.insertBefore(r, n), r.appendChild(n);
   }), t.innerHTML;
 }
-function bh(e) {
+function _h(e) {
   const t = $a.parse(String(e || ""), { async: !1 }), n = Hi.sanitize(t, { USE_PROFILES: { html: !0 } });
-  return yh(n);
+  return vh(n);
 }
-function vh(e) {
+function xh(e) {
   return e === "error" || e === "reverted";
 }
-function _h(e, t) {
+function Ih(e, t) {
   const n = e === 1 ? "1 tool called" : `${e} tools called`;
   return t <= 0 ? n : `${n} · ${t === 1 ? "1 error" : `${t} errors`}`;
 }
-function xh(e) {
+function Ch(e) {
   const t = e.filter(
     (n) => typeof n.tool == "string"
   );
-  return au(t);
+  return su(t);
 }
-function Ih(e) {
-  const t = e.runs, n = t.filter((i) => vh(i.status)).length, r = _h(t.length, n);
+function kh(e) {
+  const t = e.runs, n = t.filter((i) => xh(i.status)).length, r = Ih(t.length, n);
   if (!t.length)
     return {
       mode: "empty",
@@ -1299,7 +1317,7 @@ function Ih(e) {
       summary: r,
       promotedCheckBack: null
     };
-  const { pinned: a, plain: o } = ru(t);
+  const { pinned: a, plain: o } = au(t);
   if (!e.expanded) {
     const i = e.streaming, l = [...t].reverse().find((d) => d.status === "running") ?? t[t.length - 1], c = l && "tool" in l && l.tool || "a tool";
     return {
@@ -1308,7 +1326,7 @@ function Ih(e) {
       hiddenCount: o.length,
       errorCount: n,
       summary: i ? `Working on: ${String(c)} · ${r}` : r,
-      promotedCheckBack: i ? null : xh(t)
+      promotedCheckBack: i ? null : Ch(t)
     };
   }
   return {
@@ -1320,12 +1338,12 @@ function Ih(e) {
     promotedCheckBack: null
   };
 }
-function Ch({
+function Nh({
   run: e,
   conversationId: t,
   chat: n
 }) {
-  const r = su(e.result), [a, o] = k(Date.now()), [i, l] = k(!1), [c, d] = k(null), [p, m] = k(!1);
+  const r = ou(e.result), [a, o] = k(Date.now()), [i, l] = k(!1), [c, d] = k(null), [p, m] = k(!1);
   if (W(() => {
     if (!r || r.wakeUp) return;
     const S = window.setInterval(() => o(Date.now()), 250);
@@ -1335,14 +1353,14 @@ function Ch({
   }, [r, a, t, p]), !Di(e.tool) || !r) return null;
   if (r.wakeUp)
     return /* @__PURE__ */ s("div", { className: "nexus-chat__checkback", children: /* @__PURE__ */ s("span", { children: "Check-back complete" }) });
-  const b = ou(r, a), I = iu(r, a), v = io(r, a);
+  const b = iu(r, a), I = lu(r, a), v = io(r, a);
   async function g() {
     if (!(!t || i)) {
       l(!0), d(null);
       try {
         await n.triggerCheckBack(t);
       } catch (S) {
-        lu(S) ? d(null) : d(S instanceof Error ? S.message : String(S));
+        cu(S) ? d(null) : d(S instanceof Error ? S.message : String(S));
       } finally {
         l(!1);
       }
@@ -1352,7 +1370,7 @@ function Ch({
     /* @__PURE__ */ u("div", { children: [
       /* @__PURE__ */ s("strong", { children: "Check-back" }),
       /* @__PURE__ */ s("div", { className: "nexus-chat__muted", children: r.reason }),
-      /* @__PURE__ */ s("div", { children: b && !v ? cu(I / 1e3) : v ? "Due now" : "—" })
+      /* @__PURE__ */ s("div", { children: b && !v ? uu(I / 1e3) : v ? "Due now" : "—" })
     ] }),
     t ? /* @__PURE__ */ s(
       "button",
@@ -1367,13 +1385,13 @@ function Ch({
     c ? /* @__PURE__ */ s("div", { className: "nexus-chat__error", children: c }) : null
   ] });
 }
-function kh({
+function wh({
   className: e,
   open: t,
   onToggle: n,
   ...r
 }) {
-  const [a, o] = k(!1), i = t ?? a, l = uu(r);
+  const [a, o] = k(!1), i = t ?? a, l = du(r);
   return /* @__PURE__ */ u(
     "span",
     {
@@ -1424,12 +1442,12 @@ function kh({
     }
   );
 }
-function Nh({
+function Sh({
   run: e,
   chat: t,
   conversationId: n
 }) {
-  const r = du(e.result), [a, o] = k(""), [i, l] = k(!1), [c, d] = k(!1), [p, m] = k(!1), [b, I] = k(null);
+  const r = hu(e.result), [a, o] = k(""), [i, l] = k(!1), [c, d] = k(!1), [p, m] = k(!1), [b, I] = k(null);
   if (!r) return null;
   const v = async () => {
     if (!(c || p)) {
@@ -1504,7 +1522,7 @@ function Nh({
 function vo(e) {
   return e === "error" || e === "reverted" || e === "needs_approval" || e === "mode_blocked";
 }
-function wh({ run: e, chat: t, conversationId: n, onOpenFile: r }) {
+function Ah({ run: e, chat: t, conversationId: n, onOpenFile: r }) {
   const a = e.status || "running", [o, i] = k(() => vo(a));
   W(() => {
     vo(a) && i(!0);
@@ -1517,10 +1535,10 @@ function wh({ run: e, chat: t, conversationId: n, onOpenFile: r }) {
         " · ",
         a
       ] }),
-      /* @__PURE__ */ s(Ch, { run: e, chat: t, conversationId: n }),
+      /* @__PURE__ */ s(Nh, { run: e, chat: t, conversationId: n }),
       e.error ? /* @__PURE__ */ s("div", { className: "nexus-chat__error", children: e.error }) : null
     ] });
-  const c = hu(e.result), d = fu(e), p = Object.keys(e.args || {}).length ? JSON.stringify(e.args, null, 2) : "";
+  const c = fu(e.result), d = mu(e), p = Object.keys(e.args || {}).length ? JSON.stringify(e.args, null, 2) : "";
   return /* @__PURE__ */ u("div", { className: `nexus-chat__tool-row ${l}${o ? " nexus-chat__tool-row--open" : ""}`.trim(), children: [
     /* @__PURE__ */ u(
       "button",
@@ -1537,8 +1555,8 @@ function wh({ run: e, chat: t, conversationId: n, onOpenFile: r }) {
         ]
       }
     ),
-    mu(e) ? /* @__PURE__ */ s("div", { style: { margin: "2px 0 6px" }, children: /* @__PURE__ */ s(kh, { ...pu(e) }) }) : null,
-    t ? /* @__PURE__ */ s("div", { style: { margin: "2px 0 6px" }, children: /* @__PURE__ */ s(Nh, { run: e, chat: t, conversationId: n }) }) : null,
+    pu(e) ? /* @__PURE__ */ s("div", { style: { margin: "2px 0 6px" }, children: /* @__PURE__ */ s(wh, { ...gu(e) }) }) : null,
+    t ? /* @__PURE__ */ s("div", { style: { margin: "2px 0 6px" }, children: /* @__PURE__ */ s(Sh, { run: e, chat: t, conversationId: n }) }) : null,
     c.length ? /* @__PURE__ */ s("div", { className: "nexus-chat__media-strip", role: "list", children: c.map((m) => /* @__PURE__ */ s(
       "button",
       {
@@ -1578,14 +1596,14 @@ function wh({ run: e, chat: t, conversationId: n, onOpenFile: r }) {
     ] }) : null
   ] });
 }
-function Sh({
+function Th({
   runs: e,
   streaming: t,
   chat: n,
   conversationId: r,
   onOpenFile: a
 }) {
-  const [o, i] = k(!1), l = Ih({
+  const [o, i] = k(!1), l = kh({
     runs: e,
     streaming: !!t,
     expanded: o
@@ -1624,7 +1642,7 @@ function Sh({
           {
             className: `nexus-chat__tool-timeline-item${d === 1 ? " nexus-chat__tool-timeline-item--fade-1" : ""}${d === 2 ? " nexus-chat__tool-timeline-item--fade-2" : ""}`,
             children: /* @__PURE__ */ s(
-              wh,
+              Ah,
               {
                 run: c,
                 chat: n,
@@ -1639,12 +1657,12 @@ function Sh({
     }
   );
 }
-const Ah = 80, Th = 48;
-function Mh(e) {
+const Mh = 80, Eh = 48;
+function Rh(e) {
   return "filename" in e && e.filename ? e.filename : e.kind === "entity" ? e.ref || "attachment" : e.kind === "bucket" && e.path || "attachment";
 }
-function Eh(e, t) {
-  const n = Mh(e), r = "mimeType" in e && e.mimeType || null;
+function Ph(e, t) {
+  const n = Rh(e), r = "mimeType" in e && e.mimeType || null;
   return e.kind === "entity" ? {
     id: e.ref || `att-${t}`,
     name: n,
@@ -1713,7 +1731,7 @@ function kr({
       "aria-live": "polite",
       onScroll: () => {
         const A = g.current;
-        A && (y.current = A.scrollHeight - A.scrollTop - A.clientHeight <= Ah, A.scrollTop <= Th && C());
+        A && (y.current = A.scrollHeight - A.scrollTop - A.clientHeight <= Mh, A.scrollTop <= Eh && C());
       },
       children: [
         l ? /* @__PURE__ */ s("div", { className: "nexus-chat__load-older", style: { textAlign: "center", fontSize: 11, color: "var(--nx-chat-muted)" }, children: "Loading older messages…" }) : i && c ? /* @__PURE__ */ s(
@@ -1727,7 +1745,7 @@ function kr({
         ) : null,
         e.map((A) => {
           var E;
-          const j = A.role === "user", B = !j && t && A === e[e.length - 1] && !((E = A.text) != null && E.trim()), $ = gu(A), N = yu(A), M = A.id === d;
+          const j = A.role === "user", B = !j && t && A === e[e.length - 1] && !((E = A.text) != null && E.trim()), $ = yu(A), N = bu(A), M = A.id === d;
           return /* @__PURE__ */ u(
             "div",
             {
@@ -1772,12 +1790,12 @@ function kr({
                 A.text ? /* @__PURE__ */ s(
                   "div",
                   {
-                    className: gh,
-                    dangerouslySetInnerHTML: { __html: bh(A.text) }
+                    className: bh,
+                    dangerouslySetInnerHTML: { __html: _h(A.text) }
                   }
                 ) : null,
                 (A.attachments || []).length ? /* @__PURE__ */ s("div", { className: "nexus-chat__file-chips", children: (A.attachments || []).map((U, P) => {
-                  const T = Eh(U, P);
+                  const T = Ph(U, P);
                   return /* @__PURE__ */ s(
                     "button",
                     {
@@ -1794,7 +1812,7 @@ function kr({
                   U.body ? /* @__PURE__ */ s("p", { children: U.body }) : null
                 ] }, U.id || `${A.id}-card-${P}`)),
                 /* @__PURE__ */ s(
-                  Sh,
+                  Th,
                   {
                     runs: A.toolEvents || [],
                     streaming: !!(t && A === e[e.length - 1] && !j),
@@ -1829,29 +1847,29 @@ function Ji(e, t) {
   const n = t.trim();
   return n ? e.trim() ? /\s$/.test(e) ? `${e}${n}` : `${e} ${n}` : n : e;
 }
-const Xi = "anx.chat.dictation", Qi = "anx.chat.listCollapsed", Rh = /* @__PURE__ */ new Set([
+const Xi = "anx.chat.dictation", Qi = "anx.chat.listCollapsed", Lh = /* @__PURE__ */ new Set([
   "audio_input",
   "input_audio",
   "audio",
   "multimodal_audio",
   "realtime_duplex"
 ]);
-function Ph(e) {
+function Uh(e) {
   return Array.isArray(e == null ? void 0 : e.capabilities) ? e.capabilities.map((t) => String(t).toLowerCase()) : [];
 }
 function Zi(e) {
   return [e.id, e.modelRef, e.label, e.displayName, e.externalModelId].filter(Boolean).join(" ").toLowerCase();
 }
 function _o(e) {
-  return e ? Ph(e).some((r) => Rh.has(r) || r.includes("audio_input")) ? !0 : String(e.modalityTransport || "").toLowerCase() === "realtime_duplex" : !1;
+  return e ? Uh(e).some((r) => Lh.has(r) || r.includes("audio_input")) ? !0 : String(e.modalityTransport || "").toLowerCase() === "realtime_duplex" : !1;
 }
-function Lh(e) {
+function $h(e) {
   const t = Pa(e || []);
   return t.find((r) => Zi(r).includes("whisper")) || t[0] || null;
 }
-function Uh(e) {
+function Bh(e) {
   var i, l;
-  const t = e.models || [], n = Pa(t), r = ((i = e.prefs) == null ? void 0 : i.sttModelId) || "", a = n.find((c) => c.id === r || c.modelRef === r) || Lh(n), o = ((l = e.prefs) == null ? void 0 : l.method) || "phone";
+  const t = e.models || [], n = Pa(t), r = ((i = e.prefs) == null ? void 0 : i.sttModelId) || "", a = n.find((c) => c.id === r || c.modelRef === r) || $h(n), o = ((l = e.prefs) == null ? void 0 : l.method) || "phone";
   if (o === "direct") {
     if (e.directSupported) return { method: "direct", sttModel: a, note: null };
     if (e.phoneAvailable)
@@ -1893,22 +1911,22 @@ function xo(e) {
   }
   return null;
 }
-function $h(e, t) {
+function Dh(e, t) {
   try {
     e.setItem(Qi, t ? "1" : "0");
   } catch {
   }
 }
-function Bh(e) {
+function Oh(e) {
   return e.stored != null ? null : e.narrow && e.threadOpen ? !0 : null;
 }
-function Dh(e) {
+function Fh(e) {
   return e.leftTarget ? "cancel" : "commit";
 }
 function Io(e, t, n) {
   return t < e.left || t > e.right || n < e.top || n > e.bottom;
 }
-function Oh(e) {
+function jh(e) {
   try {
     const t = e.getItem(Xi);
     if (!t) return null;
@@ -1921,17 +1939,17 @@ function Oh(e) {
     return null;
   }
 }
-function Fh(e, t) {
+function qh(e, t) {
   try {
     e.setItem(Xi, JSON.stringify(t));
   } catch {
   }
 }
-function jh() {
+function Hh() {
   return !1;
 }
 const el = /* @__PURE__ */ new Set(["ended", "idle", "error", "failed"]);
-function qh(e, t) {
+function Wh(e, t) {
   return ("filename" in e && typeof e.filename == "string" ? e.filename.trim() : "") || `Attachment ${t + 1}`;
 }
 function Co(e, t) {
@@ -1943,7 +1961,7 @@ function Co(e, t) {
   const a = (r.agentId || r.id).trim();
   return a ? { agentId: a, virtualEmployeeId: ((o = r.virtualEmployeeId) == null ? void 0 : o.trim()) || null } : null;
 }
-function Hh(e) {
+function zh(e) {
   for (let t = e.length - 1; t >= 0; t -= 1) {
     const n = e[t];
     if (n != null && n.callSid && !(n.status && el.has(n.status)))
@@ -1951,7 +1969,7 @@ function Hh(e) {
   }
   return null;
 }
-function Wh(e) {
+function Vh(e) {
   var t;
   for (let n = e.length - 1; n >= 0; n -= 1) {
     const r = e[n];
@@ -1960,9 +1978,9 @@ function Wh(e) {
   }
   return null;
 }
-function zh(e, t) {
+function Kh(e, t) {
   var l, c, d, p, m, b, I;
-  const n = Hh(e), r = !!(t != null && t.callSid && t.status && !el.has(t.status)), a = n == null ? void 0 : n.dialIn, o = ((l = a == null ? void 0 : a.phoneDisplay) == null ? void 0 : l.trim()) || ((c = a == null ? void 0 : a.phoneE164) == null ? void 0 : c.trim()) || null, i = ((d = a == null ? void 0 : a.accessCode) == null ? void 0 : d.trim()) || null;
+  const n = zh(e), r = !!(t != null && t.callSid && t.status && !el.has(t.status)), a = n == null ? void 0 : n.dialIn, o = ((l = a == null ? void 0 : a.phoneDisplay) == null ? void 0 : l.trim()) || ((c = a == null ? void 0 : a.phoneE164) == null ? void 0 : c.trim()) || null, i = ((d = a == null ? void 0 : a.accessCode) == null ? void 0 : d.trim()) || null;
   return {
     active: !!n || r,
     status: (n == null ? void 0 : n.status) || r && (t == null ? void 0 : t.status) || null,
@@ -1970,7 +1988,7 @@ function zh(e, t) {
     callSid: (n == null ? void 0 : n.callSid) || r && (t == null ? void 0 : t.callSid) || null,
     toMasked: ((p = n == null ? void 0 : n.toMasked) == null ? void 0 : p.trim()) || null,
     dialIn: o || i ? { phone: o, accessCode: i } : null,
-    error: n ? ((m = n.errorMessage) == null ? void 0 : m.trim()) || ((b = t == null ? void 0 : t.errorMessage) == null ? void 0 : b.trim()) || null : ((I = t == null ? void 0 : t.errorMessage) == null ? void 0 : I.trim()) || Wh(e)
+    error: n ? ((m = n.errorMessage) == null ? void 0 : m.trim()) || ((b = t == null ? void 0 : t.errorMessage) == null ? void 0 : b.trim()) || null : ((I = t == null ? void 0 : t.errorMessage) == null ? void 0 : I.trim()) || Vh(e)
   };
 }
 function Rr() {
@@ -2000,7 +2018,7 @@ function nl(e) {
     }
   return e && typeof e == "object" ? e : null;
 }
-function Vh(e = 1500) {
+function Gh(e = 1500) {
   return _a() ? Promise.resolve(!0) : tl() ? new Promise((t) => {
     let n = !1;
     const r = (i) => {
@@ -2012,7 +2030,7 @@ function Vh(e = 1500) {
     window.addEventListener("message", a), Pr({ type: "speechProbe" });
   }) : Promise.resolve(!1);
 }
-function Kh(e) {
+function Yh(e) {
   const t = Rr(), n = t.SpeechRecognition || t.webkitSpeechRecognition;
   if (!n) throw new Error("Speech recognition is not available on this device.");
   const r = new n();
@@ -2048,7 +2066,7 @@ function Kh(e) {
     error: () => o
   };
 }
-function Gh(e) {
+function Jh(e) {
   return new Promise((t, n) => {
     let r = !1;
     const a = (l, c) => {
@@ -2066,16 +2084,16 @@ function Gh(e) {
     window.addEventListener("message", o), Pr({ type: "speechStart", requestId: e });
   });
 }
-function Yh(e) {
+function Xh(e) {
   Pr({ type: "speechStop", requestId: e });
 }
 function ko(e) {
   Pr({ type: "speechCancel", requestId: e });
 }
-function Jh() {
+function Qh() {
   return typeof MediaRecorder > "u" ? "audio/webm" : ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((t) => MediaRecorder.isTypeSupported(t)) || "audio/webm";
 }
-function Xh(e) {
+function Zh(e) {
   const t = e.now ?? (() => Date.now()), { recorder: n, releaseStream: r, mimeType: a } = e, o = [], i = t();
   let l = () => {
   }, c = () => {
@@ -2111,7 +2129,7 @@ function Xh(e) {
     elapsedMs: () => Math.max(0, t() - i)
   };
 }
-async function Qh(e) {
+async function ef(e) {
   var o;
   if (typeof navigator > "u" || !((o = navigator.mediaDevices) != null && o.getUserMedia))
     throw new Dt("mic-unavailable");
@@ -2121,12 +2139,12 @@ async function Qh(e) {
   try {
     t = await navigator.mediaDevices.getUserMedia({ audio: !0 });
   } catch (i) {
-    throw new Dt(bu(i));
+    throw new Dt(vu(i));
   }
-  const n = Jh(), r = new MediaRecorder(
+  const n = Qh(), r = new MediaRecorder(
     t,
     MediaRecorder.isTypeSupported(n) ? { mimeType: n } : void 0
-  ), a = Xh({
+  ), a = Zh({
     recorder: r,
     mimeType: n,
     releaseStream: () => t.getTracks().forEach((i) => i.stop()),
@@ -2134,7 +2152,7 @@ async function Qh(e) {
   });
   return r.start(e != null && e.onChunk ? 250 : void 0), a;
 }
-async function Zh(e, t) {
+async function tf(e, t) {
   const n = await new Promise((r, a) => {
     const o = new FileReader();
     o.onerror = () => a(o.error || new Error("Could not read the recording.")), o.onload = () => {
@@ -2164,7 +2182,7 @@ function gt(e, t) {
     className: t
   };
 }
-function ef({ className: e, size: t = 16 }) {
+function nf({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ s("svg", { ...gt(t, e), children: /* @__PURE__ */ s("path", { d: "M21 11.5 12.6 19.9a5.5 5.5 0 0 1-7.8-7.8l8.4-8.4a3.7 3.7 0 1 1 5.2 5.2l-8.4 8.4a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8" }) });
 }
 function rl({ className: e, size: t = 16 }) {
@@ -2196,32 +2214,32 @@ function No({ className: e, size: t = 16 }) {
     /* @__PURE__ */ s("path", { d: "m5.5 10.5 6.5-6.5 6.5 6.5" })
   ] });
 }
-function tf({ className: e, size: t = 16 }) {
+function rf({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ s("svg", { ...gt(t, e), children: /* @__PURE__ */ s("path", { d: "M4 7h16M4 12h16M4 17h10" }) });
 }
-function nf({ className: e, size: t = 16 }) {
+function af({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ s("svg", { ...gt(t, e), children: /* @__PURE__ */ s("rect", { x: "6", y: "6", width: "12", height: "12", rx: "2" }) });
 }
-function rf({ className: e, size: t = 16 }) {
+function sf({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ s("svg", { ...gt(t, e), children: /* @__PURE__ */ s("path", { d: "M4 5h16l-6.2 7.3V19l-3.6-2v-4.7z" }) });
 }
-function af({ className: e, size: t = 16 }) {
+function of({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ s("svg", { ...gt(t, e), children: /* @__PURE__ */ s("path", { d: "M12 5v14M5 12h14" }) });
 }
-function sf({ className: e, size: t = 16 }) {
+function lf({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ u("svg", { ...gt(t, e), children: [
     /* @__PURE__ */ s("circle", { cx: "11", cy: "11", r: "6.5" }),
     /* @__PURE__ */ s("path", { d: "m16 16 4 4" })
   ] });
 }
-function of({ className: e, size: t = 16 }) {
+function cf({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ u("svg", { ...gt(t, e), strokeWidth: 0, fill: "currentColor", children: [
     /* @__PURE__ */ s("circle", { cx: "12", cy: "5.5", r: "1.6" }),
     /* @__PURE__ */ s("circle", { cx: "12", cy: "12", r: "1.6" }),
     /* @__PURE__ */ s("circle", { cx: "12", cy: "18.5", r: "1.6" })
   ] });
 }
-function lf({ className: e, size: t = 16 }) {
+function uf({ className: e, size: t = 16 }) {
   return /* @__PURE__ */ u("svg", { ...gt(t, e), children: [
     /* @__PURE__ */ s("rect", { x: "3", y: "4.5", width: "18", height: "4.5", rx: "1.2" }),
     /* @__PURE__ */ s("path", { d: "M5 9v9.5a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18.5V9" }),
@@ -2241,13 +2259,13 @@ function il(e, t) {
   const n = ol(t);
   return e && n.includes(e) ? e : n[n.length - 1];
 }
-function cf(e) {
+function df(e) {
   return e === "clear_queue" || e === "off" ? e : "skip_current";
 }
-function uf(e) {
+function hf(e) {
   return e !== "off";
 }
-function df(e) {
+function ff(e) {
   return e === "clear_queue";
 }
 const ra = {
@@ -2258,15 +2276,15 @@ const ra = {
   audioUrl: null,
   chunk: null
 };
-function hf(e, t) {
+function mf(e, t) {
   return e === t ? !0 : !e || !t ? !1 : e.index === t.index && e.status === t.status && e.from === t.from && e.to === t.to;
 }
-function ff(e) {
+function pf(e) {
   const t = /* @__PURE__ */ new Map(), n = [], r = /* @__PURE__ */ new Set();
   let a = { ...ra }, o = !1, i = !1;
   const l = (v) => v ?? "__default__", c = (v) => {
     const g = { ...a, ...v };
-    g.speaking === a.speaking && g.text === a.text && g.turnId === a.turnId && g.agentId === a.agentId && g.audioUrl === a.audioUrl && hf(g.chunk, a.chunk) || (a = g, r.forEach((S) => {
+    g.speaking === a.speaking && g.text === a.text && g.turnId === a.turnId && g.agentId === a.agentId && g.audioUrl === a.audioUrl && mf(g.chunk, a.chunk) || (a = g, r.forEach((S) => {
       try {
         S(a);
       } catch {
@@ -2355,8 +2373,8 @@ function ff(e) {
     },
     interrupt() {
       var g;
-      const v = cf(((g = e.getInterruptPolicy) == null ? void 0 : g.call(e)) ?? "skip_current");
-      uf(v) && (b(), df(v) && (I(), n.length = 0));
+      const v = df(((g = e.getInterruptPolicy) == null ? void 0 : g.call(e)) ?? "skip_current");
+      hf(v) && (b(), ff(v) && (I(), n.length = 0));
     },
     cancel() {
       i = !0, I(), n.length = 0, b(), c({ ...ra });
@@ -2378,7 +2396,7 @@ function ff(e) {
   };
 }
 const ll = "anx-chat-auto-voice";
-function Oy(e = !1) {
+function jy(e = !1) {
   try {
     const t = localStorage.getItem(ll);
     return t == null ? e : t === "1" || t === "true";
@@ -2386,7 +2404,7 @@ function Oy(e = !1) {
     return e;
   }
 }
-function Fy(e) {
+function qy(e) {
   try {
     localStorage.setItem(ll, e ? "1" : "0");
   } catch {
@@ -2396,7 +2414,7 @@ function cl(e) {
   const t = (e.id || "").trim();
   return t || `${e.role || "assistant"}:${(e.text || "").slice(0, 64)}`;
 }
-function mf(e) {
+function gf(e) {
   const t = e.trim();
   let n = 5381;
   for (let r = 0; r < t.length; r += 1)
@@ -2413,7 +2431,7 @@ function ul(e) {
     streaming: i,
     autoVoice: l,
     enabled: c = !0,
-    chunkingConfig: d = vu,
+    chunkingConfig: d = _u,
     idleTimeoutMs: p = 15 * 60 * 1e3,
     store: m = Et
   } = e, b = V(r);
@@ -2427,7 +2445,7 @@ function ul(e) {
   const S = V(d);
   S.current = d;
   const y = V(null);
-  y.current === null && (y.current = ff({
+  y.current === null && (y.current = pf({
     createController: (M) => b.current(M),
     getInterruptPolicy: () => {
       var M;
@@ -2462,10 +2480,10 @@ function ul(e) {
     if (!l || !c) return;
     const M = o[o.length - 1];
     if (!M || M.role !== "assistant" || !((ne = M.text) != null && ne.trim())) return;
-    const E = M.text.trim(), U = cl(M), P = g.current, T = mf(E);
+    const E = M.text.trim(), U = cl(M), P = g.current, T = gf(E);
     if (!i && P && m.isSpoken(P, T)) return;
     const O = o.lastIndexOf(M), Y = [...o.slice(0, O)].reverse().find((le) => le.role === "user");
-    if (P && Y && !m.isLocalUserTurn(P, _u(Y.text || ""))) {
+    if (P && Y && !m.isLocalUserTurn(P, xu(Y.text || ""))) {
       m.markSpoken(P, T);
       return;
     }
@@ -2474,10 +2492,10 @@ function ul(e) {
       return;
     }
     let z = C.current.get(U) ?? 0;
-    const ge = xu(E, S.current).length;
+    const ge = Iu(E, S.current).length;
     let G = A.current.get(U) ?? 0;
     for (; ; ) {
-      const le = Iu(E, z, i, S.current);
+      const le = Cu(E, z, i, S.current);
       if (!le) break;
       z = le.to, C.current.set(U, z);
       const he = G;
@@ -2525,7 +2543,7 @@ function ul(e) {
     standby: j
   };
 }
-const pf = "Hi, this is how I sound.";
+const yf = "Hi, this is how I sound.";
 function mr(e) {
   return e instanceof Error ? e.message : String(e ?? "");
 }
@@ -2558,7 +2576,7 @@ function dl({
     return w(!0), h(null), P(null), O(null), (async () => {
       try {
         const [Ne, we] = await Promise.all([
-          r ? Cu(n, { agentId: r, virtualAgentId: a }).catch(() => null) : Promise.resolve(null),
+          r ? ku(n, { agentId: r, virtualAgentId: a }).catch(() => null) : Promise.resolve(null),
           Oi(n, "tts").catch(() => [])
         ]);
         if (J) return;
@@ -2579,7 +2597,7 @@ function dl({
       return;
     }
     let Ne = !1;
-    return ku(n, { modelId: J }).then((we) => {
+    return Nu(n, { modelId: J }).then((we) => {
       Ne || S(we.voices);
     }).catch(() => {
       Ne || S([]);
@@ -2603,7 +2621,7 @@ function dl({
     if (!(!n || !r)) {
       N(!0), P(null), O(null);
       try {
-        const J = C ? await Nu(n, {
+        const J = C ? await wu(n, {
           agentId: r,
           ttsModelId: C,
           ttsVoicePreset: j.trim() || null,
@@ -2632,11 +2650,11 @@ function dl({
     if (!(!n || !ne)) {
       z(), E(!0), P(null), O(null);
       try {
-        const J = await wu(
+        const J = await Su(
           n,
           {
             model: ne,
-            text: pf,
+            text: yf,
             voice: le || void 0,
             voiceSampleRef: C ? void 0 : c ?? void 0,
             voiceSampleTranscript: C ? void 0 : d ?? void 0
@@ -2647,7 +2665,7 @@ function dl({
           P(J.errorMessage || "The voice test failed.");
           return;
         }
-        Y.current = await Su(J.audioUrl);
+        Y.current = await Au(J.audioUrl);
       } catch (J) {
         P(mr(J) || "The voice test failed.");
       } finally {
@@ -2837,7 +2855,7 @@ function Ao({
     var at;
     const K = fe.trim();
     if (!K && !re.length) return;
-    const de = Au(K).cleanText || K, Ce = (mt, st, Xe) => {
+    const de = Tu(K).cleanText || K, Ce = (mt, st, Xe) => {
       i.enqueue({
         threadKey: l,
         text: de,
@@ -2872,8 +2890,8 @@ function Ao({
       Ie(""), tt([]), Oe.transport !== "fallback" && (v == null || v());
       return;
     }
-    if (!Tu({ code: Oe.code, message: Oe.message })) return;
-    const ct = Oe.localTurnId || Mu(e.getState().turns);
+    if (!Mu({ code: Oe.code, message: Oe.message })) return;
+    const ct = Oe.localTurnId || Eu(e.getState().turns);
     Ce("unreachable", Oe.message, ct), g == null || g();
   }, [
     p,
@@ -2893,7 +2911,7 @@ function Ao({
   ]), Pt = async (L) => {
     if (!(L != null && L.length)) return;
     we(null);
-    const K = Uu("conversation", {
+    const K = $u("conversation", {
       conversationId: n || void 0
     }), Z = [];
     for (const de of Array.from(L))
@@ -2920,7 +2938,7 @@ function Ao({
       try {
         if (T === "phone" && (_a() || tl()))
           if (_a()) {
-            const K = Kh(typeof navigator < "u" ? navigator.language : "en-US");
+            const K = Yh(typeof navigator < "u" ? navigator.language : "en-US");
             Te.current = {
               cancel: () => K.abort(),
               finish: async (Z) => {
@@ -2942,7 +2960,7 @@ function Ao({
               }
             };
           } else {
-            const K = `stt_${Date.now()}`, Z = Gh(K);
+            const K = `stt_${Date.now()}`, Z = Jh(K);
             Z.catch((de) => {
               console.warn("anx.chat.dictation native speech ended", de);
             }), Te.current = {
@@ -2952,7 +2970,7 @@ function Ao({
                   ko(K);
                   return;
                 }
-                Yh(K);
+                Xh(K);
                 const Ce = await Z;
                 lt(Ce);
                 const Oe = ea({
@@ -2972,8 +2990,8 @@ function Ao({
           {
             let K = "", Z = null;
             if (Y && G && O && T !== "direct") {
-              const Ce = await Eu(G, { modelId: O }), Oe = Array.isArray(Ce.endpoints) ? Ce.endpoints[0] : null;
-              Ce.token && Oe && (Z = Ru({
+              const Ce = await Ru(G, { modelId: O }), Oe = Array.isArray(Ce.endpoints) ? Ce.endpoints[0] : null;
+              Ce.token && Oe && (Z = Pu({
                 wsUrl: Oe,
                 token: Ce.token,
                 modelId: Ce.modelId || O,
@@ -2985,7 +3003,7 @@ function Ao({
                 }
               }));
             }
-            const de = await Qh({
+            const de = await ef({
               onChunk: Z ? (Ce) => Z == null ? void 0 : Z.send(Ce) : void 0
             });
             Te.current = {
@@ -3017,7 +3035,7 @@ function Ao({
                   return;
                 }
                 if (at.action === "send-audio") {
-                  const Xe = await Zh(ct, "voice-message.webm"), Fe = await e.sendMessage("Voice message", {
+                  const Xe = await tf(ct, "voice-message.webm"), Fe = await e.sendMessage("Voice message", {
                     conversationId: n || void 0,
                     contactId: r || void 0,
                     attachments: [Xe],
@@ -3031,13 +3049,13 @@ function Ao({
                 ze("working");
                 let mt;
                 try {
-                  mt = await Pu(G, {
+                  mt = await Lu(G, {
                     modelId: O,
                     audioBlob: ct
                   });
                 } catch (Xe) {
                   const Fe = So(Xe);
-                  throw console.warn("anx.chat.dictation transcribe failed", Fe), new Dt(Lu(Xe));
+                  throw console.warn("anx.chat.dictation transcribe failed", Fe), new Dt(Uu(Xe));
                 }
                 if (!((st = mt.text) != null && st.trim())) throw new Dt("no-transcript");
                 lt(mt.text);
@@ -3099,8 +3117,8 @@ function Ao({
     ze(Z ? "cancel" : "recording");
   }, wt = (L) => {
     const K = L.currentTarget.getBoundingClientRect(), Z = Io(K, L.clientX, L.clientY);
-    Ae(Dh({ leftTarget: Z }) === "commit");
-  }, Lt = Ki(e), [Ut, St] = k(!1), [Me, me] = k(!1), pe = zh(Lt.calls, e.getVoiceSurface()), je = Co(t, r);
+    Ae(Fh({ leftTarget: Z }) === "commit");
+  }, Lt = Ki(e), [Ut, St] = k(!1), [Me, me] = k(!1), pe = Kh(Lt.calls, e.getVoiceSurface()), je = Co(t, r);
   be.current = {
     agentId: (je == null ? void 0 : je.agentId) ?? r ?? null,
     virtualEmployeeId: (je == null ? void 0 : je.virtualEmployeeId) ?? null
@@ -3174,7 +3192,7 @@ function Ao({
     }
   }, [pe.agentId, pe.callSid, e]), ft = {
     attachments: {
-      pending: re.map((L, K) => ({ name: qh(L, K) })),
+      pending: re.map((L, K) => ({ name: Wh(L, K) })),
       pick: () => {
         var L;
         return (L = ye.current) == null ? void 0 : L.click();
@@ -3298,7 +3316,7 @@ function Ao({
                 },
                 "aria-label": "Attach files",
                 title: "Attach files",
-                children: /* @__PURE__ */ s(ef, {})
+                children: /* @__PURE__ */ s(nf, {})
               }
             ),
             P ? /* @__PURE__ */ s(
@@ -3412,7 +3430,7 @@ function Ao({
                 onClick: () => {
                   we(null), e.cancelConversation({ conversationId: n }).catch((L) => we(L instanceof Error ? L.message : String(L)));
                 },
-                children: /* @__PURE__ */ s(nf, {})
+                children: /* @__PURE__ */ s(af, {})
               }
             ) : null,
             /* @__PURE__ */ s(
@@ -3424,7 +3442,7 @@ function Ao({
                 title: a ? "Queue message (⌘/Ctrl+Enter to send now)" : "Send message",
                 disabled: !fe.trim() && !re.length,
                 onClick: () => void He(),
-                children: a ? /* @__PURE__ */ s(tf, {}) : /* @__PURE__ */ s(No, {})
+                children: a ? /* @__PURE__ */ s(rf, {}) : /* @__PURE__ */ s(No, {})
               }
             ),
             a && (fe.trim() || re.length) ? /* @__PURE__ */ s(
@@ -3471,11 +3489,11 @@ function Ao({
     bt
   ] });
 }
-var $n = {}, gf = function() {
+var $n = {}, bf = function() {
   return typeof Promise == "function" && Promise.prototype && Promise.prototype.then;
 }, hl = {}, yt = {};
 let Fa;
-const yf = [
+const vf = [
   0,
   // Not used
   26,
@@ -3525,7 +3543,7 @@ yt.getSymbolSize = function(t) {
   return t * 4 + 17;
 };
 yt.getSymbolTotalCodewords = function(t) {
-  return yf[t];
+  return vf[t];
 };
 yt.getBCHDigit = function(e) {
   let t = 0;
@@ -3599,7 +3617,7 @@ fl.prototype = {
     this.buffer.length <= t && this.buffer.push(0), e && (this.buffer[t] |= 128 >>> this.length % 8), this.length++;
   }
 };
-var bf = fl;
+var _f = fl;
 function Bn(e) {
   if (!e || e < 1)
     throw new Error("BitMatrix size must be defined and greater than 0");
@@ -3618,7 +3636,7 @@ Bn.prototype.xor = function(e, t, n) {
 Bn.prototype.isReserved = function(e, t) {
   return this.reservedBit[e * this.size + t];
 };
-var vf = Bn, ml = {};
+var xf = Bn, ml = {};
 (function(e) {
   const t = yt.getSymbolSize;
   e.getRowColCoords = function(r) {
@@ -3638,9 +3656,9 @@ var vf = Bn, ml = {};
   };
 })(ml);
 var pl = {};
-const _f = yt.getSymbolSize, To = 7;
+const If = yt.getSymbolSize, To = 7;
 pl.getPositions = function(t) {
-  const n = _f(t);
+  const n = If(t);
   return [
     // top-left
     [0, 0],
@@ -4164,30 +4182,30 @@ ja.prototype.encode = function(t) {
   }
   return r;
 };
-var xf = ja, vl = {}, Jt = {}, qa = {};
+var Cf = ja, vl = {}, Jt = {}, qa = {};
 qa.isValid = function(t) {
   return !isNaN(t) && t >= 1 && t <= 40;
 };
 var Rt = {};
-const _l = "[0-9]+", If = "[A-Z $%*+\\-./:]+";
+const _l = "[0-9]+", kf = "[A-Z $%*+\\-./:]+";
 let Un = "(?:[u3000-u303F]|[u3040-u309F]|[u30A0-u30FF]|[uFF00-uFFEF]|[u4E00-u9FAF]|[u2605-u2606]|[u2190-u2195]|u203B|[u2010u2015u2018u2019u2025u2026u201Cu201Du2225u2260]|[u0391-u0451]|[u00A7u00A8u00B1u00B4u00D7u00F7])+";
 Un = Un.replace(/u/g, "\\u");
-const Cf = "(?:(?![A-Z0-9 $%*+\\-./:]|" + Un + `)(?:.|[\r
+const Nf = "(?:(?![A-Z0-9 $%*+\\-./:]|" + Un + `)(?:.|[\r
 ]))+`;
 Rt.KANJI = new RegExp(Un, "g");
 Rt.BYTE_KANJI = new RegExp("[^A-Z0-9 $%*+\\-./:]+", "g");
-Rt.BYTE = new RegExp(Cf, "g");
+Rt.BYTE = new RegExp(Nf, "g");
 Rt.NUMERIC = new RegExp(_l, "g");
-Rt.ALPHANUMERIC = new RegExp(If, "g");
-const kf = new RegExp("^" + Un + "$"), Nf = new RegExp("^" + _l + "$"), wf = new RegExp("^[A-Z0-9 $%*+\\-./:]+$");
+Rt.ALPHANUMERIC = new RegExp(kf, "g");
+const wf = new RegExp("^" + Un + "$"), Sf = new RegExp("^" + _l + "$"), Af = new RegExp("^[A-Z0-9 $%*+\\-./:]+$");
 Rt.testKanji = function(t) {
-  return kf.test(t);
+  return wf.test(t);
 };
 Rt.testNumeric = function(t) {
-  return Nf.test(t);
+  return Sf.test(t);
 };
 Rt.testAlphanumeric = function(t) {
-  return wf.test(t);
+  return Af.test(t);
 };
 (function(e) {
   const t = qa, n = Rt;
@@ -4312,18 +4330,18 @@ Rt.testAlphanumeric = function(t) {
   };
 })(vl);
 var xl = {};
-const Ia = yt, Il = 1335, Sf = 21522, Mo = Ia.getBCHDigit(Il);
+const Ia = yt, Il = 1335, Tf = 21522, Mo = Ia.getBCHDigit(Il);
 xl.getEncodedBits = function(t, n) {
   const r = t.bit << 3 | n;
   let a = r << 10;
   for (; Ia.getBCHDigit(a) - Mo >= 0; )
     a ^= Il << Ia.getBCHDigit(a) - Mo;
-  return (r << 10 | a) ^ Sf;
+  return (r << 10 | a) ^ Tf;
 };
 var Cl = {};
-const Af = Jt;
+const Mf = Jt;
 function gn(e) {
-  this.mode = Af.NUMERIC, this.data = e.toString();
+  this.mode = Mf.NUMERIC, this.data = e.toString();
 }
 gn.getBitsLength = function(t) {
   return 10 * Math.floor(t / 3) + (t % 3 ? t % 3 * 3 + 1 : 0);
@@ -4341,8 +4359,8 @@ gn.prototype.write = function(t) {
   const o = this.data.length - n;
   o > 0 && (r = this.data.substr(n), a = parseInt(r, 10), t.put(a, o * 3 + 1));
 };
-var Tf = gn;
-const Mf = Jt, aa = [
+var Ef = gn;
+const Rf = Jt, aa = [
   "0",
   "1",
   "2",
@@ -4390,7 +4408,7 @@ const Mf = Jt, aa = [
   ":"
 ];
 function yn(e) {
-  this.mode = Mf.ALPHANUMERIC, this.data = e;
+  this.mode = Rf.ALPHANUMERIC, this.data = e;
 }
 yn.getBitsLength = function(t) {
   return 11 * Math.floor(t / 2) + 6 * (t % 2);
@@ -4409,10 +4427,10 @@ yn.prototype.write = function(t) {
   }
   this.data.length % 2 && t.put(aa.indexOf(this.data[n]), 6);
 };
-var Ef = yn;
-const Rf = Jt;
+var Pf = yn;
+const Lf = Jt;
 function bn(e) {
-  this.mode = Rf.BYTE, typeof e == "string" ? this.data = new TextEncoder().encode(e) : this.data = new Uint8Array(e);
+  this.mode = Lf.BYTE, typeof e == "string" ? this.data = new TextEncoder().encode(e) : this.data = new Uint8Array(e);
 }
 bn.getBitsLength = function(t) {
   return t * 8;
@@ -4427,10 +4445,10 @@ bn.prototype.write = function(e) {
   for (let t = 0, n = this.data.length; t < n; t++)
     e.put(this.data[t], 8);
 };
-var Pf = bn;
-const Lf = Jt, Uf = yt;
+var Uf = bn;
+const $f = Jt, Bf = yt;
 function vn(e) {
-  this.mode = Lf.KANJI, this.data = e;
+  this.mode = $f.KANJI, this.data = e;
 }
 vn.getBitsLength = function(t) {
   return t * 13;
@@ -4444,7 +4462,7 @@ vn.prototype.getBitsLength = function() {
 vn.prototype.write = function(e) {
   let t;
   for (t = 0; t < this.data.length; t++) {
-    let n = Uf.toSJIS(this.data[t]);
+    let n = Bf.toSJIS(this.data[t]);
     if (n >= 33088 && n <= 40956)
       n -= 33088;
     else if (n >= 57408 && n <= 60351)
@@ -4457,7 +4475,7 @@ Make sure your charset is UTF-8`
     n = (n >>> 8 & 255) * 192 + (n & 255), e.put(n, 13);
   }
 };
-var $f = vn, kl = { exports: {} };
+var Df = vn, kl = { exports: {} };
 (function(e) {
   var t = {
     single_source_shortest_paths: function(n, r, a) {
@@ -4523,9 +4541,9 @@ var $f = vn, kl = { exports: {} };
   };
   e.exports = t;
 })(kl);
-var Bf = kl.exports;
+var Of = kl.exports;
 (function(e) {
-  const t = Jt, n = Tf, r = Ef, a = Pf, o = $f, i = Rt, l = yt, c = Bf;
+  const t = Jt, n = Ef, r = Pf, a = Uf, o = Df, i = Rt, l = yt, c = Of;
   function d(y) {
     return unescape(encodeURIComponent(y)).length;
   }
@@ -4655,9 +4673,9 @@ var Bf = kl.exports;
     );
   };
 })(Cl);
-const Br = yt, sa = Lr, Df = bf, Of = vf, Ff = ml, jf = pl, Ca = gl, ka = Ur, qf = xf, wr = vl, Hf = xl, Wf = Jt, oa = Cl;
-function zf(e, t) {
-  const n = e.size, r = jf.getPositions(t);
+const Br = yt, sa = Lr, Ff = _f, jf = xf, qf = ml, Hf = pl, Ca = gl, ka = Ur, Wf = Cf, wr = vl, zf = xl, Vf = Jt, oa = Cl;
+function Kf(e, t) {
+  const n = e.size, r = Hf.getPositions(t);
   for (let a = 0; a < r.length; a++) {
     const o = r[a][0], i = r[a][1];
     for (let l = -1; l <= 7; l++)
@@ -4666,15 +4684,15 @@ function zf(e, t) {
           i + c <= -1 || n <= i + c || (l >= 0 && l <= 6 && (c === 0 || c === 6) || c >= 0 && c <= 6 && (l === 0 || l === 6) || l >= 2 && l <= 4 && c >= 2 && c <= 4 ? e.set(o + l, i + c, !0, !0) : e.set(o + l, i + c, !1, !0));
   }
 }
-function Vf(e) {
+function Gf(e) {
   const t = e.size;
   for (let n = 8; n < t - 8; n++) {
     const r = n % 2 === 0;
     e.set(n, 6, r, !0), e.set(6, n, r, !0);
   }
 }
-function Kf(e, t) {
-  const n = Ff.getPositions(t);
+function Yf(e, t) {
+  const n = qf.getPositions(t);
   for (let r = 0; r < n.length; r++) {
     const a = n[r][0], o = n[r][1];
     for (let i = -2; i <= 2; i++)
@@ -4682,20 +4700,20 @@ function Kf(e, t) {
         i === -2 || i === 2 || l === -2 || l === 2 || i === 0 && l === 0 ? e.set(a + i, o + l, !0, !0) : e.set(a + i, o + l, !1, !0);
   }
 }
-function Gf(e, t) {
+function Jf(e, t) {
   const n = e.size, r = wr.getEncodedBits(t);
   let a, o, i;
   for (let l = 0; l < 18; l++)
     a = Math.floor(l / 3), o = l % 3 + n - 8 - 3, i = (r >> l & 1) === 1, e.set(a, o, i, !0), e.set(o, a, i, !0);
 }
 function ia(e, t, n) {
-  const r = e.size, a = Hf.getEncodedBits(t, n);
+  const r = e.size, a = zf.getEncodedBits(t, n);
   let o, i;
   for (o = 0; o < 15; o++)
     i = (a >> o & 1) === 1, o < 6 ? e.set(o, 8, i, !0) : o < 8 ? e.set(o + 1, 8, i, !0) : e.set(r - 15 + o, 8, i, !0), o < 8 ? e.set(8, r - o - 1, i, !0) : o < 9 ? e.set(8, 15 - o - 1 + 1, i, !0) : e.set(8, 15 - o - 1, i, !0);
   e.set(r - 8, 8, 1, !0);
 }
-function Yf(e, t) {
+function Xf(e, t) {
   const n = e.size;
   let r = -1, a = n - 1, o = 7, i = 0;
   for (let l = n - 1; l > 0; l -= 2)
@@ -4711,10 +4729,10 @@ function Yf(e, t) {
       }
     }
 }
-function Jf(e, t, n) {
-  const r = new Df();
+function Qf(e, t, n) {
+  const r = new Ff();
   n.forEach(function(c) {
-    r.put(c.mode.bit, 4), r.put(c.getLength(), Wf.getCharCountIndicator(c.mode, e)), c.write(r);
+    r.put(c.mode.bit, 4), r.put(c.getLength(), Vf.getCharCountIndicator(c.mode, e)), c.write(r);
   });
   const a = Br.getSymbolTotalCodewords(e), o = ka.getTotalCodewordsCount(e, t), i = (a - o) * 8;
   for (r.getLengthInBits() + 4 <= i && r.put(0, 4); r.getLengthInBits() % 8 !== 0; )
@@ -4722,10 +4740,10 @@ function Jf(e, t, n) {
   const l = (i - r.getLengthInBits()) / 8;
   for (let c = 0; c < l; c++)
     r.put(c % 2 ? 17 : 236, 8);
-  return Xf(r, e, t);
+  return Zf(r, e, t);
 }
-function Xf(e, t, n) {
-  const r = Br.getSymbolTotalCodewords(t), a = ka.getTotalCodewordsCount(t, n), o = r - a, i = ka.getBlocksCount(t, n), l = r % i, c = i - l, d = Math.floor(r / i), p = Math.floor(o / i), m = p + 1, b = d - p, I = new qf(b);
+function Zf(e, t, n) {
+  const r = Br.getSymbolTotalCodewords(t), a = ka.getTotalCodewordsCount(t, n), o = r - a, i = ka.getBlocksCount(t, n), l = r % i, c = i - l, d = Math.floor(r / i), p = Math.floor(o / i), m = p + 1, b = d - p, I = new Wf(b);
   let v = 0;
   const g = new Array(i), S = new Array(i);
   let y = 0;
@@ -4744,7 +4762,7 @@ function Xf(e, t, n) {
       _[h++] = S[A][C];
   return _;
 }
-function Qf(e, t, n, r) {
+function em(e, t, n, r) {
   let a;
   if (Array.isArray(e))
     a = oa.fromArray(e);
@@ -4769,8 +4787,8 @@ The chosen QR Code version cannot contain this amount of data.
 Minimum version required to store current data is: ` + o + `.
 `
     );
-  const i = Jf(t, n, a), l = Br.getSymbolSize(t), c = new Of(l);
-  return zf(c, t), Vf(c), Kf(c, t), ia(c, n, 0), t >= 7 && Gf(c, t), Yf(c, i), isNaN(r) && (r = Ca.getBestMask(
+  const i = Qf(t, n, a), l = Br.getSymbolSize(t), c = new jf(l);
+  return Kf(c, t), Gf(c), Yf(c, t), ia(c, n, 0), t >= 7 && Jf(c, t), Xf(c, i), isNaN(r) && (r = Ca.getBestMask(
     c,
     ia.bind(null, c, n)
   )), Ca.applyMask(r, c), ia(c, n, r), {
@@ -4785,7 +4803,7 @@ hl.create = function(t, n) {
   if (typeof t > "u" || t === "")
     throw new Error("No input text");
   let r = sa.M, a, o;
-  return typeof n < "u" && (r = sa.from(n.errorCorrectionLevel, sa.M), a = wr.from(n.version), o = Ca.from(n.maskPattern), n.toSJISFunc && Br.setToSJISFunction(n.toSJISFunc)), Qf(t, a, r, o);
+  return typeof n < "u" && (r = sa.from(n.errorCorrectionLevel, sa.M), a = wr.from(n.version), o = Ca.from(n.maskPattern), n.toSJISFunc && Br.setToSJISFunction(n.toSJISFunc)), em(t, a, r, o);
 };
 var Nl = {}, Ha = {};
 (function(e) {
@@ -4864,7 +4882,7 @@ var Nl = {}, Ha = {};
   };
 })(Nl);
 var wl = {};
-const Zf = Ha;
+const tm = Ha;
 function Eo(e, t) {
   const n = e.a / 255, r = t + '="' + e.hex + '"';
   return n < 1 ? r + " " + t + '-opacity="' + n.toFixed(2).slice(1) + '"' : r;
@@ -4873,7 +4891,7 @@ function la(e, t, n) {
   let r = e + t;
   return typeof n < "u" && (r += " " + n), r;
 }
-function em(e, t, n) {
+function nm(e, t, n) {
   let r = "", a = 0, o = !1, i = 0;
   for (let l = 0; l < e.length; l++) {
     const c = Math.floor(l % t), d = Math.floor(l / t);
@@ -4882,14 +4900,14 @@ function em(e, t, n) {
   return r;
 }
 wl.render = function(t, n, r) {
-  const a = Zf.getOptions(n), o = t.modules.size, i = t.modules.data, l = o + a.margin * 2, c = a.color.light.a ? "<path " + Eo(a.color.light, "fill") + ' d="M0 0h' + l + "v" + l + 'H0z"/>' : "", d = "<path " + Eo(a.color.dark, "stroke") + ' d="' + em(i, o, a.margin) + '"/>', p = 'viewBox="0 0 ' + l + " " + l + '"', b = '<svg xmlns="http://www.w3.org/2000/svg" ' + (a.width ? 'width="' + a.width + '" height="' + a.width + '" ' : "") + p + ' shape-rendering="crispEdges">' + c + d + `</svg>
+  const a = tm.getOptions(n), o = t.modules.size, i = t.modules.data, l = o + a.margin * 2, c = a.color.light.a ? "<path " + Eo(a.color.light, "fill") + ' d="M0 0h' + l + "v" + l + 'H0z"/>' : "", d = "<path " + Eo(a.color.dark, "stroke") + ' d="' + nm(i, o, a.margin) + '"/>', p = 'viewBox="0 0 ' + l + " " + l + '"', b = '<svg xmlns="http://www.w3.org/2000/svg" ' + (a.width ? 'width="' + a.width + '" height="' + a.width + '" ' : "") + p + ' shape-rendering="crispEdges">' + c + d + `</svg>
 `;
   return typeof r == "function" && r(null, b), b;
 };
-const tm = gf, Na = hl, Sl = Nl, nm = wl;
+const rm = bf, Na = hl, Sl = Nl, am = wl;
 function Wa(e, t, n, r, a) {
   const o = [].slice.call(arguments, 1), i = o.length, l = typeof o[i - 1] == "function";
-  if (!l && !tm())
+  if (!l && !rm())
     throw new Error("Callback required as last argument");
   if (l) {
     if (i < 2)
@@ -4918,9 +4936,9 @@ $n.create = Na.create;
 $n.toCanvas = Wa.bind(null, Sl.render);
 $n.toDataURL = Wa.bind(null, Sl.renderToDataURL);
 $n.toString = Wa.bind(null, function(e, t, n) {
-  return nm.render(e, n);
+  return am.render(e, n);
 });
-function rm({ presentation: e }) {
+function sm({ presentation: e }) {
   const [t, n] = k(""), r = e.kind === "qr" ? e.url : "";
   return W(() => {
     let a = !1;
@@ -4946,7 +4964,7 @@ function Ro({
   onByok: o,
   surface: i = "browser"
 }) {
-  const l = $u(e, t), [c, d] = k(""), p = Bu({
+  const l = Bu(e, t), [c, d] = k(""), p = Du({
     outcome: e.phase === "login_required" ? "login_required" : "chat",
     loginUrl: e.loginUrl,
     surface: i
@@ -4981,13 +4999,13 @@ function Ro({
       )
     ] }) : null,
     l.resalePrices.map((b) => /* @__PURE__ */ s("p", { className: "nexus-funding-quick__gap", children: b.label }, b.modality)),
-    /* @__PURE__ */ s(rm, { presentation: p })
+    /* @__PURE__ */ s(sm, { presentation: p })
   ] });
 }
 function ca(e) {
   return e && typeof e == "object" ? e : null;
 }
-function am(e, t) {
+function om(e, t) {
   if (Array.isArray(e)) return e;
   const n = ca(e);
   if (!n) return [];
@@ -4999,11 +5017,11 @@ function am(e, t) {
     if (Array.isArray(r[a])) return r[a];
   return [];
 }
-function sm(e) {
+function im(e) {
   const t = `${e.kind || ""} ${e.type || ""} ${e.participantKind || ""} ${e.roomKind || ""}`.toLowerCase();
   return t.includes("room") || t.includes("group") ? t.includes("room") && !t.includes("group") ? "room" : "group" : t.includes("agent") || e.agentId || e.virtualEmployeeId ? "agent" : "human";
 }
-function om(e, t) {
+function lm(e, t) {
   return t === "all" ? !0 : t === "pinned" ? e.pinned : t === "humans" ? e.kind === "human" : t === "agents" ? e.kind === "agent" : t === "groups" ? e.kind === "group" || e.kind === "room" : !0;
 }
 function et(e, t) {
@@ -5013,7 +5031,7 @@ function et(e, t) {
   }
   return "";
 }
-function im(e) {
+function cm(e) {
   const t = e.updatedAt || e.lastActivityAt || e.lastMessageAt || e.createdAt;
   if (typeof t == "number" && Number.isFinite(t)) return t;
   if (typeof t == "string") {
@@ -5022,11 +5040,11 @@ function im(e) {
   }
   return 0;
 }
-const jy = Du, lm = ju;
+const Hy = Ou, um = qu;
 function Al(e) {
   return Fi(e);
 }
-function cm(e, t) {
+function dm(e, t) {
   const n = et(e, [
     "oneLineSummary",
     "lastMessagePreview",
@@ -5045,13 +5063,13 @@ function hn(e) {
 function Tl(e, t) {
   const n = et(e, ["conversationId", "id", "_id"]);
   if (!n) return null;
-  const r = sm(e), a = Al(e), o = et(e, ["parentConversationId"]) || null, i = et(e, ["conversationRole"]).toLowerCase();
+  const r = im(e), a = Al(e), o = et(e, ["parentConversationId"]) || null, i = et(e, ["conversationRole"]).toLowerCase();
   return {
     id: `${t.key}|${n}`,
     identityKey: t.key,
     identityLabel: t.label,
     identityLogo: t.logo,
-    ownerAttribution: Fu(e.ownerAttribution),
+    ownerAttribution: ju(e.ownerAttribution),
     orgId: et(e, ["orgId", "agentOrgId"]) || null,
     identityOrgId: t.orgId ?? null,
     conversationId: n,
@@ -5060,15 +5078,15 @@ function Tl(e, t) {
     virtualEmployeeId: et(e, ["virtualEmployeeId", "anxVeId"]) || null,
     agentId: et(e, ["agentId"]) || null,
     title: a,
-    summary: cm(e, a),
+    summary: dm(e, a),
     messageCount: ua(e, ["messageCount"]),
-    avatarUrl: _m(e),
-    avatarName: et(e, ["agentName"]) || lm(e) || a,
+    avatarUrl: Im(e),
+    avatarName: et(e, ["agentName"]) || um(e) || a,
     agentName: et(e, ["agentName"]) || null,
     kind: r,
     scope: et(e, ["scope"]) || null,
     unreadCount: Number(e.unreadCount || e.unread || 0) || 0,
-    updatedAt: im(e),
+    updatedAt: cm(e),
     pinned: !!e.pinned,
     streaming: !!(e.generationInProgress || e.isStreaming || e.streaming),
     activeSubAgentCount: ua(e, ["activeSubAgentCount", "activeSubagentCount"]),
@@ -5077,7 +5095,7 @@ function Tl(e, t) {
     parentConversationId: o,
     conversationRole: i === "primary" || i === "subagent" || i === "agent_run" || i === "notifications" ? i : null,
     contactStatus: e.contactStatus === "available" || e.contactStatus === "away" || e.contactStatus === "disabled" ? e.contactStatus : null,
-    assetPresence: um(e.assetPresence),
+    assetPresence: hm(e.assetPresence),
     lastModelId: et(e, ["lastModelId"]) || null,
     lastPreferredHostingType: et(e, ["lastPreferredHostingType"]) || null,
     lastReasoningEffort: et(e, ["lastReasoningEffort"]) || null
@@ -5090,7 +5108,7 @@ function ua(e, t) {
   }
   return 0;
 }
-function um(e) {
+function hm(e) {
   return typeof e == "string" && [
     "online",
     "connecting",
@@ -5103,10 +5121,10 @@ function um(e) {
     "both-offline"
   ].includes(e) ? e : null;
 }
-function dm(e, t) {
+function fm(e, t) {
   return e.contactStatus === "disabled" ? "disabled" : e.assetPresence ? e.assetPresence : e.contactStatus === "available" ? "online" : t === "error" ? "error" : t === "connected" || t === "online" ? "online" : t === "connecting" ? "connecting" : "offline";
 }
-function hm(e) {
+function mm(e) {
   switch (e) {
     case "disabled":
       return "Agent disabled by owner";
@@ -5128,18 +5146,18 @@ function hm(e) {
       return "Realtime offline";
   }
 }
-function fm(e, t) {
+function pm(e, t) {
   return e.kind !== "agent" ? null : e.scope === "global" ? { key: "platform", text: "Platform", tone: "platform" } : e.orgId ? { key: "org", text: (t || "").trim() || "Organization", tone: "org" } : { key: "private", text: "Private", tone: "private" };
 }
 function _n(e) {
   return e.conversationRole === "subagent" || e.conversationRole === "agent_run" || !!e.parentConversationId;
 }
-function mm(e, t, n = {}) {
+function gm(e, t, n = {}) {
   return t.filter(
     (a) => _n(a) && a.parentConversationId === e.conversationId
   ).filter((a) => a.streaming || a.id === n.activeRowId ? !0 : n.parentFocused ? !1 : a.unreadCount > 0).sort((a, o) => Number(o.streaming) - Number(a.streaming) || o.updatedAt - a.updatedAt);
 }
-function pm(e) {
+function ym(e) {
   const t = new Set(
     e.filter((a) => !_n(a) && a.conversationId).map((a) => a.conversationId)
   ), n = [], r = [];
@@ -5152,7 +5170,7 @@ function pm(e) {
   }
   return { parents: n, children: r };
 }
-function gm(e, t = {}) {
+function bm(e, t = {}) {
   const n = (o) => o.kind === "room" || o.kind === "group" ? null : (o.contactId || o.virtualEmployeeId || o.agentId || "").trim() || null, r = /* @__PURE__ */ new Map();
   e.forEach((o, i) => {
     var d;
@@ -5169,16 +5187,16 @@ function gm(e, t = {}) {
   });
 }
 function wa(e, t) {
-  return Ou({
+  return Fu({
     ownerAttribution: e.ownerAttribution,
     listingIdentityLogo: e.identityLogo,
     showListingIdentity: t
   });
 }
-function ym(e) {
+function vm(e) {
   return e.orgId ? e.orgLogo || null : e.avatarUrl || null;
 }
-function bm(e, t) {
+function _m(e, t) {
   const n = t == null ? void 0 : t[e.key];
   return n === "expired" || n === "error" ? n : e.expired ? "expired" : e.status === "error" ? "error" : e.status === "expired" ? "expired" : "ok";
 }
@@ -5189,7 +5207,7 @@ function El(e, t) {
   const n = t.trim();
   return n ? e.filter((r) => [r.virtualEmployeeId, r.agentId, r.contactId].map((o) => (o || "").trim()).filter(Boolean).includes(n)) : [];
 }
-function vm(e, t) {
+function xm(e, t) {
   const n = [e.contactId, e.virtualEmployeeId, e.agentId].map((r) => (r || "").trim()).filter(Boolean);
   for (const r of n) {
     const a = t(r), o = a != null && a.id ? String(a.id).trim() : "";
@@ -5201,7 +5219,7 @@ function da(e, t) {
   const n = e[t];
   return n && typeof n == "object" && !Array.isArray(n) ? n : null;
 }
-function _m(e) {
+function Im(e) {
   const t = et(e, ["avatarUrl", "photoUrl", "imageUrl", "profilePicture"]);
   if (t) return t;
   const n = da(e, "agent") || da(e, "virtualEmployee") || da(e, "contact");
@@ -5219,12 +5237,12 @@ function Rl(e, t) {
 function Pl(e) {
   return [...e].sort((t, n) => n.updatedAt - t.updatedAt || t.title.localeCompare(n.title));
 }
-const xm = "__single__";
-function Im(e, t = [], n = {}) {
+const Cm = "__single__";
+function km(e, t = [], n = {}) {
   const r = [];
   for (const a of e) {
     const o = Tl(a, {
-      key: xm,
+      key: Cm,
       label: n.label || "",
       logo: n.logo ?? null,
       orgId: n.orgId ?? null
@@ -5233,7 +5251,7 @@ function Im(e, t = [], n = {}) {
   }
   return Pl(Rl(r, t));
 }
-function Cm({ contact: e, chat: t, client: n, onClose: r }) {
+function Nm({ contact: e, chat: t, client: n, onClose: r }) {
   var p, m, b;
   const [a, o] = k([]), [i, l] = k(!1);
   if (W(() => {
@@ -5378,7 +5396,7 @@ function Ll(e) {
   const n = e.settings;
   return xr(n) && xr(n.embodiment) ? n.embodiment : null;
 }
-function km(e) {
+function wm(e) {
   if (xr(e))
     return typeof e.lipSyncEnabled == "boolean" ? e.lipSyncEnabled : void 0;
 }
@@ -5399,7 +5417,7 @@ function Lo(e, t) {
   const n = typeof t == "string" ? t.trim() : "";
   return n ? (e.setMood(n, "agent", "emotion"), !0) : !1;
 }
-function Nm(e, t = {}) {
+function Sm(e, t = {}) {
   const n = t.face ?? "owner", r = t.listenCooldownMs ?? 4e3, a = t.now ?? (() => Date.now());
   let o = null, i, l = null, c = Number.NEGATIVE_INFINITY;
   const d = (p) => {
@@ -5427,7 +5445,7 @@ function Nm(e, t = {}) {
     }
   };
 }
-function wm(e, t) {
+function Am(e, t) {
   const n = [];
   return e.forEach((r, a) => {
     if (r.role !== "assistant") return;
@@ -5438,7 +5456,7 @@ function wm(e, t) {
   }), n;
 }
 const Bl = "https://cdn.jsdelivr.net/gh/pixiv/three-vrm@dev/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm";
-function Sm(e, t) {
+function Tm(e, t) {
   var a;
   if (!e) return null;
   const n = (t == null ? void 0 : t(e)) || {
@@ -5462,7 +5480,7 @@ function Sm(e, t) {
     validationStatus: n.validationStatus ?? e.vrmValidationStatus ?? null
   };
 }
-function Am({
+function Mm({
   presence: e,
   playbackStream: t,
   audioContext: n,
@@ -5493,7 +5511,7 @@ function Am({
   }, []), W(() => {
     var A;
     if (!m) return;
-    if (!(km(Ll(e)) === !1 ? !1 : ((A = e == null ? void 0 : e.settings) == null ? void 0 : A.lip_sync_enabled) !== !1) || !t) {
+    if (!(wm(Ll(e)) === !1 ? !1 : ((A = e == null ? void 0 : e.settings) == null ? void 0 : A.lip_sync_enabled) !== !1) || !t) {
       m.stopLipSync();
       return;
     }
@@ -5511,7 +5529,7 @@ function Am({
     ] });
   if (!l)
     return /* @__PURE__ */ s("div", { className: r, style: { padding: 12, color: "var(--nx-chat-muted)", ...a }, children: "Loading 3D avatar…" });
-  const g = Sm(
+  const g = Tm(
     e,
     l.presenceToCompanionProps
   ), S = {
@@ -5548,7 +5566,7 @@ function Am({
     }
   );
 }
-const Tm = "The wake word only opens a voice session. It never signs you in and never approves anything.", Uo = {
+const Em = "The wake word only opens a voice session. It never signs you in and never approves anything.", Uo = {
   off: "Wake off",
   wake_listening: "Listening",
   opening: "Opening",
@@ -5556,7 +5574,7 @@ const Tm = "The wake word only opens a voice session. It never signs you in and 
   unavailable: "Wake unavailable",
   suspended: "Wake paused"
 };
-function Mm(e) {
+function Rm(e) {
   var i, l;
   if (!e)
     return {
@@ -5579,7 +5597,7 @@ function Mm(e) {
     unavailable: n
   };
 }
-function Em(e) {
+function Pm(e) {
   var n;
   if (!e) return [];
   const t = [
@@ -5588,23 +5606,23 @@ function Em(e) {
   ];
   return (n = e.phrase) != null && n.trim() && t.push({ label: "Phrase", value: e.phrase.trim() }), t.push({ label: "Authentication", value: "Wake never authenticates or approves" }), t;
 }
-function Rm(e) {
+function Lm(e) {
   return !!e && e.state !== "unavailable";
 }
-function Pm(e) {
+function Um(e) {
   const t = e == null ? void 0 : e.wakeWord;
   if (!t || typeof t != "object" || t.enabled !== !0) return null;
   const n = { enabled: !0 };
   return typeof t.phrase == "string" && t.phrase.trim() && (n.phrase = t.phrase.trim()), typeof t.engine == "string" && t.engine.trim() && (n.engine = t.engine.trim()), typeof t.sensitivity == "number" && Number.isFinite(t.sensitivity) && (n.sensitivity = Math.min(1, Math.max(0, t.sensitivity))), typeof t.requireUnlocked == "boolean" && (n.requireUnlocked = t.requireUnlocked), Array.isArray(t.surfaces) && (n.surfaces = t.surfaces.filter((r) => typeof r == "string")), typeof t.modelId == "string" && t.modelId.trim() && (n.modelId = t.modelId.trim()), typeof t.externalEngineId == "string" && t.externalEngineId.trim() && (n.externalEngineId = t.externalEngineId.trim()), typeof t.templateRef == "string" && t.templateRef.trim() && (n.templateRef = t.templateRef.trim()), Array.isArray(t.sampleRefs) && (n.sampleRefs = t.sampleRefs.filter((r) => typeof r == "string")), n;
 }
-function Lm({
+function $m({
   snapshot: e,
   onOptIn: t,
   onOptOut: n,
   className: r,
   compact: a
 }) {
-  const [o, i] = k(!1), [l, c] = k(!1), d = Mm(e);
+  const [o, i] = k(!1), [l, c] = k(!1), d = Rm(e);
   if (!e) return null;
   const p = async () => {
     if (!l) {
@@ -5677,13 +5695,13 @@ function Lm({
               fontSize: 12
             },
             children: [
-              /* @__PURE__ */ s("div", { style: { display: "flex", flexDirection: "column", gap: 4, marginBottom: 8 }, children: Em(e).map((m) => /* @__PURE__ */ u("div", { style: { display: "flex", justifyContent: "space-between", gap: 8 }, children: [
+              /* @__PURE__ */ s("div", { style: { display: "flex", flexDirection: "column", gap: 4, marginBottom: 8 }, children: Pm(e).map((m) => /* @__PURE__ */ u("div", { style: { display: "flex", justifyContent: "space-between", gap: 8 }, children: [
                 /* @__PURE__ */ s("span", { style: { color: "var(--nx-chat-muted, #8b949e)" }, children: m.label }),
                 /* @__PURE__ */ s("span", { children: m.value })
               ] }, m.label)) }),
               d.detail ? /* @__PURE__ */ s("div", { style: { color: "var(--nx-chat-muted, #8b949e)", marginBottom: 8 }, children: d.detail }) : null,
-              /* @__PURE__ */ s("div", { style: { color: "var(--nx-chat-muted, #8b949e)", marginBottom: 8 }, children: Tm }),
-              Rm(e) ? /* @__PURE__ */ s(
+              /* @__PURE__ */ s("div", { style: { color: "var(--nx-chat-muted, #8b949e)", marginBottom: 8 }, children: Em }),
+              Lm(e) ? /* @__PURE__ */ s(
                 "button",
                 {
                   type: "button",
@@ -5700,8 +5718,8 @@ function Lm({
     }
   );
 }
-const Um = La("nexus-chat-react");
-function $m({
+const Bm = La("nexus-chat-react");
+function Dm({
   chat: e,
   contact: t,
   turns: n,
@@ -5743,7 +5761,7 @@ function $m({
     }
     p == null || p();
   }, [$, z, p]), G = ue(
-    () => qu({ layout: P, splitRatio: 0.45 }),
+    () => Hu({ layout: P, splitRatio: 0.45 }),
     [P]
   ), [ne, le] = k(G.get()), [he, fe] = k(
     P === "transcript" ? "transcript" : "avatar"
@@ -5766,28 +5784,28 @@ function $m({
     const F = (t == null ? void 0 : t.agentId) || (t == null ? void 0 : t.id) || null;
     typeof e.setWakeAgentId == "function" && e.setWakeAgentId(F);
   }, [e, t == null ? void 0 : t.agentId, t == null ? void 0 : t.id]);
-  const ye = w || (t ? Um.get(t.id) || Hu(t) : null);
+  const ye = w || (t ? Bm.get(t.id) || Wu(t) : null);
   W(() => {
     if (typeof e.configureWake != "function") return;
-    const F = Pm(ye);
+    const F = Um(ye);
     e.configureWake(F ?? null);
   }, [e, ye == null ? void 0 : ye.wakeWord]);
   const te = V(null), _e = V(/* @__PURE__ */ new Set()), [be, Le] = k(0), Ue = Ul(ye), Te = V(
     null
   ), $e = se(
     (F) => {
-      te.current = F, Te.current = F ? Nm(F, { face: Ue }) : null, Le((ae) => ae + 1), E == null || E(F);
+      te.current = F, Te.current = F ? Sm(F, { face: Ue }) : null, Le((ae) => ae + 1), E == null || E(F);
     },
     [E, Ue]
   );
   W(() => {
     const F = te.current;
     if (!F) return;
-    const ae = wm(n, _e.current);
+    const ae = Am(n, _e.current);
     for (const ve of ae)
       $l(F, ve.text, { face: Ue, profile: ye == null ? void 0 : ye.embodiment });
   }, [n, be, Ue, ye == null ? void 0 : ye.embodiment]);
-  const dt = Vd(e);
+  const dt = Gd(e);
   W(() => {
     var F;
     (F = Te.current) == null || F.call(Te, dt);
@@ -5953,7 +5971,7 @@ function $m({
             source: "tts"
           }), h == null || h(!!Je), G.set({ active: !!Je });
         }
-      }).speak(Ve) : o && Wu({
+      }).speak(Ve) : o && zu({
         client: o,
         agentId: F,
         virtualAgentId: t.virtualEmployeeId || null,
@@ -6056,7 +6074,7 @@ function $m({
   const Oe = (F) => G.set({ layout: F }), ct = C ?? he, at = (F) => {
     fe(F), A == null || A(F), F === "transcript" ? Oe("transcript") : F === "avatar" ? Oe("avatar") : A || Oe("avatar");
   }, mt = ne.layout === "avatar" || ne.layout === "split", st = /* @__PURE__ */ s("div", { className: "nexus-chat__voice-avatar", style: { flex: 1, minHeight: 0 }, children: i || (g && mt ? /* @__PURE__ */ s(
-    Am,
+    Mm,
     {
       presence: ye,
       playbackStream: nt,
@@ -6099,7 +6117,7 @@ function $m({
     }
   ), ln = /* @__PURE__ */ u("div", { className: "nexus-chat__voice-bar", role: "group", "aria-label": "Voice controls", children: [
     !T && We ? /* @__PURE__ */ s(
-      Lm,
+      $m,
       {
         snapshot: We,
         onOptIn: () => {
@@ -6321,7 +6339,7 @@ function $m({
     }
   );
 }
-function Bm({ chat: e }) {
+function Om({ chat: e }) {
   var w;
   const [t, n] = k([]), [r, a] = k(null), [o, i] = k(""), [l, c] = k(""), [d, p] = k(""), [m, b] = k(""), [I, v] = k(null), g = se(async () => {
     const _ = await e.listRooms();
@@ -6477,7 +6495,7 @@ function Bm({ chat: e }) {
     ] }) : null
   ] });
 }
-function Dm(e) {
+function Fm(e) {
   const t = [];
   for (const n of e)
     for (const r of n.toolEvents || [])
@@ -6489,7 +6507,7 @@ function Dm(e) {
   return t;
 }
 function $o({ chat: e, turns: t }) {
-  const n = Dm(t), [r, a] = k(null);
+  const n = Fm(t), [r, a] = k(null);
   if (!n.length && !r)
     return /* @__PURE__ */ s("div", { "data-nexus-surface": "approvals", hidden: !0 });
   const o = async (i, l) => {
@@ -6533,7 +6551,7 @@ function $o({ chat: e, turns: t }) {
     r ? /* @__PURE__ */ s("div", { className: "nexus-chat__error", children: r }) : null
   ] });
 }
-const Om = {
+const jm = {
   error: 100,
   failed: 100,
   timeout: 95,
@@ -6548,9 +6566,9 @@ const Om = {
   success: 10
 };
 function Bo(e) {
-  return Om[String(e || "").toLowerCase()] ?? 30;
+  return jm[String(e || "").toLowerCase()] ?? 30;
 }
-function Fm(e) {
+function qm(e) {
   if (!e.length) return "idle";
   let t = e[0], n = Bo(t.status);
   for (let r = 1; r < e.length; r += 1) {
@@ -6559,10 +6577,10 @@ function Fm(e) {
   }
   return t.status || "running";
 }
-function jm(e, t) {
-  const n = zu(e), r = Vu(n, t);
+function Hm(e, t) {
+  const n = Vu(e), r = Ku(n, t);
   if (!r.length) return null;
-  const a = Fm(r);
+  const a = qm(r);
   return {
     count: r.length,
     worstStatus: a,
@@ -6570,7 +6588,7 @@ function jm(e, t) {
     hasError: r.some((o) => !!o.error) || ["error", "failed", "timeout"].includes(String(a).toLowerCase())
   };
 }
-function qm(e) {
+function Wm(e) {
   var r;
   const t = e.count;
   if (t === 1) {
@@ -6579,16 +6597,16 @@ function qm(e) {
   }
   return `${t} ${t === 1 ? "sub-agent" : "sub-agents"} · ${e.worstStatus}`;
 }
-const Hm = "#1a1d27", Dl = "#e8eaef", Wm = "#2a2f3d", zm = 2e3, Vm = [
+const zm = "#1a1d27", Dl = "#e8eaef", Vm = "#2a2f3d", Km = 2e3, Gm = [
   { value: "queue", label: "Queue", hint: "Deliver after the current step" },
   { value: "interrupt", label: "Interrupt", hint: "Stop current work and inject now" },
   { value: "steer", label: "Steer", hint: "Soft guidance without a hard interrupt" }
 ];
-function Km(e, t) {
+function Ym(e, t) {
   return e === !0 && t > 0;
 }
-function Gm(e, t) {
-  const n = String(e.status || "").toLowerCase(), r = Ku(n), a = n === "paused", o = n === "awaiting_approval", i = t.hasClient && !!(e.runId && String(e.runId).trim()), l = !!(e.linkedConversationId && String(e.linkedConversationId).trim());
+function Jm(e, t) {
+  const n = String(e.status || "").toLowerCase(), r = Gu(n), a = n === "paused", o = n === "awaiting_approval", i = t.hasClient && !!(e.runId && String(e.runId).trim()), l = !!(e.linkedConversationId && String(e.linkedConversationId).trim());
   return {
     pause: i && r && !a && !o,
     resume: i && a,
@@ -6597,7 +6615,7 @@ function Gm(e, t) {
     steer: i && r
   };
 }
-function Ym(e, t = zm) {
+function Xm(e, t = Km) {
   const n = String(e || "").trim();
   return n ? n.length > t ? { ok: !1, reason: "too_long" } : { ok: !0, text: n } : { ok: !1, reason: "empty" };
 }
@@ -6638,7 +6656,7 @@ function yr(e) {
     a: r[4] == null ? 1 : Number(r[4])
   } : null;
 }
-function Jm(e) {
+function Qm(e) {
   const t = (n) => {
     const r = Ir(n) / 255;
     return r <= 0.04045 ? r / 12.92 : ((r + 0.055) / 1.055) ** 2.4;
@@ -6651,7 +6669,7 @@ function Do(e, t) {
   const r = (a, o) => (a * e.a + o * t.a * (1 - e.a)) / n;
   return { r: r(e.r, t.r), g: r(e.g, t.g), b: r(e.b, t.b), a: 1 };
 }
-function Xm(e, t, n) {
+function Zm(e, t, n) {
   return {
     r: e.r * n + t.r * (1 - n),
     g: e.g * n + t.g * (1 - n),
@@ -6659,18 +6677,18 @@ function Xm(e, t, n) {
     a: 1
   };
 }
-function Qm(e) {
-  return Jm(e) < 0.45 ? { r: 255, g: 255, b: 255, a: 1 } : { r: 26, g: 29, b: 39, a: 1 };
+function ep(e) {
+  return Qm(e) < 0.45 ? { r: 255, g: 255, b: 255, a: 1 } : { r: 26, g: 29, b: 39, a: 1 };
 }
-function Zm(e) {
-  const t = yr(e.text) ?? yr(Dl), n = yr(e.surface), r = yr(e.border), a = n && n.a >= 0.92 ? { ...n, a: 1 } : Qm(t), o = n ? Do(n, a) : a, i = r && r.a >= 0.2 ? Do(r, o) : Xm({ ...t }, o, 0.35);
+function tp(e) {
+  const t = yr(e.text) ?? yr(Dl), n = yr(e.surface), r = yr(e.border), a = n && n.a >= 0.92 ? { ...n, a: 1 } : ep(t), o = n ? Do(n, a) : a, i = r && r.a >= 0.2 ? Do(r, o) : Zm({ ...t }, o, 0.35);
   return {
     backgroundColor: ha(o),
     color: ha({ ...t }),
     borderColor: ha(i)
   };
 }
-function ep(e) {
+function np(e) {
   const t = e.ownerDocument, n = t.createElement("div");
   n.setAttribute("data-nexus-paint-probe", ""), n.style.cssText = [
     "position:absolute",
@@ -6684,13 +6702,13 @@ function ep(e) {
     "border-top:1px solid var(--nx-chat-border, #2a2f3d)"
   ].join(";"), e.appendChild(n);
   const r = t.defaultView, a = r ? r.getComputedStyle(n) : null, o = {
-    surface: (a == null ? void 0 : a.backgroundColor) || Hm,
+    surface: (a == null ? void 0 : a.backgroundColor) || zm,
     text: (a == null ? void 0 : a.color) || Dl,
-    border: (a == null ? void 0 : a.borderTopColor) || Wm
+    border: (a == null ? void 0 : a.borderTopColor) || Vm
   };
   return n.remove(), o;
 }
-function tp({
+function rp({
   run: e,
   busy: t,
   controls: n,
@@ -6734,7 +6752,7 @@ function tp({
           });
         },
         children: [
-          /* @__PURE__ */ s("div", { className: "nexus-chat__subagents-delivery", role: "group", "aria-label": "Message delivery", children: Vm.map((S) => /* @__PURE__ */ s(
+          /* @__PURE__ */ s("div", { className: "nexus-chat__subagents-delivery", role: "group", "aria-label": "Message delivery", children: Gm.map((S) => /* @__PURE__ */ s(
             "button",
             {
               type: "button",
@@ -6776,11 +6794,11 @@ function Oo({
   client: t,
   turns: n
 }) {
-  const [r, a] = k(!1), [o, i] = k(null), [l, c] = k(null), d = V(null), p = V(null), m = Hc(), b = jm(n), I = (b == null ? void 0 : b.runs.length) ?? 0, v = Km(r, I);
+  const [r, a] = k(!1), [o, i] = k(null), [l, c] = k(null), d = V(null), p = V(null), m = Wc(), b = Hm(n), I = (b == null ? void 0 : b.runs.length) ?? 0, v = Ym(r, I);
   if (Bi(() => {
     const w = p.current, _ = d.current;
     if (!v || !w || !_) return;
-    const h = Zm(ep(_));
+    const h = tp(np(_));
     w.style.backgroundColor = h.backgroundColor, w.style.backgroundImage = "none", w.style.color = h.color, w.style.borderColor = h.borderColor;
   }, [v, I]), W(() => {
     if (!v) return;
@@ -6810,7 +6828,7 @@ function Oo({
     c(w.id), i(null);
     try {
       let _ = w.linkedConversationId || null;
-      if (!_ && t && w.runId && (_ = (await Yu(t, { runId: w.runId, workloadId: w.runId })).linkedConversationId || null), !_) {
+      if (!_ && t && w.runId && (_ = (await Ju(t, { runId: w.runId, workloadId: w.runId })).linkedConversationId || null), !_) {
         i("Sub-agent conversation is not available yet");
         return;
       }
@@ -6835,12 +6853,12 @@ function Oo({
     }
   }, y = async (w, _, h) => {
     if (!t || !w.runId) return !1;
-    const C = Ym(_);
+    const C = Xm(_);
     if (!C.ok)
       return i(C.reason === "too_long" ? "Message is too long" : "Enter a message"), !1;
     c(w.id), i(null);
     try {
-      return await Gu(t, {
+      return await Yu(t, {
         runId: w.runId,
         workloadId: w.runId,
         text: C.text,
@@ -6872,7 +6890,7 @@ function Oo({
             onClick: (w) => {
               w.preventDefault(), w.stopPropagation(), a((_) => !_);
             },
-            children: qm(b)
+            children: Wm(b)
           }
         ),
         v ? /* @__PURE__ */ u(
@@ -6885,16 +6903,16 @@ function Oo({
             "aria-label": "Sub-agent details",
             children: [
               b.runs.map((w) => {
-                const _ = Gm(w, { hasClient: !!t });
+                const _ = Jm(w, { hasClient: !!t });
                 return /* @__PURE__ */ s(
-                  tp,
+                  rp,
                   {
                     run: w,
                     busy: l === w.id,
                     controls: _,
-                    onPause: () => void g(Qu, w),
-                    onResume: () => void g(Xu, w),
-                    onCancel: () => void g(Ju, w),
+                    onPause: () => void g(Zu, w),
+                    onResume: () => void g(Qu, w),
+                    onCancel: () => void g(Xu, w),
                     onOpen: () => void S(w),
                     onSteer: (h, C) => y(w, h, C)
                   },
@@ -6910,7 +6928,7 @@ function Oo({
     }
   );
 }
-function np(e, t) {
+function ap(e, t) {
   const n = typeof e == "number" && Number.isFinite(e) ? e : null, r = typeof t == "number" && Number.isFinite(t) && t > 0 ? t : null;
   return n == null || r == null ? null : Math.min(100, Math.max(0, Math.round(n / r * 100)));
 }
@@ -6992,7 +7010,7 @@ function Ol(e, t) {
     }
   return n.toFixed(4);
 }
-function rp({
+function sp({
   panel: e,
   chat: t,
   client: n,
@@ -7000,7 +7018,7 @@ function rp({
   voiceCostMinor: a,
   voiceCostCurrency: o
 }) {
-  const [i, l] = k(!1), [c, d] = k(null), [p, m] = k(!1), [b, I] = k(null), [v, g] = k([]), [S, y] = k(!1), [w, _] = k(null), [h, C] = k(null), [A, j] = k(!1), B = e == null ? void 0 : e.usage, $ = e == null ? void 0 : e.credits, N = e == null ? void 0 : e.spendLimits, M = B == null ? void 0 : B.tokensUsed, E = B == null ? void 0 : B.maxContextTokens, U = np(M, E), P = [];
+  const [i, l] = k(!1), [c, d] = k(null), [p, m] = k(!1), [b, I] = k(null), [v, g] = k([]), [S, y] = k(!1), [w, _] = k(null), [h, C] = k(null), [A, j] = k(!1), B = e == null ? void 0 : e.usage, $ = e == null ? void 0 : e.credits, N = e == null ? void 0 : e.spendLimits, M = B == null ? void 0 : B.tokensUsed, E = B == null ? void 0 : B.maxContextTokens, U = ap(M, E), P = [];
   U != null && P.push(`${U}%`), P.push(Fo(M, E));
   const O = ((B == null ? void 0 : B.displayCostMinor) ?? (B == null ? void 0 : B.costCents) ?? null ?? 0) + (a ?? 0);
   O > 0 && P.push(Ol(O, (B == null ? void 0 : B.displayCurrency) ?? o ?? null)), ($ == null ? void 0 : $.availableCents) != null && P.push(`bal ${($.availableCents / 100).toFixed(2)}`), N != null && N.reached && P.push("limit reached");
@@ -7157,7 +7175,7 @@ const ma = [
   { id: "cost", title: "Cost" },
   { id: "proxy-key", title: "Proxy key" }
 ];
-function ap() {
+function op() {
   const [e, t] = k("brain"), n = ma.find((r) => r.id === e) || ma[0];
   return /* @__PURE__ */ u("div", { style: { display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }, children: [
     /* @__PURE__ */ s("nav", { className: "nexus-chat__admin-nav", "aria-label": "Admin", children: ma.map((r) => /* @__PURE__ */ s(
@@ -7180,7 +7198,7 @@ function ap() {
     ] })
   ] });
 }
-function sp(e) {
+function ip(e) {
   return e == null || !Number.isFinite(e) ? "—" : e >= 10 ? e.toFixed(1) : e.toFixed(2);
 }
 function Fl(e) {
@@ -7199,9 +7217,9 @@ function Va(e) {
   const t = String(e ?? "").trim();
   return !t || !/^https?:\/\//i.test(t) || t.length > 2048 ? null : t;
 }
-const op = "https://cdn.jsdelivr.net/gh/lobehub/lobe-icons@latest/packages/static-png";
+const lp = "https://cdn.jsdelivr.net/gh/lobehub/lobe-icons@latest/packages/static-png";
 function Se(e, t) {
-  return `${op}/${e}/${t}`;
+  return `${lp}/${e}/${t}`;
 }
 function Hl(e) {
   return {
@@ -7240,7 +7258,7 @@ function Hl(e) {
     openrouter: { label: "OpenRouter", color: "#6566f1", iconUrl: Se(e, "openrouter.png") }
   };
 }
-const ip = Hl("dark"), lp = /* @__PURE__ */ new Set(["openrouter", "nexus", "assetsnexus", "comfy"]);
+const cp = Hl("dark"), up = /* @__PURE__ */ new Set(["openrouter", "nexus", "assetsnexus", "comfy"]);
 function Wl(e) {
   let t = e.trim().replace(/^~+/, "");
   const n = t.indexOf(":");
@@ -7250,17 +7268,17 @@ function jo(e) {
   const t = Wl(e), n = t.indexOf("/");
   return n <= 0 ? "" : t.slice(0, n).toLowerCase().replace(/^[^a-z0-9]+/, "");
 }
-function cp(e, t) {
+function dp(e, t) {
   const n = Wl(e), r = n.lastIndexOf("/");
   return r >= 0 ? n.slice(r + 1) : n || e;
 }
-function up(e) {
+function hp(e) {
   let t = 0;
   for (let n = 0; n < e.length; n++) t = t * 31 + e.charCodeAt(n) >>> 0;
   return `hsl(${t % 360} 42% 55%)`;
 }
 function Dr(e) {
-  const n = (e.theme === "light" ? "light" : "dark") === "dark" ? ip : Hl("light"), r = Va(e.iconUrl), a = String(e.providerId || "").trim().toLowerCase(), o = a && !lp.has(a) ? a : "";
+  const n = (e.theme === "light" ? "light" : "dark") === "dark" ? cp : Hl("light"), r = Va(e.iconUrl), a = String(e.providerId || "").trim().toLowerCase(), o = a && !up.has(a) ? a : "";
   if (r) {
     const c = o || jo(e.modelId) || "model";
     return {
@@ -7273,7 +7291,7 @@ function Dr(e) {
   const i = o || jo(e.modelId);
   if (!i) return { prefix: "", label: "Model", color: "#8a96a3" };
   const l = n[i];
-  return l ? { prefix: i, ...l } : { prefix: i, label: i, color: up(i) };
+  return l ? { prefix: i, ...l } : { prefix: i, label: i, color: hp(i) };
 }
 const zl = "nexus-chat-model-recent", Vl = 5;
 function Sa() {
@@ -7286,7 +7304,7 @@ function Sa() {
     return [];
   }
 }
-function dp(e) {
+function fp(e) {
   const t = e.trim();
   if (!t) return Sa();
   const n = [t, ...Sa().filter((r) => r !== t)].slice(0, Vl);
@@ -7296,10 +7314,10 @@ function dp(e) {
   }
   return n;
 }
-const Kl = /* @__PURE__ */ new Set(["openrouter", "nexus", "assetsnexus", "comfy"]), hp = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i, fp = /^\d{10,}-[a-z0-9]+$/i;
+const Kl = /* @__PURE__ */ new Set(["openrouter", "nexus", "assetsnexus", "comfy"]), mp = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i, pp = /^\d{10,}-[a-z0-9]+$/i;
 function Sr(e) {
   const t = String(e ?? "").trim();
-  return !!t && (hp.test(t) || fp.test(t));
+  return !!t && (mp.test(t) || pp.test(t));
 }
 function Or(e) {
   const t = String(e.providerId || "").trim().toLowerCase(), n = t && !Kl.has(t) ? t : null;
@@ -7309,14 +7327,14 @@ function Or(e) {
     iconUrl: Va(e.iconUrl)
   };
 }
-const mp = /^(.{1,32}?)\s*:\s*(\S.*)$/;
+const gp = /^(.{1,32}?)\s*:\s*(\S.*)$/;
 function qo(e) {
   return String(e ?? "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
 }
-function pp(e, t) {
+function yp(e, t) {
   const n = String(e ?? "").trim();
   if (!n) return n;
-  const r = mp.exec(n);
+  const r = gp.exec(n);
   if (!r) return n;
   const a = r[2].trim();
   if (!a) return n;
@@ -7324,10 +7342,10 @@ function pp(e, t) {
   return !o || ![t == null ? void 0 : t.label, t == null ? void 0 : t.prefix].map(qo).filter(Boolean).includes(o) ? n : a;
 }
 function Ka(e) {
-  const t = String(e.label ?? "").trim(), n = t && !Sr(t) ? t : "", r = cp(e.externalModelId || e.id), a = n || (Sr(r) ? "" : r), o = Dr(Or(e));
-  return pp(a, o) || a;
+  const t = String(e.label ?? "").trim(), n = t && !Sr(t) ? t : "", r = dp(e.externalModelId || e.id), a = n || (Sr(r) ? "" : r), o = Dr(Or(e));
+  return yp(a, o) || a;
 }
-function gp(e) {
+function bp(e) {
   const t = String(e.externalModelId ?? "").trim();
   if (t) {
     if (t.includes("/")) return t;
@@ -7338,7 +7356,7 @@ function gp(e) {
   return !n || n.includes("::") || Sr(n) ? null : n;
 }
 function Gl(e) {
-  const t = String(e.label ?? "").trim(), n = t && !Sr(t) ? t : Ka(e), r = gp(e), a = [];
+  const t = String(e.label ?? "").trim(), n = t && !Sr(t) ? t : Ka(e), r = bp(e), a = [];
   return n && a.push(n), r && r !== n && a.push(r), a.length ? a.join(`
 `) : null;
 }
@@ -7353,7 +7371,7 @@ function Ya(e) {
   }
   const n = e.chatPriceCreditsPerMillion;
   if (typeof n != "number" || !Number.isFinite(n) || n <= 0) return null;
-  const r = ed(td(n));
+  const r = td(nd(n));
   return r && r !== "–" ? r : ql(n) || null;
 }
 function Yl(e) {
@@ -7368,7 +7386,7 @@ function Yl(e) {
 }
 function Ja(e) {
   if (typeof e != "number" || !Number.isFinite(e)) return null;
-  const t = sp(e);
+  const t = ip(e);
   return t === "—" ? null : t;
 }
 const Ho = {
@@ -7380,7 +7398,7 @@ const Ho = {
 function Jl(e, t) {
   const n = Array.isArray(e) ? e.map((a) => String(a)) : [];
   return [...new Set(n)].filter((a) => a in Ho).map((a) => {
-    const o = Zu[a] || a, i = Ho[a], l = !!(t != null && t.preferred && t.preferred === a);
+    const o = ed[a] || a, i = Ho[a], l = !!(t != null && t.preferred && t.preferred === a);
     return {
       key: a,
       short: o,
@@ -7390,7 +7408,7 @@ function Jl(e, t) {
     };
   });
 }
-function qy(e) {
+function Wy(e) {
   const t = Array.isArray(e) ? e.map((r) => String(r)) : [];
   return [...new Set(t)].filter((r) => r in ta).map((r) => ({
     key: r,
@@ -7404,7 +7422,7 @@ function pa(e, t) {
   const n = e >= 1 ? `$${e.toFixed(2)}` : e >= 0.01 ? `$${e.toFixed(3)}` : `$${e.toFixed(4)}`;
   return `${t !== "USD" ? `${t} ` : ""}${n}/M tokens`;
 }
-function yp(e) {
+function vp(e) {
   const t = e.costCurrency || "USD", n = [], r = pa(e.inputPerM, t), a = pa(e.outputPerM, t), o = pa(e.cachedPerM, t);
   if (r && n.push(`In: ${r}`), a && n.push(`Out: ${a}`), o) {
     const c = e.cachedPerMSource === "derived";
@@ -7418,7 +7436,7 @@ function yp(e) {
   };
 }
 function Xl(e) {
-  const { lines: t } = yp(e);
+  const { lines: t } = vp(e);
   return t.length ? t.join(`
 `) : null;
 }
@@ -7465,7 +7483,7 @@ function Ar({ models: e, value: t, loading: n, disabled: r, onChange: a }) {
     };
   }, [i, w]);
   function _(E) {
-    E && I(dp(E)), a(E), l(!1), d("");
+    E && I(fp(E)), a(E), l(!1), d("");
   }
   const h = n ? "Loading…" : e.length ? y ? Ka(y) : "Agent default" : "No LLM catalog", C = y ? Dr(Or(y)) : null, A = y ? Yl(y) : [], j = y && !A.length ? Ya(y) : null, B = y ? Ja(y.intelligenceIndex) : null, $ = y ? Gl(y) : null, N = y ? Xl(y) : null, M = y ? Jl(y.availableHostingTypes, { preferred: y.preferredHostingType }) : [];
   return /* @__PURE__ */ u("div", { className: "nexus-chat-model-picker", ref: o, children: [
@@ -7655,12 +7673,12 @@ function Wo({
     }
   );
 }
-const bp = 1e5, vp = 0.1;
-function _p(e) {
+const _p = 1e5, xp = 0.1;
+function Ip(e) {
   const t = String(e || "").trim().toLowerCase();
   return t === "token_in" || t === "tokens_in" || t === "input_tokens" ? "token_in" : t === "token_out" || t === "tokens_out" || t === "output_tokens" ? "token_out" : null;
 }
-function xp(e) {
+function Cp(e) {
   const t = String(e || "").trim().toLowerCase().replace(/[^a-z_]/g, "");
   return t === "cache_read" || t === "token_in_cache_read" || t === "token_cache_read" || t === "cached_input" || t === "input_cache_read";
 }
@@ -7673,7 +7691,7 @@ function Tr(e) {
   return n;
 }
 function ec(e) {
-  return typeof e != "number" || !Number.isFinite(e) ? null : e / bp * 1e6;
+  return typeof e != "number" || !Number.isFinite(e) ? null : e / _p * 1e6;
 }
 function Aa(e, t) {
   const n = t === "input" ? "token_in" : "token_out";
@@ -7684,16 +7702,16 @@ function Aa(e, t) {
   const r = t === "input" ? e.inputUsdPerMillion ?? e.input_per_m : e.outputUsdPerMillion ?? e.output_per_m;
   if (typeof r == "number" && Number.isFinite(r)) return r;
   for (const a of Tr(e)) {
-    if (_p(a.unit) !== n) continue;
+    if (Ip(a.unit) !== n) continue;
     const o = ec(a.unitPriceMillicents);
     if (o != null) return o;
   }
   return null;
 }
-function Ip(e) {
+function kp(e) {
   const t = Tr(e);
   for (const r of t) {
-    if (!xp(r.unit)) continue;
+    if (!Cp(r.unit)) continue;
     const a = ec(r.unitPriceMillicents);
     if (a != null) return a;
     const o = r.cachedUsdPerMillion ?? r.cached_per_m ?? r.cacheReadUsdPerMillion ?? r.cache_read_per_m;
@@ -7706,26 +7724,26 @@ function Ip(e) {
   const n = e.cachedUsdPerMillion ?? e.cached_per_m;
   return typeof n == "number" && Number.isFinite(n) ? n : null;
 }
-function Cp(e) {
-  const t = Ip(e);
+function Np(e) {
+  const t = kp(e);
   if (t != null) return { cachedPerM: t, source: "catalog" };
   const n = Aa(e, "input");
-  return n == null ? { cachedPerM: null, source: null } : { cachedPerM: n * vp, source: "derived" };
+  return n == null ? { cachedPerM: null, source: null } : { cachedPerM: n * xp, source: "derived" };
 }
-function kp(e) {
+function wp(e) {
   for (const t of Tr(e)) {
     const n = t.currency;
     if (typeof n == "string" && n.trim()) return n.trim().toUpperCase();
   }
   return null;
 }
-function Np(e) {
+function Sp(e) {
   if (typeof e.intelligenceIndex == "number" && Number.isFinite(e.intelligenceIndex))
     return e.intelligenceIndex;
   const t = e.metadata && typeof e.metadata == "object" ? e.metadata : null, n = (t != null && t.intelligence && typeof t.intelligence == "object" ? t.intelligence : null) || (e.intelligence && typeof e.intelligence == "object" ? e.intelligence : null), r = (n == null ? void 0 : n.index) ?? (n == null ? void 0 : n.intelligenceIndex);
   return typeof r == "number" && Number.isFinite(r) ? r : null;
 }
-const wp = [
+const Ap = [
   "public_cloud",
   "managed_cloud",
   "private_cloud",
@@ -7745,14 +7763,14 @@ const wp = [
   "edge-processing": "edge_processing"
 };
 function Ta(e) {
-  const t = Array.isArray(e) ? e : e == null || e === "" ? [] : [e], n = new Set(wp), r = [];
+  const t = Array.isArray(e) ? e : e == null || e === "" ? [] : [e], n = new Set(Ap), r = [];
   for (const a of t) {
     const o = String(a ?? "").trim().toLowerCase().replace(/[\s-]+/g, "_"), i = zo[o] || zo[o.replace(/_cloud$/, "")];
     i && n.has(i) && !r.includes(i) && r.push(i);
   }
   return r;
 }
-function Sp(e) {
+function Tp(e) {
   const t = Ta(
     e.availableHostingTypes ?? e.hostingTypes ?? e.hostingType
   );
@@ -7764,7 +7782,7 @@ function tc(e) {
   if (!t) return null;
   const n = Array.isArray(e.capabilities) ? e.capabilities.map((i) => String(i)) : [], r = typeof e.chatPriceCreditsPerMillion == "number" ? e.chatPriceCreditsPerMillion : typeof e.priceCreditsPerMillion == "number" ? e.priceCreditsPerMillion : null, a = Ta(
     e.preferredHostingType || e.hostingType
-  )[0], o = Cp(e);
+  )[0], o = Np(e);
   return {
     id: t,
     modelRef: typeof e.modelRef == "string" ? e.modelRef : void 0,
@@ -7776,15 +7794,15 @@ function tc(e) {
     iconUrl: Va(
       typeof e.iconUrl == "string" ? e.iconUrl : typeof e.providerIconUrl == "string" ? e.providerIconUrl : typeof e.logoUrl == "string" ? e.logoUrl : null
     ),
-    intelligenceIndex: Np(e),
+    intelligenceIndex: Sp(e),
     inputPerM: Aa(e, "input"),
     outputPerM: Aa(e, "output"),
     cachedPerM: o.cachedPerM,
     cachedPerMSource: o.source,
-    costCurrency: kp(e),
+    costCurrency: wp(e),
     chatPriceCreditsPerMillion: r,
     preferredHostingType: a,
-    availableHostingTypes: Sp(e),
+    availableHostingTypes: Tp(e),
     visionSupported: typeof e.visionSupported == "boolean" ? e.visionSupported : void 0,
     subscriptionIds: e.subscriptionId ? [String(e.subscriptionId)] : void 0,
     capabilities: n,
@@ -7792,7 +7810,7 @@ function tc(e) {
     dataPolicyBadges: Array.isArray(e.dataPolicyBadges) ? e.dataPolicyBadges.map((i) => String(i)) : void 0
   };
 }
-function Ap(e, t) {
+function Mp(e, t) {
   const n = /* @__PURE__ */ new Map();
   for (const r of [...t, ...e]) {
     const a = tc(r);
@@ -7823,7 +7841,7 @@ function Ap(e, t) {
     });
   }
   return [...n.values()].filter(
-    (r) => nd({
+    (r) => rd({
       capabilities: r.capabilities,
       category: r.category,
       externalModelId: r.externalModelId
@@ -7841,7 +7859,7 @@ function rc(e, t) {
     r && !n.includes(r) && n.push(r);
   return n.length ? n : void 0;
 }
-const Tp = /* @__PURE__ */ new Set(["private_byok", "native", "heavy"]), Vo = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const Ep = /* @__PURE__ */ new Set(["private_byok", "native", "heavy"]), Vo = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function ac(e) {
   const t = String(e || "").trim();
   if (!t) return [];
@@ -7850,7 +7868,7 @@ function ac(e) {
     o.push(i), !i.startsWith("~") && !i.startsWith("openrouter/") && o.push(`openrouter/${i}`);
   return [...new Set(o)];
 }
-function Mp(e) {
+function Rp(e) {
   const t = String(e.id || e._id || e.modelId || "").trim(), n = String(e.externalModelId || "").trim(), r = String(e.modelKey || "").trim(), a = t.startsWith("private::") ? t.slice(9).split("::").slice(1).join("::") : "", o = /* @__PURE__ */ new Set();
   for (const i of [n, a, r, t]) {
     for (const c of ac(i)) o.add(c);
@@ -7859,7 +7877,7 @@ function Mp(e) {
   }
   return o;
 }
-function Ep(e) {
+function Pp(e) {
   const t = /* @__PURE__ */ new Map();
   for (const n of e)
     for (const r of [
@@ -7876,14 +7894,14 @@ function Ep(e) {
     }
   return t;
 }
-function Rp(e, t) {
+function Lp(e, t) {
   for (const n of t) {
     const r = e.get(n) || e.get(String(n).toLowerCase());
     if (r) return r;
   }
   return null;
 }
-function Pp(e, t) {
+function Up(e, t) {
   const n = String(
     e.inferenceCatalogModelId || (t == null ? void 0 : t.id) || e.catalogModelId || ""
   ).trim();
@@ -7895,7 +7913,7 @@ function Pp(e, t) {
   const o = String(e.id || e._id || e.modelId || "").trim();
   return (o.startsWith("private::") || o.startsWith("reseller::")) && o.split("::").slice(2).join("::") || o;
 }
-function Lp(e) {
+function $p(e) {
   if (Array.isArray(e.models) && e.models.length)
     return e.models;
   const t = e.bySource && typeof e.bySource == "object" ? e.bySource : {};
@@ -7906,7 +7924,7 @@ function Lp(e) {
     }))
   );
 }
-function Up(e, t) {
+function Bp(e, t) {
   var n;
   return {
     ...e,
@@ -7933,16 +7951,16 @@ function Up(e, t) {
     dataPolicyBadges: rc(e.dataPolicyBadges, t.dataPolicyBadges)
   };
 }
-function $p(e) {
+function Dp(e) {
   var o;
-  const t = Lp(e.entitlementsPayload || {}), n = Ap(e.availableRows || [], e.catalogRows || []), r = Ep(n), a = /* @__PURE__ */ new Map();
+  const t = $p(e.entitlementsPayload || {}), n = Mp(e.availableRows || [], e.catalogRows || []), r = Pp(n), a = /* @__PURE__ */ new Map();
   for (const i of t) {
     const l = String(i.id || i._id || i.modelId || "").trim();
     if (!l) continue;
     const c = i.subscriptionId ? String(i.subscriptionId) : "", d = String(i.source || "").trim(), p = Array.isArray(i.routes) && i.routes.length > 0;
-    if (!c && !p || d && !Tp.has(d) && !l.startsWith("private::") && !l.startsWith("reseller::") && !p)
+    if (!c && !p || d && !Ep.has(d) && !l.startsWith("private::") && !l.startsWith("reseller::") && !p)
       continue;
-    const m = Rp(r, Mp(i)), b = Pp(i, m);
+    const m = Lp(r, Rp(i)), b = Up(i, m);
     if (!b) continue;
     const I = (m != null && m.id && Vo.test(String(m.id)) ? String(m.id) : null) || (i.inferenceCatalogModelId && Vo.test(String(i.inferenceCatalogModelId)) ? String(i.inferenceCatalogModelId) : null), v = I || (m == null ? void 0 : m.id) || b, g = I || (m != null && m.id ? m.id : v.startsWith("static:") ? v : `static:${v}`), S = Array.isArray(i.routes) ? i.routes : [], y = (o = S.find((h) => Array.isArray(h.pricing) && h.pricing.length)) == null ? void 0 : o.pricing, w = S.map((h) => h.hostingType || h.preferredHostingType).find((h) => typeof h == "string" && h), _ = tc({
       ...i,
@@ -7967,7 +7985,7 @@ function $p(e) {
       visionSupported: i.visionSupported === !0 || (m == null ? void 0 : m.visionSupported) === !0,
       subscriptionId: c || void 0
     });
-    _ && (_.modelRef = g, m ? a.set(v, Up(_, { ...m, id: v, modelRef: g })) : a.set(v, { ..._, id: v, modelRef: g }));
+    _ && (_.modelRef = g, m ? a.set(v, Bp(_, { ...m, id: v, modelRef: g })) : a.set(v, { ..._, id: v, modelRef: g }));
   }
   return [...a.values()];
 }
@@ -7989,7 +8007,7 @@ function Ko(e) {
 function Go(e) {
   return !e || typeof e != "object" ? !0 : e.ok !== !0;
 }
-function Bp(e) {
+function Op(e) {
   if (e && typeof e == "object") {
     const t = e;
     if (typeof t.message == "string" && t.message.trim()) return t.message;
@@ -8000,12 +8018,12 @@ function Bp(e) {
 function Yo(e) {
   return Array.isArray(e.models) ? e.models : Array.isArray(e.items) ? e.items : [];
 }
-function Dp(e) {
+function Fp(e) {
   if (Array.isArray(e.models) && e.models.length) return !0;
   const t = e.bySource;
   return t && typeof t == "object" ? Object.values(t).some((n) => Array.isArray(n) && n.length > 0) : !1;
 }
-async function Op(e, t) {
+async function jp(e, t) {
   const n = typeof (t == null ? void 0 : t.employeeId) == "string" ? t.employeeId.trim() : "", [r, a] = await Promise.all([
     e.send("anx.inference.models.available", {}),
     e.send("anx.inference.models.list", { publishedOnly: !1 })
@@ -8016,18 +8034,18 @@ async function Op(e, t) {
   );
   if (n) {
     const b = br(o);
-    (Go(o) || !Dp(b)) && (o = await e.send("anx.ai-agents.entitlements.list", {}));
+    (Go(o) || !Fp(b)) && (o = await e.send("anx.ai-agents.entitlements.list", {}));
   }
   if (Go(o))
-    throw new Error(Bp(o));
-  const i = Ko(r) ? Yo(br(r)) : [], l = Ko(a) ? Yo(br(a)) : [], c = br(o), d = $p({
+    throw new Error(Op(o));
+  const i = Ko(r) ? Yo(br(r)) : [], l = Ko(a) ? Yo(br(a)) : [], c = br(o), d = Dp({
     availableRows: i,
     catalogRows: l,
     entitlementsPayload: c
   }), p = c.defaultModel ?? c.defaultModelId, m = typeof p == "string" && p.trim() ? p.trim() : null;
   return Object.assign(d, { defaultModelId: m });
 }
-function Fp(e, t) {
+function qp(e, t) {
   const n = e == null ? "" : String(e).trim();
   if (!n || n === "__agent_default__") return null;
   const r = t.find((d) => d.id === n || d.modelRef === n), a = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i, o = (r == null ? void 0 : r.modelRef) || (r == null ? void 0 : r.id) || n, i = String(o).replace(/^static:/i, "");
@@ -8036,7 +8054,7 @@ function Fp(e, t) {
   const c = { modelId: l };
   return r != null && r.externalModelId && (c.externalModelId = r.externalModelId), r != null && r.preferredHostingType && (c.preferredHostingType = r.preferredHostingType), typeof (r == null ? void 0 : r.visionSupported) == "boolean" && (c.visionSupported = r.visionSupported), c;
 }
-const jp = Object.freeze({
+const Hp = Object.freeze({
   USE_PROFILES: { html: !0 },
   FORBID_TAGS: Object.freeze([
     "script",
@@ -8066,27 +8084,27 @@ const jp = Object.freeze({
   ]),
   ALLOW_DATA_ATTR: !1,
   ALLOW_UNKNOWN_PROTOCOLS: !1
-}), qp = "default-src 'none'; img-src data: blob: https:; style-src 'unsafe-inline'; font-src data:; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
-function Hp(e) {
+}), Wp = "default-src 'none'; img-src data: blob: https:; style-src 'unsafe-inline'; font-src data:; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+function zp(e) {
   return e && typeof e.sanitize == "function" ? e : null;
 }
 function Ma(e, t) {
-  const n = Hp(t), r = String(e ?? "");
+  const n = zp(t), r = String(e ?? "");
   if (!n || typeof n.sanitize != "function")
     throw new Error("DOMPurify is required to render HTML");
-  return String(n.sanitize(r, jp) || "");
+  return String(n.sanitize(r, Hp) || "");
 }
 function Jo(e) {
   const t = String(e || "");
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${qp}"></head><body>${t}</body></html>`;
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${Wp}"></head><body>${t}</body></html>`;
 }
-function Wp(e, t) {
+function Vp(e, t) {
   if (typeof t.parse != "function")
     throw new Error("Markdown parser is required");
   const n = t.parse(String(e || ""));
   return Ma(typeof n == "string" ? n : "", t.purify);
 }
-function zp(e = {}) {
+function Kp(e = {}) {
   const t = Array.isArray(e.sheets) ? e.sheets : Array.isArray(e.SheetNames) ? e.SheetNames.map((a) => ({ name: a })) : [];
   let n = e.rows || e.data || e.values;
   !n && Array.isArray(e.sheets) && e.sheets[0] && Array.isArray(e.sheets[0].rows) && (n = e.sheets[0].rows);
@@ -8107,31 +8125,31 @@ const Ye = Object.freeze({
   OFFICE_SHEET: "office-sheet",
   OFFICE_SLIDE: "office-slide",
   OTHER: "other"
-}), Vp = /^image\//, Kp = /^application\/pdf$/, Gp = /^(text\/html|application\/xhtml\+xml)$/, Yp = /^(text\/markdown|text\/x-markdown)$/, Jp = /^(text\/|application\/(json|xml|javascript|x-javascript|csv|x-yaml|toml))/, Xp = /* @__PURE__ */ new Set([
+}), Gp = /^image\//, Yp = /^application\/pdf$/, Jp = /^(text\/html|application\/xhtml\+xml)$/, Xp = /^(text\/markdown|text\/x-markdown)$/, Qp = /^(text\/|application\/(json|xml|javascript|x-javascript|csv|x-yaml|toml))/, Zp = /* @__PURE__ */ new Set([
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   "application/msword",
   "application/vnd.oasis.opendocument.text"
-]), Qp = /* @__PURE__ */ new Set([
+]), eg = /* @__PURE__ */ new Set([
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   "application/vnd.ms-excel",
   "application/vnd.oasis.opendocument.spreadsheet",
   "text/csv"
-]), Zp = /* @__PURE__ */ new Set([
+]), tg = /* @__PURE__ */ new Set([
   "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   "application/vnd.ms-powerpoint",
   "application/vnd.oasis.opendocument.presentation"
 ]);
-function eg(e, t) {
+function ng(e, t) {
   const n = String(e || "").toLowerCase().split(";")[0].trim(), r = String(t || "");
-  return Vp.test(n) || /\.(png|jpe?g|gif|webp|svg|bmp|tiff?)$/i.test(r) ? Ye.IMAGE : Kp.test(n) || /\.pdf$/i.test(r) ? Ye.PDF : Gp.test(n) || /\.html?$/i.test(r) ? Ye.HTML : Yp.test(n) || /\.md$/i.test(r) ? Ye.MARKDOWN : Xp.has(n) || /\.(docx|doc|odt)$/i.test(r) ? Ye.OFFICE_WORD : Qp.has(n) || /\.(xlsx|xls|ods|csv)$/i.test(r) ? n === "text/csv" || /\.csv$/i.test(r) ? Ye.TEXT : Ye.OFFICE_SHEET : Zp.has(n) || /\.(pptx|ppt|odp)$/i.test(r) ? Ye.OFFICE_SLIDE : Jp.test(n) || /\.(txt|json|csv|xml|log|ya?ml|js|mjs|cjs|ts|tsx|jsx|css|vue|toml|py|sh|bash|rb|go|rs|java|c|cpp|h|hpp)$/i.test(
+  return Gp.test(n) || /\.(png|jpe?g|gif|webp|svg|bmp|tiff?)$/i.test(r) ? Ye.IMAGE : Yp.test(n) || /\.pdf$/i.test(r) ? Ye.PDF : Jp.test(n) || /\.html?$/i.test(r) ? Ye.HTML : Xp.test(n) || /\.md$/i.test(r) ? Ye.MARKDOWN : Zp.has(n) || /\.(docx|doc|odt)$/i.test(r) ? Ye.OFFICE_WORD : eg.has(n) || /\.(xlsx|xls|ods|csv)$/i.test(r) ? n === "text/csv" || /\.csv$/i.test(r) ? Ye.TEXT : Ye.OFFICE_SHEET : tg.has(n) || /\.(pptx|ppt|odp)$/i.test(r) ? Ye.OFFICE_SLIDE : Qp.test(n) || /\.(txt|json|csv|xml|log|ya?ml|js|mjs|cjs|ts|tsx|jsx|css|vue|toml|py|sh|bash|rb|go|rs|java|c|cpp|h|hpp)$/i.test(
     r
   ) ? Ye.TEXT : Ye.OTHER;
 }
 const ga = 2e5;
-function tg(e) {
+function rg(e) {
   return e.replace(/<a:t[^>]*>/g, "").replace(/<\/a:t>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
-async function ng(e) {
+async function ag(e) {
   const n = await (await import("./jszip.min-DN0gYE6Q.js").then((l) => l.j)).default.loadAsync(e), r = Object.keys(n.files).filter((l) => /^ppt\/slides\/slide\d+\.xml$/i.test(l)).sort((l, c) => {
     var m, b;
     const d = Number(((m = l.match(/slide(\d+)/i)) == null ? void 0 : m[1]) || 0), p = Number(((b = c.match(/slide(\d+)/i)) == null ? void 0 : b[1]) || 0);
@@ -8143,13 +8161,13 @@ async function ng(e) {
   }
   const i = [];
   for (let l = 0; l < r.length; l += 1) {
-    const c = r[l], d = await n.file(c).async("string"), p = tg(d);
+    const c = r[l], d = await n.file(c).async("string"), p = rg(d);
     i.push({ index: l + 1, text: p, images: l === 0 ? a : [] });
   }
   return i;
 }
-async function rg(e, t) {
-  const n = eg(e.mimeType, e.name), r = e.url || e.downloadUrl || null;
+async function sg(e, t) {
+  const n = ng(e.mimeType, e.name), r = e.url || e.downloadUrl || null;
   if (!r && n !== Ye.OTHER)
     return { kind: "other", downloadUrl: null, message: "No URL available for this file." };
   if (n === Ye.IMAGE && r)
@@ -8166,7 +8184,7 @@ async function rg(e, t) {
     return { kind: "text", text: new TextDecoder().decode(o).slice(0, ga) };
   if (n === Ye.MARKDOWN) {
     const i = new TextDecoder().decode(o).slice(0, ga);
-    return { kind: "markdown", html: Wp(i, { parse: t.parseMarkdown, purify: t.purify }) };
+    return { kind: "markdown", html: Vp(i, { parse: t.parseMarkdown, purify: t.purify }) };
   }
   if (n === Ye.HTML) {
     const i = new TextDecoder().decode(o).slice(0, ga), l = Ma(i, t.purify);
@@ -8177,7 +8195,7 @@ async function rg(e, t) {
     return { kind: "office-word", srcdoc: Jo(d) };
   }
   if (n === Ye.OFFICE_SHEET) {
-    const i = await import("./xlsx-sGWAEn_t.js"), l = i.read(o, { type: "array", cellDates: !0 }), c = l.SheetNames || [], d = c[0], p = d ? l.Sheets[d] : null, m = p ? i.utils.sheet_to_json(p, { header: 1, defval: "" }) : [], b = zp({
+    const i = await import("./xlsx-sGWAEn_t.js"), l = i.read(o, { type: "array", cellDates: !0 }), c = l.SheetNames || [], d = c[0], p = d ? l.Sheets[d] : null, m = p ? i.utils.sheet_to_json(p, { header: 1, defval: "" }) : [], b = Kp({
       sheetName: d || "Sheet",
       rows: m,
       sheets: c.map((I) => ({ name: I }))
@@ -8191,7 +8209,7 @@ async function rg(e, t) {
   }
   if (n === Ye.OFFICE_SLIDE)
     try {
-      return { kind: "office-slide", slides: await ng(o), downloadUrl: r };
+      return { kind: "office-slide", slides: await ag(o), downloadUrl: r };
     } catch {
       return {
         kind: "other",
@@ -8205,10 +8223,10 @@ async function rg(e, t) {
     message: "Preview not available for this file type."
   };
 }
-function ag(e) {
+function og(e) {
   return e == null ? "" : typeof e == "object" && e && "text" in e ? String(e.text) : String(e);
 }
-function sg({ preview: e, name: t }) {
+function ig({ preview: e, name: t }) {
   return e.kind === "image" ? /* @__PURE__ */ s("img", { className: "nexus-chat__viewer-img", src: e.objectUrl, alt: t }) : e.kind === "text" ? /* @__PURE__ */ s("pre", { className: "nexus-chat__viewer-pre", children: e.text }) : e.kind === "markdown" ? /* @__PURE__ */ s(
     "div",
     {
@@ -8225,7 +8243,7 @@ function sg({ preview: e, name: t }) {
     }
   ) : e.kind === "office-sheet" ? /* @__PURE__ */ u("div", { className: "nexus-chat__viewer-sheet", children: [
     /* @__PURE__ */ s("div", { className: "nexus-chat__viewer-sheet-name", children: e.sheetName }),
-    /* @__PURE__ */ s("table", { children: /* @__PURE__ */ s("tbody", { children: e.rows.slice(0, 200).map((n, r) => /* @__PURE__ */ s("tr", { children: (Array.isArray(n) ? n : [n]).slice(0, 40).map((a, o) => /* @__PURE__ */ s("td", { children: ag(a) }, o)) }, r)) }) })
+    /* @__PURE__ */ s("table", { children: /* @__PURE__ */ s("tbody", { children: e.rows.slice(0, 200).map((n, r) => /* @__PURE__ */ s("tr", { children: (Array.isArray(n) ? n : [n]).slice(0, 40).map((a, o) => /* @__PURE__ */ s("td", { children: og(a) }, o)) }, r)) }) })
   ] }) : e.kind === "office-slide" ? /* @__PURE__ */ u("div", { className: "nexus-chat__viewer-slides", children: [
     e.slides.map((n) => /* @__PURE__ */ u("div", { className: "nexus-chat__viewer-slide", children: [
       /* @__PURE__ */ u("strong", { children: [
@@ -8241,11 +8259,11 @@ function sg({ preview: e, name: t }) {
     e.downloadUrl ? /* @__PURE__ */ s("a", { className: "nexus-chat__btn", href: e.downloadUrl, download: t, children: "Download" }) : null
   ] });
 }
-function og({ file: e }) {
+function lg({ file: e }) {
   const [t, n] = k(null), [r, a] = k(null), [o, i] = k(!0);
   return W(() => {
     let l = !1;
-    return i(!0), a(null), n(null), rg(e, {
+    return i(!0), a(null), n(null), sg(e, {
       purify: Hi,
       parseMarkdown: (c) => $a.parse(String(c || ""), { async: !1 })
     }).then((c) => {
@@ -8257,7 +8275,7 @@ function og({ file: e }) {
     }), () => {
       l = !0;
     };
-  }, [e.id, e.url, e.downloadUrl, e.name, e.mimeType]), o ? /* @__PURE__ */ s("div", { className: "nexus-chat__muted", children: "Loading preview…" }) : r ? /* @__PURE__ */ s("div", { className: "nexus-chat__error", children: r }) : t ? /* @__PURE__ */ s(sg, { preview: t, name: e.name }) : null;
+  }, [e.id, e.url, e.downloadUrl, e.name, e.mimeType]), o ? /* @__PURE__ */ s("div", { className: "nexus-chat__muted", children: "Loading preview…" }) : r ? /* @__PURE__ */ s("div", { className: "nexus-chat__error", children: r }) : t ? /* @__PURE__ */ s(ig, { preview: t, name: e.name }) : null;
 }
 function Xo({ tabs: e, activeTabId: t, onSelectTab: n, onCloseTab: r }) {
   if (!e.length) return null;
@@ -8283,7 +8301,7 @@ function Xo({ tabs: e, activeTabId: t, onSelectTab: n, onCloseTab: r }) {
       },
       o.tabId
     )) }),
-    /* @__PURE__ */ s("div", { className: "nexus-chat__viewer-body", children: /* @__PURE__ */ s(og, { file: a }, a.tabId) })
+    /* @__PURE__ */ s("div", { className: "nexus-chat__viewer-body", children: /* @__PURE__ */ s(lg, { file: a }, a.tabId) })
   ] });
 }
 function ya(e, t) {
@@ -8291,7 +8309,7 @@ function ya(e, t) {
   const n = e.error;
   return typeof e.message == "string" && e.message || (n == null ? void 0 : n.message) || t;
 }
-function ig({
+function cg({
   open: e,
   client: t,
   conversationId: n,
@@ -8424,7 +8442,7 @@ function Qo({
     }
   };
   return e.kind === "approval" ? /* @__PURE__ */ s(
-    lg,
+    ug,
     {
       card: e,
       busy: o,
@@ -8434,7 +8452,7 @@ function Qo({
       onDeny: () => void l(() => t.resolveApproval({ callId: e.callId, approved: !1 }))
     }
   ) : e.kind === "org_context" ? /* @__PURE__ */ s(
-    ug,
+    hg,
     {
       card: e,
       busy: o,
@@ -8443,7 +8461,7 @@ function Qo({
       onDeny: () => void l(() => t.resolveOrgContext({ callId: e.callId, decision: "deny" }))
     }
   ) : e.kind === "mode_switch" ? /* @__PURE__ */ s(
-    cg,
+    dg,
     {
       card: e,
       busy: o,
@@ -8452,7 +8470,7 @@ function Qo({
       onDecline: () => void l(() => t.resolveModeSwitch({ callId: e.callId, approved: !1 }))
     }
   ) : /* @__PURE__ */ s(
-    dg,
+    fg,
     {
       card: e,
       busy: o,
@@ -8466,7 +8484,7 @@ function Qo({
     }
   );
 }
-function lg({
+function ug({
   card: e,
   busy: t,
   error: n,
@@ -8490,7 +8508,7 @@ function lg({
     n ? /* @__PURE__ */ s("div", { className: "nexus-chat__error", children: n }) : null
   ] });
 }
-function cg({
+function dg({
   card: e,
   busy: t,
   error: n,
@@ -8522,7 +8540,7 @@ function cg({
     n ? /* @__PURE__ */ s("div", { className: "nexus-chat__error", children: n }) : null
   ] });
 }
-function ug({
+function hg({
   card: e,
   busy: t,
   error: n,
@@ -8545,7 +8563,7 @@ function ug({
     n ? /* @__PURE__ */ s("div", { className: "nexus-chat__error", children: n }) : null
   ] });
 }
-function dg({
+function fg({
   card: e,
   busy: t,
   error: n,
@@ -8563,7 +8581,7 @@ function dg({
     n ? /* @__PURE__ */ s("div", { className: "nexus-chat__error", children: n }) : null
   ] });
 }
-const hg = [
+const mg = [
   { id: "user", label: "Just me" },
   { id: "org", label: "My organization" },
   { id: "agent", label: "This agent" }
@@ -8664,7 +8682,7 @@ function ei({
               value: v,
               disabled: c,
               onChange: (C) => g(C.target.value),
-              children: hg.map((C) => /* @__PURE__ */ s("option", { value: C.id, children: C.label }, C.id))
+              children: mg.map((C) => /* @__PURE__ */ s("option", { value: C.id, children: C.label }, C.id))
             }
           )
         ] }),
@@ -8704,7 +8722,7 @@ function ti({
       /* @__PURE__ */ u("span", { className: "nexus-chat__muted", children: [
         e.status || "active",
         " · ",
-        rd(e.todos).label
+        ad(e.todos).label
       ] })
     ] }),
     e.description ? /* @__PURE__ */ s("p", { className: "nexus-chat__muted", children: e.description }) : null,
@@ -8918,7 +8936,7 @@ function si({
     l ? /* @__PURE__ */ s("div", { className: "nexus-chat__error", children: l }) : null
   ] });
 }
-function fg(e) {
+function pg(e) {
   return [...e.commandNames || [], ...e.command ? [e.command] : []].filter((t, n, r) => t.trim() && r.indexOf(t) === n).slice(0, 6);
 }
 function oi(e) {
@@ -9051,7 +9069,7 @@ function sc({
       )
     ] }) : null,
     /* @__PURE__ */ s("ul", { className: "nexus-chat__elevation-items", children: e.map((y) => {
-      const w = String(y.elevationId || ""), _ = oi(y), h = fg(y), C = c === w || p;
+      const w = String(y.elevationId || ""), _ = oi(y), h = pg(y), C = c === w || p;
       return /* @__PURE__ */ u("li", { className: "nexus-chat__elevation-item", children: [
         /* @__PURE__ */ u("div", { className: "nexus-chat__elevation-item-head", children: [
           y.pack ? /* @__PURE__ */ s("span", { className: "nexus-chat__elevation-pack", children: y.pack }) : null,
@@ -9110,10 +9128,10 @@ function sc({
         ] })
       ] }, w || h[0] || y.pack || "elevation");
     }) }),
-    i ? /* @__PURE__ */ s("div", { className: "nexus-chat__error", children: mg(i) }) : null
+    i ? /* @__PURE__ */ s("div", { className: "nexus-chat__error", children: gg(i) }) : null
   ] });
 }
-function Hy({
+function zy({
   prompt: e,
   client: t,
   chat: n,
@@ -9135,7 +9153,7 @@ function Hy({
     }
   );
 }
-function mg(e) {
+function gg(e) {
   return e === "COMMAND_NOT_ALLOWED" || e.includes("COMMAND_NOT_ALLOWED") ? "This app cannot record that decision yet." : /OAuth2 app grant|APP_COMMAND_FORBIDDEN/i.test(e) ? "Sign in again so this app can approve agent permissions." : e;
 }
 function ci({
@@ -9151,7 +9169,7 @@ function ci({
     ] })
   ] }) : null;
 }
-function pg(e) {
+function yg(e) {
   var r;
   const t = String(e.elevationId || "").trim();
   if (!t) return null;
@@ -9174,12 +9192,12 @@ function oc(e) {
   const t = [], n = /* @__PURE__ */ new Set();
   for (const r of e) {
     if (String(r.status || "").toLowerCase() !== "pending") continue;
-    const a = pg(r);
+    const a = yg(r);
     !(a != null && a.elevationId) || n.has(a.elevationId) || (n.add(a.elevationId), t.push(a));
   }
   return t;
 }
-function Wy(e) {
+function Vy(e) {
   return oc(e)[0] || null;
 }
 function ui(e, t = {}) {
@@ -9190,7 +9208,7 @@ function ui(e, t = {}) {
     callId: o.callId ?? a
   }));
 }
-function gg(e) {
+function bg(e) {
   if (!e || typeof e != "object") return [];
   const t = e;
   if (t.ok === !1) return [];
@@ -9206,7 +9224,7 @@ function di(e, t) {
   const o = [...e];
   return o[a] = { ...o[a], ...r }, o;
 }
-function zy(e, t) {
+function Ky(e, t) {
   const n = String(t || "").trim();
   return n ? e.filter((r) => r.elevationId !== n) : [...e];
 }
@@ -9235,7 +9253,7 @@ function mi(e) {
   }
   return [];
 }
-function yg(e) {
+function vg(e) {
   if (!e || typeof e != "object") return null;
   const t = e, n = typeof t.id == "string" ? t.id : typeof t._id == "string" ? t._id : null;
   return n ? {
@@ -9249,7 +9267,7 @@ function yg(e) {
     details: t.details && typeof t.details == "object" ? t.details : {}
   } : null;
 }
-function bg({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
+function _g({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
   var P;
   const [o, i] = k([]), [l, c] = k("me"), [d, p] = k({ v: 1 }), [m, b] = k([]), [I, v] = k(null), [g, S] = k(null), [y, w] = k(null), [_, h] = k(!1), [C, A] = k(null), j = ue(
     () => [{ kind: "me", id: "me", label: "Me" }, ...o],
@@ -9274,7 +9292,7 @@ function bg({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
     if (n != null && n.send) {
       v(null);
       try {
-        const T = await n.send("anx.inference.avatar-assets.list", {}), O = mi(T).map(yg).filter((z) => !!z), Y = a || null;
+        const T = await n.send("anx.inference.avatar-assets.list", {}), O = mi(T).map(vg).filter((z) => !!z), Y = a || null;
         b(
           O.filter(
             (z) => z.visibility === "public" && z.validationStatus === "verified" ? !0 : Y != null && z.ownerId === Y
@@ -9530,7 +9548,7 @@ function bg({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
                   children: "Use"
                 }
               ),
-              fh(T) && T.url && !T.url.startsWith("blob:") ? /* @__PURE__ */ s(
+              ph(T) && T.url && !T.url.startsWith("blob:") ? /* @__PURE__ */ s(
                 Ot,
                 {
                   src: T.url,
@@ -9604,7 +9622,7 @@ function bg({ open: e, onClose: t, client: n, isAdmin: r, currentUserId: a }) {
     }
   ) });
 }
-function vg({
+function xg({
   conversationId: e,
   title: t,
   store: n = Et
@@ -9631,7 +9649,7 @@ function vg({
     }
   );
 }
-const _g = {
+const Ig = {
   rename: "Rename",
   archive: "Archive",
   delete: "Delete",
@@ -9639,7 +9657,7 @@ const _g = {
   reset: "Reset conversation",
   room_settings: "Room settings"
 };
-function xg(e) {
+function Cg(e) {
   return e.kind === "group" ? ["rename", "archive", "leave_group", "room_settings"] : e.kind === "agent" ? ["rename", "archive", "delete", "reset"] : ["rename", "archive", "delete"];
 }
 const pi = [
@@ -9649,7 +9667,7 @@ const pi = [
   { id: "groups", label: "Groups" },
   { id: "pinned", label: "Pinned" }
 ];
-function Ig(e) {
+function kg(e) {
   const t = e.orgId ? e.orgLogo : e.avatarUrl;
   return typeof t == "string" && t.trim() ? t : null;
 }
@@ -9658,7 +9676,7 @@ function gi(e, t, n) {
   return Ml(n) ? `${r} · sign in again` : t ? `${r} · hidden` : r;
 }
 const ic = "anx-chat-session-list:latest-only";
-function Cg(e = !1) {
+function Ng(e = !1) {
   try {
     const t = localStorage.getItem(ic);
     return t == null ? e : t === "1" || t === "true";
@@ -9666,14 +9684,14 @@ function Cg(e = !1) {
     return e;
   }
 }
-function kg(e) {
+function wg(e) {
   try {
     localStorage.setItem(ic, e ? "1" : "0");
   } catch {
   }
 }
 function yi(e) {
-  const [t, n] = k("all"), [r, a] = k(""), [o, i] = k(!1), [l, c] = k(!1), [d, p] = k(() => Cg(!1)), [m, b] = k({}), [I, v] = k(null), g = V(null), y = e.identities.filter((N) => !e.hiddenKeys.includes(N.key)).length > 1, w = ue(
+  const [t, n] = k("all"), [r, a] = k(""), [o, i] = k(!1), [l, c] = k(!1), [d, p] = k(() => Ng(!1)), [m, b] = k({}), [I, v] = k(null), g = V(null), y = e.identities.filter((N) => !e.hiddenKeys.includes(N.key)).length > 1, w = ue(
     () => new Set(e.pendingApprovalConversationIds || []),
     [e.pendingApprovalConversationIds]
   ), _ = (N) => {
@@ -9684,18 +9702,18 @@ function yi(e) {
     const N = pi.find((M) => M.id === t);
     return N ? `Filter: ${N.label}` : "Filter";
   }, [t]), { rows: C, nestedByParent: A } = ue(() => {
-    const N = r.trim().toLowerCase(), { parents: M, children: E } = pm(e.rows), U = /* @__PURE__ */ new Map();
+    const N = r.trim().toLowerCase(), { parents: M, children: E } = ym(e.rows), U = /* @__PURE__ */ new Map();
     for (const T of M) {
-      const O = mm(T, e.rows, {
+      const O = gm(T, e.rows, {
         parentFocused: T.id === e.activeRowId,
         activeRowId: e.activeRowId
       });
       O.length && U.set(T.conversationId, O);
     }
-    let P = [...M, ...E].filter((T) => om(T, t)).filter((T) => !N || `${T.title} ${T.summary} ${T.agentName || ""}`.toLowerCase().includes(N) ? !0 : _n(T) ? !1 : (U.get(T.conversationId) || []).some(
+    let P = [...M, ...E].filter((T) => lm(T, t)).filter((T) => !N || `${T.title} ${T.summary} ${T.agentName || ""}`.toLowerCase().includes(N) ? !0 : _n(T) ? !1 : (U.get(T.conversationId) || []).some(
       (Y) => `${Y.title} ${Y.summary}`.toLowerCase().includes(N)
     )).sort((T, O) => O.updatedAt - T.updatedAt);
-    return d && (P = gm(P, { isActive: (T) => T.id === e.activeRowId })), { rows: P, nestedByParent: U };
+    return d && (P = bm(P, { isActive: (T) => T.id === e.activeRowId })), { rows: P, nestedByParent: U };
   }, [e.rows, e.activeRowId, t, r, d]), j = () => {
     i(!1), c(!1), v(null);
   };
@@ -9707,7 +9725,7 @@ function yi(e) {
     return document.addEventListener("pointerdown", N, !0), () => document.removeEventListener("pointerdown", N, !0);
   }, []);
   const B = () => {
-    p((N) => (kg(!N), !N));
+    p((N) => (wg(!N), !N));
   }, $ = (N, M) => {
     M.preventDefault(), M.stopPropagation(), i(!1), c(!1), v({ row: N, x: M.clientX || 0, y: M.clientY || 0 });
   };
@@ -9715,7 +9733,7 @@ function yi(e) {
     /* @__PURE__ */ u("div", { className: "nexus-chat__session-toolbar", role: "toolbar", "aria-label": "Conversations", children: [
       /* @__PURE__ */ u("label", { className: "nexus-chat__session-search", children: [
         /* @__PURE__ */ s("span", { className: "nexus-chat__sr", children: "Search conversations" }),
-        /* @__PURE__ */ s(sf, { className: "nexus-chat__session-search-icon", size: 14 }),
+        /* @__PURE__ */ s(lf, { className: "nexus-chat__session-search-icon", size: 14 }),
         /* @__PURE__ */ s(
           "input",
           {
@@ -9740,7 +9758,7 @@ function yi(e) {
             onClick: (N) => {
               N.stopPropagation(), c(!1), i((M) => !M);
             },
-            children: /* @__PURE__ */ s(rf, { size: 14 })
+            children: /* @__PURE__ */ s(sf, { size: 14 })
           }
         ),
         o ? /* @__PURE__ */ s("ul", { className: "nexus-chat__session-dropdown", role: "listbox", "aria-label": "Filter conversations", children: pi.map((N) => /* @__PURE__ */ s(
@@ -9770,7 +9788,7 @@ function yi(e) {
             onClick: (N) => {
               N.stopPropagation(), i(!1), c((M) => !M);
             },
-            children: /* @__PURE__ */ s(af, { size: 15 })
+            children: /* @__PURE__ */ s(of, { size: 15 })
           }
         ),
         l ? /* @__PURE__ */ u(
@@ -9822,7 +9840,7 @@ function yi(e) {
       ] })
     ] }),
     e.identities.length > 1 ? /* @__PURE__ */ s("div", { className: "nexus-chat__identity-row", role: "toolbar", "aria-label": "Identities", children: e.identities.map((N) => {
-      const M = e.hiddenKeys.includes(N.key), E = bm(N, e.identityStatus), U = Ml(E), P = Ig(N);
+      const M = e.hiddenKeys.includes(N.key), E = _m(N, e.identityStatus), U = Ml(E), P = kg(N);
       return /* @__PURE__ */ s(
         "button",
         {
@@ -9858,7 +9876,7 @@ function yi(e) {
             N.stopPropagation(), (M = e.onOpenArchived) == null || M.call(e);
           },
           children: [
-            /* @__PURE__ */ s(lf, { size: 12 }),
+            /* @__PURE__ */ s(uf, { size: 12 }),
             /* @__PURE__ */ s("span", { children: "Archive" })
           ]
         }
@@ -9886,7 +9904,7 @@ function yi(e) {
       !e.loading && !C.length ? /* @__PURE__ */ s("p", { className: "nexus-chat__empty", children: "No conversations yet. Start a chat with an agent." }) : null,
       C.map((N) => {
         var Y;
-        const M = Ra(N, e.highlightAgentId), E = fm(N, _(N.orgId)), U = dm(N, e.activityConnectionStatus || "disconnected"), P = A.get(N.conversationId) || [], T = !!m[N.conversationId], O = P.filter((z) => z.streaming).length;
+        const M = Ra(N, e.highlightAgentId), E = pm(N, _(N.orgId)), U = fm(N, e.activityConnectionStatus || "disconnected"), P = A.get(N.conversationId) || [], T = !!m[N.conversationId], O = P.filter((z) => z.streaming).length;
         return /* @__PURE__ */ u(
           "div",
           {
@@ -9919,7 +9937,7 @@ function yi(e) {
                     "span",
                     {
                       className: `nexus-chat__session-presence is-${U}`,
-                      title: hm(U),
+                      title: mm(U),
                       "aria-hidden": "true"
                     }
                   ),
@@ -9954,7 +9972,7 @@ function yi(e) {
                     }
                   ) : null,
                   N.unreadCount > 0 ? /* @__PURE__ */ s("span", { className: "nexus-chat__session-unread", children: N.unreadCount }) : null,
-                  /* @__PURE__ */ s(vg, { conversationId: N.conversationId, title: `Voice: ${N.title}` })
+                  /* @__PURE__ */ s(xg, { conversationId: N.conversationId, title: `Voice: ${N.title}` })
                 ] }),
                 P.length || N.activeSubAgentCount || N.summary || E ? /* @__PURE__ */ u("span", { className: "nexus-chat__session-subtitle", children: [
                   P.length ? /* @__PURE__ */ u(
@@ -10012,7 +10030,7 @@ function yi(e) {
                   title: "Actions",
                   "aria-label": `Actions for ${N.title}`,
                   onClick: (z) => $(N, z),
-                  children: /* @__PURE__ */ s(of, { size: 14 })
+                  children: /* @__PURE__ */ s(cf, { size: 14 })
                 }
               )
             ]
@@ -10036,7 +10054,7 @@ function yi(e) {
             className: "nexus-chat__session-context",
             role: "menu",
             style: { top: I.y, left: I.x },
-            children: xg(I.row).map((N) => /* @__PURE__ */ s(
+            children: Cg(I.row).map((N) => /* @__PURE__ */ s(
               "li",
               {
                 role: "menuitem",
@@ -10044,7 +10062,7 @@ function yi(e) {
                   var E;
                   M.stopPropagation(), v(null), (E = e.onRowAction) == null || E.call(e, N, I.row);
                 },
-                children: _g[N]
+                children: Ig[N]
               },
               N
             ))
@@ -10057,7 +10075,7 @@ function yi(e) {
 function bi(e) {
   return !e || e.type !== "agent" ? !1 : !!(e.scope === "org" || e.orgId);
 }
-function Ng(e, t) {
+function Sg(e, t) {
   const n = Array.isArray(e) ? e.filter(Boolean) : [];
   return t === "agent" ? n.filter((r) => r.type === "agent" || r.type === "asset_agent") : n.filter((r) => r.type === "user");
 }
@@ -10068,7 +10086,7 @@ function vi(e, t) {
 function _i(e) {
   return e.filter((t) => t.contacts.length);
 }
-function wg(e, t, n = "general") {
+function Ag(e, t, n = "general") {
   if (t !== "agent")
     return [{ id: "people", label: null, contacts: e }];
   const r = e.filter((d) => d.type === "agent"), a = e.filter((d) => d.type === "asset_agent"), o = r.filter((d) => !bi(d)), i = r.filter((d) => bi(d)), l = a.filter((d) => d.relation !== "operator"), c = a.filter((d) => d.relation === "operator");
@@ -10082,7 +10100,7 @@ function wg(e, t, n = "general") {
     { id: "other_assets", label: "Other assets", contacts: c }
   ]);
 }
-function Sg(e) {
+function Tg(e) {
   const t = /* @__PURE__ */ new Set(), n = [];
   for (const r of e) {
     const a = String((r == null ? void 0 : r.id) || "").trim();
@@ -10093,7 +10111,7 @@ function Sg(e) {
 function fn(e) {
   return typeof e == "string" ? e.trim() : "";
 }
-function Ag(e) {
+function Mg(e) {
   const t = /* @__PURE__ */ new Set();
   for (const n of [e.id, e.virtualEmployeeId, e.agentId, e.assetId]) {
     const r = fn(n);
@@ -10105,7 +10123,7 @@ function Ag(e) {
   }
   return Array.from(t);
 }
-function Tg(e) {
+function Eg(e) {
   const t = /* @__PURE__ */ new Map();
   for (const l of e.grants) {
     const c = fn(l == null ? void 0 : l.clientId);
@@ -10116,7 +10134,7 @@ function Tg(e) {
   const n = /* @__PURE__ */ new Map();
   for (const l of e.contacts)
     if (!(l.type !== "agent" && l.type !== "asset_agent"))
-      for (const c of Ag(l))
+      for (const c of Mg(l))
         n.has(c) || n.set(c, l);
   const r = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map();
   for (const l of e.installs) {
@@ -10141,7 +10159,7 @@ function Tg(e) {
     });
   return o.sort((l, c) => !!l.agents.length != !!c.agents.length ? l.agents.length ? -1 : 1 : l.label.localeCompare(c.label)), o;
 }
-function Mg(e) {
+function Rg(e) {
   return e.filter((t) => t.agents.length > 0).map((t) => ({ id: `app:${t.clientId}`, label: t.label, contacts: t.agents }));
 }
 function xi(e, t = Date.now()) {
@@ -10163,10 +10181,10 @@ function Ii(e) {
 function Ci(e, t) {
   return e !== "agent" ? "Search people…" : t === "assets" ? "Search assets…" : t === "apps" ? "Search app agents…" : "Search agents and assets…";
 }
-function Eg(e, t) {
+function Pg(e, t) {
   return e !== "agent" ? "No people found" : t === "assets" ? "No talkable assets" : t === "apps" ? "No app agents found" : "No agents found";
 }
-function Rg(e) {
+function Lg(e) {
   return String(e.id || "").trim();
 }
 function ki(e) {
@@ -10182,15 +10200,15 @@ function ki(e) {
   }, [e.open, e.onClose]);
   const d = ue(() => {
     if (e.mode === "agent" && o === "apps")
-      return Mg(e.apps || []).map((g) => ({
+      return Rg(e.apps || []).map((g) => ({
         ...g,
         contacts: vi(g.contacts, t)
       }));
     const v = vi(
-      Sg(Ng(e.contacts, e.mode)),
+      Tg(Sg(e.contacts, e.mode)),
       t
     );
-    return wg(v, e.mode, o);
+    return Ag(v, e.mode, o);
   }, [e.contacts, e.mode, e.apps, o, t]), p = ue(
     () => d.reduce((v, g) => v + g.contacts.length, 0),
     [d]
@@ -10289,7 +10307,7 @@ function ki(e) {
             v.label ? /* @__PURE__ */ s("div", { className: "nexus-chat__picker-group-label", children: v.label }) : null,
             /* @__PURE__ */ s("ul", { className: "nexus-chat__picker-group-list", children: v.contacts.map((g) => {
               var w;
-              const S = Rg(g), y = b ? (w = e.lastByContactId) == null ? void 0 : w[S] : void 0;
+              const S = Lg(g), y = b ? (w = e.lastByContactId) == null ? void 0 : w[S] : void 0;
               return /* @__PURE__ */ u("li", { className: "nexus-chat__picker-item", children: [
                 /* @__PURE__ */ u(
                   "button",
@@ -10348,7 +10366,7 @@ function ki(e) {
               ] }, g.id);
             }) })
           ] }, v.id)),
-          p ? null : /* @__PURE__ */ s("li", { className: "nexus-chat__picker-empty", children: Eg(e.mode, o) })
+          p ? null : /* @__PURE__ */ s("li", { className: "nexus-chat__picker-empty", children: Pg(e.mode, o) })
         ] })
       ] })
     ] })
@@ -10366,13 +10384,13 @@ function ba(e, t) {
   }
   return [];
 }
-async function Pg(e, t) {
+async function Ug(e, t) {
   const n = (i, l) => e.send(i, l).catch(() => null), [r, a, o] = await Promise.all([
     n("anx.oauth2.grants.list", { limit: 100 }),
     n("anx.oauth2.org.grants.list", { limit: 100 }),
     n("anx.ai-agents.app-installs.list", {})
   ]);
-  return Tg({
+  return Eg({
     grants: [...ba(r, ["items", "grants"]), ...ba(a, ["items", "grants"])],
     installs: ba(o, ["installs"]),
     contacts: t
@@ -10381,13 +10399,13 @@ async function Pg(e, t) {
 function Xa(e, t) {
   return (typeof e.name == "string" ? e.name.trim() : "") || t;
 }
-function Lg(e) {
+function $g(e) {
   return (e || []).filter((t) => t && t.type === "agent").map((t) => {
     const n = String(t.virtualEmployeeId || t.agentId || t.id || "");
     return { key: `agent:${n}`, type: "agent", id: n, label: Xa(t, n) };
   }).filter((t) => t.id);
 }
-function Ug(e) {
+function Bg(e) {
   return (e || []).filter((t) => t && t.type === "asset_agent").map((t) => {
     const n = String(t.assetId || ""), r = String(t.assetAgentKey || "");
     return {
@@ -10399,21 +10417,21 @@ function Ug(e) {
     };
   }).filter((t) => t.id && t.assetAgentKey);
 }
-function $g(e) {
+function Dg(e) {
   return (e || []).filter((t) => t && t.type === "user").map((t) => ({ key: `user:${t.id}`, type: "user", id: t.id, label: Xa(t, t.id) })).filter((t) => t.id);
 }
-const Mr = 30 * 24 * 3600, Bg = [
+const Mr = 30 * 24 * 3600, Og = [
   { value: String(7 * 24 * 3600), label: "7 days" },
   { value: String(Mr), label: "30 days (default)", isDefault: !0 },
   { value: String(90 * 24 * 3600), label: "90 days" },
   { value: "off", label: "Keep indefinitely" }
 ];
-function Dg(e) {
+function Fg(e) {
   if (e === "off") return null;
   const t = Number(e);
   return Number.isFinite(t) && t > 0 ? t : Mr;
 }
-function Og(e) {
+function jg(e) {
   const [t, n] = k(""), [r, a] = k([]), [o, i] = k([]), [l, c] = k([]), [d, p] = k(String(Mr));
   W(() => {
     e.open && (n(""), a([]), i([]), c([]), p(String(Mr)));
@@ -10424,7 +10442,7 @@ function Og(e) {
     };
     return document.addEventListener("keydown", y), () => document.removeEventListener("keydown", y);
   }, [e.open, e.onCancel]);
-  const m = ue(() => Lg(e.contacts), [e.contacts]), b = ue(() => Ug(e.contacts), [e.contacts]), I = ue(() => $g(e.contacts), [e.contacts]), v = t.trim().length > 0 && !e.saving;
+  const m = ue(() => $g(e.contacts), [e.contacts]), b = ue(() => Bg(e.contacts), [e.contacts]), I = ue(() => Dg(e.contacts), [e.contacts]), v = t.trim().length > 0 && !e.saving;
   if (!e.open) return null;
   const g = (y, w, _) => {
     w(y.includes(_) ? y.filter((h) => h !== _) : [...y, _]);
@@ -10444,7 +10462,7 @@ function Og(e) {
       encryptionMode: "server_group_v1",
       aiParticipants: y,
       participants: w,
-      messageTtlSeconds: Dg(d),
+      messageTtlSeconds: Fg(d),
       createInviteForHumans: w.length > 0
     });
   };
@@ -10525,7 +10543,7 @@ function Og(e) {
         ] }) : null,
         /* @__PURE__ */ u("label", { className: "nexus-chat__picker-field", children: [
           /* @__PURE__ */ s("span", { children: "Message retention" }),
-          /* @__PURE__ */ s("select", { value: d, onChange: (y) => p(y.target.value), children: Bg.map((y) => /* @__PURE__ */ s("option", { value: y.value, children: y.label }, y.value)) })
+          /* @__PURE__ */ s("select", { value: d, onChange: (y) => p(y.target.value), children: Og.map((y) => /* @__PURE__ */ s("option", { value: y.value, children: y.label }, y.value)) })
         ] }),
         e.error ? /* @__PURE__ */ s("p", { className: "nexus-chat__picker-error", role: "alert", children: e.error }) : null,
         /* @__PURE__ */ u("div", { className: "nexus-chat__picker-actions", children: [
@@ -10545,7 +10563,7 @@ function Og(e) {
     ] })
   ] });
 }
-async function Fg(e, t, n) {
+async function qg(e, t, n) {
   if (t.type === "asset_agent") {
     const { roomId: a } = await e.createRoom({
       title: (n == null ? void 0 : n.title) || "",
@@ -10565,7 +10583,7 @@ async function Fg(e, t, n) {
   return { conversationId: r, roomId: null };
 }
 const lc = 25;
-async function jg(e, t) {
+async function Hg(e, t) {
   const n = String(t.id || "").trim();
   if (!n) return null;
   let r;
@@ -10585,7 +10603,7 @@ async function jg(e, t) {
     }
   return null;
 }
-async function qg(e) {
+async function Wg(e) {
   let t;
   try {
     t = await e.listRooms();
@@ -10605,10 +10623,10 @@ async function qg(e) {
     }
   return Array.from(r);
 }
-async function Hg(e, t, n) {
+async function zg(e, t, n) {
   const r = typeof (n == null ? void 0 : n.title) == "string" ? n.title.trim() : "";
   if (!(n != null && n.forceNew)) {
-    const o = await jg(e, t);
+    const o = await Hg(e, t);
     if (o)
       return r && await e.updateRoom({ roomId: o, name: r }).catch(() => {
       }), e.rehydrateTurns([], { roomId: o, detachStream: !0 }), await e.streamInit({ roomId: o }), { roomId: o, resumed: !0 };
@@ -10621,7 +10639,7 @@ async function Hg(e, t, n) {
   return r && await e.updateRoom({ roomId: a, name: r }).catch(() => {
   }), e.rehydrateTurns([], { roomId: a, detachStream: !0 }), await e.streamInit({ roomId: a }), { roomId: a, resumed: !1 };
 }
-async function Wg(e, t) {
+async function Vg(e, t) {
   const { roomId: n } = await e.createRoom({
     title: t.title,
     type: "group",
@@ -10639,18 +10657,18 @@ async function Wg(e, t) {
     }
   return r || (e.rehydrateTurns([], { roomId: n, detachStream: !0 }), await e.streamInit({ roomId: n })), { roomId: n, inviteCode: r };
 }
-const zg = 0.125, Vg = -2, Kg = 3, cc = "anx-chat-text-scale-delta";
+const Kg = 0.125, Gg = -2, Yg = 3, cc = "anx-chat-text-scale-delta";
 function pn(e) {
-  return Number.isFinite(e) ? Math.max(Vg, Math.min(Kg, Math.round(e))) : 0;
+  return Number.isFinite(e) ? Math.max(Gg, Math.min(Yg, Math.round(e))) : 0;
 }
-function Gg(e) {
-  return 1 + pn(e) * zg;
+function Jg(e) {
+  return 1 + pn(e) * Kg;
 }
-function Yg(e, t = "14px") {
+function Xg(e, t = "14px") {
   const n = pn(e);
-  return n === 0 ? null : `calc(${t} * ${Gg(n)})`;
+  return n === 0 ? null : `calc(${t} * ${Jg(n)})`;
 }
-function Jg(e = 0) {
+function Qg(e = 0) {
   try {
     const t = localStorage.getItem(cc);
     return t == null ? pn(e) : pn(Number(t));
@@ -10658,20 +10676,20 @@ function Jg(e = 0) {
     return pn(e);
   }
 }
-function Xg(e) {
+function Zg(e) {
   try {
     localStorage.setItem(cc, String(pn(e)));
   } catch {
   }
 }
-function Qg(e, t) {
+function ey(e, t) {
   if (!e) return;
-  const n = Yg(t);
+  const n = Xg(t);
   n ? e.style.setProperty("--nx-chat-font-size", n) : e.style.removeProperty("--nx-chat-font-size");
 }
-function Zg(e) {
+function ty(e) {
   var l, c;
-  const t = !!((c = (l = e.lockedAgent) == null ? void 0 : l.virtualEmployeeId) != null && c.trim()), n = ad({
+  const t = !!((c = (l = e.lockedAgent) == null ? void 0 : l.virtualEmployeeId) != null && c.trim()), n = sd({
     conversationList: e.conversationList,
     lockedAgent: e.lockedAgent
   }), r = n === "sidebar", a = e.contacts === !0 && r, o = e.groups === !0 && r && !t;
@@ -10685,7 +10703,7 @@ function Zg(e) {
     conversationList: n,
     showConversationList: n === "drawer" || a || o,
     showConversationDrawer: n === "drawer",
-    highlightAgentId: sd(e.highlightAgentId)
+    highlightAgentId: od(e.highlightAgentId)
   };
 }
 function Ni({
@@ -10694,7 +10712,7 @@ function Ni({
   className: n,
   onSelect: r
 }) {
-  const a = od({ runs: e, ledger: t });
+  const a = id({ runs: e, ledger: t });
   return a.items.length ? /* @__PURE__ */ u(
     "div",
     {
@@ -10787,13 +10805,13 @@ function wi({
     }
   );
 }
-function ey(e) {
+function ny(e) {
   var r, a, o;
   const t = (a = (r = e.lockedAgent) == null ? void 0 : r.virtualEmployeeId) != null && a.trim() ? e.lockedAgent : null, n = !e.fallback;
   return {
-    title: t ? cd(t, e.contactName) : ((o = e.contactName) == null ? void 0 : o.trim()) || "Nexus Chat",
-    avatarUrl: ld((t == null ? void 0 : t.avatarUrl) || e.hostAvatarUrl, e.serverAvatarUrl),
-    empty: id({
+    title: t ? ud(t, e.contactName) : ((o = e.contactName) == null ? void 0 : o.trim()) || "Nexus Chat",
+    avatarUrl: cd((t == null ? void 0 : t.avatarUrl) || e.hostAvatarUrl, e.serverAvatarUrl),
+    empty: ld({
       lockedAgent: t,
       contactSelected: e.contactSelected
     }),
@@ -10803,7 +10821,7 @@ function ey(e) {
     mountToolTimeline: n
   };
 }
-function ty(e) {
+function ry(e) {
   if (e instanceof Error) {
     const t = "code" in e && typeof e.code == "string" ? e.code : void 0;
     return { message: e.message.trim() || "Chat request failed.", code: t };
@@ -10814,7 +10832,7 @@ function ty(e) {
   }
   return { message: "Chat request failed." };
 }
-const Si = ["#51cbce", "#6bd098", "#fbc658", "#ef8157", "#9368e9", "#aaaaaa", "#51bcda", "#f3a4b5"], ny = {
+const Si = ["#51cbce", "#6bd098", "#fbc658", "#ef8157", "#9368e9", "#aaaaaa", "#51bcda", "#f3a4b5"], ay = {
   identity: "Identity & persona",
   instructions: "Instructions & tool guidance",
   app_guidance: "App guidance",
@@ -10832,8 +10850,8 @@ const Si = ["#51cbce", "#6bd098", "#fbc658", "#ef8157", "#9368e9", "#aaaaaa", "#
   tool_results: "Tool call payloads",
   compaction_summary: "Compaction summary"
 };
-function ry(e) {
-  const t = ny[e];
+function sy(e) {
+  const t = ay[e];
   return t || e.replace(/_/g, " ").replace(/\b\w/g, (n) => n.toUpperCase());
 }
 function Ai(e) {
@@ -10852,13 +10870,13 @@ function uc(e) {
   const o = r.map((p, m) => {
     const b = Math.max(0, Math.min(100, Math.round(p.pct))), I = {
       category: p.category,
-      label: ry(p.category),
+      label: sy(p.category),
       pct: b,
       color: Si[m % Si.length] || "#aaaaaa",
       offset: a
     };
     return a -= b, I;
-  }), i = ud({
+  }), i = dd({
     snapshot: t ?? null,
     tokensUsed: e.tokensUsed ?? null,
     maxContextTokens: e.maxContextTokens ?? null
@@ -10890,7 +10908,7 @@ function Ea({ model: e }) {
     e.measured ? null : /* @__PURE__ */ s("div", { className: "nexus-chat__muted", children: "Context lanes are not measured for this thread yet." })
   ] });
 }
-function ay({
+function oy({
   panel: e,
   chat: t,
   conversationId: n
@@ -10997,29 +11015,29 @@ function va(e) {
   const n = t.lastIndexOf("/"), r = (n >= 0 ? t.slice(n + 1) : t).replace(/^static:/i, "").trim();
   return !r || Mi.test(r) ? null : r;
 }
-function sy(e) {
+function iy(e) {
   const t = va(e.label || "");
   if (t) return t;
   const n = va(e.externalModelId || "");
   return n || va(e.id || "");
 }
-function oy(e) {
+function ly(e) {
   const t = Dr(Or(e));
   if (!t.prefix && t.label === "Model") return null;
   const n = t.label.trim();
   return n && n !== "Model" ? n : null;
 }
-function iy(e) {
+function cy(e) {
   if (!e) return null;
   const t = {
-    name: sy(e),
-    author: oy(e),
+    name: iy(e),
+    author: ly(e),
     price: Ya(e),
     intel: Ja(e.intelligenceIndex)
   };
   return !t.name && !t.author && !t.price && !t.intel ? null : t;
 }
-function ly(e, t, n) {
+function uy(e, t, n) {
   const r = String(t || "").trim();
   if (r) {
     const o = e.find((i) => i.id === r || i.modelRef === r);
@@ -11031,15 +11049,15 @@ function ly(e, t, n) {
     return i.includes(a) ? !0 : i.some((l) => l.endsWith(`/${a}`) || a.endsWith(`/${l}`));
   }) || null;
 }
-function cy(e) {
+function dy(e) {
   if (e.loading) return null;
   const t = String(e.modelsError || "").trim();
   return t || (e.modelCount === 0 ? "No models are available." : null);
 }
-function uy(e) {
+function hy(e) {
   return e.slices.length > 0 || e.pct != null ? !0 : !!e.tokenLabel && e.tokenLabel !== "—";
 }
-function dy({
+function fy({
   panel: e,
   models: t,
   modelsLoading: n,
@@ -11062,7 +11080,7 @@ function dy({
     snapshot: C == null ? void 0 : C.contextSnapshot,
     tokensUsed: C == null ? void 0 : C.tokensUsed,
     maxContextTokens: C == null ? void 0 : C.maxContextTokens
-  }), N = t.length ? iy(m ?? null) : null, M = uy($), E = Ua(C), U = cy({
+  }), N = t.length ? cy(m ?? null) : null, M = hy($), E = Ua(C), U = dy({
     modelsError: b,
     modelCount: t.length,
     loading: n
@@ -11163,28 +11181,28 @@ function dy({
     ) }) : null
   ] });
 }
-function hy(e) {
+function my(e) {
   if (!e || typeof e != "object") return e;
   const t = e;
   if (t.ok === !1)
     throw new Error(typeof t.message == "string" ? t.message : "Chat command failed");
   return t.data ?? t.responseObject ?? e;
 }
-async function fy(e) {
+async function py(e) {
   var l, c;
   const t = new Set(e.hiddenKeys), n = e.identities.filter((d) => d.token && !t.has(d.key)), r = ((c = (l = e.lockedAgent) == null ? void 0 : l.virtualEmployeeId) == null ? void 0 : c.trim()) || "", a = e.status || "active", o = [], i = [];
   return await Promise.all(
     n.map(async (d) => {
       try {
-        const p = hy(
+        const p = my(
           await e.send(d, "anx.communicate.conversations.list", { limit: 50, status: a })
-        ), m = am(p, ["conversations", "items", "rows"]);
+        ), m = om(p, ["conversations", "items", "rows"]);
         for (const b of m) {
           if (!b || typeof b != "object") continue;
           const I = Tl(b, {
             key: d.key,
             label: d.label,
-            logo: ym(d),
+            logo: vm(d),
             orgId: d.orgId
           });
           I && (r && !El([I], r).length || i.push(I));
@@ -11195,7 +11213,7 @@ async function fy(e) {
     })
   ), { rows: Pl(i), errors: o };
 }
-function my(e) {
+function gy(e) {
   return async (t, n, r) => {
     var a;
     return (a = e.updateAuth) == null || a.call(e, {
@@ -11209,7 +11227,7 @@ function my(e) {
     }), e.send(n, r);
   };
 }
-function py(e) {
+function yy(e) {
   if (!e || typeof e != "object") return {};
   const t = e;
   return t.data && typeof t.data == "object" ? t.data : t.responseObject && typeof t.responseObject == "object" ? t.responseObject : t;
@@ -11226,7 +11244,7 @@ function Ei(e) {
     senderName: t.senderName || null
   }));
 }
-function gy(e) {
+function by(e) {
   return Array.isArray(e.messages) ? e.messages : Array.isArray(e.turns) ? e.turns : [];
 }
 async function Ri(e) {
@@ -11256,7 +11274,7 @@ async function Ri(e) {
     try {
       const o = await n.send("anx.communicate.conversations.get", { conversationId: r });
       if (!(o && typeof o == "object" && "ok" in o && o.ok === !1)) {
-        const l = gy(py(o));
+        const l = by(yy(o));
         if (l.length)
           return t.rehydrateTurns(Ei(l), { conversationId: r, detachStream: !0 }), { turnCount: l.length, via: "get" };
       }
@@ -11288,8 +11306,8 @@ function Pi(e) {
     callId: typeof t.callId == "string" ? t.callId : null
   };
 }
-const yy = [];
-function by({
+const vy = [];
+function _y({
   chat: e,
   createOptions: t,
   client: n,
@@ -11319,7 +11337,7 @@ function by({
   locale: N,
   isAdmin: M,
   currentUserId: E,
-  identities: U = yy,
+  identities: U = vy,
   agentTarget: P = null,
   lockedAgent: T = null,
   highlightAgentId: O = null,
@@ -11358,7 +11376,7 @@ function by({
   const lt = V(Ue);
   lt.current = Ue;
   const rt = V(null), Ae = V(""), Be = ue(
-    () => Wd(h),
+    () => Vd(h),
     [
       h == null ? void 0 : h.contacts,
       h == null ? void 0 : h.groups,
@@ -11388,7 +11406,7 @@ function by({
     const f = T ?? (t == null ? void 0 : t.lockedAgent) ?? (e == null ? void 0 : e.lockedAgent) ?? null;
     if (!f) return null;
     const x = We !== void 0 ? We || void 0 : f.avatarUrl;
-    return dd({
+    return hd({
       ...f,
       displayName: we || f.displayName,
       avatarUrl: x
@@ -11404,7 +11422,7 @@ function by({
     we,
     We
   ]), me = ue(
-    () => Zg({
+    () => ty({
       contacts: Be.contacts,
       groups: Be.groups,
       lockedAgent: Me,
@@ -11451,7 +11469,7 @@ function by({
       onError: (D) => {
         var De, dn, hr;
         (dn = (De = t == null ? void 0 : t.hooks) == null ? void 0 : De.onError) == null || dn.call(De, D);
-        const ee = ty(D), oe = je.current, ke = Id({
+        const ee = ry(D), oe = je.current, ke = Cd({
           current: oe.sessionError,
           message: ee.message,
           code: ee.code,
@@ -11461,11 +11479,11 @@ function by({
         oe.sessionError = ke, jt.current(ke), (hr = Pt.current) == null || hr.call(Pt, ee);
       }
     };
-    return hd({
+    return fd({
       ...t,
       client: f,
       hooks: x,
-      features: { ...t == null ? void 0 : t.features, ...zd(Be) },
+      features: { ...t == null ? void 0 : t.features, ...Kd(Be) },
       lockedAgent: Me ?? (t == null ? void 0 : t.lockedAgent) ?? null,
       fallbackTransport: ze,
       // Register standing tools + page tools when this host builds the
@@ -11481,30 +11499,30 @@ function by({
     var f;
     (f = lt.current) == null || f.call(lt, H);
   }, [H]), W(() => {
-    dh(H, Ut.current ?? null);
+    fh(H, Ut.current ?? null);
   }, [H, ne]), W(() => {
-    ch(H, wt.current);
+    dh(H, wt.current);
   }, [H, ge]), W(() => {
-    uh(H, Lt.current);
+    hh(H, Lt.current);
   }, [H, G]);
   const Q = n || (t == null ? void 0 : t.client), ht = V(H);
   ht.current = H;
   const $t = V(Q);
   $t.current = Q;
-  const ft = V(null), [At, bt] = k(fd());
+  const ft = V(null), [At, bt] = k(md());
   W(() => {
     if (!Q || !P) return;
     let f = !1;
-    return md(Q).resolve(P).then((R) => {
-      f || bt((X) => pd(X, R.data));
+    return pd(Q).resolve(P).then((R) => {
+      f || bt((X) => gd(X, R.data));
     }).catch((R) => {
       const X = R && typeof R == "object" && "code" in R ? String(R.code) : "", D = R && typeof R == "object" && "httpStatus" in R ? Number(R.httpStatus) : void 0, ee = R && typeof R == "object" && "switchOffer" in R ? R.switchOffer : null;
-      f || bt((oe) => gd(oe, { httpStatus: D, code: X, switchOffer: ee }));
+      f || bt((oe) => yd(oe, { httpStatus: D, code: X, switchOffer: ee }));
     }), () => {
       f = !0;
     };
   }, [Q, P]);
-  const { state: ce, panel: q } = Kd(H), Tt = ce.pendingPause ?? null, [L, K] = k("none"), [Z, de] = k(!1), [Ce, Oe] = k(!1), [ct, at] = k(!1), [mt, st] = k(!1), [Xe, Fe] = k(!1), [on, vt] = k(null), [Ct, Xt] = k(null), [ln, xn] = k([]), [Qa, In] = k([]), [Dn, On] = k(null), [F, ae] = k("chat"), [ve, Ee] = k(!1), [Ve, _t] = k(N || "en"), [Je, qt] = k(r), [fc, Za] = k([]), [es, kt] = k(null), [Fn, Cn] = k([]), [ts, jn] = k(!1), [qn, ns] = k([]), [cn, kn] = k(null), [Ke, rs] = k(null), [Nn, as] = k(!1), [Hn, mc] = k(() => Jg(0)), [Ht, Fr] = k("background"), [pc, ss] = k(!1), [Ge, jr] = k([]), os = V([]);
+  const { state: ce, panel: q } = Yd(H), Tt = ce.pendingPause ?? null, [L, K] = k("none"), [Z, de] = k(!1), [Ce, Oe] = k(!1), [ct, at] = k(!1), [mt, st] = k(!1), [Xe, Fe] = k(!1), [on, vt] = k(null), [Ct, Xt] = k(null), [ln, xn] = k([]), [Qa, In] = k([]), [Dn, On] = k(null), [F, ae] = k("chat"), [ve, Ee] = k(!1), [Ve, _t] = k(N || "en"), [Je, qt] = k(r), [fc, Za] = k([]), [es, kt] = k(null), [Fn, Cn] = k([]), [ts, jn] = k(!1), [qn, ns] = k([]), [cn, kn] = k(null), [Ke, rs] = k(null), [Nn, as] = k(!1), [Hn, mc] = k(() => Qg(0)), [Ht, Fr] = k("background"), [pc, ss] = k(!1), [Ge, jr] = k([]), os = V([]);
   os.current = Ge;
   const [qr, Wn] = k(null), [gc, Hr] = k(null), [yc, zn] = k([]), [wn, Wr] = k(!1), [ot, Wt] = k(null);
   W(() => {
@@ -11549,7 +11567,7 @@ function by({
     type: qe.kind === "agent" ? "agent" : qe.kind === "human" ? "user" : "group",
     avatarUrl: qe.avatarUrl,
     agentId: qe.kind === "agent" ? qe.contactId : null
-  } : null), xs = Rn(ce.contacts, Dn || "") || null, ie = (q == null ? void 0 : q.conversationId) || ce.conversationId, Kr = Be.homeDashboard !== !1 && j !== "column", Nc = Kr && !C && (Z || !ie && !Ke), Gr = V(null), wc = ue(() => c || (t != null && t.cacheAdapter ? mo(t.cacheAdapter) : (Gr.current || (Gr.current = mo(new yd())), Gr.current)), [c, t == null ? void 0 : t.cacheAdapter]), ut = ue(() => U.find((f) => f.key === (qe == null ? void 0 : qe.identityKey)) || U.find((f) => f.token) || null, [U, qe == null ? void 0 : qe.identityKey]), en = ue(
+  } : null), xs = Rn(ce.contacts, Dn || "") || null, ie = (q == null ? void 0 : q.conversationId) || ce.conversationId, Kr = Be.homeDashboard !== !1 && j !== "column", Nc = Kr && !C && (Z || !ie && !Ke), Gr = V(null), wc = ue(() => c || (t != null && t.cacheAdapter ? mo(t.cacheAdapter) : (Gr.current || (Gr.current = mo(new bd())), Gr.current)), [c, t == null ? void 0 : t.cacheAdapter]), ut = ue(() => U.find((f) => f.key === (qe == null ? void 0 : qe.identityKey)) || U.find((f) => f.token) || null, [U, qe == null ? void 0 : qe.identityKey]), en = ue(
     () => {
       const f = (ut == null ? void 0 : ut.userId) || E || void 0, x = (ut == null ? void 0 : ut.orgId) || void 0;
       return {
@@ -11646,7 +11664,7 @@ function by({
   const ws = ue(() => {
     var f;
     return cn || (ie ? ((f = Zt.find((x) => x.conversationId === ie)) == null ? void 0 : f.id) ?? null : null);
-  }, [cn, ie, Zt]), Qe = ey({
+  }, [cn, ie, Zt]), Qe = ny({
     lockedAgent: Me,
     contactName: we || (tn == null ? void 0 : tn.name),
     contactSelected: !!tn,
@@ -11655,13 +11673,13 @@ function by({
     fallback: ye
   }), zt = ue(() => {
     const f = Ge.find((x) => x.id === ot);
-    return f ? bd(
+    return f ? vd(
       f.externalModelId || f.id,
       f.category,
       f.capabilities
     ) ?? [] : null;
   }, [Ge, ot]), ar = ue(
-    () => vd((q == null ? void 0 : q.turns) || ce.turns),
+    () => _d((q == null ? void 0 : q.turns) || ce.turns),
     [q == null ? void 0 : q.turns, ce.turns]
   ), sr = ue(
     () => be ? qi(be) : null,
@@ -11670,7 +11688,7 @@ function by({
     () => zt && !zt.length ? null : il(is, zt),
     [is, zt]
   ), Ss = ue(
-    () => Fp(ot, Ge),
+    () => qp(ot, Ge),
     [ot, Ge]
   ), Jr = !!(q != null && q.streaming || ce.streaming), As = V(null);
   As.current = ie ?? null;
@@ -11728,7 +11746,7 @@ function by({
       $ == null || $(f);
     },
     [H, Q, $]
-  ), Pe = Gd({
+  ), Pe = Jd({
     chat: H,
     client: Q,
     conversationId: ie,
@@ -11744,7 +11762,7 @@ function by({
     nexusReplyDelivered: Pe.nexusReplyDelivered,
     sessionError: Tn
   }, W(() => {
-    Pe.presence !== "online" && !Pe.nexusReplyDelivered || ys((f) => f && _d(f) ? null : f);
+    Pe.presence !== "online" && !Pe.nexusReplyDelivered || ys((f) => f && xd(f) ? null : f);
   }, [Pe.nexusReplyDelivered, Pe.presence]);
   const nn = se(
     (f) => {
@@ -11788,7 +11806,7 @@ function by({
           Q.send("anx.communicate.conversations.get", { conversationId: ie }).catch(() => null)
         ]);
         if (f) return;
-        const X = oc(gg(x)), D = R && typeof R == "object" ? R.responseObject ?? R.data ?? R : null, ee = D && typeof D == "object" ? (() => {
+        const X = oc(bg(x)), D = R && typeof R == "object" ? R.responseObject ?? R.data ?? R : null, ee = D && typeof D == "object" ? (() => {
           const oe = D, ke = typeof oe.pendingClientToolCallId == "string" ? oe.pendingClientToolCallId : "", De = oe.pendingPause && typeof oe.pendingPause.callId == "string" ? oe.pendingPause.callId : "";
           return ke || De;
         })() : "";
@@ -11826,14 +11844,14 @@ function by({
   }, [t, nn]), W(() => {
     He.current && Je && zi(He.current, Je);
   }, [Je]), W(() => {
-    Qg(He.current, Hn);
+    ey(He.current, Hn);
   }, [Hn]);
   const Ms = se(() => {
     ie && Et.setAutoVoice(ie, !rr);
   }, [ie, rr]), Es = se((f) => {
     mc((x) => {
       const R = Math.max(-2, Math.min(3, f));
-      return R === x ? x : (Xg(R), R);
+      return R === x ? x : (Zg(R), R);
     });
   }, []), it = se(async () => {
     if (!me.showConversationList) return;
@@ -11848,12 +11866,12 @@ function by({
     if (x) {
       jn(!0);
       try {
-        const R = await fy({
+        const R = await py({
           identities: U,
           hiddenKeys: qn,
           lockedAgent: f,
           status: Nn ? "archived" : "active",
-          send: my(Q)
+          send: gy(Q)
         });
         Cn(R.rows), R.errors.length && !R.rows.length ? kt(R.errors.join(" ")) : R.errors.length && kt(R.errors[0]);
       } catch (R) {
@@ -11871,7 +11889,7 @@ function by({
           limit: 100
         });
         Za(f ? uo(R, f) : R), Cn(
-          Im(
+          km(
             f ? uo(R, f) : R,
             H.getState().contacts
           )
@@ -11911,7 +11929,7 @@ function by({
           deviceId: x.deviceId
         }
       }), kn(f.id), me.showConversationDrawer && un(!1);
-      const X = vm(
+      const X = xm(
         f,
         (oe) => Rn(H.getState().contacts, oe)
       );
@@ -11998,7 +12016,7 @@ function by({
           Oe(!0);
           return;
         }
-        at(!0), qg(H).then(xn).catch(() => xn([]));
+        at(!0), Wg(H).then(xn).catch(() => xn([]));
       }
     },
     [H, me.showContactsTab, me.showRoomsTab]
@@ -12006,7 +12024,7 @@ function by({
     async (f) => {
       Fe(!0), vt(null);
       try {
-        await Fg(H, f.contact, { title: f.name }), Oe(!1), kn(null), await it();
+        await qg(H, f.contact, { title: f.name }), Oe(!1), kn(null), await it();
       } catch (x) {
         vt(x instanceof Error ? x.message : "Could not start the conversation");
       } finally {
@@ -12018,7 +12036,7 @@ function by({
   Us.current = ce.contacts, W(() => {
     if (!Ce || !Q) return;
     let f = !1;
-    return Pg(Q, Us.current).then((x) => {
+    return Ug(Q, Us.current).then((x) => {
       f || In(x);
     }).catch(() => {
       f || In([]);
@@ -12051,7 +12069,7 @@ function by({
     async (f) => {
       Fe(!0), vt(null);
       try {
-        await Hg(H, f.contact, {
+        await zg(H, f.contact, {
           title: f.name,
           forceNew: f.forceNew
         }), at(!1), kn(null), await it();
@@ -12066,7 +12084,7 @@ function by({
     async (f) => {
       Fe(!0), vt(null);
       try {
-        const { roomId: x, inviteCode: R } = await Wg(H, f);
+        const { roomId: x, inviteCode: R } = await Vg(H, f);
         kn(null), await it(), R ? Xt({ token: R, expiresAt: "" }) : st(!1);
       } catch (x) {
         vt(x instanceof Error ? x.message : "Could not create the room");
@@ -12078,16 +12096,16 @@ function by({
   );
   W(() => {
     const f = window.localStorage, x = xo(f);
-    x != null && Vr(x), fs(Oh(f));
+    x != null && Vr(x), fs(jh(f));
     let R = !1;
-    return Vh().then((X) => {
+    return Gh().then((X) => {
       R || Cc(X);
     }), () => {
       R = !0;
     };
   }, []), W(() => {
     const f = !!(ie || Qt || cn), x = window.matchMedia("(max-width: 720px)").matches;
-    Bh({
+    Oh({
       stored: xo(window.localStorage),
       narrow: x,
       threadOpen: f
@@ -12100,7 +12118,7 @@ function by({
     let f = !1;
     Wr(!0), Wn(null);
     const x = (Re == null ? void 0 : Re.virtualEmployeeId) || void 0;
-    return (Q ? Op(Q, { employeeId: x }) : H.listAvailableModels().then(
+    return (Q ? jp(Q, { employeeId: x }) : H.listAvailableModels().then(
       (X) => X.models.map((D) => ({
         id: D.id,
         modelRef: D.modelRef,
@@ -12210,7 +12228,7 @@ function by({
         }
         if (x.type === "prefillComposer") {
           const D = (X = x.contactId) == null ? void 0 : X.trim(), ee = Me && D && D !== Me.virtualEmployeeId ? { ...x, contactId: void 0 } : x;
-          lh({
+          uh({
             chat: H,
             message: ee,
             ensureChatRoute: () => ae("chat"),
@@ -12237,18 +12255,18 @@ function by({
     });
   }, []), $c = se(async () => {
     Re && await ir(Re, ie);
-  }, [Re, ie, ir]), Ds = Ge.find((f) => f.id === ot) || null, Bc = ly(Ge, ot, gc), Ze = Uh({
+  }, [Re, ie, ir]), Ds = Ge.find((f) => f.id === ot) || null, Bc = uy(Ge, ot, gc), Ze = Bh({
     prefs: Mt,
     phoneAvailable: ms,
     models: [...Ge, ...yc],
     directSupported: _o(Ds),
     preferWorkload: (Mt == null ? void 0 : Mt.method) !== "phone"
-  }), Os = xd(Ze.sttModel), cr = Pa(Ge), ur = (f) => {
-    fs(f), Fh(window.localStorage, f);
+  }), Os = Id(Ze.sttModel), cr = Pa(Ge), ur = (f) => {
+    fs(f), qh(window.localStorage, f);
   }, Dc = () => {
     Vr((f) => {
       const x = !f;
-      return $h(window.localStorage, x), x;
+      return Dh(window.localStorage, x), x;
     });
   }, Fs = a == null ? void 0 : a.header, js = a == null ? void 0 : a.headerActions, qs = a == null ? void 0 : a.empty, Oc = Be.adminPanels && F === "admin", Qr = (Xs = q == null ? void 0 : q.turns) != null && Xs.length ? q.turns : ce.turns, Hs = me.showConversationDrawer && Sn && !C ? /* @__PURE__ */ s("div", { className: "nexus-chat__past-backdrop", role: "presentation", onClick: () => un(!1), children: /* @__PURE__ */ u(
     "aside",
@@ -12318,7 +12336,7 @@ function by({
                 children: "Past conversations"
               }
             ) : /* @__PURE__ */ s("span", {}),
-            /* @__PURE__ */ s(ay, { panel: q, chat: H, conversationId: ie })
+            /* @__PURE__ */ s(oy, { panel: q, chat: H, conversationId: ie })
           ] }),
           Hs,
           /* @__PURE__ */ u("div", { className: "nexus-chat__column-thread", children: [
@@ -12585,7 +12603,7 @@ function by({
           ] }),
           Te ? /* @__PURE__ */ s("a", { href: Te, target: "_blank", rel: "noopener", children: "Grant in Nexus" }) : null
         ] }) : null,
-        Oc ? /* @__PURE__ */ s(ap, {}) : /* @__PURE__ */ u("div", { className: "nexus-chat__shell", children: [
+        Oc ? /* @__PURE__ */ s(op, {}) : /* @__PURE__ */ u("div", { className: "nexus-chat__shell", children: [
           me.showSidebar && !C && !Jn ? /* @__PURE__ */ u("aside", { className: "nexus-chat__sidebar", children: [
             Kr || me.showContactsTab || me.showRoomsTab ? /* @__PURE__ */ u("div", { className: "nexus-chat__tabs", children: [
               Kr ? /* @__PURE__ */ s(
@@ -12668,7 +12686,7 @@ function by({
               }
             ),
             L === "contacts" && me.showNewDm ? /* @__PURE__ */ s("div", { className: "nexus-chat__sidebar-entry", "aria-label": "Contacts", children: /* @__PURE__ */ s(
-              ph,
+              yh,
               {
                 chat: H,
                 contacts: ce.contacts,
@@ -12679,7 +12697,7 @@ function by({
                 onActionSheet: me.showContactSheet ? (f) => On(f) : void 0
               }
             ) }) : null,
-            L === "rooms" && me.showRoomsTab ? /* @__PURE__ */ s("div", { className: "nexus-chat__sidebar-entry", "aria-label": "Rooms", children: /* @__PURE__ */ s(Bm, { chat: H }) }) : null
+            L === "rooms" && me.showRoomsTab ? /* @__PURE__ */ s("div", { className: "nexus-chat__sidebar-entry", "aria-label": "Rooms", children: /* @__PURE__ */ s(Om, { chat: H }) }) : null
           ] }) : null,
           Hs,
           /* @__PURE__ */ u("main", { className: "nexus-chat__main", children: [
@@ -12719,7 +12737,7 @@ function by({
             ) : null,
             Tn ? /* @__PURE__ */ s("div", { className: "nexus-chat__banner", role: "alert", children: /* @__PURE__ */ s("span", { children: Tn }) }) : null,
             Nc ? /* @__PURE__ */ s(
-              jd,
+              Hd,
               {
                 chat: H,
                 client: Tc,
@@ -12800,7 +12818,7 @@ function by({
               /* @__PURE__ */ u("div", { className: "nexus-chat__thread-row", children: [
                 Qe.mountToolTimeline ? /* @__PURE__ */ s("div", { "data-nexus-surface": "tool-timeline", hidden: !0 }) : null,
                 Zr ? /* @__PURE__ */ s("div", { style: Ht === "background" ? { display: "none" } : void 0, children: /* @__PURE__ */ s(
-                  $m,
+                  Dm,
                   {
                     chat: H,
                     client: Q,
@@ -12873,7 +12891,7 @@ function by({
                 }
               ) : null,
               dr ? /* @__PURE__ */ s(
-                dy,
+                fy,
                 {
                   panel: q,
                   models: Be.modelPicker ? Ge : [],
@@ -12919,7 +12937,7 @@ function by({
                   reasoningEffort: or,
                   reasoningLevels: zt,
                   onReasoningEffort: Vn,
-                  showModelPicker: jh(),
+                  showModelPicker: Hh(),
                   autoVoice: rr,
                   onToggleAutoVoice: Ms,
                   ttsEnabled: Be.tts,
@@ -12947,7 +12965,7 @@ function by({
           ] })
         ] }),
         me.showContactSheet && xs ? /* @__PURE__ */ s(
-          Cm,
+          Nm,
           {
             contact: xs,
             chat: H,
@@ -12956,7 +12974,7 @@ function by({
           }
         ) : null,
         /* @__PURE__ */ s(
-          ig,
+          cg,
           {
             open: xc,
             client: Q,
@@ -13052,7 +13070,7 @@ function by({
             }
           ) : null,
           /* @__PURE__ */ s(
-            rp,
+            sp,
             {
               panel: q,
               chat: H,
@@ -13065,7 +13083,7 @@ function by({
           /* @__PURE__ */ s("button", { type: "button", className: "nexus-chat__btn", onClick: () => ss(!1), children: "Close" })
         ] }) : null,
         /* @__PURE__ */ s(
-          bg,
+          _g,
           {
             open: Ic,
             onClose: () => hs(!1),
@@ -13105,7 +13123,7 @@ function by({
           }
         ),
         /* @__PURE__ */ s(
-          Og,
+          jg,
           {
             open: mt,
             contacts: ce.contacts,
@@ -13148,13 +13166,13 @@ function hc(e, t, n, r, a, o) {
     height: l
   };
 }
-function vy(e, t, n, r, a) {
+function xy(e, t, n, r, a) {
   const o = hc(Bt.width, Bt.height, t, n, r, a);
   if (!e) return o;
   const i = pt(Number(e.width) || o.width, t, typeof window > "u" ? o.width : window.innerWidth * r), l = pt(Number(e.height) || o.height, n, typeof window > "u" ? o.height : window.innerHeight * a), c = pt(Number(e.x) || o.x, 8, typeof window > "u" ? o.x : Math.max(8, window.innerWidth - i - 8)), d = pt(Number(e.y) || o.y, 8, typeof window > "u" ? o.y : Math.max(8, window.innerHeight - l - 8));
   return { x: c, y: d, width: i, height: l };
 }
-function Vy({
+function Gy({
   title: e = "Nexus chat",
   storageKey: t = "nexus-chat-widget-shell-v1",
   defaultMode: n = "floating",
@@ -13176,7 +13194,7 @@ function Vy({
       const N = localStorage.getItem(t);
       if (!N) return;
       const M = JSON.parse(N);
-      (M.mode === "floating" || M.mode === "split") && g(M.mode), M.layout && y(vy(M.layout, o, i, l, c)), typeof M.splitRatio == "number" && _(pt(M.splitRatio, 0.22, 0.7));
+      (M.mode === "floating" || M.mode === "split") && g(M.mode), M.layout && y(xy(M.layout, o, i, l, c)), typeof M.splitRatio == "number" && _(pt(M.splitRatio, 0.22, 0.7));
     } catch {
     }
   }, [t, o, i, l, c]), W(() => {
@@ -13264,7 +13282,7 @@ function Vy({
               ]
             }
           ),
-          /* @__PURE__ */ s("div", { className: "nexus-chat-widget-shell__body", children: /* @__PURE__ */ s(by, { ...m }) }),
+          /* @__PURE__ */ s("div", { className: "nexus-chat-widget-shell__body", children: /* @__PURE__ */ s(_y, { ...m }) }),
           v === "floating" ? /* @__PURE__ */ s(
             "div",
             {
@@ -13285,7 +13303,7 @@ function Vy({
     ) : null
   ] });
 }
-async function _y(e) {
+async function Iy(e) {
   try {
     const t = await import(
       /* webpackChunkName: "nexus-wake-word" */
@@ -13301,11 +13319,11 @@ async function _y(e) {
     return null;
   }
 }
-async function Ky() {
-  return !!await _y({});
+async function Yy() {
+  return !!await Iy({});
 }
 const Li = La("nexus-chat-react");
-function Gy({ subjectId: e, initial: t, onSave: n }) {
+function Jy({ subjectId: e, initial: t, onSave: n }) {
   var l;
   const r = ue(
     () => Cr(Li.get(e), t || { v: 1 }),
@@ -13385,11 +13403,11 @@ function Gy({ subjectId: e, initial: t, onSave: n }) {
     /* @__PURE__ */ s("p", { style: { fontSize: 12, color: "var(--nx-chat-muted)", margin: 0 }, children: "Persists locally and emits a profile patch (`presence` + `vrmUrl` / `avatar3dUrl`) for existing update commands. Portal ClusterEditor reads the same fields." })
   ] });
 }
-function xy(e) {
+function Cy(e) {
   const t = String(e.mimeType || "").toLowerCase(), n = String(e.label || "");
   return t.startsWith("image/") || /\.(png|jpe?g|gif|webp)$/i.test(n) ? "🖼" : t.includes("pdf") || /\.pdf$/i.test(n) ? "📄" : "📎";
 }
-function Yy({
+function Xy({
   items: e,
   loading: t,
   error: n,
@@ -13409,7 +13427,7 @@ function Yy({
         title: i.label || i.fileId || i.id,
         onClick: () => a(i),
         children: [
-          /* @__PURE__ */ s("span", { "aria-hidden": !0, children: xy(i) }),
+          /* @__PURE__ */ s("span", { "aria-hidden": !0, children: Cy(i) }),
           /* @__PURE__ */ s("span", { className: "nexus-chat__workspace-name", children: i.label || i.fileId || i.id }),
           /* @__PURE__ */ s(
             "span",
@@ -13435,15 +13453,15 @@ function Yy({
 function vr() {
   return `chat-cache-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
-const Iy = 15e3;
-function Jy(e) {
+const ky = 15e3;
+function Qy(e) {
   const t = /* @__PURE__ */ new Map(), n = e.onResult((o) => {
     const i = t.get(o.requestId);
     i && (t.delete(o.requestId), clearTimeout(i.timer), i.resolve(o));
   }), r = (o) => new Promise((i) => {
     const l = setTimeout(() => {
       t.has(o.requestId) && (t.delete(o.requestId), i({ type: "chatCacheResult", requestId: o.requestId, ok: !1 }));
-    }, Iy);
+    }, ky);
     t.set(o.requestId, { resolve: i, timer: l });
     try {
       e.send(o);
@@ -13501,7 +13519,7 @@ const Ui = [
     parameters: { type: "object", properties: {}, required: [] }
   }
 ];
-function Xy(e) {
+function Zy(e) {
   const t = () => {
     var r;
     return ((r = e.getScreen()) == null ? void 0 : r.tools) || [];
@@ -13517,8 +13535,8 @@ function Xy(e) {
       return n.has(r) ? !0 : t().some((a) => a.name === r) && typeof e.runHostTool == "function";
     },
     async execute(r, a) {
-      if (r === "anx.page.search") return Cy(e.getSitemap(), a);
-      if (r === "anx.page.understand") return Ny(e.getScreen());
+      if (r === "anx.page.search") return Ny(e.getSitemap(), a);
+      if (r === "anx.page.understand") return Sy(e.getScreen());
       if (r === "anx.page.navigate") {
         const o = String(a.path || "").trim();
         return o ? e.navigate ? (await e.navigate(o), { ok: !0, path: o, navigated: !0 }) : { ok: !1, error: "navigation is not available in this host" } : { ok: !1, error: "path is required" };
@@ -13534,16 +13552,16 @@ function Xy(e) {
     }
   };
 }
-function Cy(e, t) {
+function Ny(e, t) {
   const n = String(t.query || "").trim().toLowerCase(), r = typeof t.limit == "number" && t.limit > 0 ? t.limit : 10;
-  return n ? { ok: !0, hits: e.map((o) => ({ page: o, score: ky(o, n) })).filter((o) => o.score > 0).sort((o, i) => i.score - o.score).slice(0, r).map((o) => o.page) } : { ok: !1, hits: [] };
+  return n ? { ok: !0, hits: e.map((o) => ({ page: o, score: wy(o, n) })).filter((o) => o.score > 0).sort((o, i) => i.score - o.score).slice(0, r).map((o) => o.page) } : { ok: !1, hits: [] };
 }
-function ky(e, t) {
+function wy(e, t) {
   const n = (e.title || "").toLowerCase(), r = (e.path || "").toLowerCase(), a = (e.summary || "").toLowerCase();
   let o = 0;
   return (n === t || r === t) && (o += 100), n.includes(t) && (o += 40), r.includes(t) && (o += 25), a.includes(t) && (o += 10), o;
 }
-function Ny(e) {
+function Sy(e) {
   return e ? {
     ok: !0,
     instructions: e.instructions || `App screen ${e.title} (${e.path}). No per-screen instructions registered.`,
@@ -13551,7 +13569,7 @@ function Ny(e) {
     commands: []
   } : { ok: !0, instructions: "No app screen is registered.", commands: [] };
 }
-function Qy() {
+function eb() {
   let e = [];
   return {
     list: () => [...e],
@@ -13576,7 +13594,7 @@ function Qy() {
     }
   };
 }
-function Zy(e) {
+function tb(e) {
   const t = e.fetchFn || fetch;
   let n = { ...e.identity }, r = e.apiBaseUrl.replace(/\/$/, "");
   return {
@@ -13594,7 +13612,7 @@ function Zy(e) {
         },
         responseExpected: !0,
         timestamp: (/* @__PURE__ */ new Date()).toISOString()
-      }, c = wy() ? await Ay(l) : await Sy(t, r, n.token, l), d = Number(c.responseCode ?? c.status ?? 0), p = c.responseObject ?? c.data ?? c;
+      }, c = Ay() ? await My(l) : await Ty(t, r, n.token, l), d = Number(c.responseCode ?? c.status ?? 0), p = c.responseObject ?? c.data ?? c;
       return {
         ok: d >= 200 && d < 300,
         data: p,
@@ -13611,11 +13629,11 @@ function Zy(e) {
     ...e.fetchAudio ? { fetchAudio: e.fetchAudio } : {}
   };
 }
-function wy() {
+function Ay() {
   var e;
   return typeof window < "u" && typeof ((e = window.ReactNativeWebView) == null ? void 0 : e.postMessage) == "function";
 }
-async function Sy(e, t, n, r) {
+async function Ty(e, t, n, r) {
   const a = await e(`${t}/command`, {
     method: "POST",
     headers: {
@@ -13626,7 +13644,7 @@ async function Sy(e, t, n, r) {
   }), o = await a.json().catch(() => ({}));
   return o.responseCode == null && (o.responseCode = a.status), o;
 }
-function Ay(e) {
+function My(e) {
   const t = String(e.requestId || "");
   return new Promise((n, r) => {
     var i;
@@ -13648,165 +13666,165 @@ function Ay(e) {
   });
 }
 export {
-  ap as AdminRoutes,
+  op as AdminRoutes,
   $o as ApprovalsStrip,
   ei as AskUserChoiceWidget,
-  gh as CHAT_MARKDOWN_ROOT_CLASS,
+  bh as CHAT_MARKDOWN_ROOT_CLASS,
   Ot as CachedAvatarImage,
-  jd as ChatHome,
-  Ch as CheckBackCard,
+  Hd as ChatHome,
+  Nh as CheckBackCard,
   ni as ClientToolGrantCard,
   Ao as Composer,
-  bg as ConfigSheet,
-  Cm as ContactActionSheet,
-  ph as ContactList,
-  Pd as DARK_THEME,
-  nb as DEFAULT_FEATURES,
-  Hd as DEFAULT_REACT_FEATURES,
-  Rd as DEFAULT_THEME,
+  _g as ConfigSheet,
+  Nm as ContactActionSheet,
+  yh as ContactList,
+  Ld as DARK_THEME,
+  ab as DEFAULT_FEATURES,
+  zd as DEFAULT_REACT_FEATURES,
+  Pd as DEFAULT_THEME,
   si as DataAccessPromptCard,
-  kh as ExplainActionChip,
+  wh as ExplainActionChip,
   Bl as FALLBACK_VOICE_VRM,
   Xo as FileViewer,
   Ro as FundingQuickSelect,
-  rm as GuestContinue,
+  sm as GuestContinue,
   Ui as HOST_GENERIC_PAGE_TOOLS,
-  Yd as HOST_PREFILL_TEXT_MAX,
-  jp as HTML_PURIFY_CONFIG,
-  qp as HTML_VIEWER_CSP,
-  Ld as LIGHT_THEME,
+  Xd as HOST_PREFILL_TEXT_MAX,
+  Hp as HTML_PURIFY_CONFIG,
+  Wp as HTML_VIEWER_CSP,
+  Ud as LIGHT_THEME,
   Ar as ModelPicker,
   Wo as ModelPickerRow,
-  Ud as NEXUS_THEME_PRESETS,
-  by as NexusChatApp,
-  Vy as NexusChatWidgetShell,
+  $d as NEXUS_THEME_PRESETS,
+  _y as NexusChatApp,
+  Gy as NexusChatWidgetShell,
   Ye as PREVIEW_KIND,
   Qo as PendingPauseCardView,
-  Hy as PermissionElevationCard,
+  zy as PermissionElevationCard,
   sc as PermissionElevationDock,
   wi as PermissionSummaryCard,
   ti as PlanCardView,
-  Nh as PrecedentUsedChip,
-  Gy as PresenceStudio,
-  Bm as RoomsPanel,
+  Sh as PrecedentUsedChip,
+  Jy as PresenceStudio,
+  Om as RoomsPanel,
   ci as ScaRequiredBanner,
-  rp as SpendChip,
+  sp as SpendChip,
   Oo as SubAgentsStrip,
-  pf as TTS_DIALOG_TEST_PHRASE,
+  yf as TTS_DIALOG_TEST_PHRASE,
   kr as ThreadView,
-  wh as ToolTimelineRow,
+  Ah as ToolTimelineRow,
   dl as TtsSettingsDialog,
-  jy as UNTITLED_CONVERSATION_LABEL,
+  Hy as UNTITLED_CONVERSATION_LABEL,
   mn as UsageBars,
-  vg as VoiceActivityIcon,
-  rb as VoiceActivityStore,
-  Am as VoiceAvatarCanvas,
-  $m as VoiceLayout,
-  Tm as WAKE_NOT_AUTH_COPY,
-  Lm as WakeMicIndicator,
+  xg as VoiceActivityIcon,
+  sb as VoiceActivityStore,
+  Mm as VoiceAvatarCanvas,
+  Dm as VoiceLayout,
+  Em as WAKE_NOT_AUTH_COPY,
+  $m as WakeMicIndicator,
   Ni as WorkingOnStrip,
-  ig as WorkspacePopup,
-  Yy as WorkspaceStrip,
-  uh as applyClientToolsProps,
-  dh as applyPageToolsProp,
-  By as applyThemePresetToElement,
+  cg as WorkspacePopup,
+  Xy as WorkspaceStrip,
+  hh as applyClientToolsProps,
+  fh as applyPageToolsProp,
+  Oy as applyThemePresetToElement,
   zi as applyThemeToElement,
-  ch as applyToolsProps,
-  Zh as blobToInlineAudio,
-  Fp as buildModelOverride,
-  ab as buildPermissionSummary,
-  sb as buildWorkingOnSummary,
-  np as contextUsagePercent,
+  dh as applyToolsProps,
+  tf as blobToInlineAudio,
+  qp as buildModelOverride,
+  ob as buildPermissionSummary,
+  ib as buildWorkingOnSummary,
+  ap as contextUsagePercent,
   Al as conversationTitleOf,
-  zd as coreFeaturesFromReact,
-  ff as createAutoSpeakQueue,
+  Kd as coreFeaturesFromReact,
+  pf as createAutoSpeakQueue,
   Yi as createHostBridge,
-  Xy as createHostPageTools,
-  ob as createNexusChat,
-  ib as createPresenceStore,
-  Zy as createRegionCommandClient,
-  Qy as createSendQueue,
-  lb as createVoiceModeState,
-  Jy as createWebViewChatCacheAdapter,
-  eg as detectPreviewKind,
-  rh as drainStashedHostMessages,
-  km as embodimentLipSyncEnabled,
-  cb as explainHasReason,
-  ub as explainInputFromRun,
-  db as explainLastAction,
-  hb as findChatContact,
+  Zy as createHostPageTools,
+  lb as createNexusChat,
+  cb as createPresenceStore,
+  tb as createRegionCommandClient,
+  eb as createSendQueue,
+  ub as createVoiceModeState,
+  Qy as createWebViewChatCacheAdapter,
+  ng as detectPreviewKind,
+  sh as drainStashedHostMessages,
+  wm as embodimentLipSyncEnabled,
+  db as explainHasReason,
+  hb as explainInputFromRun,
+  fb as explainLastAction,
+  mb as findChatContact,
   Fo as formatContextTokensLabel,
   Jl as hostingBadges,
   ri as isDataAccessAppForbidden,
-  fh as isPictureCatalogAsset,
-  Dy as listenWindowMessages,
+  ph as isPictureCatalogAsset,
+  Fy as listenWindowMessages,
   Vi as loadConversationHistory,
-  Op as loadPickerModels,
-  _y as loadWakeEngine,
-  fb as maskAudience,
-  $p as mergeEntitledModelsForPicker,
-  mb as mergeParticipantPresenceV1,
-  Ap as mergePickerModels,
-  Wd as mergeReactFeatures,
-  pb as modeLabel,
-  zp as normalizeSheetView,
-  cf as normalizeVoiceInterruptPolicy,
+  jp as loadPickerModels,
+  Iy as loadWakeEngine,
+  pb as maskAudience,
+  Dp as mergeEntitledModelsForPicker,
+  gb as mergeParticipantPresenceV1,
+  Mp as mergePickerModels,
+  Vd as mergeReactFeatures,
+  yb as modeLabel,
+  Kp as normalizeSheetView,
+  df as normalizeVoiceInterruptPolicy,
   Yt as openContactThread,
-  Xd as parseHostMessage,
-  gb as parseModeChangedEvent,
-  yb as parseParticipantPresenceV1,
-  bb as parsePendingPauseCard,
-  vb as parsePlanCard,
-  _b as parsePlanPointer,
-  xb as parseUserChoiceQuestion,
-  Wy as pendingElevationPrompt,
+  Zd as parseHostMessage,
+  bb as parseModeChangedEvent,
+  vb as parseParticipantPresenceV1,
+  _b as parsePendingPauseCard,
+  xb as parsePlanCard,
+  Ib as parsePlanPointer,
+  Cb as parseUserChoiceQuestion,
+  Vy as pendingElevationPrompt,
   oc as pendingElevationPrompts,
-  Ib as permissionSummaryIsEmpty,
+  kb as permissionSummaryIsEmpty,
   ai as planDataAccessResponse,
   Zo as planFromPointer,
-  Cb as planProgressLabel,
+  Nb as planProgressLabel,
   $l as playAssistantEmbodiment,
   Po as playSessionRoutine,
-  qy as policyBadges,
-  Oy as readAutoVoice,
+  Wy as policyBadges,
+  jy as readAutoVoice,
   Ll as readEmbodimentProfile,
-  kb as readPresenceFromProfile,
-  Pm as readWakeWordConfig,
-  zy as removeElevationPrompt,
-  bh as renderChatMarkdown,
-  Wp as renderMarkdown,
+  wb as readPresenceFromProfile,
+  Um as readWakeWordConfig,
+  Ky as removeElevationPrompt,
+  _h as renderChatMarkdown,
+  Vp as renderMarkdown,
   Ul as resolveEmbodimentFace,
   Dr as resolveModelProvider,
-  $d as resolveThemePreset,
+  Bd as resolveThemePreset,
   Ma as sanitizeHtml,
   Va as sanitizeProviderIconUrl,
-  df as shouldClearQueueOnSend,
-  uf as shouldStopOnSend,
-  hh as sortContactsForList,
+  ff as shouldClearQueueOnSend,
+  hf as shouldStopOnSend,
+  mh as sortContactsForList,
   cl as spokenTurnKey,
-  Qh as startMicCapture,
-  nh as stashHostMessage,
-  qm as subAgentChipLabel,
-  Nb as summarizeArgs,
-  jm as summarizeSubAgentChip,
-  Bd as themeToCssVars,
-  wm as unplayedAssistantTurns,
-  gg as unwrapElevationList,
+  ef as startMicCapture,
+  ah as stashHostMessage,
+  Wm as subAgentChipLabel,
+  Sb as summarizeArgs,
+  Hm as summarizeSubAgentChip,
+  Dd as themeToCssVars,
+  Am as unplayedAssistantTurns,
+  bg as unwrapElevationList,
   di as upsertElevationPrompt,
-  Kd as useChatPanel,
+  Yd as useChatPanel,
   Ki as useChatState,
-  Vd as useCompanionState,
-  wb as useModeTransition,
+  Gd as useCompanionState,
+  Ab as useModeTransition,
   Er as useVoiceActivity,
-  Sb as voiceActivityStore,
-  Ky as wakeEngineAvailable,
-  Em as wakeIndicatorFacts,
-  Mm as wakeIndicatorView,
-  Rm as wakeToggleVisible,
+  Tb as voiceActivityStore,
+  Yy as wakeEngineAvailable,
+  Pm as wakeIndicatorFacts,
+  Rm as wakeIndicatorView,
+  Lm as wakeToggleVisible,
   ui as withElevationResumeBinding,
-  Ab as workingOnRunsFromTurns,
-  Fm as worstSubAgentStatus,
+  Mb as workingOnRunsFromTurns,
+  qm as worstSubAgentStatus,
   Jo as wrapSanitizedHtmlDocument,
-  Fy as writeAutoVoice,
-  Tb as writePresenceIntoProfilePatch
+  qy as writeAutoVoice,
+  Eb as writePresenceIntoProfilePatch
 };

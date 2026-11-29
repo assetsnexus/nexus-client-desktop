@@ -5,6 +5,7 @@ import { ChatHost } from './components/ChatHost.js';
 import { ApprovalsPanel } from './components/ApprovalsPanel.js';
 import { NotificationsPanel } from './components/NotificationsPanel.js';
 import { HomePanel } from './components/HomePanel.js';
+import { ErrorBoundary } from './components/ErrorBoundary.js';
 import { SettingsPanel } from './components/SettingsPanel.js';
 import { StorageHubPanel } from './components/storage-hub/StorageHubPanel.js';
 import { IdentitySwitcher } from './components/IdentitySwitcher.js';
@@ -558,6 +559,10 @@ export function App() {
             </div>
           </div>
         ) : (
+          <ErrorBoundary
+            label={showSettings ? t('shell.settings') : t(tabLabels[view])}
+            key={`${view}:${showSettings}:${openRoomId ?? ''}:${showIdentities}`}
+          >
           <>
             {showIdentities && signedIn ? (
               <IdentitySwitcher
@@ -648,6 +653,7 @@ export function App() {
               />
             )}
           </>
+          </ErrorBoundary>
         )}
       </main>
 
