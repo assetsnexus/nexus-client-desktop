@@ -1102,6 +1102,8 @@ async function loadMiniApp(command, ref) {
   return {
     kind: "mini-app",
     name: ref.name ?? manifest.name,
+    folderId,
+    ...ref.workspaceId ? { workspaceId: ref.workspaceId } : {},
     manifest,
     html: html.content,
     css: css.content,
@@ -1116,3 +1118,4 @@ function isCanvasRef(ref) {
 }
 
 export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, CanvasErrorCollector, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, createCanvas, createCanvasHostBridge, defaultCanvasPath, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, parseCanvasManifest, slugCanvasName, validateCanvasAppDependencies };
+//# sourceMappingURL=index.js.map

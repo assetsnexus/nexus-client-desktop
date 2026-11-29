@@ -1104,6 +1104,8 @@ async function loadMiniApp(command, ref) {
   return {
     kind: "mini-app",
     name: ref.name ?? manifest.name,
+    folderId,
+    ...ref.workspaceId ? { workspaceId: ref.workspaceId } : {},
     manifest,
     html: html.content,
     css: css.content,
@@ -1140,3 +1142,4 @@ exports.loadCanvasDocument = loadCanvasDocument;
 exports.parseCanvasManifest = parseCanvasManifest;
 exports.slugCanvasName = slugCanvasName;
 exports.validateCanvasAppDependencies = validateCanvasAppDependencies;
+//# sourceMappingURL=index.cjs.map
