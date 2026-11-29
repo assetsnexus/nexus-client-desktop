@@ -755,7 +755,10 @@ async function loadUnread(ctx) {
     (sum, item) => sum + (item.unreadCount ?? 0),
     0
   );
-  const requestItems = sortByDateDesc(requests.items, (item) => item.updatedAt);
+  const requestItems = sortByDateDesc(
+    dedupeBy(requests.items, (item) => item.id),
+    (item) => item.updatedAt
+  );
   const conversationItems = sortByDateDesc(
     dedupeBy(conversations.items, (item) => item.id),
     (item) => item.updatedAt
