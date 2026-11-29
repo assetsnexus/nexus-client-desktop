@@ -56,8 +56,8 @@ const zenBanner: CSSProperties = {
   gap: 12,
   padding: '10px 14px',
   borderRadius: 10,
-  background: '#2a2436',
-  border: '1px solid #4a3a63',
+  background: 'color-mix(in srgb, var(--nx-violet, #d8a5ff) 10%, var(--nx-surface, #151b22))',
+  border: '1px solid color-mix(in srgb, var(--nx-violet, #d8a5ff) 35%, var(--nx-border, #2a333d))',
   fontSize: 13,
 };
 
@@ -231,7 +231,7 @@ export function NotificationsPanel({
                 padding: '1px 8px',
                 borderRadius: 999,
                 background: 'var(--nx-info, #4c8bf5)',
-                color: 'var(--nx-bg-deep, #0b0f14)',
+                color: 'var(--nx-on-accent, #fff)',
                 fontSize: 12,
               }}
             >

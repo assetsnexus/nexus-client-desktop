@@ -58,6 +58,8 @@ type HomeWidgetContext = {
      * is why a logo renders as a broken-image placeholder without it.
      */
     publicFilesBaseUrl?: string;
+    /** Portal origin, for app assets that live on the portal (`/static/...`). */
+    portalBaseUrl?: string;
     /** Chat/shell translator. Widgets pass stable keys (see `HOME_I18N`). */
     t?: (key: string, vars?: Record<string, unknown>) => string;
     /** Resume or start a conversation with an agent (used by the Apps widget). */
@@ -96,6 +98,12 @@ type HomePermissionGap = {
     details?: unknown;
 };
 type HomeWidgetStatus = 'ok' | 'empty' | 'permission' | 'error';
+type HomeWidgetStat = {
+    id: string;
+    labelKey: string;
+    value: number;
+    tone?: 'muted' | 'warning' | 'danger';
+};
 type HomeWidgetResult<D = unknown> = {
     status: HomeWidgetStatus;
     data?: D;
@@ -104,6 +112,8 @@ type HomeWidgetResult<D = unknown> = {
         code?: string;
         message: string;
     };
+    /** Small counts shown next to the applet footer (unread, important, …). */
+    stats?: HomeWidgetStat[];
     /**
      * Total rows the source holds (not just the page). Lets a renderer offer a
      * "Show all" footer without a second query.
@@ -188,6 +198,7 @@ type HomeAppletItemAction = HomeWidgetItemAction;
 type HomeAppletLayoutConfig = HomeLayoutConfig;
 type HomeAppletVariant = HomeWidgetVariant;
 type HomeAppletSnapshot<D = unknown> = HomeWidgetSnapshot<D>;
+type HomeAppletStat = HomeWidgetStat;
 
 /**
  * Command envelope helpers.
@@ -307,7 +318,7 @@ declare function isFileIdRef(value: string): boolean;
  * against an app/SPA origin returns HTML, which is what makes a logo a
  * broken-image placeholder. Absolute and bundled URLs pass through.
  */
-declare function resolvePublicAssetUrl(ref: string | undefined, baseUrl?: string): string | undefined;
+declare function resolvePublicAssetUrl(ref: string | undefined, baseUrl?: string, portalBaseUrl?: string): string | undefined;
 /**
  * Resolve an app/agent logo reference to a URL the client can cache normally.
  *
@@ -320,6 +331,7 @@ declare function resolvePublicAssetUrl(ref: string | undefined, baseUrl?: string
  */
 declare function resolveLogoUrl(ref: string | undefined, opts: {
     baseUrl?: string;
+    portalBaseUrl?: string;
     command?: HomeCommandClient;
 }): Promise<string | undefined>;
 
@@ -524,4 +536,4 @@ declare function registerNativeHomeWidgets(): void;
 /** Applet-named alias for registering the native set. */
 declare function registerNativeHomeApplets(): void;
 
-export { type AppletIdentityScope, HOME_CACHE_TTL_MS, type HomeActionItem, type HomeAppAgent, type HomeAppItem, type HomeAppletContext, type HomeAppletDefinition, type HomeAppletItemAction, type HomeAppletLayoutConfig, type HomeAppletLoadResult, type HomeAppletResult, type HomeAppletSnapshot, type HomeAppletVariant, type HomeCache, type HomeCommandClient, HomeCommandError, type HomeFileRef, type HomeFileSource, type HomeIdentity, type HomeIdentityRef, type HomeLayoutConfig, type HomeNotificationItem, type HomePermissionGap, type HomeRecentFileItem, type HomeWidgetContext, type HomeWidgetDefinition, type HomeWidgetItemAction, type HomeWidgetLoadResult, type HomeWidgetResult, type HomeWidgetSnapshot, type HomeWidgetStatus, type HomeWidgetVariant, type HomeWorkItem, type HomeWorkKind, type HomeWorkVariant, type KeyValueCacheAdapter, NATIVE_HOME_APPLETS, NATIVE_HOME_WIDGETS, WORK_VARIANTS, actionInboxWidget, appletCacheScope, appletIdentities, appsWidget, asArray, asRecord, bool, dedupeBy, defineHomeWidget as defineHomeApplet, defineHomeWidget, errorCode, errorMessage, fanOutIdentities, firstStr, getHomeWidgets as getHomeApplets, getHomeWidgets, homeCacheKey as homeAppletCacheKey, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget as loadHomeApplet, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget as readCachedHomeApplet, readCachedHomeWidget, recentFilesWidget, registerHomeWidget as registerHomeApplet, registerHomeWidgets as registerHomeApplets, registerHomeWidget, registerHomeWidgets, registerNativeHomeApplets, registerNativeHomeWidgets, resetHomeWidgets as resetHomeApplets, resetHomeWidgets, resolveHomeLayout as resolveHomeAppletLayout, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget as runHomeApplet, runHomeWidget, sendAsIdentity, sendAsIdentityKey, sortByDateDesc, str, unwrapCommandResult, workWidget, writeCachedHomeWidget as writeCachedHomeApplet, writeCachedHomeWidget };
+export { type AppletIdentityScope, HOME_CACHE_TTL_MS, type HomeActionItem, type HomeAppAgent, type HomeAppItem, type HomeAppletContext, type HomeAppletDefinition, type HomeAppletItemAction, type HomeAppletLayoutConfig, type HomeAppletLoadResult, type HomeAppletResult, type HomeAppletSnapshot, type HomeAppletStat, type HomeAppletVariant, type HomeCache, type HomeCommandClient, HomeCommandError, type HomeFileRef, type HomeFileSource, type HomeIdentity, type HomeIdentityRef, type HomeLayoutConfig, type HomeNotificationItem, type HomePermissionGap, type HomeRecentFileItem, type HomeWidgetContext, type HomeWidgetDefinition, type HomeWidgetItemAction, type HomeWidgetLoadResult, type HomeWidgetResult, type HomeWidgetSnapshot, type HomeWidgetStat, type HomeWidgetStatus, type HomeWidgetVariant, type HomeWorkItem, type HomeWorkKind, type HomeWorkVariant, type KeyValueCacheAdapter, NATIVE_HOME_APPLETS, NATIVE_HOME_WIDGETS, WORK_VARIANTS, actionInboxWidget, appletCacheScope, appletIdentities, appsWidget, asArray, asRecord, bool, dedupeBy, defineHomeWidget as defineHomeApplet, defineHomeWidget, errorCode, errorMessage, fanOutIdentities, firstStr, getHomeWidgets as getHomeApplets, getHomeWidgets, homeCacheKey as homeAppletCacheKey, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget as loadHomeApplet, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget as readCachedHomeApplet, readCachedHomeWidget, recentFilesWidget, registerHomeWidget as registerHomeApplet, registerHomeWidgets as registerHomeApplets, registerHomeWidget, registerHomeWidgets, registerNativeHomeApplets, registerNativeHomeWidgets, resetHomeWidgets as resetHomeApplets, resetHomeWidgets, resolveHomeLayout as resolveHomeAppletLayout, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget as runHomeApplet, runHomeWidget, sendAsIdentity, sendAsIdentityKey, sortByDateDesc, str, unwrapCommandResult, workWidget, writeCachedHomeWidget as writeCachedHomeApplet, writeCachedHomeWidget };

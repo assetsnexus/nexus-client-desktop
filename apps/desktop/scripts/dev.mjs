@@ -33,7 +33,7 @@ async function bundleMain() {
   });
 }
 
-const server = await createServer({ configFile: resolve(root, 'vite.config.ts') });
+const server = await createServer({ configFile: resolve(root, 'vite.config.mts') });
 await server.listen();
 const info = server.resolvedUrls?.local?.[0] ?? `http://localhost:${server.config.server.port}/`;
 console.log(`[dev] renderer at ${info}`);

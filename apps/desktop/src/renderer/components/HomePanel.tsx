@@ -44,6 +44,8 @@ export function HomePanel({
   const apiBaseUrl = connection?.regionUrl ?? '';
   const portalUrl = connection?.portalUrl ?? null;
   const [client, setClient] = useState<CommandClient | null>(null);
+  /** OS-notification rail state, mirrored into the home Notifications applet. */
+  const [notificationsEnabled, setNotificationsEnabled] = useState<boolean | null>(null);
   /** Every identity the main process manages (private + org memberships). */
   const [sessions, setSessions] = useState<
     Array<{
@@ -104,6 +106,26 @@ export function HomePanel({
       cancelled = true;
     };
   }, [auth.token]);
+
+  useEffect(() => {
+    void bridge
+      .getUiSettings()
+      .then((ui) => setNotificationsEnabled(ui.notifications.enabled))
+      .catch(() => undefined);
+  }, []);
+  const toggleNotifications = useCallback((enabled: boolean) => {
+    setNotificationsEnabled(enabled);
+    void bridge
+      .getUiSettings()
+      .then((ui) =>
+        bridge.setUiSettings({ notifications: { ...ui.notifications, enabled } }),
+      )
+      .then((ui) => setNotificationsEnabled(ui.notifications.enabled))
+      .catch(() => undefined);
+  }, []);
+  const configureNotifications = useCallback(() => {
+    void bridge.openSettings('notifications');
+  }, []);
 
   const userId = auth.identity.userId ?? 'anon';
   const orgId = auth.identity.orgId ?? undefined;
@@ -191,6 +213,10 @@ export function HomePanel({
         sendAs={sendAs}
         cache={cache}
         publicFilesBaseUrl={apiBaseUrl}
+        portalBaseUrl={portalUrl ?? undefined}
+        notificationsEnabled={notificationsEnabled ?? undefined}
+        onToggleNotifications={toggleNotifications}
+        onConfigureNotifications={configureNotifications}
         onOpenAgent={onOpenAgent}
         onOpenUrl={openUrl}
         onOpenFile={onOpenFile}

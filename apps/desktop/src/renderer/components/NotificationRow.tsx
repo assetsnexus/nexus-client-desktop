@@ -21,8 +21,12 @@ const rowStyle = (unread: boolean): CSSProperties => ({
   borderRadius: 10,
   border: '1px solid var(--nx-border, #2a333d)',
   // An unread row is tinted + gets a dot so it stands out without shouting.
-  background: unread ? '#1a2530' : 'var(--nx-surface, #151b22)',
-  borderColor: unread ? '#33506b' : 'var(--nx-border, #2a333d)',
+  background: unread
+    ? 'color-mix(in srgb, var(--nx-info, #4c8bf5) 10%, var(--nx-surface, #151b22))'
+    : 'var(--nx-surface, #151b22)',
+  borderColor: unread
+    ? 'color-mix(in srgb, var(--nx-info, #4c8bf5) 35%, var(--nx-border, #2a333d))'
+    : 'var(--nx-border, #2a333d)',
 });
 
 const dotStyle: CSSProperties = {
@@ -91,13 +95,13 @@ const actionStyle: CSSProperties = {
 const actionTint: Record<NotificationVisibleAction['style'], string> = {
   primary: 'var(--nx-info, #4c8bf5)',
   secondary: 'var(--nx-border-strong, #3a4654)',
-  danger: '#b4553f',
+  danger: 'var(--nx-error, #b4553f)',
   link: 'var(--nx-border, #2a333d)',
 };
 
 const PRIORITY_COLOR: Record<string, string> = {
-  highest: 'var(--nx-error, #e0736b)',
-  high: '#e0a95f',
+  highest: 'var(--nx-error, #b91c1c)',
+  high: 'var(--nx-warning, #b45309)',
   normal: 'var(--nx-text-muted, #6b7784)',
   low: 'var(--nx-text-muted, #6b7784)',
   lowest: 'var(--nx-text-muted, #6b7784)',
@@ -187,7 +191,7 @@ export function NotificationRow({
           {row.sourceLabel ? <span>{row.sourceLabel}</span> : null}
           <span>{formatRelativeTime(row.createdAt, locale)}</span>
           {row.tags.slice(0, 3).map((tag) => (
-            <span key={tag} style={{ color: '#4c6480' }}>
+            <span key={tag} style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
               #{tag}
             </span>
           ))}

@@ -1602,7 +1602,7 @@ const SAFE_PARTITION_SESSIONS = ['persist:nexus', 'persist:nexus-chat', 'persist
 function resolveRendererUrl(): string {
   const devServer = process.env.NEXUS_RENDERER_URL;
   if (isDev && devServer) return devServer;
-  // Vite emits to dist/renderer/index.html (see vite.config.ts outDir), so from
+  // Vite emits to dist/renderer/index.html (see vite.config.mts outDir), so from
   // __dirname_ (dist-electron) it is a sibling `dist/` folder, not `renderer/`.
   return `file://${join(__dirname_, '../dist/renderer/index.html')}`;
 }

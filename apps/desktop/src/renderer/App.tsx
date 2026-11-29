@@ -452,7 +452,10 @@ export function App() {
                         notificationAttention > 0
                           ? 'var(--nx-warning, #fbbf24)'
                           : 'var(--nx-info, #4c8bf5)',
-                      color: 'var(--nx-bg-deep, #0b0f14)',
+                      color:
+                        notificationAttention > 0
+                          ? 'var(--nx-on-warning, #0b0f14)'
+                          : 'var(--nx-on-accent, #fff)',
                       fontSize: 11,
                       fontWeight: 600,
                     }}

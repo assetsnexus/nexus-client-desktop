@@ -8,6 +8,10 @@ import { parseCompanionHash, parseCompanionToolHash } from '../shared/companion.
 import { I18nProvider } from './i18n/index.js';
 import { createAssetFetch } from './asset-fetch.js';
 import './theme/theme.css';
+// The home dashboard renders `ChatHome` outside a `NexusChatApp`, so the chat
+// stylesheet must be part of the shell bundle (the Home tab otherwise falls back
+// to browser-native styles).
+import '@nexus/chat-react/style.css';
 
 // Register the main-process asset fetch for the character kit's avatar/VRM/
 // picture cache. The renderer cannot fetch a cross-origin region URL directly

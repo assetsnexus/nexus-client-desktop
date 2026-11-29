@@ -116,7 +116,7 @@ export function UploadRow({
     >
       <span
         title={label}
-        style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: '#d7e0ea' }}
+        style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--nx-text-soft, #cbd5e1)' }}
       >
         {label}
       </span>

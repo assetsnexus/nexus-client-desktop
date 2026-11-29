@@ -245,7 +245,7 @@ function homeCacheFromAdapter(adapter, opts) {
 }
 
 // src/assets.ts
-var DIRECT_URL = /^(https?:\/\/|blob:|data:|bfstorage:\/\/|\/static\/)/i;
+var DIRECT_URL = /^(https?:\/\/|blob:|data:|bfstorage:\/\/)/i;
 var FILE_ID = /^[a-f0-9]{24,32}$/i;
 var BF_STORAGE = /^bfstorage:\/\/(?:[^/]+\/)?([a-f0-9]{24,32})$/i;
 function isDirectAssetUrl(value) {
@@ -254,11 +254,15 @@ function isDirectAssetUrl(value) {
 function isFileIdRef(value) {
   return FILE_ID.test(value);
 }
-function resolvePublicAssetUrl(ref, baseUrl) {
+function resolvePublicAssetUrl(ref, baseUrl, portalBaseUrl) {
   const value = (ref ?? "").trim();
   if (!value) return void 0;
   if (DIRECT_URL.test(value)) return value;
   const base = (baseUrl ?? "").trim().replace(/\/+$/, "");
+  const portal = (portalBaseUrl ?? "").trim().replace(/\/+$/, "");
+  if (value.startsWith("/static/")) {
+    return portal ? `${portal}${value}` : value;
+  }
   if (!base) return value;
   if (value.startsWith("/")) return `${base}${value}`;
   return value;
@@ -279,13 +283,13 @@ async function resolveLogoUrl(ref, opts) {
       );
       const body = asRecord(raw);
       const url = firstStr(body.url, body.publicUrl, body.downloadUrl);
-      if (url) return resolvePublicAssetUrl(url, opts.baseUrl);
+      if (url) return resolvePublicAssetUrl(url, opts.baseUrl, opts.portalBaseUrl);
     } catch {
       return void 0;
     }
     return void 0;
   }
-  return resolvePublicAssetUrl(value, opts.baseUrl);
+  return resolvePublicAssetUrl(value, opts.baseUrl, opts.portalBaseUrl);
 }
 
 // src/identities.ts
@@ -473,6 +477,7 @@ async function hydrateSourceAvatars(items, ctx) {
         );
         const url = await resolveLogoUrl(firstStr(body.logoFileRef, body.logoUrl), {
           baseUrl: ctx.publicFilesBaseUrl,
+          portalBaseUrl: ctx.portalBaseUrl,
           command: ctx.command
         });
         if (url) resolved.set(appId, url);
@@ -509,21 +514,37 @@ var notificationsWidget = {
     const identities = appletIdentities(ctx, "all");
     const merged = [];
     let total = 0;
+    let unreadTotal = 0;
+    let attentionTotal = 0;
     let failed = 0;
     let firstError;
     await Promise.all(
       identities.map(async (identity) => {
         try {
-          const payload = unwrapCommandResult(
-            await sendAsIdentity(ctx, identity, "anx.notification.list", { limit: 4 })
-          );
-          const rows = listFrom(payload, "notifications").map(toItem).filter((item) => item !== null).map((item) => ({
+          const [latest, unread] = await Promise.all([
+            sendAsIdentity(ctx, identity, "anx.notification.list", { limit: 4 }).then(
+              unwrapCommandResult
+            ),
+            sendAsIdentity(ctx, identity, "anx.notification.list", {
+              unreadOnly: true,
+              limit: 50
+            }).then(unwrapCommandResult).catch(() => null)
+          ]);
+          const rows = listFrom(latest, "notifications").map(toItem).filter((item) => item !== null).map((item) => ({
             ...item,
             identityKey: identity.key,
             identityLabel: identity.label
           }));
           merged.push(...rows);
-          total += num(asRecord(payload).total) ?? rows.length;
+          total += num(asRecord(latest).total) ?? rows.length;
+          if (unread) {
+            const unreadItems = listFrom(unread, "notifications").map(toItem).filter((item) => item !== null);
+            unreadTotal += num(asRecord(unread).total) ?? unreadItems.length;
+            attentionTotal += unreadItems.filter((item) => item.attention).length;
+          } else {
+            unreadTotal += rows.filter((item) => !item.read).length;
+            attentionTotal += rows.filter((item) => !item.read && item.attention).length;
+          }
         } catch (error) {
           failed += 1;
           if (!firstError) firstError = error;
@@ -535,14 +556,29 @@ var notificationsWidget = {
       (item) => item.createdAt
     ).slice(0, 4);
     const hydrated = await hydrateSourceAvatars(items, ctx);
+    const stats = [
+      {
+        id: "unread",
+        labelKey: "home.notifications.unread",
+        value: unreadTotal,
+        tone: "muted"
+      },
+      {
+        id: "important",
+        labelKey: "home.notifications.important",
+        value: attentionTotal,
+        tone: attentionTotal > 0 ? "warning" : "muted"
+      }
+    ];
     if (!hydrated.length) {
       if (firstError && failed === identities.length) throw firstError;
-      return { status: "empty", data: [], total: 0, partial: failed > 0 };
+      return { status: "empty", data: [], total: 0, stats, partial: failed > 0 };
     }
     return {
       status: "ok",
       data: hydrated,
       total: Math.max(total, hydrated.length),
+      stats,
       partial: failed > 0
     };
   }
@@ -696,11 +732,29 @@ var appsWidget = {
       agents: Array.from(app.agents.values()),
       installedOnAgentIds: Array.from(app.installedOnAgentIds)
     }));
+    const brandingLogos = /* @__PURE__ */ new Map();
+    await Promise.all(
+      apps.filter((app) => !app.logoUrl).map(async (app) => {
+        try {
+          const body = asRecord(
+            unwrapCommandResult(
+              await ctx.command.send("anx.oauth2.client.public-branding", {
+                clientId: app.clientId
+              })
+            )
+          );
+          const ref = firstStr(body.logoFileRef, body.logoUrl);
+          if (ref) brandingLogos.set(app.clientId, ref);
+        } catch {
+        }
+      })
+    );
     const withLogos = await Promise.all(
       apps.map(async (app) => ({
         ...app,
-        logoUrl: await resolveLogoUrl(app.logoUrl, {
+        logoUrl: await resolveLogoUrl(app.logoUrl || brandingLogos.get(app.clientId), {
           baseUrl: ctx.publicFilesBaseUrl,
+          portalBaseUrl: ctx.portalBaseUrl,
           command: ctx.command
         })
       }))
@@ -962,7 +1016,10 @@ var recentFilesWidget = {
             )
           );
           const url = firstStr(body.url, body.publicUrl, body.downloadUrl);
-          return url ? { ...item, url: resolvePublicAssetUrl(url, ctx.publicFilesBaseUrl) } : item;
+          return url ? {
+            ...item,
+            url: resolvePublicAssetUrl(url, ctx.publicFilesBaseUrl, ctx.portalBaseUrl)
+          } : item;
         } catch {
           return item;
         }
@@ -1033,3 +1090,4 @@ function registerNativeHomeApplets() {
 }
 
 export { HOME_CACHE_TTL_MS, HomeCommandError, NATIVE_HOME_APPLETS, NATIVE_HOME_WIDGETS, WORK_VARIANTS, actionInboxWidget, appletCacheScope, appletIdentities, appsWidget, asArray, asRecord, bool, dedupeBy, defineHomeWidget as defineHomeApplet, defineHomeWidget, errorCode, errorMessage, fanOutIdentities, firstStr, getHomeWidgets as getHomeApplets, getHomeWidgets, homeCacheKey as homeAppletCacheKey, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget as loadHomeApplet, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget as readCachedHomeApplet, readCachedHomeWidget, recentFilesWidget, registerHomeWidget as registerHomeApplet, registerHomeWidgets as registerHomeApplets, registerHomeWidget, registerHomeWidgets, registerNativeHomeApplets, registerNativeHomeWidgets, resetHomeWidgets as resetHomeApplets, resetHomeWidgets, resolveHomeLayout as resolveHomeAppletLayout, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget as runHomeApplet, runHomeWidget, sendAsIdentity, sendAsIdentityKey, sortByDateDesc, str, unwrapCommandResult, workWidget, writeCachedHomeWidget as writeCachedHomeApplet, writeCachedHomeWidget };
+//# sourceMappingURL=index.js.map

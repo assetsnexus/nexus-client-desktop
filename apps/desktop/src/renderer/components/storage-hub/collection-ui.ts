@@ -15,9 +15,9 @@ export const collectionBadge: CSSProperties = {
   fontSize: 11,
   padding: '1px 7px',
   borderRadius: 999,
-  border: '1px solid #2f3b48',
+  border: '1px solid var(--nx-border, #2a333d)',
   color: 'var(--nx-text-secondary, #9aa7b5)',
-  background: '#131b23',
+  background: 'var(--nx-bg-deep, #0b0f14)',
   whiteSpace: 'nowrap',
 };
 

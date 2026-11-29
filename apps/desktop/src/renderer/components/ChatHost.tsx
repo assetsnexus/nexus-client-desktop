@@ -101,6 +101,8 @@ export function ChatHost({
   onNotificationsChanged?: () => void;
 }) {
   const [chat, setChat] = useState<NexusChat | null>(null);
+  /** OS-notification rail state, mirrored into the home Notifications applet. */
+  const [notificationsEnabled, setNotificationsEnabled] = useState<boolean | null>(null);
   const [client, setClient] = useState<ReturnType<typeof createRegionCommandClient> | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [conversationId, setConversationId] = useState<string | null>(null);
@@ -228,6 +230,29 @@ export function ChatHost({
     }),
     [auth],
   );
+
+  // OS/browser notification rail (separate from chat activity). The home
+  // Notifications applet mirrors the Settings toggle; a change writes the same
+  // `UiSettings.notifications.enabled` the tray and Settings section read.
+  useEffect(() => {
+    void bridge
+      .getUiSettings()
+      .then((ui) => setNotificationsEnabled(ui.notifications.enabled))
+      .catch(() => undefined);
+  }, []);
+  const toggleNotifications = useCallback((enabled: boolean) => {
+    setNotificationsEnabled(enabled);
+    void bridge
+      .getUiSettings()
+      .then((ui) =>
+        bridge.setUiSettings({ notifications: { ...ui.notifications, enabled } }),
+      )
+      .then((ui) => setNotificationsEnabled(ui.notifications.enabled))
+      .catch(() => undefined);
+  }, []);
+  const configureNotifications = useCallback(() => {
+    void bridge.openSettings('notifications');
+  }, []);
 
   const registeredTools = useMemo(
     () => [...DEFAULT_DESKTOP_TOOLS, ...AUDIO_TOOLS, ...localCommandTools(tools?.localCommands ?? [])],
@@ -1248,6 +1273,10 @@ export function ChatHost({
           headerActions: CompanionHeaderActions,
         }}
         homePublicFilesBaseUrl={apiBaseUrl}
+        homePortalBaseUrl={connection?.portalUrl ?? undefined}
+        notificationsEnabled={notificationsEnabled ?? undefined}
+        onToggleNotifications={toggleNotifications}
+        onConfigureNotifications={configureNotifications}
         onHomeOpenUrl={(url) => void bridge.openExternal(url)}
         onHomeOpenWidget={(widgetId) => {
           if (widgetId === 'notifications') onOpenView?.('notifications');

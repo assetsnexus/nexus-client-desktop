@@ -757,13 +757,13 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            background: 'rgba(15,20,25,0.82)',
+            background: 'color-mix(in srgb, var(--nx-bg, #0f1419) 82%, transparent)',
             border: '2px dashed var(--nx-accent, #3f7fd6)',
             borderRadius: 8,
             pointerEvents: 'none',
           }}
         >
-          <span style={{ color: '#cfe0f5', fontSize: 15, fontWeight: 600 }}>
+          <span style={{ color: 'var(--nx-text, #e8eef4)', fontSize: 15, fontWeight: 600 }}>
             Drop files or folders to upload
           </span>
         </div>
@@ -849,8 +849,8 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                         alignItems: 'center',
                         justifyContent: 'center',
                         borderRadius: 5,
-                        background: '#2b3a4d',
-                        color: '#cfe0f5',
+                        background: 'var(--nx-surface-raised, #1c2430)',
+                        color: 'var(--nx-text, #e8eef4)',
                         fontSize: 10,
                         fontWeight: 700,
                       }}
@@ -1352,10 +1352,10 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                       alignItems: 'center',
                       gap: 8,
                       padding: '4px 0',
-                      borderBottom: '1px solid #1e252d',
+                      borderBottom: '1px solid var(--nx-border-soft, #222b34)',
                     }}
                   >
-                    <span style={{ fontSize: 12, color: '#c7d2de', width: 52 }}>rev {r.revisionNo}</span>
+                    <span style={{ fontSize: 12, color: 'var(--nx-text-secondary, #9aa7b5)', width: 52 }}>rev {r.revisionNo}</span>
                     <span style={{ fontSize: 11, color: 'var(--nx-text-secondary, #8a97a5)', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {r.command}
                       {r.reason ? ` · ${r.reason}` : ''}
