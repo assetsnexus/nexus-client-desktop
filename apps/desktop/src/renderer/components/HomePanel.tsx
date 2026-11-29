@@ -60,6 +60,8 @@ export function HomePanel({
       role: string | null;
       deviceId: string | null;
       token: string;
+      avatarUrl: string | null;
+      orgLogo: string | null;
     }> | null
   >(null);
 
@@ -169,6 +171,7 @@ export function HomePanel({
       orgId: row.orgId ?? undefined,
       role: row.role ?? undefined,
       kind: (row.orgId ? 'org' : 'private') as 'org' | 'private',
+      avatarUrl: row.orgLogo ?? row.avatarUrl ?? undefined,
     }));
     if (rows.length) return rows;
     return [

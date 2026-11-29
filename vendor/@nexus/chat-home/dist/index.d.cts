@@ -36,6 +36,8 @@ type HomeIdentityRef = {
     orgId?: string;
     role?: string;
     kind: 'private' | 'org';
+    /** Already-resolved org logo (org identities) or owner avatar (private). */
+    avatarUrl?: string;
 };
 type HomeWidgetContext = {
     command: HomeCommandClient;
@@ -421,6 +423,8 @@ type HomeNotificationItem = {
     attention?: boolean;
     sourceLabel?: string;
     sourceKind?: string;
+    /** Org id carried by an `org` source, used to pick the membership logo. */
+    sourceOrgId?: string;
     avatarUrl?: string;
     tags?: string[];
     deepLink?: string;

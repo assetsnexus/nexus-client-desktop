@@ -456,6 +456,7 @@ function toItem(raw) {
     attention: notificationNeedsAttention(priority, rec.urgent === true),
     sourceLabel: firstStr(rec.sourceLabel, source.label, source.name),
     sourceKind: firstStr(rec.sourceKind, source.kind),
+    sourceOrgId: firstStr(source.orgId, rec.sourceOrgId),
     avatarUrl: firstStr(rec.avatarUrl, source.avatarUrl, asRecord(rec.data).avatarUrl),
     tags: tagsOf(rec),
     deepLink: deepLinkOf(rec),
@@ -467,7 +468,6 @@ async function hydrateSourceAvatars(items, ctx) {
   const appIds = Array.from(
     new Set(items.map((item) => item.appId).filter((id) => Boolean(id)))
   );
-  if (!appIds.length) return items;
   const resolved = /* @__PURE__ */ new Map();
   await Promise.all(
     appIds.map(async (appId) => {
@@ -487,10 +487,22 @@ async function hydrateSourceAvatars(items, ctx) {
       }
     })
   );
-  if (!resolved.size) return items;
-  return items.map(
-    (item) => item.appId && !item.avatarUrl && resolved.has(item.appId) ? { ...item, avatarUrl: resolved.get(item.appId) } : item
-  );
+  const identities = ctx.identities ?? [];
+  return items.map((item) => {
+    if (item.avatarUrl) return item;
+    if (item.appId && resolved.has(item.appId)) {
+      return { ...item, avatarUrl: resolved.get(item.appId) };
+    }
+    if (item.sourceKind === "org" && item.sourceOrgId) {
+      const hit = identities.find((identity) => identity.orgId === item.sourceOrgId);
+      if (hit?.avatarUrl) return { ...item, avatarUrl: hit.avatarUrl };
+    }
+    if (item.sourceKind === "user") {
+      const hit = identities.find((identity) => identity.kind === "private");
+      if (hit?.avatarUrl) return { ...item, avatarUrl: hit.avatarUrl };
+    }
+    return item;
+  });
 }
 function markReadAction(item) {
   if (item.read) return [];
