@@ -73,11 +73,14 @@ export function ChatHost({
   auth,
   connection,
   wakeActivation,
+  openAgentRequest,
 }: {
   auth: Extract<AuthState, { status: 'signed_in' }>;
   connection: DesktopConnectionConfig | null;
   /** A wake routed from the shell; a new token means a new activation to run. */
   wakeActivation?: { phrase: string; agentId: string | null; token: number } | null;
+  /** A "chat with app agent" hand-off from the Home tab. */
+  openAgentRequest?: { id: string; token: number } | null;
 }) {
   const [chat, setChat] = useState<NexusChat | null>(null);
   const [client, setClient] = useState<ReturnType<typeof createRegionCommandClient> | null>(null);
@@ -1061,6 +1064,33 @@ export function ChatHost({
       phrase: routePhrase,
     });
   }, [routeToken, routeAgentId, routePhrase]);
+
+  /**
+   * Open an app agent requested by the Home tab. The token makes a repeated
+   * pick of the same agent act again; `openContact` itself resumes the latest
+   * thread (or creates one) on the same rails the sidebar uses.
+   */
+  const homeAgentToken = openAgentRequest?.token ?? 0;
+  const homeAgentId = openAgentRequest?.id ?? null;
+  const openedHomeAgentTokenRef = useRef(0);
+  useEffect(() => {
+    if (!chat || !homeAgentId || !homeAgentToken) return;
+    if (openedHomeAgentTokenRef.current === homeAgentToken) return;
+    openedHomeAgentTokenRef.current = homeAgentToken;
+    void (async () => {
+      try {
+        await chat.openContact(homeAgentId);
+        const conversationId = chat.getState().conversationId;
+        if (!conversationId) return;
+        await chat.loadThreadHistory(conversationId, { limit: 50 }).catch(() => undefined);
+        await chat
+          .streamInit({ conversationId, contactId: homeAgentId })
+          .catch(() => undefined);
+      } catch {
+        // The Chat tab is still shown; the user can retry from the list.
+      }
+    })();
+  }, [chat, homeAgentId, homeAgentToken]);
 
   const dismissQueued = useCallback((id: string) => {
     setQueued((prev) => {

@@ -1,0 +1,675 @@
+'use strict';
+
+// src/command.ts
+var HomeCommandError = class extends Error {
+  constructor(input) {
+    super(input.message);
+    this.name = "HomeCommandError";
+    this.kind = input.kind;
+    this.code = input.code;
+    this.status = input.status;
+    this.elevation = input.elevation;
+    this.dataAccessApproval = input.dataAccessApproval;
+    this.details = input.details;
+  }
+};
+function record(value) {
+  return value && typeof value === "object" ? value : null;
+}
+function unwrapCommandResult(result) {
+  const rec = record(result);
+  if (!rec) return result;
+  if (rec.ok === false) {
+    const kind = typeof rec.kind === "string" ? rec.kind : void 0;
+    const message = typeof rec.message === "string" && rec.message.trim() ? rec.message : "The command failed";
+    throw new HomeCommandError({
+      message,
+      kind,
+      code: typeof rec.code === "string" ? rec.code : void 0,
+      elevation: rec.permissionElevation,
+      dataAccessApproval: rec.dataAccessApproval,
+      details: rec.error ?? rec
+    });
+  }
+  if (typeof rec.responseCode === "number" && rec.responseCode >= 400) {
+    const errors = Array.isArray(rec.errorObjects) ? rec.errorObjects : [];
+    const first = record(errors[0]);
+    throw new HomeCommandError({
+      message: typeof first?.message === "string" && first.message.trim() ? first.message : `The command returned ${rec.responseCode}`,
+      status: rec.responseCode,
+      code: typeof first?.code === "string" ? first.code : void 0,
+      details: rec
+    });
+  }
+  return rec.data ?? rec.responseObject ?? result;
+}
+function asArray(value) {
+  return listFrom(value);
+}
+function listFrom(value, ...keys) {
+  if (Array.isArray(value)) return value;
+  const rec = record(value);
+  if (!rec) return [];
+  for (const key of [...keys, "items", "rows", "results", "objects", "options"]) {
+    if (Array.isArray(rec[key])) return rec[key];
+  }
+  return [];
+}
+function asRecord(value) {
+  return record(value) ?? {};
+}
+function str(value) {
+  if (typeof value === "string" && value.trim()) return value.trim();
+  if (typeof value === "number" && Number.isFinite(value)) return String(value);
+  return void 0;
+}
+function num(value) {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim() && Number.isFinite(Number(value))) {
+    return Number(value);
+  }
+  return void 0;
+}
+function bool(value) {
+  return typeof value === "boolean" ? value : void 0;
+}
+function firstStr(...values) {
+  for (const value of values) {
+    const hit = str(value);
+    if (hit) return hit;
+  }
+  return void 0;
+}
+function iso(value) {
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? void 0 : value.toISOString();
+  const s = str(value);
+  if (!s) return void 0;
+  const at = Date.parse(s);
+  return Number.isNaN(at) ? s : new Date(at).toISOString();
+}
+
+// src/permissions.ts
+var PERMISSION_HINT = /(permission|forbidden|unauthori[sz]ed|not authorized|access denied|elevation|grant required|not installed|install the app|no .* access|insufficient (scope|role))/i;
+function installClientId(details) {
+  const rec = asRecord(details);
+  const action = asRecord(rec.action);
+  const fromAction = str(action.clientId) || str(action.appClientId);
+  if (fromAction) return fromAction;
+  return str(rec.clientId) || str(rec.appClientId) || str(rec.oauthClientId) || str(asRecord(rec.data).clientId);
+}
+function isPermissionError(error) {
+  if (error instanceof HomeCommandError) {
+    if (error.kind === "permission_elevation_required" || error.kind === "data_access_approval_required" || error.kind === "sca_required") {
+      return true;
+    }
+    if (error.status === 401 || error.status === 403) return true;
+    const haystack = `${error.code ?? ""} ${error.message}`;
+    return PERMISSION_HINT.test(haystack);
+  }
+  const message = error instanceof Error ? error.message : String(error ?? "");
+  return PERMISSION_HINT.test(message);
+}
+function normalizePermissionGap(error, command) {
+  if (!isPermissionError(error)) return null;
+  const err = error instanceof HomeCommandError ? error : new HomeCommandError({
+    message: error instanceof Error ? error.message : "Access denied",
+    details: error
+  });
+  const clientId = installClientId(err.details);
+  if (clientId && /(install|not installed|no nexus grant)/i.test(`${err.code ?? ""} ${err.message}`)) {
+    return {
+      kind: "install_app",
+      clientId,
+      message: err.message,
+      appName: str(asRecord(err.details).appName) || str(asRecord(err.details).name)
+    };
+  }
+  if (err.kind === "permission_elevation_required") {
+    return {
+      kind: "grant",
+      message: err.message,
+      command,
+      elevation: err.elevation
+    };
+  }
+  if (err.kind === "data_access_approval_required" || err.kind === "sca_required") {
+    return {
+      kind: "grant",
+      message: err.message,
+      command,
+      elevation: err.dataAccessApproval ?? err.elevation
+    };
+  }
+  if (err.status === 401 || err.status === 403 || /org|tenant|membership/i.test(err.message)) {
+    return { kind: "org_access", message: err.message };
+  }
+  return { kind: "grant", message: err.message, command, elevation: err.elevation };
+}
+function errorMessage(error) {
+  if (error instanceof Error && error.message) return error.message;
+  const rec = asRecord(error);
+  return str(rec.message) || "Something went wrong";
+}
+function errorCode(error) {
+  if (error instanceof HomeCommandError) return error.code ?? error.kind;
+  return str(asRecord(error).code);
+}
+
+// src/cache.ts
+var HOME_CACHE_TTL_MS = 5 * 60 * 1e3;
+function homeCacheKey(widgetId, identityKey, variant) {
+  const base = `home:${widgetId}:${identityKey || "anon"}`;
+  return variant ? `${base}:${variant}` : base;
+}
+function isWidgetResult(value) {
+  const rec = asRecord(value);
+  return typeof rec.status === "string" && ["ok", "empty", "permission", "error"].includes(rec.status);
+}
+async function readCachedHomeWidget(cache, key) {
+  let raw;
+  try {
+    raw = await cache.get(key);
+  } catch {
+    return null;
+  }
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    return isWidgetResult(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+async function writeCachedHomeWidget(cache, key, result, ttlMs = HOME_CACHE_TTL_MS) {
+  if (result.status === "permission" || result.status === "error") return;
+  try {
+    await cache.set(key, JSON.stringify(result), ttlMs);
+  } catch {
+  }
+}
+async function runHomeWidget(def, ctx, opts) {
+  const fetchedAt = ctx.now ? ctx.now() : Date.now();
+  try {
+    const result = await def.load(ctx, opts);
+    return { ...result, fetchedAt };
+  } catch (error) {
+    const gap = normalizePermissionGap(error, def.id);
+    if (gap) {
+      return {
+        status: "permission",
+        gap,
+        error: { code: errorCode(error), message: errorMessage(error) },
+        fetchedAt
+      };
+    }
+    return {
+      status: "error",
+      error: { code: errorCode(error), message: errorMessage(error) },
+      fetchedAt
+    };
+  }
+}
+async function loadHomeWidget(def, ctx, opts) {
+  const cacheKey = homeCacheKey(def.id, ctx.identity.key, opts?.variant);
+  const cached = await readCachedHomeWidget(ctx.cache, cacheKey);
+  const fresh = await runHomeWidget(def, ctx, opts);
+  await writeCachedHomeWidget(ctx.cache, cacheKey, fresh, opts?.ttlMs);
+  return { cached, fresh, cacheKey };
+}
+
+// src/adapter.ts
+function homeCacheFromAdapter(adapter, opts) {
+  const now = opts?.now ?? (() => Date.now());
+  return {
+    async get(key) {
+      const raw = await adapter.get(key);
+      if (raw == null) return null;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && typeof parsed.v === "string") {
+          const exp = parsed.__homeExp;
+          if (typeof exp === "number" && exp > 0 && exp <= now()) return null;
+          return parsed.v;
+        }
+      } catch {
+      }
+      return raw;
+    },
+    async set(key, value, ttlMs) {
+      const ttl = ttlMs ?? opts?.defaultTtlMs ?? 0;
+      const envelope = {
+        v: value,
+        ...ttl > 0 ? { __homeExp: now() + ttl } : {}
+      };
+      await adapter.set(key, JSON.stringify(envelope));
+    }
+  };
+}
+
+// src/registry.ts
+var registry = /* @__PURE__ */ new Map();
+function defineHomeWidget(def) {
+  if (!def?.id) throw new Error("A home widget needs a stable id");
+  if (typeof def.load !== "function") {
+    throw new Error(`Home widget "${def.id}" needs a load() function`);
+  }
+  return def;
+}
+function registerHomeWidget(def) {
+  registry.set(def.id, defineHomeWidget(def));
+}
+function registerHomeWidgets(defs) {
+  for (const def of defs) registerHomeWidget(def);
+}
+function getHomeWidgets() {
+  return Array.from(registry.values());
+}
+function resetHomeWidgets() {
+  registry.clear();
+}
+function orderOf(def, config) {
+  const explicit = config.order?.[def.id];
+  if (typeof explicit === "number" && Number.isFinite(explicit)) return explicit;
+  return typeof def.order === "number" && Number.isFinite(def.order) ? def.order : 100;
+}
+function resolveHomeLayout(config = {}, defs = getHomeWidgets()) {
+  const byId = /* @__PURE__ */ new Map();
+  for (const def of defs) if (!byId.has(def.id)) byId.set(def.id, def);
+  const hidden = new Set(config.hidden ?? []);
+  const explicitIds = (config.widgets ?? []).filter((id) => byId.has(id));
+  const explicitSet = new Set(explicitIds);
+  const explicit = explicitIds.map((id) => byId.get(id));
+  const rest = Array.from(byId.values()).filter(
+    (def) => !explicitSet.has(def.id) && !hidden.has(def.id) && def.defaultVisible !== false
+  );
+  rest.sort(
+    (a, b) => orderOf(a, config) - orderOf(b, config) || a.id.localeCompare(b.id)
+  );
+  return [...explicit, ...rest].filter((def) => !hidden.has(def.id));
+}
+
+// src/widgets/notifications.ts
+var DEEP_LINK_KEYS = ["deepLink", "deep_link", "url", "link", "href"];
+function deepLinkOf(rec) {
+  for (const container of [rec, asRecord(rec.data), asRecord(rec.presentation), asRecord(rec.meta)]) {
+    for (const key of DEEP_LINK_KEYS) {
+      const hit = firstStr(container[key]);
+      if (hit) return hit;
+    }
+  }
+  return void 0;
+}
+function toItem(raw) {
+  const rec = asRecord(raw);
+  const id = firstStr(rec.id, rec._id, rec.notificationId);
+  const title = firstStr(rec.title);
+  if (!id || !title) return null;
+  const actions = listFrom(rec, "actions");
+  return {
+    id,
+    title,
+    body: str(rec.body),
+    createdAt: iso(rec.createdAt),
+    read: Boolean(rec.readAt) || rec.read === true,
+    priority: str(rec.priority),
+    type: str(rec.type),
+    urgent: rec.urgent === true,
+    deepLink: deepLinkOf(rec),
+    appId: firstStr(rec.oauthClientId, asRecord(rec.source).clientId),
+    actionCount: actions.length || void 0
+  };
+}
+var notificationsWidget = {
+  id: "notifications",
+  titleKey: "home.notifications.title",
+  order: 10,
+  refreshOn: ["notification", "notification:unread"],
+  async load(ctx) {
+    const payload = unwrapCommandResult(
+      await ctx.command.send("anx.notification.list", { unreadOnly: true, limit: 8 })
+    );
+    const items = listFrom(payload, "notifications").map(toItem).filter((item) => item !== null).slice(0, 8);
+    return items.length ? { status: "ok", data: items } : { status: "empty", data: [] };
+  }
+};
+
+// src/widgets/apps.ts
+async function settle(fn) {
+  try {
+    return { ok: true, value: await fn() };
+  } catch (error) {
+    return { ok: false, error };
+  }
+}
+function agentOf(raw) {
+  const rec = asRecord(raw);
+  const id = firstStr(rec.employeeId, rec.id, rec._id);
+  const name = firstStr(rec.name, rec.title);
+  if (!id || !name) return null;
+  const pictures = listFrom(rec, "profilePictures");
+  const primary = pictures.find((p) => asRecord(p).primary === true) ?? pictures[0];
+  return {
+    id,
+    employeeId: firstStr(rec.employeeId),
+    name,
+    title: str(rec.title),
+    avatarUrl: firstStr(rec.profilePictureUrl, asRecord(primary).url) || void 0
+  };
+}
+function appOf(raw) {
+  const rec = asRecord(raw);
+  const clientId = firstStr(rec.clientId, rec.oauthClientId, rec.appClientId);
+  const name = firstStr(rec.clientName, rec.name, rec.appName);
+  if (!clientId || !name) return null;
+  return {
+    clientId,
+    name,
+    logoUrl: firstStr(rec.clientLogoFileRef, rec.logoUrl, rec.logoFileRef),
+    homepageUrl: firstStr(
+      rec.clientHomepageUrl,
+      rec.homepageUrl,
+      asRecord(rec.portalLauncher).url
+    ),
+    tagline: firstStr(rec.clientTagline, rec.tagline)
+  };
+}
+var appsWidget = {
+  id: "apps",
+  titleKey: "home.apps.title",
+  order: 20,
+  refreshOn: ["app-install", "app-grant", "agent"],
+  async load(ctx) {
+    const grants = unwrapCommandResult(
+      await ctx.command.send("anx.oauth2.grants.list", {
+        status: "active",
+        limit: 100
+      })
+    );
+    const [orgAgents, publicAgents, installs] = await Promise.all([
+      settle(
+        () => ctx.command.send("anx.ai-agents.virtual-employees.list", {}).then(unwrapCommandResult)
+      ),
+      settle(
+        () => ctx.command.send("anx.ai-agents.virtual-employees.list-public", {}).then(unwrapCommandResult)
+      ),
+      settle(
+        () => ctx.command.send("anx.ai-agents.app-installs.list", {}).then(unwrapCommandResult)
+      )
+    ]);
+    const agentsById = /* @__PURE__ */ new Map();
+    for (const rail of [orgAgents, publicAgents]) {
+      if (!rail.ok) continue;
+      for (const raw of listFrom(rail.value, "virtualEmployees", "employees", "agents")) {
+        const rec = asRecord(raw);
+        const agent = agentOf(rec);
+        if (!agent) continue;
+        const key = agent.employeeId || agent.id;
+        if (agentsById.has(key)) continue;
+        agentsById.set(key, {
+          ...agent,
+          oauthClientId: firstStr(rec.oauthClientId, rec.appClientId)
+        });
+      }
+    }
+    const installsByApp = /* @__PURE__ */ new Map();
+    if (installs.ok) {
+      for (const raw of listFrom(installs.value, "installs")) {
+        const rec = asRecord(raw);
+        if (rec.enabled === false) continue;
+        const clientId = firstStr(rec.oauthClientId, rec.clientId);
+        const target = asRecord(rec.target);
+        const agentId = firstStr(target.veId, target.systemKey, rec.targetKey);
+        if (!clientId) continue;
+        const bucket = installsByApp.get(clientId) ?? [];
+        if (agentId && !bucket.includes(agentId)) bucket.push(agentId);
+        installsByApp.set(clientId, bucket);
+      }
+    }
+    const seen = /* @__PURE__ */ new Set();
+    const apps = [];
+    for (const raw of listFrom(grants, "items", "grants")) {
+      const base = appOf(raw);
+      if (!base || seen.has(base.clientId)) continue;
+      seen.add(base.clientId);
+      const agents = Array.from(agentsById.values()).filter((agent) => agent.oauthClientId === base.clientId).map(({ oauthClientId: _drop, ...agent }) => agent);
+      apps.push({
+        ...base,
+        agents,
+        installedOnAgentIds: installsByApp.get(base.clientId) ?? []
+      });
+    }
+    return apps.length ? {
+      status: "ok",
+      data: apps,
+      partial: !orgAgents.ok || !publicAgents.ok || !installs.ok
+    } : { status: "empty", data: [] };
+  }
+};
+
+// src/widgets/work.ts
+var WORK_VARIANTS = [
+  { id: "tasks", titleKey: "home.work.tasks" },
+  { id: "notes", titleKey: "home.work.notes" },
+  { id: "crm", titleKey: "home.work.crm" }
+];
+function deepLinkOf2(rec) {
+  const direct = firstStr(rec.deepLink, rec.url, rec.href);
+  if (direct) return direct;
+  for (const link of listFrom(rec, "links")) {
+    const url = firstStr(asRecord(link).url, asRecord(link).deepLink);
+    if (url) return url;
+  }
+  return void 0;
+}
+function taskOf(raw) {
+  const rec = asRecord(raw);
+  const id = firstStr(rec.id, rec._id, rec.taskId);
+  const title = firstStr(rec.title);
+  if (!id || !title) return null;
+  return {
+    id,
+    kind: "task",
+    title,
+    subtitle: str(rec.description),
+    status: str(rec.status),
+    priority: str(rec.priority),
+    dueAt: iso(rec.dueDate),
+    updatedAt: iso(rec.updatedAt),
+    deepLink: deepLinkOf2(rec)
+  };
+}
+function noteOf(raw) {
+  const rec = asRecord(raw);
+  const id = firstStr(rec.id, rec._id, rec.noteId);
+  const title = firstStr(rec.title);
+  if (!id || !title) return null;
+  const body = str(rec.body);
+  return {
+    id,
+    kind: "note",
+    title,
+    subtitle: body ? body.slice(0, 160) : void 0,
+    updatedAt: iso(rec.updatedAt),
+    deepLink: deepLinkOf2(rec)
+  };
+}
+function crmOf(raw) {
+  const rec = asRecord(raw);
+  const id = firstStr(rec.id, rec._id, rec.interactionId);
+  const leadTitle = firstStr(rec.leadTitle);
+  const subject = firstStr(rec.subject);
+  const content = str(rec.content);
+  const title = subject || leadTitle || (content ? content.slice(0, 80) : void 0);
+  if (!id || !title) return null;
+  return {
+    id,
+    kind: "crm",
+    title,
+    subtitle: leadTitle && leadTitle !== title ? leadTitle : content?.slice(0, 160),
+    status: firstStr(rec.type, rec.direction),
+    updatedAt: iso(rec.createdAt),
+    deepLink: deepLinkOf2(rec)
+  };
+}
+function orgGap(kind) {
+  return {
+    status: "permission",
+    data: [],
+    gap: {
+      kind: "org_access",
+      message: `${kind} are only available inside an organisation.`
+    }
+  };
+}
+var workWidget = {
+  id: "work",
+  titleKey: "home.work.title",
+  order: 30,
+  defaultVariant: "tasks",
+  variants: WORK_VARIANTS.map((v) => ({ id: v.id, titleKey: v.titleKey })),
+  refreshOn: ["task", "note", "crm"],
+  async load(ctx, opts) {
+    const variant = opts?.variant || "tasks";
+    if (variant === "notes") {
+      const payload2 = unwrapCommandResult(
+        await ctx.command.send("anx.notes.list", { limit: 6 })
+      );
+      const items2 = listFrom(payload2).map(noteOf).filter((item) => item !== null).slice(0, 6);
+      return items2.length ? { status: "ok", data: items2 } : { status: "empty", data: [] };
+    }
+    if (!ctx.identity.orgId) return orgGap(variant);
+    if (variant === "crm") {
+      const payload2 = unwrapCommandResult(
+        await ctx.command.send("anx.crm.interaction.recent", {
+          orgId: ctx.identity.orgId,
+          limit: 6
+        })
+      );
+      const items2 = listFrom(payload2).map(crmOf).filter((item) => item !== null).slice(0, 6);
+      return items2.length ? { status: "ok", data: items2 } : { status: "empty", data: [] };
+    }
+    const payload = unwrapCommandResult(
+      await ctx.command.send("anx.tasks.list", {
+        orgId: ctx.identity.orgId,
+        limit: 6
+      })
+    );
+    const items = listFrom(payload).map(taskOf).filter((item) => item !== null).slice(0, 6);
+    return items.length ? { status: "ok", data: items } : { status: "empty", data: [] };
+  }
+};
+
+// src/widgets/recent-files.ts
+function toItem2(raw) {
+  const rec = asRecord(raw);
+  const id = firstStr(rec._id, rec.id, rec.fileId);
+  const name = firstStr(rec.originalName, rec.name, rec.fileName);
+  if (!id || !name) return null;
+  const workspaceId = firstStr(rec.workspaceId);
+  return {
+    id,
+    name,
+    module: firstStr(rec.module),
+    contentType: firstStr(rec.contentType, rec.mimeType),
+    sizeBytes: num(rec.sizeBytes),
+    updatedAt: iso(rec.updatedAt) ?? iso(rec.createdAt),
+    workspaceId,
+    openPath: workspaceId ? `bfstorage://${workspaceId}/${id}` : void 0
+  };
+}
+var recentFilesWidget = {
+  id: "recent-files",
+  titleKey: "home.recentFiles.title",
+  order: 40,
+  refreshOn: ["file", "storage"],
+  async load(ctx) {
+    const payload = unwrapCommandResult(
+      await ctx.command.send("anx.file.list", { limit: 6, sort: "recent" })
+    );
+    const items = listFrom(payload).map(toItem2).filter((item) => item !== null).slice(0, 6);
+    return items.length ? { status: "ok", data: items } : { status: "empty", data: [] };
+  }
+};
+
+// src/widgets/action-inbox.ts
+function toItem3(raw) {
+  const rec = asRecord(raw);
+  const title = firstStr(rec.title);
+  if (!title) return null;
+  const source = firstStr(rec.source) || "nexus";
+  const id = firstStr(rec.itemId, rec.id, rec._id) || `${source}:${title}`;
+  const actions = listFrom(rec, "actions").map((a) => firstStr(a)).filter((a) => Boolean(a));
+  return {
+    id,
+    source,
+    title,
+    subtitle: firstStr(rec.subtitle),
+    urgency: firstStr(rec.urgency),
+    priority: firstStr(rec.priority, rec.priorityLabel),
+    dueAt: iso(rec.dueAt),
+    deepLink: firstStr(rec.deepLink, rec.url),
+    actions
+  };
+}
+var actionInboxWidget = {
+  id: "action-inbox",
+  titleKey: "home.actions.title",
+  order: 50,
+  defaultVisible: false,
+  refreshOn: ["approval", "notification", "security"],
+  async load(ctx) {
+    const payload = unwrapCommandResult(
+      await ctx.command.send("anx.action-inbox.list", { limit: 6 })
+    );
+    const items = listFrom(payload).map(toItem3).filter((item) => item !== null).slice(0, 6);
+    return items.length ? { status: "ok", data: items } : { status: "empty", data: [] };
+  }
+};
+
+// src/index.ts
+var NATIVE_HOME_WIDGETS = [
+  notificationsWidget,
+  appsWidget,
+  workWidget,
+  recentFilesWidget,
+  actionInboxWidget
+];
+function registerNativeHomeWidgets() {
+  registerHomeWidgets(NATIVE_HOME_WIDGETS);
+}
+
+exports.HOME_CACHE_TTL_MS = HOME_CACHE_TTL_MS;
+exports.HomeCommandError = HomeCommandError;
+exports.NATIVE_HOME_WIDGETS = NATIVE_HOME_WIDGETS;
+exports.WORK_VARIANTS = WORK_VARIANTS;
+exports.actionInboxWidget = actionInboxWidget;
+exports.appsWidget = appsWidget;
+exports.asArray = asArray;
+exports.asRecord = asRecord;
+exports.bool = bool;
+exports.defineHomeWidget = defineHomeWidget;
+exports.errorCode = errorCode;
+exports.errorMessage = errorMessage;
+exports.firstStr = firstStr;
+exports.getHomeWidgets = getHomeWidgets;
+exports.homeCacheFromAdapter = homeCacheFromAdapter;
+exports.homeCacheKey = homeCacheKey;
+exports.isPermissionError = isPermissionError;
+exports.iso = iso;
+exports.listFrom = listFrom;
+exports.loadHomeWidget = loadHomeWidget;
+exports.normalizePermissionGap = normalizePermissionGap;
+exports.notificationsWidget = notificationsWidget;
+exports.num = num;
+exports.readCachedHomeWidget = readCachedHomeWidget;
+exports.recentFilesWidget = recentFilesWidget;
+exports.registerHomeWidget = registerHomeWidget;
+exports.registerHomeWidgets = registerHomeWidgets;
+exports.registerNativeHomeWidgets = registerNativeHomeWidgets;
+exports.resetHomeWidgets = resetHomeWidgets;
+exports.resolveHomeLayout = resolveHomeLayout;
+exports.runHomeWidget = runHomeWidget;
+exports.str = str;
+exports.unwrapCommandResult = unwrapCommandResult;
+exports.workWidget = workWidget;
+exports.writeCachedHomeWidget = writeCachedHomeWidget;

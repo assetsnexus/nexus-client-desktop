@@ -4,6 +4,7 @@ import { LoginForm } from './components/LoginForm.js';
 import { ChatHost } from './components/ChatHost.js';
 import { ApprovalsPanel } from './components/ApprovalsPanel.js';
 import { NotificationsPanel } from './components/NotificationsPanel.js';
+import { HomePanel } from './components/HomePanel.js';
 import { SettingsPanel } from './components/SettingsPanel.js';
 import { StorageHubPanel } from './components/storage-hub/StorageHubPanel.js';
 import { IdentitySwitcher } from './components/IdentitySwitcher.js';
@@ -33,7 +34,7 @@ import nexusLogoOnLight from './assets/nexus-logo-on-light.png';
 import nexusLogoOnDark from './assets/nexus-logo-on-dark.png';
 
 /** Shell tabs, in display order. */
-const views = ['chat', 'notifications', 'approvals', 'storage', 'calendar', 'meetings'] as const;
+const views = ['home', 'chat', 'notifications', 'approvals', 'storage', 'calendar', 'meetings'] as const;
 
 const shellStyle: CSSProperties = {
   height: '100vh',
@@ -120,6 +121,14 @@ export function App() {
    */
   const [storageSection, setStorageSection] = useState<StorageHubSectionId | null>(null);
   const [view, setView] = useState<(typeof views)[number]>('chat');
+  /**
+   * A "chat with app agent" hand-off from the Home tab. The token forces
+   * ChatHost to act even when the same agent is picked twice.
+   */
+  const [homeAgentRequest, setHomeAgentRequest] = useState<{
+    id: string;
+    token: number;
+  } | null>(null);
   const [showIdentities, setShowIdentities] = useState(false);
   const [version, setVersion] = useState('');
   const [openRoomId, setOpenRoomId] = useState<string | null>(null);
@@ -340,6 +349,7 @@ export function App() {
     shouldShowSandboxBadge({ regionEnvironment: regionEnv, buildEnvironment: null });
 
   const tabLabels: Record<(typeof views)[number], MessageKey> = {
+    home: 'shell.tab.home',
     chat: 'shell.tab.chat',
     notifications: 'shell.tab.notifications',
     approvals: 'shell.tab.approvals',
@@ -539,6 +549,18 @@ export function App() {
                   connection={connection}
                   onClose={() => setOpenRoomId(null)}
                 />
+              ) : view === 'home' ? (
+                <HomePanel
+                  auth={auth}
+                  connection={connection}
+                  onOpenAgent={(agentId) => {
+                    setHomeAgentRequest((prev) => ({
+                      id: agentId,
+                      token: (prev?.token ?? 0) + 1,
+                    }));
+                    setView('chat');
+                  }}
+                />
               ) : view === 'notifications' ? (
                 <NotificationsPanel
                   onOpenConversation={() => {
@@ -563,7 +585,12 @@ export function App() {
               ) : view === 'meetings' ? (
                 <MeetingsPanel onOpenRoom={setOpenRoomId} />
               ) : (
-                <ChatHost auth={auth} connection={connection} wakeActivation={wakeActivation} />
+                <ChatHost
+                  auth={auth}
+                  connection={connection}
+                  wakeActivation={wakeActivation}
+                  openAgentRequest={homeAgentRequest}
+                />
               )
             ) : (
               <LoginForm

@@ -35,6 +35,7 @@
     "@nexus/character-react": "*",
     "@nexus/character-ui-kit": "*",
     "@nexus/chat-core": "*",
+    "@nexus/chat-home": "*",
     "@nexus/chat-react": "*",
     "@nexus/client-tools": "*",
     "@nexus/cluster-scene-react": "*",
