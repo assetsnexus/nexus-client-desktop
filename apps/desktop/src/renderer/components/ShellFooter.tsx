@@ -1,8 +1,7 @@
 /**
- * Thin shell footer: the company/organisation credit line for the main window.
+ * Thin shell footer: product links on the left, company credit on the right.
  *
- * Kept visually quieter than the login/settings `BrandFooter` (single row, 10px,
- * muted, no wrapping) so it reads as chrome rather than content. Brand names are
+ * One 20px muted row so it reads as chrome rather than content. Brand names are
  * proper nouns and are not translated; links open in the system browser.
  */
 
@@ -12,8 +11,8 @@ import { bridge } from '../bridge.js';
 const bar: CSSProperties = {
   display: 'flex',
   alignItems: 'center',
-  justifyContent: 'center',
-  gap: 2,
+  justifyContent: 'space-between',
+  gap: 12,
   minHeight: 20,
   padding: '2px 12px',
   borderTop: '1px solid var(--nx-border-soft, #222b34)',
@@ -24,7 +23,22 @@ const bar: CSSProperties = {
   flexShrink: 0,
   overflow: 'hidden',
   whiteSpace: 'nowrap',
+};
+
+const left: CSSProperties = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 2,
+  minWidth: 0,
+  overflow: 'hidden',
   textOverflow: 'ellipsis',
+};
+
+const right: CSSProperties = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 2,
+  flexShrink: 0,
 };
 
 const link: CSSProperties = {
@@ -38,31 +52,47 @@ const link: CSSProperties = {
   textDecoration: 'none',
 };
 
-const sep: CSSProperties = { opacity: 0.5 };
+const sep: CSSProperties = { opacity: 0.5, padding: '0 1px' };
+
+const LEFT_LINKS: Array<{ label: string; url: string }> = [
+  { label: 'AssetsNexus.org', url: 'https://assetsnexus.org' },
+  { label: 'Xchange', url: 'https://nexus.xchange.eco' },
+  { label: 'OmniBot.ai', url: 'https://omnibot.ai' },
+];
 
 export function ShellFooter() {
   return (
     <footer aria-label="Nexus credits" style={bar}>
-      <span>© 2026</span>
-      <button
-        type="button"
-        style={link}
-        title="https://blueaxionlabs.com/"
-        onClick={() => void bridge.openExternal('https://blueaxionlabs.com/')}
-      >
-        Blue Axion Labs
-      </button>
-      <span aria-hidden style={sep}>
-        ,
+      <span style={left}>
+        {LEFT_LINKS.map((item, index) => (
+          <span key={item.url} style={{ display: 'inline-flex', alignItems: 'center' }}>
+            {index > 0 ? (
+              <span aria-hidden style={sep}>
+                ·
+              </span>
+            ) : null}
+            <button
+              type="button"
+              style={link}
+              title={item.url}
+              onClick={() => void bridge.openExternal(item.url)}
+            >
+              {item.label}
+            </button>
+          </span>
+        ))}
       </span>
-      <button
-        type="button"
-        style={link}
-        title="https://assetsnexus.org"
-        onClick={() => void bridge.openExternal('https://assetsnexus.org')}
-      >
-        AssetsNexus.org
-      </button>
+      <span style={right}>
+        <span>© 2026</span>
+        <button
+          type="button"
+          style={link}
+          title="https://blueaxionlabs.com/"
+          onClick={() => void bridge.openExternal('https://blueaxionlabs.com/')}
+        >
+          Blue Axion Labs
+        </button>
+      </span>
     </footer>
   );
 }
