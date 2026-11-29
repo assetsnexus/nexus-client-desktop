@@ -431,7 +431,7 @@ function deepLinkOf(rec) {
   return void 0;
 }
 function tagsOf(rec) {
-  const tags = listFrom(rec, "tags").map((tag) => str(tag)).filter((tag) => Boolean(tag));
+  const tags = listFrom(rec, "tags").map((tag2) => str(tag2)).filter((tag2) => Boolean(tag2));
   return tags.length ? tags : void 0;
 }
 function toItem(raw) {
@@ -584,8 +584,263 @@ var notificationsWidget = {
   }
 };
 
-// src/widgets/apps.ts
+// src/widgets/recent-messages.ts
+var RECENT_MESSAGE_VARIANTS = [
+  { id: "unread", titleKey: "home.recentMessages.unread" },
+  { id: "pending", titleKey: "home.recentMessages.pending" }
+];
+var GATE_LABEL = {
+  first_contact: "First contact",
+  new_conversation: "New conversation",
+  outbound_message: "Outbound message",
+  contact_reach: "Contact reach",
+  supervisor_join: "Supervisor join",
+  conversation_access: "Conversation access",
+  tool_call: "Tool call"
+};
 async function settle(fn) {
+  try {
+    return await fn();
+  } catch {
+    return null;
+  }
+}
+async function loadAgentNames(ctx, identity) {
+  const [org, pub] = await Promise.all([
+    settle(
+      () => sendAsIdentity(ctx, identity, "anx.ai-agents.virtual-employees.list", {}).then(
+        unwrapCommandResult
+      )
+    ),
+    settle(
+      () => sendAsIdentity(ctx, identity, "anx.ai-agents.virtual-employees.list-public", {}).then(
+        unwrapCommandResult
+      )
+    )
+  ]);
+  const map = /* @__PURE__ */ new Map();
+  for (const rail of [org, pub]) {
+    if (!rail) continue;
+    for (const raw of listFrom(rail, "virtualEmployees", "employees", "agents")) {
+      const rec = asRecord(raw);
+      const name = firstStr(rec.name);
+      if (!name) continue;
+      for (const key of [firstStr(rec.employeeId), firstStr(rec._id), firstStr(rec.id)]) {
+        if (key) map.set(key, name);
+      }
+    }
+  }
+  return map;
+}
+function tag(item, identity) {
+  return { ...item, identityKey: identity.key, identityLabel: identity.label };
+}
+function conversationOf(raw) {
+  const rec = asRecord(raw);
+  const conversationId = firstStr(rec.conversationId);
+  if (!conversationId) return null;
+  const unread = num(rec.unreadCount) ?? 0;
+  if (unread <= 0) return null;
+  const role = str(rec.conversationRole);
+  if (role && role !== "primary") return null;
+  const agentId = firstStr(rec.agentId, rec.virtualEmployeeId);
+  return {
+    id: conversationId,
+    kind: "conversation",
+    title: firstStr(rec.agentName, rec.title) || "Agent",
+    subtitle: firstStr(rec.lastMessagePreview, rec.oneLineSummary),
+    updatedAt: iso(rec.lastMessageAt) ?? iso(rec.updatedAt),
+    unreadCount: unread,
+    conversationId,
+    agentId,
+    avatarUrl: firstStr(rec.avatarUrl)
+  };
+}
+function contactRequestOf(raw, identity) {
+  const rec = asRecord(raw);
+  const requestId = firstStr(rec.requestId, rec.id, rec._id);
+  if (!requestId) return null;
+  const peer = asRecord(rec.peer);
+  const name = firstStr(peer.displayName) || "Contact request";
+  const message = str(rec.message);
+  return tag(
+    {
+      id: requestId,
+      kind: "contact_request",
+      title: name,
+      subtitle: message || "Wants to connect",
+      updatedAt: iso(rec.createdAt),
+      avatarUrl: firstStr(peer.avatarUrl),
+      review: {
+        title: "Review contact request",
+        summary: message || `${name} wants to connect.`,
+        details: [{ label: "From", value: name }],
+        approve: {
+          command: "anx.communicate.contacts.request.accept",
+          payload: { requestId }
+        },
+        deny: {
+          command: "anx.communicate.contacts.request.reject",
+          payload: { requestId }
+        },
+        identityKey: identity.key
+      }
+    },
+    identity
+  );
+}
+function approvalOf(raw, identity, agentNames) {
+  const rec = asRecord(raw);
+  const approvalId = firstStr(rec.approvalId, rec._id);
+  if (!approvalId) return null;
+  const gate = str(rec.gateKind);
+  const command = str(rec.commandName);
+  const preview = firstStr(rec.preview, rec.context);
+  const agentRef = firstStr(rec.virtualEmployeeId);
+  const agentName = (agentRef ? agentNames.get(agentRef) : void 0) || agentRef;
+  const gateText = gate ? GATE_LABEL[gate] ?? gate : void 0;
+  const title = gateText ? `${gateText}${agentName ? ` \xB7 ${agentName}` : ""}` : command || "Agent action";
+  const details = [
+    agentName ? { label: "Agent", value: agentName } : null,
+    gateText || command ? { label: "Action", value: gateText ?? command ?? "" } : null,
+    str(rec.channel) ? { label: "Channel", value: String(rec.channel) } : null,
+    str(rec.contactKey) ? { label: "Contact", value: String(rec.contactKey) } : null
+  ].filter((row) => Boolean(row?.value));
+  return tag(
+    {
+      id: approvalId,
+      kind: "approval",
+      title,
+      subtitle: preview,
+      updatedAt: iso(rec.createdAt),
+      agentId: agentRef,
+      outreach: Boolean(gate && gate !== "tool_call"),
+      review: {
+        title: "Review agent action",
+        summary: preview || command || "An agent is waiting for your decision.",
+        details,
+        approve: {
+          command: "anx.ai-agents.approvals.approve",
+          payload: { approvalId }
+        },
+        deny: {
+          command: "anx.ai-agents.approvals.reject",
+          payload: { approvalId },
+          commentField: "comment"
+        },
+        identityKey: identity.key
+      }
+    },
+    identity
+  );
+}
+async function loadUnread(ctx) {
+  const identities = appletIdentities(ctx, "all");
+  const conversations = await fanOutIdentities(identities, async (identity) => {
+    const payload = unwrapCommandResult(
+      await sendAsIdentity(ctx, identity, "anx.communicate.conversations.list", {
+        limit: 50,
+        status: "active"
+      })
+    );
+    return listFrom(payload, "conversations").map(conversationOf).filter((item) => item !== null).map((item) => tag(item, identity));
+  });
+  const requests = await fanOutIdentities(identities, async (identity) => {
+    const payload = unwrapCommandResult(
+      await sendAsIdentity(ctx, identity, "anx.communicate.contacts.requests.list", {})
+    );
+    return listFrom(payload, "incoming").map((raw) => contactRequestOf(raw, identity)).filter((item) => item !== null);
+  });
+  const unreadTotal = conversations.items.reduce(
+    (sum, item) => sum + (item.unreadCount ?? 0),
+    0
+  );
+  const requestItems = sortByDateDesc(requests.items, (item) => item.updatedAt);
+  const conversationItems = sortByDateDesc(
+    dedupeBy(conversations.items, (item) => item.id),
+    (item) => item.updatedAt
+  );
+  const items = [...requestItems, ...conversationItems].slice(0, 8);
+  const stats = [
+    {
+      id: "unread",
+      labelKey: "home.recentMessages.unreadCount",
+      value: unreadTotal,
+      tone: unreadTotal > 0 ? "warning" : "muted"
+    },
+    {
+      id: "requests",
+      labelKey: "home.recentMessages.requestCount",
+      value: requestItems.length,
+      tone: requestItems.length > 0 ? "warning" : "muted"
+    }
+  ];
+  const failed = conversations.failed + requests.failed;
+  if (!items.length) {
+    const error = conversations.error ?? requests.error;
+    if (error && failed === identities.length * 2) throw error;
+    return { status: "empty", data: [], stats, partial: failed > 0 };
+  }
+  return { status: "ok", data: items, stats, partial: failed > 0 };
+}
+async function loadPending(ctx) {
+  const identities = appletIdentities(ctx, "all");
+  const namesByKey = /* @__PURE__ */ new Map();
+  await Promise.all(
+    identities.map(async (identity) => {
+      namesByKey.set(identity.key, await loadAgentNames(ctx, identity));
+    })
+  );
+  const approvals = await fanOutIdentities(identities, async (identity) => {
+    const payload = unwrapCommandResult(
+      await sendAsIdentity(ctx, identity, "anx.ai-agents.approvals.list", {
+        status: "pending"
+      })
+    );
+    const names = namesByKey.get(identity.key) ?? /* @__PURE__ */ new Map();
+    return listFrom(payload).map((raw) => approvalOf(raw, identity, names)).filter((item) => item !== null);
+  });
+  const deduped = dedupeBy(approvals.items, (item) => item.id);
+  const items = deduped.sort((a, b) => {
+    if (Boolean(a.outreach) !== Boolean(b.outreach)) return a.outreach ? -1 : 1;
+    return (Date.parse(b.updatedAt ?? "") || 0) - (Date.parse(a.updatedAt ?? "") || 0);
+  }).slice(0, 8);
+  const outreach = items.filter((item) => item.outreach).length;
+  const stats = [
+    {
+      id: "pending",
+      labelKey: "home.recentMessages.pendingCount",
+      value: items.length,
+      tone: items.length > 0 ? "warning" : "muted"
+    },
+    {
+      id: "outreach",
+      labelKey: "home.recentMessages.outreachCount",
+      value: outreach,
+      tone: outreach > 0 ? "warning" : "muted"
+    }
+  ];
+  if (!items.length) {
+    if (approvals.error && approvals.failed === identities.length) throw approvals.error;
+    return { status: "empty", data: [], stats, partial: approvals.failed > 0 };
+  }
+  return { status: "ok", data: items, stats, partial: approvals.failed > 0 };
+}
+var recentMessagesWidget = {
+  id: "recent-messages",
+  titleKey: "home.recentMessages.title",
+  order: 15,
+  defaultVariant: "unread",
+  variants: RECENT_MESSAGE_VARIANTS.map((v) => ({ id: v.id, titleKey: v.titleKey })),
+  refreshOn: ["message", "notification", "approval", "contact-request"],
+  async load(ctx, opts) {
+    const variant = opts?.variant === "pending" ? "pending" : "unread";
+    return variant === "pending" ? loadPending(ctx) : loadUnread(ctx);
+  }
+};
+
+// src/widgets/apps.ts
+async function settle2(fn) {
   try {
     return { ok: true, value: await fn() };
   } catch (error) {
@@ -651,17 +906,17 @@ var appsWidget = {
           return;
         }
         const [orgAgents, publicAgents, installs] = await Promise.all([
-          settle(
+          settle2(
             () => sendAsIdentity(ctx, identity, "anx.ai-agents.virtual-employees.list", {}).then(
               unwrapCommandResult
             )
           ),
-          settle(
+          settle2(
             () => sendAsIdentity(ctx, identity, "anx.ai-agents.virtual-employees.list-public", {}).then(
               unwrapCommandResult
             )
           ),
-          settle(
+          settle2(
             () => sendAsIdentity(ctx, identity, "anx.ai-agents.app-installs.list", {}).then(
               unwrapCommandResult
             )
@@ -924,7 +1179,7 @@ function toItem2(raw) {
     openPath: workspaceId ? `bfstorage://${workspaceId}/${id}` : `bfstorage://${id}`
   };
 }
-async function settle2(fn) {
+async function settle3(fn) {
   try {
     return await fn();
   } catch {
@@ -934,13 +1189,13 @@ async function settle2(fn) {
 async function loadSourceNames(ctx, identity) {
   const map = /* @__PURE__ */ new Map();
   const [workspaces, rooms] = await Promise.all([
-    settle2(
+    settle3(
       () => sendAsIdentity(ctx, identity, "anx.workspace.list.all", {
         limit: 100,
         visibility: "all"
       }).then(unwrapCommandResult)
     ),
-    settle2(
+    settle3(
       () => sendAsIdentity(ctx, identity, "anx.data-room.list", {
         limit: 100
       }).then(unwrapCommandResult)
@@ -1076,6 +1331,7 @@ var actionInboxWidget = {
 // src/index.ts
 var NATIVE_HOME_WIDGETS = [
   notificationsWidget,
+  recentMessagesWidget,
   appsWidget,
   workWidget,
   recentFilesWidget,
@@ -1089,4 +1345,5 @@ function registerNativeHomeApplets() {
   registerNativeHomeWidgets();
 }
 
-export { HOME_CACHE_TTL_MS, HomeCommandError, NATIVE_HOME_APPLETS, NATIVE_HOME_WIDGETS, WORK_VARIANTS, actionInboxWidget, appletCacheScope, appletIdentities, appsWidget, asArray, asRecord, bool, dedupeBy, defineHomeWidget as defineHomeApplet, defineHomeWidget, errorCode, errorMessage, fanOutIdentities, firstStr, getHomeWidgets as getHomeApplets, getHomeWidgets, homeCacheKey as homeAppletCacheKey, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget as loadHomeApplet, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget as readCachedHomeApplet, readCachedHomeWidget, recentFilesWidget, registerHomeWidget as registerHomeApplet, registerHomeWidgets as registerHomeApplets, registerHomeWidget, registerHomeWidgets, registerNativeHomeApplets, registerNativeHomeWidgets, resetHomeWidgets as resetHomeApplets, resetHomeWidgets, resolveHomeLayout as resolveHomeAppletLayout, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget as runHomeApplet, runHomeWidget, sendAsIdentity, sendAsIdentityKey, sortByDateDesc, str, unwrapCommandResult, workWidget, writeCachedHomeWidget as writeCachedHomeApplet, writeCachedHomeWidget };
+export { HOME_CACHE_TTL_MS, HomeCommandError, NATIVE_HOME_APPLETS, NATIVE_HOME_WIDGETS, RECENT_MESSAGE_VARIANTS, WORK_VARIANTS, actionInboxWidget, appletCacheScope, appletIdentities, appsWidget, asArray, asRecord, bool, dedupeBy, defineHomeWidget as defineHomeApplet, defineHomeWidget, errorCode, errorMessage, fanOutIdentities, firstStr, getHomeWidgets as getHomeApplets, getHomeWidgets, homeCacheKey as homeAppletCacheKey, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget as loadHomeApplet, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget as readCachedHomeApplet, readCachedHomeWidget, recentFilesWidget, recentMessagesWidget, registerHomeWidget as registerHomeApplet, registerHomeWidgets as registerHomeApplets, registerHomeWidget, registerHomeWidgets, registerNativeHomeApplets, registerNativeHomeWidgets, resetHomeWidgets as resetHomeApplets, resetHomeWidgets, resolveHomeLayout as resolveHomeAppletLayout, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget as runHomeApplet, runHomeWidget, sendAsIdentity, sendAsIdentityKey, sortByDateDesc, str, unwrapCommandResult, workWidget, writeCachedHomeWidget as writeCachedHomeApplet, writeCachedHomeWidget };
+//# sourceMappingURL=index.js.map

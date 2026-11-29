@@ -249,6 +249,9 @@ export function HomePanel({
         onOpenAgent={onOpenAgent}
         onOpenUrl={openUrl}
         onOpenFile={onOpenFile}
+        onOpenConversation={(_conversationId, agentId) => {
+          if (agentId) onOpenAgent(agentId);
+        }}
         onOpenWidget={(widgetId) => {
           if (widgetId === 'notifications') onOpenView('notifications');
         }}

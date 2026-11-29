@@ -154,6 +154,30 @@ type HomeFileRef = {
     downloadUrl?: string;
     openPath?: string;
 };
+/**
+ * A quick-review popup for an applet row (pending approval, contact/DM request).
+ * The renderer shows the details and sends the approve/deny command as the
+ * row's own identity.
+ */
+type HomeWidgetReview = {
+    title: string;
+    summary?: string;
+    details?: Array<{
+        label: string;
+        value: string;
+    }>;
+    approve?: {
+        command: string;
+        payload?: Record<string, unknown>;
+    };
+    deny?: {
+        command: string;
+        payload?: Record<string, unknown>;
+        /** Payload key the denial comment is written to (default `comment`). */
+        commentField?: string;
+    };
+    identityKey?: string;
+};
 type HomeWidgetDefinition<D = unknown> = {
     /** Stable id used in layout config and cache keys. */
     id: string;
@@ -415,6 +439,38 @@ declare function notificationNeedsAttention(priority: string | undefined, urgent
  */
 declare const notificationsWidget: HomeWidgetDefinition<HomeNotificationItem[]>;
 
+type RecentMessageKind = 'conversation' | 'contact_request' | 'approval';
+type RecentMessageItem = {
+    id: string;
+    kind: RecentMessageKind;
+    title: string;
+    subtitle?: string;
+    updatedAt?: string;
+    unreadCount?: number;
+    conversationId?: string;
+    agentId?: string;
+    avatarUrl?: string;
+    identityKey?: string;
+    identityLabel?: string;
+    /** Present when the row can be approved/denied from a quick-review popup. */
+    review?: HomeWidgetReview;
+    /** Approval rows only: true for outreach / CRM-style actions. */
+    outreach?: boolean;
+};
+declare const RECENT_MESSAGE_VARIANTS: readonly [{
+    readonly id: "unread";
+    readonly titleKey: "home.recentMessages.unread";
+}, {
+    readonly id: "pending";
+    readonly titleKey: "home.recentMessages.pending";
+}];
+/**
+ * "Recent messages": unread agent conversations + incoming contact/DM requests,
+ * and a review queue for pending agent approvals/outreach. Both tabs fan out
+ * over the client's private context and every org membership.
+ */
+declare const recentMessagesWidget: HomeWidgetDefinition<RecentMessageItem[]>;
+
 type HomeAppAgent = {
     /** Agent id used to start/resume a conversation. */
     id: string;
@@ -536,4 +592,4 @@ declare function registerNativeHomeWidgets(): void;
 /** Applet-named alias for registering the native set. */
 declare function registerNativeHomeApplets(): void;
 
-export { type AppletIdentityScope, HOME_CACHE_TTL_MS, type HomeActionItem, type HomeAppAgent, type HomeAppItem, type HomeAppletContext, type HomeAppletDefinition, type HomeAppletItemAction, type HomeAppletLayoutConfig, type HomeAppletLoadResult, type HomeAppletResult, type HomeAppletSnapshot, type HomeAppletStat, type HomeAppletVariant, type HomeCache, type HomeCommandClient, HomeCommandError, type HomeFileRef, type HomeFileSource, type HomeIdentity, type HomeIdentityRef, type HomeLayoutConfig, type HomeNotificationItem, type HomePermissionGap, type HomeRecentFileItem, type HomeWidgetContext, type HomeWidgetDefinition, type HomeWidgetItemAction, type HomeWidgetLoadResult, type HomeWidgetResult, type HomeWidgetSnapshot, type HomeWidgetStat, type HomeWidgetStatus, type HomeWidgetVariant, type HomeWorkItem, type HomeWorkKind, type HomeWorkVariant, type KeyValueCacheAdapter, NATIVE_HOME_APPLETS, NATIVE_HOME_WIDGETS, WORK_VARIANTS, actionInboxWidget, appletCacheScope, appletIdentities, appsWidget, asArray, asRecord, bool, dedupeBy, defineHomeWidget as defineHomeApplet, defineHomeWidget, errorCode, errorMessage, fanOutIdentities, firstStr, getHomeWidgets as getHomeApplets, getHomeWidgets, homeCacheKey as homeAppletCacheKey, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget as loadHomeApplet, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget as readCachedHomeApplet, readCachedHomeWidget, recentFilesWidget, registerHomeWidget as registerHomeApplet, registerHomeWidgets as registerHomeApplets, registerHomeWidget, registerHomeWidgets, registerNativeHomeApplets, registerNativeHomeWidgets, resetHomeWidgets as resetHomeApplets, resetHomeWidgets, resolveHomeLayout as resolveHomeAppletLayout, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget as runHomeApplet, runHomeWidget, sendAsIdentity, sendAsIdentityKey, sortByDateDesc, str, unwrapCommandResult, workWidget, writeCachedHomeWidget as writeCachedHomeApplet, writeCachedHomeWidget };
+export { type AppletIdentityScope, HOME_CACHE_TTL_MS, type HomeActionItem, type HomeAppAgent, type HomeAppItem, type HomeAppletContext, type HomeAppletDefinition, type HomeAppletItemAction, type HomeAppletLayoutConfig, type HomeAppletLoadResult, type HomeAppletResult, type HomeAppletSnapshot, type HomeAppletStat, type HomeAppletVariant, type HomeCache, type HomeCommandClient, HomeCommandError, type HomeFileRef, type HomeFileSource, type HomeIdentity, type HomeIdentityRef, type HomeLayoutConfig, type HomeNotificationItem, type HomePermissionGap, type HomeRecentFileItem, type HomeWidgetContext, type HomeWidgetDefinition, type HomeWidgetItemAction, type HomeWidgetLoadResult, type HomeWidgetResult, type HomeWidgetReview, type HomeWidgetSnapshot, type HomeWidgetStat, type HomeWidgetStatus, type HomeWidgetVariant, type HomeWorkItem, type HomeWorkKind, type HomeWorkVariant, type KeyValueCacheAdapter, NATIVE_HOME_APPLETS, NATIVE_HOME_WIDGETS, RECENT_MESSAGE_VARIANTS, type RecentMessageItem, type RecentMessageKind, WORK_VARIANTS, actionInboxWidget, appletCacheScope, appletIdentities, appsWidget, asArray, asRecord, bool, dedupeBy, defineHomeWidget as defineHomeApplet, defineHomeWidget, errorCode, errorMessage, fanOutIdentities, firstStr, getHomeWidgets as getHomeApplets, getHomeWidgets, homeCacheKey as homeAppletCacheKey, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget as loadHomeApplet, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget as readCachedHomeApplet, readCachedHomeWidget, recentFilesWidget, recentMessagesWidget, registerHomeWidget as registerHomeApplet, registerHomeWidgets as registerHomeApplets, registerHomeWidget, registerHomeWidgets, registerNativeHomeApplets, registerNativeHomeWidgets, resetHomeWidgets as resetHomeApplets, resetHomeWidgets, resolveHomeLayout as resolveHomeAppletLayout, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget as runHomeApplet, runHomeWidget, sendAsIdentity, sendAsIdentityKey, sortByDateDesc, str, unwrapCommandResult, workWidget, writeCachedHomeWidget as writeCachedHomeApplet, writeCachedHomeWidget };
