@@ -183,7 +183,11 @@ export async function startMembershipLogin(
 export async function switchLoginTwoFactor(
   send: MembershipSend,
   input: { loginToken: string; method: string },
-): Promise<{ method: string; methods: string[] }> {
+): Promise<{
+  method: string;
+  methods: string[];
+  hint?: { channelType?: string; sentTo?: string | null; methodSlug?: string };
+}> {
   const raw = await send('anx.auth.switchLoginTwoFactor', {
     loginToken: input.loginToken,
     method: input.method,
@@ -191,9 +195,11 @@ export async function switchLoginTwoFactor(
   const fail = failed(raw);
   if (fail.failed) throw new MembershipSwitchError(fail.message ?? 'could not switch method', fail.code);
   const body = bodyOf(raw);
+  const hint = parseHint(body.twoFactorChallengeHint ?? body.hint);
   return {
     method: typeof body.method === 'string' ? body.method : input.method,
     methods: Array.isArray(body.twoFactorMethods) ? body.twoFactorMethods.map(String) : [],
+    ...(hint ? { hint } : {}),
   };
 }
 

@@ -196,6 +196,8 @@ const bridge: NexusBridge = {
   identitySwitchAccount: (userId) => ipcRenderer.invoke(IPC.identitySwitchAccount, userId),
   identityLogout: (key) => ipcRenderer.invoke(IPC.identityLogout, key),
   identityStartMembership: (req) => ipcRenderer.invoke(IPC.identityStartMembership, req),
+  identitySwitchMembershipTwoFactor: (req) =>
+    ipcRenderer.invoke(IPC.identitySwitchMembershipTwoFactor, req),
   identityCompleteMembership: (req) => ipcRenderer.invoke(IPC.identityCompleteMembership, req),
   assetAgentDiscoverySnapshot: () => ipcRenderer.invoke(IPC.assetAgentSnapshot),
   assetAgentDiscoveryScan: () => ipcRenderer.invoke(IPC.assetAgentScan),

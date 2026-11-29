@@ -2275,6 +2275,15 @@ export type NexusBridge = {
   identitySwitchAccount(userId: string): Promise<IdentitySnapshot>;
   identityLogout(key?: string): Promise<IdentitySnapshot>;
   identityStartMembership(req: { membershipId: string; businessEmail: string; password?: string }): Promise<MembershipLoginStart>;
+  /** Re-target an in-flight membership 2FA challenge at another enrolled factor. */
+  identitySwitchMembershipTwoFactor(req: {
+    loginToken: string;
+    method: string;
+  }): Promise<{
+    method: string;
+    methods: string[];
+    hint?: { channelType?: string; sentTo?: string | null; methodSlug?: string };
+  }>;
   identityCompleteMembership(req: {
     loginToken: string;
     method: string;
@@ -2638,6 +2647,7 @@ export const IPC = {
   identitySwitchAccount: 'nexus:identity:switch-account',
   identityLogout: 'nexus:identity:logout',
   identityStartMembership: 'nexus:identity:start-membership',
+  identitySwitchMembershipTwoFactor: 'nexus:identity:switch-two-factor',
   identityCompleteMembership: 'nexus:identity:complete-membership',
   assetAgentSnapshot: 'nexus:asset-agent:snapshot',
   assetAgentScan: 'nexus:asset-agent:scan',

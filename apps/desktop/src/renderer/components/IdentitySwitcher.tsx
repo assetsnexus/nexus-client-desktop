@@ -84,6 +84,48 @@ const labelStyle: CSSProperties = {
   whiteSpace: 'nowrap',
 };
 
+const methodRowStyle: CSSProperties = {
+  display: 'flex',
+  gap: 6,
+  flexWrap: 'wrap',
+};
+
+const methodChip: CSSProperties = {
+  ...btnStyle,
+  padding: '4px 9px',
+  fontSize: 11,
+  opacity: 0.85,
+};
+
+const methodChipActive: CSSProperties = {
+  ...methodChip,
+  borderColor: 'var(--nx-accent-border, #3f6cb0)',
+  background: 'var(--nx-accent, #2f5c9e)',
+  color: '#fff',
+  fontWeight: 600,
+  opacity: 1,
+};
+
+/** Human label for a region 2FA method slug. */
+function methodLabel(method: string): string {
+  switch (method) {
+    case 'authenticator':
+      return 'Authenticator';
+    case 'email':
+      return 'Email';
+    case 'sms':
+      return 'SMS';
+    case 'phone_call':
+    case 'phoneCall':
+    case 'voice':
+      return 'Phone call';
+    case 'passkey':
+      return 'Passkey';
+    default:
+      return method.replace(/[_-]+/g, ' ');
+  }
+}
+
 /** Inline spinner shown while a row's action is in flight. */
 function Spinner({ size = 12 }: { size?: number }) {
   return (
@@ -186,6 +228,8 @@ export function IdentitySwitcher({
   const [loadingMemberships, setLoadingMemberships] = useState(false);
   const [ui, setUi] = useState<SwitchUiState>(initialSwitchUiState);
   const [challenge, setChallenge] = useState<MembershipLoginStart | null>(null);
+  /** Factor the pending membership challenge is currently targeting. */
+  const [method, setMethod] = useState('email');
   const [code, setCode] = useState('');
   const [pendingEmail, setPendingEmail] = useState('');
   const [challengeError, setChallengeError] = useState<string | null>(null);
@@ -277,6 +321,7 @@ export function IdentitySwitcher({
           setChallengeError(null);
           setCode('');
           setPendingEmail(m.businessEmail as string);
+          setMethod(out.hint?.methodSlug ?? out.methods?.[0] ?? 'email');
           setChallenge(out);
           // The switch itself is not finished until verification; release the
           // row spinner so the modal owns the pending feedback.
@@ -295,7 +340,6 @@ export function IdentitySwitcher({
     setVerifying(true);
     setChallengeError(null);
     try {
-      const method = challenge.hint?.methodSlug ?? challenge.methods?.[0] ?? 'email';
       await bridge.identityCompleteMembership({
         loginToken: challenge.loginToken,
         method,
@@ -310,7 +354,42 @@ export function IdentitySwitcher({
     } finally {
       setVerifying(false);
     }
-  }, [challenge, code, pendingEmail, refresh]);
+  }, [challenge, code, method, pendingEmail, refresh]);
+
+  /**
+   * Re-target the pending membership challenge at another enrolled factor. The
+   * region dispatches the new channel's code on switch, so this is the only way
+   * to reach email when an authenticator is also enrolled (portal parity).
+   */
+  const switchChallengeMethod = useCallback(
+    async (next: string) => {
+      if (!challenge?.loginToken || verifying || next === method) return;
+      setVerifying(true);
+      setChallengeError(null);
+      setCode('');
+      try {
+        const out = await bridge.identitySwitchMembershipTwoFactor({
+          loginToken: challenge.loginToken,
+          method: next,
+        });
+        setMethod(out.method || next);
+        setChallenge((prev) =>
+          prev
+            ? {
+                ...prev,
+                methods: out.methods.length ? out.methods : [out.method || next],
+                hint: out.hint ?? { ...prev.hint, methodSlug: out.method || next, sentTo: null },
+              }
+            : prev,
+        );
+      } catch (err) {
+        setChallengeError(err instanceof Error ? err.message : 'could not switch method');
+      } finally {
+        setVerifying(false);
+      }
+    },
+    [challenge, method, verifying],
+  );
 
   const dismissChallenge = useCallback(() => {
     if (verifying) return;
@@ -318,6 +397,9 @@ export function IdentitySwitcher({
     setChallengeError(null);
     setCode('');
   }, [verifying]);
+
+  /** Factors the user can pick; biometric is a separate approval card. */
+  const switchableMethods = (challenge?.methods ?? []).filter((m) => m !== 'biometric');
 
   // Org id -> display fields from the loaded memberships, so a business identity
   // row can show the org's logo/name even though the identity snapshot itself
@@ -512,6 +594,23 @@ export function IdentitySwitcher({
                 <li key={w.code}>{w.message}</li>
               ))}
             </ul>
+          ) : null}
+
+          {switchableMethods.length > 1 ? (
+            <div style={methodRowStyle} role="group" aria-label="Verification method">
+              {switchableMethods.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  style={m === method ? methodChipActive : methodChip}
+                  disabled={verifying}
+                  aria-pressed={m === method}
+                  onClick={() => void switchChallengeMethod(m)}
+                >
+                  {methodLabel(m)}
+                </button>
+              ))}
+            </div>
           ) : null}
 
           <input

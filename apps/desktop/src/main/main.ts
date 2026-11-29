@@ -2294,6 +2294,10 @@ function registerIpc(): void {
       return out;
     },
   );
+  ipcMain.handle(IPC.identitySwitchMembershipTwoFactor,
+    async (_e, req: { loginToken: string; method: string }) =>
+      identityManager.switchMembershipTwoFactor(req),
+  );
   ipcMain.handle(IPC.identityCompleteMembership,
     async (_e, req: { loginToken: string; method: string; code: string; businessEmail?: string }) => {
       const out = await identityManager.completeMembership(req);

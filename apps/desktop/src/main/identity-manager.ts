@@ -23,6 +23,7 @@ import {
   removeIdentity,
   setActiveIdentity,
   startMembershipLogin,
+  switchLoginTwoFactor,
   switchAccount,
   upsertIdentity,
   type IdentityStoreState,
@@ -365,6 +366,15 @@ export function createIdentityManager(options: IdentityManagerOptions) {
         biometricApprovalRequired: out.biometricApprovalRequired,
         complianceWarnings: out.complianceWarnings,
       };
+    },
+
+    /** Complete a membership login challenge and store the business identity. */
+    async switchMembershipTwoFactor(input: {
+      loginToken: string;
+      method: string;
+    }): Promise<{ method: string; methods: string[] }> {
+      const sender = await options.getSender();
+      return switchLoginTwoFactor(sender.send as MembershipSend, input);
     },
 
     /** Complete a membership login challenge and store the business identity. */

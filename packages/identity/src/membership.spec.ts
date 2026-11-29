@@ -113,6 +113,22 @@ describe('switchLoginTwoFactor', () => {
     expect(out).toEqual({ method: 'sms', methods: ['email', 'sms'] });
     expect(send).toHaveBeenCalledWith('anx.auth.switchLoginTwoFactor', { loginToken: 'lt', method: 'sms' });
   });
+
+  it('carries the new challenge hint so the dialog updates the sent-to copy', async () => {
+    const send = vi.fn(async () => ({
+      responseCode: 200,
+      responseObject: {
+        method: 'email',
+        twoFactorMethods: ['email', 'authenticator'],
+        twoFactorChallengeHint: { channelType: 'email', sentTo: 'a***@example.com', methodSlug: 'email' },
+      },
+    }));
+    const out = await switchLoginTwoFactor(send as never, { loginToken: 'lt', method: 'email' });
+    expect(out).toMatchObject({
+      method: 'email',
+      hint: { channelType: 'email', sentTo: 'a***@example.com', methodSlug: 'email' },
+    });
+  });
 });
 
 describe('completeMembershipLogin', () => {
