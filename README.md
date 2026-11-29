@@ -73,6 +73,9 @@ running the parts of the stack that belong on *your* machine.
 **Sign in — sandbox badge, four sign-in methods, country → region routing**
 ![Sign-in screen](docs/screenshots/login.png)
 
+**Home — agent applets for notifications, installed apps, work, and recent files, beside the companion window**
+![Home applets and companion window](docs/screenshots/nexus-desktop-home-applets.png)
+
 **Chat — per-agent model picker, live conversation, and the companion window**
 ![Chat with model picker and companion](docs/screenshots/anx-desktop-chat-model-picker.png)
 
