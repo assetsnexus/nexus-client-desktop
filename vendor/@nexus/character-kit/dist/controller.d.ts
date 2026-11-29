@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { type VRM } from '@pixiv/three-vrm';
+import { type Nexus3DTheme, type Nexus3DThemeName } from './scene-theme.js';
 import { type ContextState, type RendererStatus, type RendererStatusListener } from './renderer-resilience.js';
 import { VRMLipSync } from 'three-vrm-lip-sync';
 import { type GazeLimits, type GazeLookOptions } from './gaze.js';
@@ -136,6 +137,12 @@ export declare class CharacterController {
     private locoGaitLocked;
     private locomotionOverrides;
     private grid;
+    /** Key/ambient lights + grid colours are themeable at runtime. */
+    private theme;
+    private keyLight;
+    private ambientLight;
+    private readonly gridSize;
+    private readonly gridDivisions;
     private locoListeners;
     private lastLocoMoving;
     private turnRemainingRad;
@@ -576,6 +583,14 @@ export declare class CharacterController {
     private handleRendererStatus;
     private tick;
     private stepSimulation;
+    /** Current 3D theme (background, grid, lights). */
+    getTheme(): Nexus3DTheme;
+    /**
+     * Switch the stage between the dark and light presets (or a custom theme)
+     * without rebuilding the controller. Embedded guests have no lights/background
+     * of their own, so only the host that owns the scene applies it.
+     */
+    setTheme(value: Nexus3DThemeName | Nexus3DTheme): void;
     dispose(): void;
 }
 export {};

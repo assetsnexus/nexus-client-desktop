@@ -4,7 +4,7 @@ import { SceneRoom, emptyAvatarAssetLoadProgress, } from '@nexus/character-kit';
 import { AvatarLoadProgressBars } from './AvatarLoadProgressBars.js';
 import { ensureAvatarAssetCacheBridge } from './ensureAvatarAssetCacheBridge.js';
 import { PhoneVrPanel } from './PhoneVrPanel.js';
-export function SceneRoomCanvas({ occupants, gestureManifestUrl, className, style, roomOptions, onRoomReady, phoneVrEnabled = true, phoneVrScopeKey = 'default', onPhoneVrStatus, onVrShellRequest, }) {
+export function SceneRoomCanvas({ occupants, gestureManifestUrl, className, style, roomOptions, theme, onRoomReady, phoneVrEnabled = true, phoneVrScopeKey = 'default', onPhoneVrStatus, onVrShellRequest, }) {
     const canvasRef = useRef(null);
     const roomRef = useRef(null);
     const [room, setRoom] = useState(null);
@@ -24,7 +24,7 @@ export function SceneRoomCanvas({ occupants, gestureManifestUrl, className, styl
         const next = new SceneRoom(canvas, {
             orbitControls: true,
             pointerLook: true,
-            background: 0x12171c,
+            theme,
             gestureManifestUrl,
             onPhoneVrStatus: (status) => onPhoneVrStatusRef.current?.(status),
             ...roomOptions,
@@ -42,6 +42,10 @@ export function SceneRoomCanvas({ occupants, gestureManifestUrl, className, styl
             onRoomReadyRef.current?.(null);
         };
     }, [gestureManifestUrl, roomOptions]);
+    // Switch the stage palette without rebuilding the room.
+    useEffect(() => {
+        roomRef.current?.setTheme(theme ?? 'dark');
+    }, [theme, room]);
     useEffect(() => {
         const r = roomRef.current;
         if (!r)

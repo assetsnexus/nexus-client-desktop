@@ -30,6 +30,7 @@ import { createMeetingVoiceHost, voiceSurfaceView } from '../meetings/meeting-vo
 import { instrumentVoiceCommandClient } from '../voice/usage-instrument.js';
 import { setVoiceUsageContext } from '../voice/usage-context.js';
 import { MeetingScenePanel } from './MeetingScenePanel.js';
+import { useDesktopTheme } from '../theme/use-desktop-theme.js';
 import type { MeetingRoomRow, MeetingVoiceAvailability } from '../../shared/ipc.js';
 
 const wrap: CSSProperties = {
@@ -96,6 +97,7 @@ export function MeetingRoomPanel({
   connection: DesktopConnectionConfig | null;
   onClose?: () => void;
 }) {
+  const desktopTheme = useDesktopTheme();
   const [room, setRoom] = useState<MeetingRoomRow | null>(null);
   const [session, setSession] = useState<RoomMediaSession | null>(null);
   // Phase 7d: mirror the session in a ref so moderation handlers can read the
@@ -480,6 +482,7 @@ export function MeetingRoomPanel({
         room={room}
         voiceCapabilities={caps}
         voiceMode={voiceMode}
+        theme={desktopTheme.baseMode}
         onRoomReady={(room3d) => {
           sceneRoomRef.current = room3d;
         }}

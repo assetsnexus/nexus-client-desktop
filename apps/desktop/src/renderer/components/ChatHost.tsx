@@ -76,6 +76,7 @@ export function ChatHost({
   openAgentRequest,
   openFileRequest,
   onOpenView,
+  themeMode,
   onNotificationsChanged,
 }: {
   auth: Extract<AuthState, { status: 'signed_in' }>;
@@ -97,6 +98,8 @@ export function ChatHost({
   } | null;
   /** Switch the shell to another view (home widget "Show all"). */
   onOpenView?: (view: string) => void;
+  /** Active theme mode for the 3D stage. */
+  themeMode?: 'dark' | 'light';
   /** Refresh the shell notification badge after a home mark-read. */
   onNotificationsChanged?: () => void;
 }) {
@@ -1274,6 +1277,7 @@ export function ChatHost({
         }}
         homePublicFilesBaseUrl={apiBaseUrl}
         homePortalBaseUrl={connection?.portalUrl ?? undefined}
+        themeMode={themeMode}
         notificationsEnabled={notificationsEnabled ?? undefined}
         onToggleNotifications={toggleNotifications}
         onConfigureNotifications={configureNotifications}

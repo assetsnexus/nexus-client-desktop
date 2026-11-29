@@ -1,3 +1,4 @@
+import type { Nexus3DTheme, Nexus3DThemeName } from './scene-theme.js';
 /** Emotion / expression ids mapped to VRM expression presets when available. */
 export type EmotionId = 'neutral' | 'happy' | 'angry' | 'sad' | 'relaxed' | 'surprised' | 'blink' | string;
 export type LookAtTarget = 'camera' | {
@@ -13,8 +14,10 @@ export interface CharacterEmbedHost {
     sceneFx?: import('./scene-fx.js').SceneObjectLayer;
 }
 export interface CharacterOptions {
-    /** Background clear color */
+    /** Background clear color (legacy; `theme` wins when set) */
     background?: number;
+    /** 3D scene theme preset or custom colours (dark/light). */
+    theme?: Nexus3DThemeName | Nexus3DTheme;
     /** Enable orbit controls (playground default true) */
     orbitControls?: boolean;
     /** Pixel ratio cap */

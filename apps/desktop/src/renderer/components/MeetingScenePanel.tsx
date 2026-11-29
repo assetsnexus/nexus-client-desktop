@@ -51,6 +51,7 @@ export function MeetingScenePanel({
   voiceMode,
   voice,
   onRoomReady,
+  theme,
 }: {
   room: MeetingRoomRow;
   voiceCapabilities: VoiceAvailabilityInputs;
@@ -58,6 +59,8 @@ export function MeetingScenePanel({
   voice?: Partial<MeetingVoiceBarProps>;
   /** Receives the live scene room so the host can drive avatar lip-sync. */
   onRoomReady?: (room: SceneRoom | null) => void;
+  /** 3D stage theme (dark/light); follows the desktop palette. */
+  theme?: 'dark' | 'light';
 }) {
   const session = useMemo(() => projectRoomSession(room), [room]);
   const presence = useMemo(() => presenceMap(room), [room]);
@@ -83,6 +86,7 @@ export function MeetingScenePanel({
       createSceneClient={createClient}
       occupants={occupants}
       phoneVrEnabled
+      theme={theme}
       onRoomReady={onRoomReady}
     />
   ) : null;

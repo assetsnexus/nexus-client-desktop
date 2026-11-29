@@ -13,8 +13,12 @@ import { type InteractionAckOptions } from './interaction-ack.js';
 import { PhoneVrController, type PhoneVrStatus } from './phone-vr-controller.js';
 import { type PhoneVrSettingsV1 } from './viewer-profiles.js';
 import { type AvatarAssetLoadProgress, type AvatarAssetLoadProgressListener } from './load-progress.js';
+import { type Nexus3DTheme, type Nexus3DThemeName } from './scene-theme.js';
 export interface SceneRoomOptions {
+    /** Legacy explicit background; `theme` wins when set. */
     background?: number;
+    /** 3D scene theme preset or custom colours (dark/light). */
+    theme?: Nexus3DThemeName | Nexus3DTheme;
     maxPixelRatio?: number;
     orbitControls?: boolean;
     pointerLook?: boolean;
@@ -89,6 +93,13 @@ export declare class SceneRoom {
     private unsubRendererStatus;
     /** Pixel-ratio cap so a post-restore resize re-applies the same value. */
     private readonly maxPixelRatio;
+    private theme;
+    private keyLight;
+    private ambientLight;
+    private hemiLight;
+    private grid;
+    private readonly gridSize;
+    private readonly gridDivisions;
     private readonly clock;
     private readonly avatars;
     private readonly placeholders;
@@ -304,6 +315,10 @@ export declare class SceneRoom {
      * our previous renderer state.
      */
     private reapplyRendererState;
+    /** Current 3D theme (background, grid, lights). */
+    getTheme(): Nexus3DTheme;
+    /** Switch the room between the dark and light presets at runtime. */
+    setTheme(value: Nexus3DThemeName | Nexus3DTheme): void;
     dispose(): void;
     private toAvatarHandle;
     private emitAction;

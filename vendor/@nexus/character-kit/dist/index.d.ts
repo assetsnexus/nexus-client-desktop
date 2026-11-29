@@ -1,5 +1,6 @@
 export { CharacterController } from './controller.js';
 export type { LoadGesturePackOptions, LoadGesturePackResult } from './controller.js';
+export { NEXUS_3D_THEMES, resolve3DTheme, theme3DName, type Nexus3DTheme, type Nexus3DThemeName, } from './scene-theme.js';
 export { DEFAULT_SAMPLE_VRM } from './default-sample-vrm.js';
 export { mayAutoDownloadAvatarAsset, isPlatformDefaultGestureAsset, isPlatformDefaultAvatarAsset, isLocalLibraryAvatarUrl, } from './avatar-asset-gate.js';
 export type { AvatarAssetDescriptor, AvatarAssetValidationStatus, AutoDownloadDecision, } from './avatar-asset-gate.js';

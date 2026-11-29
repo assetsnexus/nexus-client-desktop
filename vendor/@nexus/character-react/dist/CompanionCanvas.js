@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CompanionHost, emptyAvatarAssetLoadProgress, } from '@nexus/character-kit';
 import { AvatarLoadProgressBars } from './AvatarLoadProgressBars.js';
 import { ensureAvatarAssetCacheBridge } from './ensureAvatarAssetCacheBridge.js';
-export function CompanionCanvas({ vrmUrl, gestureManifestUrl, mood = 'neutral', clothes, lipSyncEnabled = true, embodiment, embodimentFace = 'owner', className, style, hostOptions, onHostReady, validationStatus, previewUnverified, onRendererStatus, }) {
+export function CompanionCanvas({ vrmUrl, gestureManifestUrl, mood = 'neutral', clothes, lipSyncEnabled = true, embodiment, embodimentFace = 'owner', className, style, hostOptions, theme, onHostReady, validationStatus, previewUnverified, onRendererStatus, }) {
     const canvasRef = useRef(null);
     const hostRef = useRef(null);
     const onHostReadyRef = useRef(onHostReady);
@@ -20,7 +20,7 @@ export function CompanionCanvas({ vrmUrl, gestureManifestUrl, mood = 'neutral', 
         const host = new CompanionHost(canvas, {
             orbitControls: true,
             pointerLook: true,
-            background: 0x12171c,
+            theme,
             ...hostOptions,
         });
         hostRef.current = host;
@@ -37,6 +37,10 @@ export function CompanionCanvas({ vrmUrl, gestureManifestUrl, mood = 'neutral', 
             setLoadProgress(emptyAvatarAssetLoadProgress());
         };
     }, [hostOptions]);
+    // Switch the stage palette without rebuilding the WebGL host.
+    useEffect(() => {
+        hostRef.current?.setTheme(theme ?? 'dark');
+    }, [theme, hostTick]);
     useEffect(() => {
         const host = hostRef.current;
         if (!host || !vrmUrl)

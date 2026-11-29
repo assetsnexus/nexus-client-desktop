@@ -1,4 +1,5 @@
 export { CharacterController } from './controller.js';
+export { NEXUS_3D_THEMES, resolve3DTheme, theme3DName, } from './scene-theme.js';
 export { DEFAULT_SAMPLE_VRM } from './default-sample-vrm.js';
 export { mayAutoDownloadAvatarAsset, isPlatformDefaultGestureAsset, isPlatformDefaultAvatarAsset, isLocalLibraryAvatarUrl, } from './avatar-asset-gate.js';
 export { createContextRecovery, createResilientRenderer, defaultRendererFlavors, contextAllowsRender, contextNeedsFallbackNotice, contextFallbackNotice, contextCreationFailureReason, isContextCreationErrorEvent, isContextLostEvent, isContextRestoredEvent, RendererStatusSource, } from './renderer-resilience.js';

@@ -1,5 +1,5 @@
 import { type CSSProperties } from 'react';
-import { SceneRoom, type CharacterActionEvent, type CharacterActionSource, type LoadedGestureInfo, type SceneRoomOptions, type ToolResult, type RendererStatusListener } from '@nexus/character-kit';
+import { SceneRoom, type CharacterActionEvent, type CharacterActionSource, type LoadedGestureInfo, type SceneRoomOptions, type ToolResult, type Nexus3DTheme, type Nexus3DThemeName, type RendererStatusListener } from '@nexus/character-kit';
 import type { ParticipantPresenceV1 } from './presence-types.js';
 /** Single-occupant id used inside the companion scene room. */
 export declare const COMPANION_SCENE_AVATAR_ID = "companion";
@@ -89,6 +89,8 @@ export type CompanionSceneCanvasProps = {
     className?: string;
     style?: CSSProperties;
     roomOptions?: Omit<SceneRoomOptions, 'logger' | 'onPhoneVrStatus' | 'soloStage'>;
+    /** 3D stage theme (dark/light); follows the host palette. */
+    theme?: Nexus3DThemeName | Nexus3DTheme;
     onHostReady?: (host: CompanionSceneHost | null) => void;
     /**
      * Optional WebGL renderer status feed (`ok` | `lost` | `restored` | `failed`).
@@ -105,7 +107,7 @@ export type CompanionSceneCanvasProps = {
  * Nametags and status circles are suppressed (`soloStage`) so the companion does
  * not look like a meeting roster.
  */
-export declare function CompanionSceneCanvas({ presence, className, style, roomOptions, onHostReady, onRendererStatus, }: CompanionSceneCanvasProps): import("react").JSX.Element;
+export declare function CompanionSceneCanvas({ presence, className, style, roomOptions, theme, onHostReady, onRendererStatus, }: CompanionSceneCanvasProps): import("react").JSX.Element;
 /**
  * Adapt a {@link SceneRoom} + its single occupant to the flat-host contract the
  * chat surface and tool pack expect. Pure fan-out; no Three.js here.

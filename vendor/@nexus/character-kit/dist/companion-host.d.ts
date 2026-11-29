@@ -70,6 +70,9 @@ export declare class CompanionHost {
     private readonly gesturePackStatusListeners;
     constructor(canvas: HTMLCanvasElement, options?: CompanionHostOptions);
     getPresence(): import("./idle-presence.js").IdlePresenceDirector;
+    /** Switch the stage background/grid/lights (dark ↔ light). */
+    setTheme(value: Parameters<CharacterController['setTheme']>[0]): void;
+    getTheme(): import("./scene-theme.js").Nexus3DTheme;
     /**
      * Subscribe to WebGL renderer status (`ok` | `lost` | `restored` | `failed`).
      * Optional and additive: hosts that ignore it keep today's behaviour. Returns

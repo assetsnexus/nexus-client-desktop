@@ -26,7 +26,7 @@ function occupantFromPresence(presence) {
  * Nametags and status circles are suppressed (`soloStage`) so the companion does
  * not look like a meeting roster.
  */
-export function CompanionSceneCanvas({ presence, className, style, roomOptions, onHostReady, onRendererStatus, }) {
+export function CompanionSceneCanvas({ presence, className, style, roomOptions, theme, onHostReady, onRendererStatus, }) {
     const canvasRef = useRef(null);
     const roomRef = useRef(null);
     const hostRef = useRef(null);
@@ -47,7 +47,7 @@ export function CompanionSceneCanvas({ presence, className, style, roomOptions, 
         const room = new SceneRoom(canvas, {
             orbitControls: true,
             pointerLook: true,
-            background: 0x12171c,
+            theme,
             soloStage: true,
             gestureManifestUrl: presenceRef.current?.gestureManifestUrl,
             ...roomOptions,
@@ -70,6 +70,10 @@ export function CompanionSceneCanvas({ presence, className, style, roomOptions, 
         // The room is created once; presence changes sync occupants below.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [roomOptions]);
+    // Switch the stage palette without rebuilding the room.
+    useEffect(() => {
+        roomRef.current?.setTheme(theme ?? 'dark');
+    }, [theme]);
     useEffect(() => {
         const room = roomRef.current;
         if (!room)

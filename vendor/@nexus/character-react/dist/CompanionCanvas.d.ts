@@ -1,4 +1,4 @@
-import { CompanionHost, type CompanionClothesInput, type CompanionHostOptions, type RendererStatusListener } from '@nexus/character-kit';
+import { CompanionHost, type CompanionClothesInput, type CompanionHostOptions, type Nexus3DTheme, type Nexus3DThemeName, type RendererStatusListener } from '@nexus/character-kit';
 import type { ParticipantPresenceV1 } from './presence-types.js';
 export type CompanionCanvasProps = {
     vrmUrl?: string;
@@ -16,6 +16,8 @@ export type CompanionCanvasProps = {
     className?: string;
     style?: React.CSSProperties;
     hostOptions?: Omit<CompanionHostOptions, 'logger'>;
+    /** 3D stage theme (dark/light); follows the host palette. */
+    theme?: Nexus3DThemeName | Nexus3DTheme;
     onHostReady?: (host: CompanionHost | null) => void;
     /** Catalog gate for `vrmUrl` (owner preview may set previewUnverified via hostOptions path). */
     validationStatus?: string | null;
@@ -26,6 +28,6 @@ export type CompanionCanvasProps = {
      */
     onRendererStatus?: RendererStatusListener;
 };
-export declare function CompanionCanvas({ vrmUrl, gestureManifestUrl, mood, clothes, lipSyncEnabled, embodiment, embodimentFace, className, style, hostOptions, onHostReady, validationStatus, previewUnverified, onRendererStatus, }: CompanionCanvasProps): import("react").JSX.Element;
+export declare function CompanionCanvas({ vrmUrl, gestureManifestUrl, mood, clothes, lipSyncEnabled, embodiment, embodimentFace, className, style, hostOptions, theme, onHostReady, validationStatus, previewUnverified, onRendererStatus, }: CompanionCanvasProps): import("react").JSX.Element;
 /** Map ParticipantPresenceV1 into CompanionCanvas props. */
 export declare function presenceToCompanionProps(p: ParticipantPresenceV1): Pick<CompanionCanvasProps, 'vrmUrl' | 'gestureManifestUrl' | 'mood' | 'clothes' | 'lipSyncEnabled' | 'validationStatus' | 'embodiment'>;

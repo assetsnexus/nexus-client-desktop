@@ -643,6 +643,7 @@ export function App() {
                   openFileRequest={homeFileRequest}
                   onOpenView={(next) => setView(next as (typeof views)[number])}
                   onNotificationsChanged={() => void refreshNotificationBadge()}
+                  themeMode={theme.baseMode}
                 />
               )
             ) : (

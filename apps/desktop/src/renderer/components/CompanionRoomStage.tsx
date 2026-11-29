@@ -80,6 +80,8 @@ export type CompanionRoomStageProps = {
    * character tool pack to just this agent inside the shared scene.
    */
   onRoomReady?: (room: SceneRoom | null, focusOccupantId: string | null) => void;
+  /** 3D stage theme (dark/light); follows the desktop palette. */
+  theme?: 'dark' | 'light';
   /**
    * Receives the room's own human name once the roster loads.
    *
@@ -95,6 +97,7 @@ export type CompanionRoomStageProps = {
 export function CompanionRoomStage({
   roomId,
   focusIds,
+  theme,
   onRoomReady,
   onRoomTitle,
 }: CompanionRoomStageProps) {
@@ -161,6 +164,7 @@ export function CompanionRoomStage({
         createSceneClient={createClient}
         occupants={occupancy}
         phoneVrEnabled
+        theme={theme}
         onRoomReady={(next) => onRoomReady?.(next, focusOccupantId)}
       />
     </div>

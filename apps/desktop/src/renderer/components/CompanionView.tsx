@@ -289,7 +289,7 @@ function unwrapAssets(result: unknown): CompanionAvatarAsset[] {
  * via the URL hash, and the token is read from the main process as usual.
  */
 export function CompanionView({ launch }: { launch: CompanionLaunch }) {
-  useDesktopTheme();
+  const desktopTheme = useDesktopTheme();
   const [auth, setAuth] = useState<AuthState>({ status: 'signed_out' });
   const [connection, setConnection] = useState<DesktopConnectionConfig | null>(null);
   const [chat, setChat] = useState<NexusChat | null>(null);
@@ -1579,6 +1579,7 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
               autoVoice={autoVoice}
               onToggleAutoVoice={toggleAutoVoice}
               voiceInterruptPolicy={voiceModes.interruptOnSend}
+              theme={desktopTheme.baseMode}
               // A group/meeting room renders the shared multi-agent scene as the
               // stage; otherwise a gallery image selection overrides the 3D
               // canvas with the profile image and a VRM selection lets
@@ -1587,6 +1588,7 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
                 launch.roomId && identity && chat && contact ? (
                   <CompanionRoomStage
                     roomId={launch.roomId}
+                    theme={desktopTheme.baseMode}
                     // The room roster keys occupants by participant id, which may
                     // be the agent id or the VE id rather than the contact id.
                     focusIds={[launch.contactId, launch.agentId, launch.virtualEmployeeId]}
