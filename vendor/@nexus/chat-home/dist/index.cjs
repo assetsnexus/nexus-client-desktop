@@ -1061,7 +1061,7 @@ function deepLinkOf2(rec) {
 function taskOf(raw) {
   const rec = asRecord(raw);
   const id = firstStr(rec.id, rec._id, rec.taskId);
-  const title = firstStr(rec.title);
+  const title = firstStr(rec.title, rec.label);
   if (!id || !title) return null;
   return {
     id,
@@ -1072,13 +1072,15 @@ function taskOf(raw) {
     priority: str(rec.priority),
     dueAt: iso(rec.dueDate),
     updatedAt: iso(rec.updatedAt),
-    deepLink: deepLinkOf2(rec)
+    deepLink: deepLinkOf2(rec),
+    source: str(rec.source),
+    providerId: str(rec.providerId)
   };
 }
 function noteOf(raw) {
   const rec = asRecord(raw);
   const id = firstStr(rec.id, rec._id, rec.noteId);
-  const title = firstStr(rec.title);
+  const title = firstStr(rec.title, rec.label);
   if (!id || !title) return null;
   const body = str(rec.body);
   return {
@@ -1087,7 +1089,9 @@ function noteOf(raw) {
     title,
     subtitle: body ? body.slice(0, 160) : void 0,
     updatedAt: iso(rec.updatedAt),
-    deepLink: deepLinkOf2(rec)
+    deepLink: deepLinkOf2(rec),
+    source: str(rec.source),
+    providerId: str(rec.providerId)
   };
 }
 function crmOf(raw) {
@@ -1111,6 +1115,33 @@ function crmOf(raw) {
 function withIdentity(item, identity) {
   return { ...item, identityKey: identity.key, identityLabel: identity.label };
 }
+var OBJECT_TYPE = {
+  tasks: "generic:task",
+  notes: "generic:note"
+};
+var NATIVE_COMMAND = {
+  tasks: "anx.tasks.list",
+  notes: "anx.notes.list"
+};
+async function loadWorkRows(ctx, identity, variant, limit) {
+  try {
+    const payload = unwrapCommandResult(
+      await sendAsIdentity(ctx, identity, "anx.objects.list", {
+        type: OBJECT_TYPE[variant],
+        limit
+      })
+    );
+    return listFrom(payload);
+  } catch {
+    const payload = unwrapCommandResult(
+      await sendAsIdentity(ctx, identity, NATIVE_COMMAND[variant], {
+        ...identity.orgId ? { orgId: identity.orgId } : {},
+        limit
+      })
+    );
+    return listFrom(payload);
+  }
+}
 function orgGap(kind) {
   return {
     status: "permission",
@@ -1133,10 +1164,8 @@ var workWidget = {
     if (variant === "notes") {
       const identities2 = appletIdentities(ctx, "all");
       const out2 = await fanOutIdentities(identities2, async (identity) => {
-        const payload = unwrapCommandResult(
-          await sendAsIdentity(ctx, identity, "anx.notes.list", { limit: 6 })
-        );
-        return listFrom(payload).map(noteOf).filter((item) => item !== null).map((item) => withIdentity(item, identity));
+        const rows = await loadWorkRows(ctx, identity, "notes", 6);
+        return rows.map(noteOf).filter((item) => item !== null).map((item) => withIdentity(item, identity));
       });
       const items2 = sortByDateDesc(dedupeBy(out2.items, (item) => item.id), (item) => item.updatedAt).slice(
         0,
@@ -1147,15 +1176,18 @@ var workWidget = {
     }
     const identities = appletIdentities(ctx, "org");
     if (!identities.length) return orgGap(variant);
-    const command = variant === "crm" ? "anx.crm.interaction.recent" : "anx.tasks.list";
     const out = await fanOutIdentities(identities, async (identity) => {
-      const payload = unwrapCommandResult(
-        await sendAsIdentity(ctx, identity, command, {
-          ...identity.orgId ? { orgId: identity.orgId } : {},
-          limit: 6
-        })
-      );
-      return listFrom(payload).map(variant === "crm" ? crmOf : taskOf).filter((item) => item !== null).map((item) => withIdentity(item, identity));
+      if (variant === "crm") {
+        const payload = unwrapCommandResult(
+          await sendAsIdentity(ctx, identity, "anx.crm.interaction.recent", {
+            ...identity.orgId ? { orgId: identity.orgId } : {},
+            limit: 6
+          })
+        );
+        return listFrom(payload).map(crmOf).filter((item) => item !== null).map((item) => withIdentity(item, identity));
+      }
+      const rows = await loadWorkRows(ctx, identity, "tasks", 6);
+      return rows.map(taskOf).filter((item) => item !== null).map((item) => withIdentity(item, identity));
     });
     if (!out.items.length && out.failed === identities.length) {
       if (out.error) throw out.error;
@@ -1611,3 +1643,5 @@ exports.workWidget = workWidget;
 exports.workspacesWidget = workspacesWidget;
 exports.writeCachedHomeApplet = writeCachedHomeWidget;
 exports.writeCachedHomeWidget = writeCachedHomeWidget;
+//# sourceMappingURL=index.cjs.map
+//# sourceMappingURL=index.cjs.map

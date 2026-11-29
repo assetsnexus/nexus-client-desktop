@@ -516,6 +516,9 @@ type HomeWorkItem = {
     /** Identity (private context / org membership) the row came from. */
     identityKey?: string;
     identityLabel?: string;
+    /** Object-rail provenance: which provider/app the row came from. */
+    source?: string;
+    providerId?: string;
 };
 declare const WORK_VARIANTS: readonly [{
     readonly id: "tasks";
