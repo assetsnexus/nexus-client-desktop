@@ -1151,4 +1151,3 @@ exports.unwrapCommandResult = unwrapCommandResult;
 exports.workWidget = workWidget;
 exports.writeCachedHomeApplet = writeCachedHomeWidget;
 exports.writeCachedHomeWidget = writeCachedHomeWidget;
-//# sourceMappingURL=index.cjs.map
