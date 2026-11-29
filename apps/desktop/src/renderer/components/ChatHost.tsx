@@ -76,6 +76,7 @@ export function ChatHost({
   openAgentRequest,
   openFileRequest,
   onOpenView,
+  onNotificationsChanged,
 }: {
   auth: Extract<AuthState, { status: 'signed_in' }>;
   connection: DesktopConnectionConfig | null;
@@ -96,6 +97,8 @@ export function ChatHost({
   } | null;
   /** Switch the shell to another view (home widget "Show all"). */
   onOpenView?: (view: string) => void;
+  /** Refresh the shell notification badge after a home mark-read. */
+  onNotificationsChanged?: () => void;
 }) {
   const [chat, setChat] = useState<NexusChat | null>(null);
   const [client, setClient] = useState<ReturnType<typeof createRegionCommandClient> | null>(null);
@@ -1248,6 +1251,9 @@ export function ChatHost({
         onHomeOpenUrl={(url) => void bridge.openExternal(url)}
         onHomeOpenWidget={(widgetId) => {
           if (widgetId === 'notifications') onOpenView?.('notifications');
+        }}
+        onHomeActionPerformed={(widgetId) => {
+          if (widgetId === 'notifications') onNotificationsChanged?.();
         }}
         openFileRequest={openFileRequest}
         onPostToHost={(msg: SdkToHostMessage) => {

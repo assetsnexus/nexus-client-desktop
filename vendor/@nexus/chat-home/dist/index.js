@@ -803,4 +803,3 @@ function registerNativeHomeWidgets() {
 }
 
 export { HOME_CACHE_TTL_MS, HomeCommandError, NATIVE_HOME_WIDGETS, WORK_VARIANTS, actionInboxWidget, appsWidget, asArray, asRecord, bool, defineHomeWidget, errorCode, errorMessage, firstStr, getHomeWidgets, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget, recentFilesWidget, registerHomeWidget, registerHomeWidgets, registerNativeHomeWidgets, resetHomeWidgets, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget, str, unwrapCommandResult, workWidget, writeCachedHomeWidget };
-//# sourceMappingURL=index.js.map

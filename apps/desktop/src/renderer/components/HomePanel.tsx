@@ -17,6 +17,7 @@ export function HomePanel({
   onOpenAgent,
   onOpenView,
   onOpenFile,
+  onNotificationsChanged,
 }: {
   auth: Extract<AuthState, { status: 'signed_in' }>;
   connection: DesktopConnectionConfig | null;
@@ -24,6 +25,8 @@ export function HomePanel({
   onOpenAgent: (agentId: string) => void;
   /** Switch the shell view (home widget "Show all"). */
   onOpenView: (view: string) => void;
+  /** Refresh the shell notification badge after a mark-read. */
+  onNotificationsChanged: () => void;
   /** Open a recent file in the Chat tab's file viewer. */
   onOpenFile: (file: {
     id: string;
@@ -96,6 +99,9 @@ export function HomePanel({
         onOpenFile={onOpenFile}
         onOpenWidget={(widgetId) => {
           if (widgetId === 'notifications') onOpenView('notifications');
+        }}
+        onActionPerformed={(widgetId) => {
+          if (widgetId === 'notifications') onNotificationsChanged();
         }}
         onInstallApp={() => openPortal('/user/integrations/app-gallery')}
         onGrant={() => openPortal('/user/ai-employees/approvals')}

@@ -147,6 +147,17 @@ export function App() {
   const [unreadNotifications, setUnreadNotifications] = useState(0);
   /** Unread notifications at/above the warning band; drives the badge number. */
   const [notificationAttention, setNotificationAttention] = useState(0);
+  /** Re-read the region summary after a home mark-read (main owns the cache). */
+  const refreshNotificationBadge = useCallback(async () => {
+    if (!hasBridgeMethod(bridge, 'notifySummary')) return;
+    try {
+      const summary = await bridge.notifySummary();
+      setUnreadNotifications(summary.unread);
+      setNotificationAttention(summary.attention ?? 0);
+    } catch {
+      /* the badge is advisory; keep the last value */
+    }
+  }, []);
   /**
    * Startup hydration (Deliverable 2): what the shell should show before it
    * knows whether the stored session is still good. `null` = still deciding.
@@ -589,6 +600,7 @@ export function App() {
                     }));
                     setView('chat');
                   }}
+                  onNotificationsChanged={() => void refreshNotificationBadge()}
                 />
               ) : view === 'notifications' ? (
                 <NotificationsPanel
@@ -622,6 +634,7 @@ export function App() {
                   openAgentRequest={homeAgentRequest}
                   openFileRequest={homeFileRequest}
                   onOpenView={(next) => setView(next as (typeof views)[number])}
+                  onNotificationsChanged={() => void refreshNotificationBadge()}
                 />
               )
             ) : (
