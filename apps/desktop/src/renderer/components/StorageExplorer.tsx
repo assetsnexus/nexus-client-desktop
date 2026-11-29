@@ -659,6 +659,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
             target: contextMenu.kind,
             selectionCount: contextMenu.kind === 'folder' ? 0 : Math.max(1, selection.selectedIds.length),
             mode,
+            ...(contextMenu.folder ? { folderName: contextMenu.folder.name } : {}),
           })
         : [],
     [contextMenu, selection.selectedIds.length, mode],
@@ -729,6 +730,15 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
             });
           }
           return;
+        case 'open-as-folder':
+          // Browse the canvas folder as an ordinary directory.
+          if (folder) {
+            setFolderId(folder.id);
+            setSelected(null);
+            clearSelection();
+            setContextMenu(null);
+          }
+          return;
         case 'refresh':
           refresh();
           return;
@@ -751,6 +761,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
       activeWorkspaceId,
       folderId,
       refresh,
+      clearSelection,
     ],
   );
 
@@ -1077,6 +1088,17 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                     <button
                       type="button"
                       onClick={() => {
+                        // A canvas folder opens in the canvas window by default;
+                        // the context menu's "Open as folder" browses it normally.
+                        if (/\.canvas\.md$/i.test(folder.name)) {
+                          void bridge.canvasOpen({
+                            folderId: folder.id,
+                            workspaceId: activeWorkspaceId ?? undefined,
+                            name: folder.name,
+                          });
+                          setContextMenu(null);
+                          return;
+                        }
                         setFolderId(folder.id);
                         setSelected(null);
                         clearSelection();

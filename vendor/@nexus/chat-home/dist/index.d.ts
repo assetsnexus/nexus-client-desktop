@@ -582,6 +582,8 @@ type HomeRecentFileItem = {
     sizeBytes?: number;
     updatedAt?: string;
     workspaceId?: string;
+    /** Folder id when the row is a mini-app canvas folder (not a single file). */
+    folderId?: string;
     /** Where the file lives, so the row can name its source. */
     source: HomeFileSource;
     sourceId?: string;

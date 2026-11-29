@@ -140,12 +140,22 @@ describe('contextMenuActions', () => {
     ]);
   });
 
-  it('offers mount hand-off and canvas open for a directory target', () => {
+  it('offers mount hand-off for a plain directory target', () => {
     expect(contextMenuActions({ target: 'folder', selectionCount: 0, mode: 'active' })).toEqual([
       'refresh',
       'mount-folder',
-      'open-as-canvas',
     ]);
+  });
+
+  it('offers both canvas and folder opens for a canvas directory', () => {
+    expect(
+      contextMenuActions({
+        target: 'folder',
+        selectionCount: 0,
+        mode: 'active',
+        folderName: 'dashboard.canvas.md',
+      }),
+    ).toEqual(['refresh', 'mount-folder', 'open-as-canvas', 'open-as-folder']);
   });
 
   it('has a human label for every action', () => {
@@ -155,6 +165,7 @@ describe('contextMenuActions', () => {
     expect(STORAGE_ACTION_LABELS['copy-path']).toBe('Copy Nexus path');
     expect(STORAGE_ACTION_LABELS['mount-folder']).toBe('Mount to system dir…');
     expect(STORAGE_ACTION_LABELS['open-as-canvas']).toBe('Open as Nexus Canvas');
+    expect(STORAGE_ACTION_LABELS['open-as-folder']).toBe('Open as folder');
   });
 });
 

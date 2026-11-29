@@ -515,4 +515,42 @@ type CanvasStreamTransportOptions = {
 };
 declare function createCanvasStreamTransport(command: CanvasCommandClient, options: CanvasStreamTransportOptions): CanvasWatchTransport;
 
-export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, type CanvasAppDependency, type CanvasAppDependencyGap, type CanvasAppPermissions, type CanvasBucket, type CanvasBucketScope, type CanvasClientEventPermission, type CanvasCommandClient, type CanvasCommandPermissions, type CanvasDocumentRef, CanvasErrorCollector, type CanvasErrorEntry, type CanvasErrorInput, type CanvasErrorKind, type CanvasFileMeta, type CanvasHostBridge, type CanvasHostBridgeOptions, type CanvasHostHandlers, type CanvasHttpPermission, type CanvasHttpRequest, type CanvasHttpResponse, type CanvasKind, type CanvasLibrary, type CanvasManifestParseResult, type CanvasOpenHost, type CanvasOpenResult, type CanvasOpenTarget, type CanvasPermissionSummary, type CanvasSourceFiles, type CanvasStreamTransportOptions, type CanvasTemplate, type CanvasVisibility, type CanvasWatchSnapshot, type CanvasWatchTransport, type CanvasWatcher, type CanvasWebSocketLike, type CreateCanvasInput, type CreateCanvasResult, type InstalledCanvasApp, type LoadedCanvas, type LoadedMarkdownCanvas, type LoadedMiniAppCanvas, type NexusCanvasManifest, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, canvasPortalUrl, createCanvas, createCanvasHostBridge, createCanvasStreamTransport, createCanvasWatcher, defaultCanvasPath, derivePortalBaseUrl, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, openCanvas, parseCanvasManifest, resolvePortalBaseUrl, slugCanvasName, validateCanvasAppDependencies };
+/**
+ * Canvas collaboration presence (Phase 6 client rail).
+ *
+ * `anx.storage.collab.subscribe` registers this viewer as a peer and returns the
+ * current peer list; `anx.storage.collab.presence` refreshes it. The region
+ * service keeps peers in Redis with a 120s staleness cutoff, so a periodic
+ * refresh is enough — no socket is required. The same commands are used by the
+ * portal's storage editor, so "who else is editing" is one rail everywhere.
+ *
+ * Framework-free: the React/Vue viewers own the timer and rendering.
+ */
+
+type CanvasPresencePeer = {
+    userId: string;
+    displayName?: string;
+    /** Epoch ms of the peer's last heartbeat. */
+    lastSeen?: number;
+};
+type CanvasPresence = {
+    start(): void;
+    stop(): void;
+    /** Refresh now (e.g. on window focus). */
+    refresh(): Promise<void>;
+    peers(): readonly CanvasPresencePeer[];
+};
+type CanvasPresenceOptions = {
+    fileId: string;
+    /** Shown to other peers; defaults to the server's own resolution. */
+    displayName?: string;
+    /** Refresh cadence; the region cutoff is 120s so 20s is plenty. */
+    intervalMs?: number;
+    /** Called on every successful refresh and on the initial subscribe. */
+    onPeers?: (peers: readonly CanvasPresencePeer[]) => void;
+    /** Called when a refresh fails; presence is best-effort and never fatal. */
+    onError?: (error: unknown) => void;
+};
+declare function createCanvasPresence(command: CanvasCommandClient, options: CanvasPresenceOptions): CanvasPresence;
+
+export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, type CanvasAppDependency, type CanvasAppDependencyGap, type CanvasAppPermissions, type CanvasBucket, type CanvasBucketScope, type CanvasClientEventPermission, type CanvasCommandClient, type CanvasCommandPermissions, type CanvasDocumentRef, CanvasErrorCollector, type CanvasErrorEntry, type CanvasErrorInput, type CanvasErrorKind, type CanvasFileMeta, type CanvasHostBridge, type CanvasHostBridgeOptions, type CanvasHostHandlers, type CanvasHttpPermission, type CanvasHttpRequest, type CanvasHttpResponse, type CanvasKind, type CanvasLibrary, type CanvasManifestParseResult, type CanvasOpenHost, type CanvasOpenResult, type CanvasOpenTarget, type CanvasPermissionSummary, type CanvasPresence, type CanvasPresenceOptions, type CanvasPresencePeer, type CanvasSourceFiles, type CanvasStreamTransportOptions, type CanvasTemplate, type CanvasVisibility, type CanvasWatchSnapshot, type CanvasWatchTransport, type CanvasWatcher, type CanvasWebSocketLike, type CreateCanvasInput, type CreateCanvasResult, type InstalledCanvasApp, type LoadedCanvas, type LoadedMarkdownCanvas, type LoadedMiniAppCanvas, type NexusCanvasManifest, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, canvasPortalUrl, createCanvas, createCanvasHostBridge, createCanvasPresence, createCanvasStreamTransport, createCanvasWatcher, defaultCanvasPath, derivePortalBaseUrl, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, openCanvas, parseCanvasManifest, resolvePortalBaseUrl, slugCanvasName, validateCanvasAppDependencies };

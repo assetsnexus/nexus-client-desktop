@@ -876,8 +876,9 @@ function uh({
             onClick: () => {
               if (q) {
                 if (ae(I.kind) === "canvas" && d) {
+                  const te = ae(I.folderId);
                   d({
-                    fileId: ae(I.fileId) || E,
+                    ...te ? { folderId: te } : { fileId: ae(I.fileId) || E },
                     workspaceId: ae(I.workspaceId),
                     name: ae(I.name) || P,
                     mimeType: ae(I.contentType)

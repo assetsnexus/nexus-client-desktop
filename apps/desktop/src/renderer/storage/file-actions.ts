@@ -94,6 +94,8 @@ export type ContextMenuContext = {
   selectionCount: number;
   /** The explorer's active/trash view; Trash offers Restore instead of Delete. */
   mode: 'active' | 'trash';
+  /** The folder name when the target is a folder, so a canvas folder can offer both opens. */
+  folderName?: string;
 };
 
 /** Every action the file context menu can offer. */
@@ -107,6 +109,7 @@ export type StorageActionId =
   | 'mount-folder'
   | 'open-portal'
   | 'open-as-canvas'
+  | 'open-as-folder'
   | 'refresh';
 
 /**
@@ -123,7 +126,13 @@ export function contextMenuActions(context: ContextMenuContext): StorageActionId
   const many = selectionCount > 1;
 
   if (target === 'folder') {
-    return mode === 'active' ? ['refresh', 'mount-folder', 'open-as-canvas'] : ['refresh'];
+    if (mode !== 'active') return ['refresh'];
+    // A canvas folder opens as a canvas by default; the folder action is the
+    // explicit "browse it normally" alternative.
+    const isCanvas = /\.canvas\.md$/i.test(context.folderName ?? '');
+    return isCanvas
+      ? ['refresh', 'mount-folder', 'open-as-canvas', 'open-as-folder']
+      : ['refresh', 'mount-folder'];
   }
 
   if (mode === 'trash') return ['restore', 'copy-path'];
@@ -148,6 +157,7 @@ export const STORAGE_ACTION_LABELS: Record<StorageActionId, string> = {
   'mount-folder': 'Mount to system dir…',
   'open-portal': 'Open in portal',
   'open-as-canvas': 'Open as Nexus Canvas',
+  'open-as-folder': 'Open as folder',
   refresh: 'Refresh',
 };
 

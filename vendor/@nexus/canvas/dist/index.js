@@ -1348,4 +1348,77 @@ function createCanvasStreamTransport(command, options) {
   };
 }
 
-export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, CanvasErrorCollector, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, canvasPortalUrl, createCanvas, createCanvasHostBridge, createCanvasStreamTransport, createCanvasWatcher, defaultCanvasPath, derivePortalBaseUrl, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, openCanvas, parseCanvasManifest, resolvePortalBaseUrl, slugCanvasName, validateCanvasAppDependencies };
+// src/presence.ts
+function unwrap5(result) {
+  const rec = result && typeof result === "object" ? result : null;
+  if (!rec) return null;
+  if (rec.ok === false) return null;
+  if (typeof rec.responseCode === "number" && rec.responseCode >= 400) return null;
+  return rec.responseObject ?? rec.data ?? rec;
+}
+function toPeers(body) {
+  const raw = body?.peers;
+  if (!Array.isArray(raw)) return [];
+  const peers = [];
+  for (const entry of raw) {
+    const rec = entry && typeof entry === "object" ? entry : null;
+    const userId = typeof rec?.userId === "string" ? rec.userId : "";
+    if (!userId) continue;
+    peers.push({
+      userId,
+      ...typeof rec?.displayName === "string" && rec.displayName ? { displayName: rec.displayName } : {},
+      ...typeof rec?.lastSeen === "number" ? { lastSeen: rec.lastSeen } : {}
+    });
+  }
+  return peers;
+}
+function createCanvasPresence(command, options) {
+  const intervalMs = Math.max(5e3, Number(options.intervalMs) || 2e4);
+  let timer = null;
+  let running = false;
+  let inFlight = false;
+  let current = [];
+  async function refresh() {
+    if (inFlight) return;
+    inFlight = true;
+    try {
+      const body = unwrap5(await command.send("anx.storage.collab.presence", { fileId: options.fileId }));
+      current = toPeers(body);
+      options.onPeers?.(current);
+    } catch (error) {
+      options.onError?.(error);
+    } finally {
+      inFlight = false;
+    }
+  }
+  return {
+    start() {
+      if (running) return;
+      running = true;
+      void command.send("anx.storage.collab.subscribe", {
+        fileId: options.fileId,
+        ...options.displayName ? { displayName: options.displayName } : {}
+      }).then((result) => {
+        const body = unwrap5(result);
+        if (body) {
+          current = toPeers(body);
+          options.onPeers?.(current);
+        }
+      }).catch((error) => options.onError?.(error));
+      timer = setInterval(() => void refresh(), intervalMs);
+    },
+    stop() {
+      if (!running) return;
+      running = false;
+      if (timer) clearInterval(timer);
+      timer = null;
+      current = [];
+    },
+    refresh,
+    peers() {
+      return current;
+    }
+  };
+}
+
+export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, CanvasErrorCollector, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, canvasPortalUrl, createCanvas, createCanvasHostBridge, createCanvasPresence, createCanvasStreamTransport, createCanvasWatcher, defaultCanvasPath, derivePortalBaseUrl, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, openCanvas, parseCanvasManifest, resolvePortalBaseUrl, slugCanvasName, validateCanvasAppDependencies };

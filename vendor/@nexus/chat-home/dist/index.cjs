@@ -1312,6 +1312,7 @@ function toItem2(raw) {
   const name = firstStr(rec.originalName, rec.name, rec.fileName);
   if (!id || !name) return null;
   const workspaceId = firstStr(rec.workspaceId);
+  const folderId = firstStr(rec.folderId);
   return {
     id,
     name,
@@ -1321,10 +1322,27 @@ function toItem2(raw) {
     sizeBytes: num(rec.sizeBytes),
     updatedAt: iso(rec.updatedAt) ?? iso(rec.createdAt),
     workspaceId,
+    ...folderId ? { folderId } : {},
     source: workspaceId ? "workspace" : "storage",
     sourceId: workspaceId,
     openPath: workspaceId ? `bfstorage://${workspaceId}/${id}` : `bfstorage://${id}`
   };
+}
+async function loadFolderNames(ctx, identity, workspaceId) {
+  const map = /* @__PURE__ */ new Map();
+  const payload = await settle3(
+    () => sendAsIdentity(ctx, identity, "anx.storage.workspace.folder.list", {
+      workspaceId,
+      parentFolderId: "*"
+    }).then(unwrapCommandResult)
+  );
+  for (const raw of listFrom(payload, "items")) {
+    const rec = asRecord(raw);
+    const id = firstStr(rec._id, rec.id, rec.folderId);
+    const name = firstStr(rec.name, rec.title);
+    if (id && name) map.set(id, { name, isCanvas: /\.canvas\.md$/i.test(name) });
+  }
+  return map;
 }
 async function settle3(fn) {
   try {
@@ -1407,8 +1425,44 @@ var recentFilesWidget = {
         sourceName: hit?.name ?? item.workspaceId
       };
     });
+    const folderMaps = /* @__PURE__ */ new Map();
+    const folderKeys = Array.from(
+      new Set(
+        labelled.filter((item) => item.folderId && item.workspaceId && item.identityKey).map((item) => `${item.identityKey}|${item.workspaceId}`)
+      )
+    );
+    await Promise.all(
+      folderKeys.map(async (key) => {
+        const [identityKey, workspaceId] = key.split("|");
+        const identity = identityByKey.get(identityKey);
+        if (identity) folderMaps.set(key, await loadFolderNames(ctx, identity, workspaceId));
+      })
+    );
+    const bundled = /* @__PURE__ */ new Map();
+    for (const item of labelled) {
+      if (item.folderId && item.workspaceId && item.identityKey) {
+        const folder = folderMaps.get(`${item.identityKey}|${item.workspaceId}`)?.get(item.folderId);
+        if (folder?.isCanvas) {
+          const key = `${item.identityKey}|${item.folderId}`;
+          if (!bundled.has(key)) {
+            bundled.set(key, {
+              ...item,
+              id: item.folderId,
+              name: folder.name,
+              kind: "canvas",
+              folderId: item.folderId,
+              url: void 0,
+              openPath: `bfstorage://${item.workspaceId}/${item.folderId}`
+            });
+          }
+          continue;
+        }
+      }
+      bundled.set(`${item.identityKey}|${item.id}`, item);
+    }
     const withUrls = await Promise.all(
-      labelled.map(async (item) => {
+      Array.from(bundled.values()).map(async (item) => {
+        if (item.kind === "canvas" && item.folderId) return item;
         try {
           const body = asRecord(
             unwrapCommandResult(

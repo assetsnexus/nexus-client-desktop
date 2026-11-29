@@ -1,45 +1,45 @@
-import { jsxs as g, jsx as u, Fragment as be } from "react/jsx-runtime";
-import { useMemo as ee, useState as x, useRef as z, useCallback as S, useEffect as q } from "react";
-import { describeCanvasPermissions as xe, CanvasErrorCollector as ke, loadCanvasDocument as we, createCanvasWatcher as Ce, createCanvasStreamTransport as Ie, buildCanvasSrcdoc as Ne, createCanvasHostBridge as $e, canvasLabel as Se } from "@nexus/canvas";
-function te(e) {
-  const t = e.tools === "all" ? "all tools" : (e.tools ?? []).join(", "), i = (e.capabilities ?? []).join(", "), n = [t ? `tools: ${t}` : "", i ? `capabilities: ${i}` : ""].filter(Boolean).join("; ");
-  return `${e.clientId}${n ? ` — ${n}` : ""}${e.reason ? ` (${e.reason})` : ""}`;
+import { jsxs as v, jsx as f, Fragment as xe } from "react/jsx-runtime";
+import { useMemo as ne, useState as b, useRef as q, useCallback as S, useEffect as L } from "react";
+import { describeCanvasPermissions as we, CanvasErrorCollector as Ce, loadCanvasDocument as Ie, createCanvasWatcher as Ne, createCanvasStreamTransport as $e, createCanvasPresence as Se, buildCanvasSrcdoc as je, createCanvasHostBridge as Le, canvasLabel as Te } from "@nexus/canvas";
+function re(e) {
+  const n = e.tools === "all" ? "all tools" : (e.tools ?? []).join(", "), s = (e.capabilities ?? []).join(", "), i = [n ? `tools: ${n}` : "", s ? `capabilities: ${s}` : ""].filter(Boolean).join("; ");
+  return `${e.clientId}${i ? ` — ${i}` : ""}${e.reason ? ` (${e.reason})` : ""}`;
 }
-function se(e) {
-  const t = xe(e), i = [];
-  return t.requiredCommands.length && i.push({ key: "commands.required", label: "Commands · required", values: t.requiredCommands }), t.optionalCommands.length && i.push({ key: "commands.optional", label: "Commands · optional", values: t.optionalCommands }), t.http.length && i.push({
+function le(e) {
+  const n = we(e), s = [];
+  return n.requiredCommands.length && s.push({ key: "commands.required", label: "Commands · required", values: n.requiredCommands }), n.optionalCommands.length && s.push({ key: "commands.optional", label: "Commands · optional", values: n.optionalCommands }), n.http.length && s.push({
     key: "http",
     label: "HTTP origins",
-    values: t.http.map(
-      (n) => `${n.origin} (${(n.methods ?? ["GET"]).join(", ")})${n.reason ? ` — ${n.reason}` : ""}`
+    values: n.http.map(
+      (i) => `${i.origin} (${(i.methods ?? ["GET"]).join(", ")})${i.reason ? ` — ${i.reason}` : ""}`
     )
-  }), t.clientEvents.length && i.push({ key: "events", label: "Client events", values: t.clientEvents }), t.libs.length && i.push({
+  }), n.clientEvents.length && s.push({ key: "events", label: "Client events", values: n.clientEvents }), n.libs.length && s.push({
     key: "libs",
     label: "Libraries",
-    values: t.libs.map((n) => n.name ? `${n.name} — ${n.url}` : n.url)
-  }), t.apps.required.length && i.push({
+    values: n.libs.map((i) => i.name ? `${i.name} — ${i.url}` : i.url)
+  }), n.apps.required.length && s.push({
     key: "apps.required",
     label: "Nexus apps · required",
-    values: t.apps.required.map(te)
-  }), t.apps.optional.length && i.push({
+    values: n.apps.required.map(re)
+  }), n.apps.optional.length && s.push({
     key: "apps.optional",
     label: "Nexus apps · optional",
-    values: t.apps.optional.map(te)
-  }), i;
+    values: n.apps.optional.map(re)
+  }), s;
 }
-function je(e, t = "Canvas") {
-  return e && e.name || t;
+function Ee(e, n = "Canvas") {
+  return e && e.name || n;
 }
-function Te(e) {
+function De(e) {
   return e ? e.kind === "mini-app" ? "mini-app" : "markdown" : "";
 }
-function Le(e) {
+function Re(e) {
   return e ? e.kind === "mini-app" ? e.revisionNo : e.file.revisionNo ?? 0 : 0;
 }
-function ne(e) {
+function ie(e) {
   return e <= 0 ? "No errors" : e === 1 ? "1 error" : `${e} errors`;
 }
-function re(e) {
+function se(e) {
   if (e.kind === "markdown")
     return [
       `Help me edit the canvas "${e.name}" (markdown).`,
@@ -47,41 +47,41 @@ function re(e) {
       "Read it with anx.storage.file.read-text, then apply changes with anx.storage.file.apply-edits (pass ifMatchRevision from the read).",
       "Make a minimal, targeted edit and explain what you changed."
     ].join(" ");
-  const t = e.manifest.entry ?? "index.html", i = se(e.manifest).filter((n) => n.key.startsWith("commands")).flatMap((n) => n.values).join(", ") || "none declared";
+  const n = e.manifest.entry ?? "index.html", s = le(e.manifest).filter((i) => i.key.startsWith("commands")).flatMap((i) => i.values).join(", ") || "none declared";
   return [
     `Help me edit the canvas "${e.name}" (mini-app folder).`,
     `folderId: ${e.folderId}${e.workspaceId ? `, workspaceId: ${e.workspaceId}` : ""}.`,
-    `Entry: ${t}. Manifest commands: ${i}.`,
+    `Entry: ${n}. Manifest commands: ${s}.`,
     "List the folder with anx.storage.bucket.list-files, read files with anx.storage.file.read-text and patch them with anx.storage.file.apply-edits.",
     "Keep the manifest permissions minimal and do not remove existing functionality."
   ].join(" ");
 }
-const Ee = ["styles.css", "style.css", "index.css", "app.css"], De = ["app.js", "script.js", "main.js", "index.js"];
-function Re(e) {
+const Pe = ["styles.css", "style.css", "index.css", "app.css"], ze = ["app.js", "script.js", "main.js", "index.js"];
+function qe(e) {
   return e.kind === "mini-app" ? (e.manifest.entry ?? "index.html").toLowerCase() : "";
 }
-function oe(e, t) {
+function ae(e, n) {
   if (e.kind === "mini-app") {
-    if (t === "html") return Re(e);
-    if (t === "css") return Ee.find((i) => e.fileIds[i]);
-    if (t === "js") return De.find((i) => e.fileIds[i]);
+    if (n === "html") return qe(e);
+    if (n === "css") return Pe.find((s) => e.fileIds[s]);
+    if (n === "js") return ze.find((s) => e.fileIds[s]);
   }
 }
-function ze(e, t) {
+function He(e, n) {
   if (e.kind !== "mini-app") return e.kind === "markdown" ? e.file.fileId : void 0;
-  const i = oe(e, t);
-  return i ? e.fileIds[i] : void 0;
+  const s = ae(e, n);
+  return s ? e.fileIds[s] : void 0;
 }
-function qe(e, t) {
+function Oe(e, n) {
   if (e.kind === "markdown")
     return { revisionNo: e.file.revisionNo, sha256: e.file.sha256 };
-  const i = oe(e, t), n = i ? e.files.find((o) => o.name.toLowerCase() === i) : void 0;
-  return { revisionNo: n == null ? void 0 : n.revisionNo, sha256: n == null ? void 0 : n.sha256 };
+  const s = ae(e, n), i = s ? e.files.find((o) => o.name.toLowerCase() === s) : void 0;
+  return { revisionNo: i == null ? void 0 : i.revisionNo, sha256: i == null ? void 0 : i.sha256 };
 }
-function ie(e) {
-  const t = {};
+function oe(e) {
+  const n = {};
   if (e.kind === "markdown")
-    t.markdown = {
+    n.markdown = {
       slot: "markdown",
       fileId: e.file.fileId,
       text: e.content,
@@ -90,61 +90,61 @@ function ie(e) {
       sha256: e.file.sha256
     };
   else
-    for (const i of ["html", "css", "js"]) {
-      const n = i === "html" ? e.html : i === "css" ? e.css : e.js, o = ze(e, i);
-      !o && !n || (t[i] = { slot: i, fileId: o, text: n, baseText: n, ...qe(e, i) });
+    for (const s of ["html", "css", "js"]) {
+      const i = s === "html" ? e.html : s === "css" ? e.css : e.js, o = He(e, s);
+      !o && !i || (n[s] = { slot: s, fileId: o, text: i, baseText: i, ...Oe(e, s) });
     }
-  return { kind: e.kind, files: t, dirty: [] };
+  return { kind: e.kind, files: n, dirty: [] };
 }
-function He(e, t) {
+function Fe(e, n) {
   if (e.kind === "markdown") return "markdown";
-  if (!t) return "html";
-  const i = Object.values(e.files).find((n) => n.fileId === t);
-  return (i == null ? void 0 : i.slot) ?? null;
+  if (!n) return "html";
+  const s = Object.values(e.files).find((i) => i.fileId === n);
+  return (s == null ? void 0 : s.slot) ?? null;
 }
-function Oe(e, t) {
-  const i = [...t].sort((o, d) => o.start - d.start || o.end - d.end);
-  for (let o = 0; o < i.length; o += 1) {
-    const d = i[o];
-    if (!Number.isFinite(d.start) || !Number.isFinite(d.end))
+function Me(e, n) {
+  const s = [...n].sort((o, c) => o.start - c.start || o.end - c.end);
+  for (let o = 0; o < s.length; o += 1) {
+    const c = s[o];
+    if (!Number.isFinite(c.start) || !Number.isFinite(c.end))
       return { ok: !1, error: `edit ${o} has a non-numeric range` };
-    if (d.start < 0 || d.end < d.start || d.end > e.length)
+    if (c.start < 0 || c.end < c.start || c.end > e.length)
       return { ok: !1, error: `edit ${o} is out of range` };
-    if (o > 0 && d.start < i[o - 1].end)
+    if (o > 0 && c.start < s[o - 1].end)
       return { ok: !1, error: "edits overlap" };
   }
-  let n = e;
-  for (let o = i.length - 1; o >= 0; o -= 1) {
-    const d = i[o];
-    n = n.slice(0, d.start) + d.content + n.slice(d.end);
+  let i = e;
+  for (let o = s.length - 1; o >= 0; o -= 1) {
+    const c = s[o];
+    i = i.slice(0, c.start) + c.content + i.slice(c.end);
   }
-  return { ok: !0, text: n };
+  return { ok: !0, text: i };
 }
-function Fe(e, t) {
-  const i = typeof t.fileId == "string" ? t.fileId : void 0, n = He(e, i);
-  if (!n) return { draft: e, result: { ok: !1, error: `unknown file: ${i ?? "(none)"}` } };
-  const o = e.files[n];
-  if (!o) return { draft: e, result: { ok: !1, error: `no draft for ${n}` } };
-  const d = [];
-  if (typeof t.content == "string")
-    d.push({ start: 0, end: o.text.length, content: t.content });
+function Be(e, n) {
+  const s = typeof n.fileId == "string" ? n.fileId : void 0, i = Fe(e, s);
+  if (!i) return { draft: e, result: { ok: !1, error: `unknown file: ${s ?? "(none)"}` } };
+  const o = e.files[i];
+  if (!o) return { draft: e, result: { ok: !1, error: `no draft for ${i}` } };
+  const c = [];
+  if (typeof n.content == "string")
+    c.push({ start: 0, end: o.text.length, content: n.content });
   else {
-    const H = Array.isArray(t.edits) ? t.edits : [];
+    const H = Array.isArray(n.edits) ? n.edits : [];
     for (const j of H) {
       const N = j && typeof j == "object" ? j : {};
       if (typeof N.content != "string")
         return { draft: e, result: { ok: !1, error: "each edit needs string content" } };
-      d.push({ start: Number(N.start), end: Number(N.end), content: N.content });
+      c.push({ start: Number(N.start), end: Number(N.end), content: N.content });
     }
-    if (!d.length) return { draft: e, result: { ok: !1, error: "edits[] or content is required" } };
+    if (!c.length) return { draft: e, result: { ok: !1, error: "edits[] or content is required" } };
   }
-  const k = Oe(o.text, d);
-  if (!k.ok) return { draft: e, result: k };
-  if (!(k.text !== o.text)) return { draft: e, result: { ok: !0, slot: n, changed: !1 } };
-  const I = { ...e.files, [n]: { ...o, text: k.text } }, L = e.dirty.includes(n) ? e.dirty : [...e.dirty, n];
-  return { draft: { ...e, files: I, dirty: L }, result: { ok: !0, slot: n, changed: !0 } };
+  const x = Me(o.text, c);
+  if (!x.ok) return { draft: e, result: x };
+  if (!(x.text !== o.text)) return { draft: e, result: { ok: !0, slot: i, changed: !1 } };
+  const I = { ...e.files, [i]: { ...o, text: x.text } }, E = e.dirty.includes(i) ? e.dirty : [...e.dirty, i];
+  return { draft: { ...e, files: I, dirty: E }, result: { ok: !0, slot: i, changed: !0 } };
 }
-function Pe(e) {
+function Ke(e) {
   return {
     ...e.fileId ? { fileId: e.fileId } : {},
     edits: [{ start: 0, end: e.baseText.length, content: e.text }],
@@ -152,21 +152,21 @@ function Pe(e) {
     ...e.sha256 ? { expectedSha256: e.sha256 } : {}
   };
 }
-function Me(e, t, i) {
-  const n = e.files[t];
-  if (!n) return e;
+function Ve(e, n, s) {
+  const i = e.files[n];
+  if (!i) return e;
   const o = {
     ...e.files,
-    [t]: {
-      ...n,
-      baseText: n.text,
-      revisionNo: i.revisionNo ?? n.revisionNo,
-      sha256: i.sha256 ?? n.sha256
+    [n]: {
+      ...i,
+      baseText: i.text,
+      revisionNo: s.revisionNo ?? i.revisionNo,
+      sha256: s.sha256 ?? i.sha256
     }
   };
-  return { ...e, files: o, dirty: e.dirty.filter((d) => d !== t) };
+  return { ...e, files: o, dirty: e.dirty.filter((c) => c !== n) };
 }
-function Be(e) {
+function Ae(e) {
   return e === "light" ? {
     bg: "#ffffff",
     panel: "#f6f8fa",
@@ -185,258 +185,283 @@ function Be(e) {
     danger: "#ff7b72"
   };
 }
-function Ke(e) {
+function We(e) {
   return [e.workspaceId ?? "", e.folderId ?? "", e.fileId ?? "", e.name ?? ""].join("|");
 }
-function _e({
+function Ue({
   command: e,
-  canvas: t,
-  theme: i = "dark",
-  renderMarkdown: n,
+  canvas: n,
+  theme: s = "dark",
+  renderMarkdown: i,
   onEditWithAi: o,
-  renderEditAction: d,
-  onClose: k,
+  renderEditAction: c,
+  onClose: x,
   onError: T,
   onReady: I,
-  watchTransport: L,
+  watchTransport: E,
   compact: H = !1,
   className: j,
   style: N
 }) {
-  var Y, Z;
-  const f = ee(() => Be(i), [i]), [r, ae] = x(null), [p, E] = x(null), $ = z(null);
-  $.current = p;
-  const [W, _] = x(null), [O, G] = x(!0), [le, de] = x(!1), [ce, ue] = x(!1), [fe, J] = x(!1), [, D] = x(0), b = z(new ke()), U = z(null), Q = z(null), pe = Ke(t), w = S(async () => {
-    G(!0), _(null), J(!1), b.current.clear(), D((s) => s + 1);
+  var ee, te;
+  const p = ne(() => Ae(s), [s]), [t, de] = b(null), [h, D] = b(null), $ = q(null);
+  $.current = h;
+  const [_, G] = b(null), [O, J] = b(!0), [ce, ue] = b(!1), [fe, pe] = b(!1), [he, U] = b(!1), [F, Q] = b([]), [, R] = b(0), k = q(new Ce()), X = q(null), Y = q(null), me = We(n), w = S(async () => {
+    J(!0), G(null), U(!1), k.current.clear(), R((r) => r + 1);
     try {
-      const s = await we(e, t);
-      ae(s), E(ie(s));
-    } catch (s) {
-      const a = s instanceof Error ? s : new Error(String(s ?? "Canvas failed to load"));
-      _(a.message), T == null || T(a);
+      const r = await Ie(e, n);
+      de(r), D(oe(r));
+    } catch (r) {
+      const l = r instanceof Error ? r : new Error(String(r ?? "Canvas failed to load"));
+      G(l.message), T == null || T(l);
     } finally {
-      G(!1);
+      J(!1);
     }
-  }, [e, pe]);
-  q(() => {
+  }, [e, me]);
+  L(() => {
     w();
-  }, [w]), q(() => {
-    if (!r) return;
-    const s = r.kind === "markdown" ? { fileId: r.file.fileId, revisionNo: r.file.revisionNo, sha256: r.file.sha256 } : (() => {
-      const h = (r.manifest.entry ?? "index.html").toLowerCase(), c = r.files.find((m) => m.name.toLowerCase() === h) ?? r.files[0];
-      return { fileId: c == null ? void 0 : c.fileId, revisionNo: c == null ? void 0 : c.revisionNo, sha256: c == null ? void 0 : c.sha256 };
+  }, [w]), L(() => {
+    if (!t) return;
+    const r = t.kind === "markdown" ? { fileId: t.file.fileId, revisionNo: t.file.revisionNo, sha256: t.file.sha256 } : (() => {
+      const u = (t.manifest.entry ?? "index.html").toLowerCase(), a = t.files.find((m) => m.name.toLowerCase() === u) ?? t.files[0];
+      return { fileId: a == null ? void 0 : a.fileId, revisionNo: a == null ? void 0 : a.revisionNo, sha256: a == null ? void 0 : a.sha256 };
     })();
-    if (!s.fileId) return;
-    const a = Ce(
+    if (!r.fileId) return;
+    const l = Ne(
       e,
       {
-        fileId: s.fileId,
+        fileId: r.fileId,
         intervalMs: 3e3,
-        initial: { revisionNo: s.revisionNo ?? 0, sha256: s.sha256 },
-        transport: L ?? Ie(e, { fileId: s.fileId })
+        initial: { revisionNo: r.revisionNo ?? 0, sha256: r.sha256 },
+        transport: E ?? $e(e, { fileId: r.fileId })
       },
       () => {
-        var h;
-        (((h = $.current) == null ? void 0 : h.dirty.length) ?? 0) > 0 ? J(!0) : w();
+        var u;
+        (((u = $.current) == null ? void 0 : u.dirty.length) ?? 0) > 0 ? U(!0) : w();
       }
     );
-    return a.start(), () => a.stop();
-  }, [r, e, w, L]), q(() => {
-    const s = (a) => {
-      const h = Q.current;
-      h && h.handleMessage(a).then(() => D((c) => c + 1));
+    return l.start(), () => l.stop();
+  }, [t, e, w, E]), L(() => {
+    if (!t) return;
+    const r = t.kind === "markdown" ? t.file.fileId : (() => {
+      const u = (t.manifest.entry ?? "index.html").toLowerCase(), a = t.files.find((m) => m.name.toLowerCase() === u) ?? t.files[0];
+      return a == null ? void 0 : a.fileId;
+    })();
+    if (!r) return;
+    const l = Se(e, {
+      fileId: r,
+      onPeers: (u) => Q(u)
+    });
+    return l.start(), () => {
+      l.stop(), Q([]);
     };
-    return window.addEventListener("message", s), () => window.removeEventListener("message", s);
+  }, [t, e]), L(() => {
+    const r = (l) => {
+      const u = Y.current;
+      u && u.handleMessage(l).then(() => R((a) => a + 1));
+    };
+    return window.addEventListener("message", r), () => window.removeEventListener("message", r);
   }, []);
-  const he = ee(() => {
-    var c, m, v;
-    if (!r || r.kind !== "mini-app") return "";
-    const s = ((c = p == null ? void 0 : p.files.html) == null ? void 0 : c.text) ?? r.html, a = ((m = p == null ? void 0 : p.files.css) == null ? void 0 : m.text) ?? r.css, h = ((v = p == null ? void 0 : p.files.js) == null ? void 0 : v.text) ?? r.js;
-    return Ne(r.manifest, { html: s, css: a, js: h });
-  }, [r, p]), me = S(() => {
-    var s;
-    !r || r.kind !== "mini-app" || (Q.current = $e({
-      manifest: r.manifest,
-      target: ((s = U.current) == null ? void 0 : s.contentWindow) ?? null,
-      errors: b.current,
+  const ge = ne(() => {
+    var a, m, g;
+    if (!t || t.kind !== "mini-app") return "";
+    const r = ((a = h == null ? void 0 : h.files.html) == null ? void 0 : a.text) ?? t.html, l = ((m = h == null ? void 0 : h.files.css) == null ? void 0 : m.text) ?? t.css, u = ((g = h == null ? void 0 : h.files.js) == null ? void 0 : g.text) ?? t.js;
+    return je(t.manifest, { html: r, css: l, js: u });
+  }, [t, h]), ve = S(() => {
+    var r;
+    !t || t.kind !== "mini-app" || (Y.current = Le({
+      manifest: t.manifest,
+      target: ((r = X.current) == null ? void 0 : r.contentWindow) ?? null,
+      errors: k.current,
       host: {
-        command: (a, h) => e.send(a, h)
+        command: (l, u) => e.send(l, u)
       },
-      onReady: () => D((a) => a + 1)
+      onReady: () => R((l) => l + 1)
     }));
-  }, [r, e]), C = b.current.count(), F = r && r.kind === "mini-app" ? se(r.manifest) : [], P = je(r, t.name ? Se(t.name) : "Canvas"), ve = S(async () => {
-    const s = b.current.toText();
+  }, [t, e]), C = k.current.count(), M = t && t.kind === "mini-app" ? le(t.manifest) : [], B = Ee(t, n.name ? Te(n.name) : "Canvas"), ye = S(async () => {
+    const r = k.current.toText();
     try {
-      await navigator.clipboard.writeText(s);
+      await navigator.clipboard.writeText(r);
     } catch {
     }
-  }, []), X = S(
-    (s) => {
-      const a = $.current;
-      if (!a) return { ok: !1, error: "Canvas is not ready" };
-      const { draft: h, result: c } = Fe(a, s);
-      return c.ok && E(h), c;
+  }, []), Z = S(
+    (r) => {
+      const l = $.current;
+      if (!l) return { ok: !1, error: "Canvas is not ready" };
+      const { draft: u, result: a } = Be(l, r);
+      return a.ok && D(u), a;
     },
     []
-  ), M = S(async () => {
-    var c;
-    const s = $.current;
-    if (!s || !s.dirty.length) return { ok: !0 };
-    let a = s;
-    const h = [];
-    for (const m of [...s.dirty]) {
-      const v = a.files[m];
-      if (!(v != null && v.fileId)) {
-        h.push(`${m}: no file id`);
+  ), K = S(async () => {
+    var a;
+    const r = $.current;
+    if (!r || !r.dirty.length) return { ok: !0 };
+    let l = r;
+    const u = [];
+    for (const m of [...r.dirty]) {
+      const g = l.files[m];
+      if (!(g != null && g.fileId)) {
+        u.push(`${m}: no file id`);
         continue;
       }
       try {
-        const l = await e.send("anx.storage.file.apply-edits", Pe(v));
-        if ((l == null ? void 0 : l.ok) === !1 || typeof (l == null ? void 0 : l.responseCode) == "number" && l.responseCode >= 400) {
-          const A = (c = l == null ? void 0 : l.errorObjects) == null ? void 0 : c[0];
-          throw new Error((A == null ? void 0 : A.message) || (l == null ? void 0 : l.message) || "Save failed");
+        const d = await e.send("anx.storage.file.apply-edits", Ke(g));
+        if ((d == null ? void 0 : d.ok) === !1 || typeof (d == null ? void 0 : d.responseCode) == "number" && d.responseCode >= 400) {
+          const W = (a = d == null ? void 0 : d.errorObjects) == null ? void 0 : a[0];
+          throw new Error((W == null ? void 0 : W.message) || (d == null ? void 0 : d.message) || "Save failed");
         }
-        const V = (l == null ? void 0 : l.responseObject) ?? (l == null ? void 0 : l.data) ?? l ?? {};
-        a = Me(a, m, {
-          revisionNo: Number(V.revisionNo) || v.revisionNo,
-          sha256: typeof V.sha256 == "string" ? V.sha256 : v.sha256
+        const A = (d == null ? void 0 : d.responseObject) ?? (d == null ? void 0 : d.data) ?? d ?? {};
+        l = Ve(l, m, {
+          revisionNo: Number(A.revisionNo) || g.revisionNo,
+          sha256: typeof A.sha256 == "string" ? A.sha256 : g.sha256
         });
-      } catch (l) {
-        h.push(`${m}: ${l instanceof Error ? l.message : String(l)}`);
+      } catch (d) {
+        u.push(`${m}: ${d instanceof Error ? d.message : String(d)}`);
       }
     }
-    return E(a), h.length ? { ok: !1, message: h.join("; ") } : { ok: !0 };
-  }, [e]), B = S(() => {
-    E(r ? ie(r) : null);
-  }, [r]);
-  q(() => {
-    if (!(!r || !p || !I))
+    return D(l), u.length ? { ok: !1, message: u.join("; ") } : { ok: !0 };
+  }, [e]), V = S(() => {
+    D(t ? oe(t) : null);
+  }, [t]);
+  L(() => {
+    if (!(!t || !h || !I))
       return I({
-        document: r,
-        applyLiveEdit: X,
-        save: M,
-        discard: B,
+        document: t,
+        applyLiveEdit: Z,
+        save: K,
+        discard: V,
         reload: w,
         isDirty: () => {
-          var s;
-          return (((s = $.current) == null ? void 0 : s.dirty.length) ?? 0) > 0;
+          var r;
+          return (((r = $.current) == null ? void 0 : r.dirty.length) ?? 0) > 0;
         },
-        errorsText: () => b.current.toText(),
-        errorsList: () => b.current.list(),
-        readText: (s) => {
-          var c, m, v;
-          const a = $.current;
-          if (!a) return null;
-          if (a.kind === "markdown") return ((c = a.files.markdown) == null ? void 0 : c.text) ?? null;
-          const h = s ? (m = Object.values(a.files).find((l) => l.fileId === s)) == null ? void 0 : m.slot : "html";
-          return h ? ((v = a.files[h]) == null ? void 0 : v.text) ?? null : null;
+        errorsText: () => k.current.toText(),
+        errorsList: () => k.current.list(),
+        readText: (r) => {
+          var a, m, g;
+          const l = $.current;
+          if (!l) return null;
+          if (l.kind === "markdown") return ((a = l.files.markdown) == null ? void 0 : a.text) ?? null;
+          const u = r ? (m = Object.values(l.files).find((d) => d.fileId === r)) == null ? void 0 : m.slot : "html";
+          return u ? ((g = l.files[u]) == null ? void 0 : g.text) ?? null : null;
         }
       }), () => I(null);
-  }, [r, p, I, X, M, B, w]);
-  const ge = {
+  }, [t, h, I, Z, K, V, w]);
+  const be = {
     display: "flex",
     flexDirection: "column",
     minHeight: 0,
     height: H ? 320 : "100%",
-    background: f.bg,
-    color: f.text,
-    border: `1px solid ${f.border}`,
+    background: p.bg,
+    color: p.text,
+    border: `1px solid ${p.border}`,
     borderRadius: 10,
     overflow: "hidden",
     ...N
-  }, ye = {
+  }, ke = {
     display: "flex",
     alignItems: "center",
     gap: 8,
     padding: "6px 10px",
-    borderBottom: `1px solid ${f.border}`,
-    background: f.panel,
+    borderBottom: `1px solid ${p.border}`,
+    background: p.panel,
     fontSize: 12
   }, y = {
     font: "inherit",
     fontSize: 11,
-    color: f.text,
+    color: p.text,
     background: "transparent",
-    border: `1px solid ${f.border}`,
+    border: `1px solid ${p.border}`,
     borderRadius: 6,
     padding: "2px 8px",
     cursor: "pointer"
-  }, K = {
+  }, P = {
     fontSize: 10,
     textTransform: "uppercase",
     letterSpacing: 0.4,
-    color: f.muted,
-    border: `1px solid ${f.border}`,
+    color: p.muted,
+    border: `1px solid ${p.border}`,
     borderRadius: 999,
     padding: "1px 7px"
-  }, R = { color: f.muted, fontSize: 12 };
-  return /* @__PURE__ */ g("section", { className: j, style: ge, "aria-label": `Canvas: ${P}`, children: [
-    /* @__PURE__ */ g("header", { style: ye, children: [
-      /* @__PURE__ */ u("strong", { style: { fontSize: 12, flex: "0 1 auto", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: P }),
-      r ? /* @__PURE__ */ u("span", { style: K, children: Te(r) }) : null,
-      r ? /* @__PURE__ */ g("span", { style: R, children: [
+  }, z = { color: p.muted, fontSize: 12 };
+  return /* @__PURE__ */ v("section", { className: j, style: be, "aria-label": `Canvas: ${B}`, children: [
+    /* @__PURE__ */ v("header", { style: ke, children: [
+      /* @__PURE__ */ f("strong", { style: { fontSize: 12, flex: "0 1 auto", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, children: B }),
+      t ? /* @__PURE__ */ f("span", { style: P, children: De(t) }) : null,
+      t ? /* @__PURE__ */ v("span", { style: z, children: [
         "rev ",
-        Le(r)
+        Re(t)
       ] }) : null,
-      /* @__PURE__ */ u("span", { style: { flex: 1 } }),
-      r && r.kind === "mini-app" && F.length ? /* @__PURE__ */ u("button", { type: "button", style: y, onClick: () => de((s) => !s), children: "Data access" }) : null,
-      /* @__PURE__ */ u(
+      F.length > 1 ? /* @__PURE__ */ v(
+        "span",
+        {
+          style: { ...P, color: p.accent },
+          title: F.map((r) => r.displayName || r.userId).join(", "),
+          children: [
+            F.length,
+            " editing"
+          ]
+        }
+      ) : null,
+      /* @__PURE__ */ f("span", { style: { flex: 1 } }),
+      t && t.kind === "mini-app" && M.length ? /* @__PURE__ */ f("button", { type: "button", style: y, onClick: () => ue((r) => !r), children: "Data access" }) : null,
+      /* @__PURE__ */ f(
         "button",
         {
           type: "button",
-          style: { ...y, color: C ? f.danger : f.text },
-          onClick: () => ue((s) => !s),
+          style: { ...y, color: C ? p.danger : p.text },
+          onClick: () => pe((r) => !r),
           title: "Canvas errors (copy and paste into agent chat)",
-          children: ne(C)
+          children: ie(C)
         }
       ),
-      p && p.dirty.length ? /* @__PURE__ */ g(be, { children: [
-        /* @__PURE__ */ u("span", { style: { ...K, color: f.accent }, children: "unsaved" }),
-        /* @__PURE__ */ u("button", { type: "button", style: y, onClick: () => void M(), children: "Save" }),
-        /* @__PURE__ */ u("button", { type: "button", style: y, onClick: B, children: "Discard" })
+      h && h.dirty.length ? /* @__PURE__ */ v(xe, { children: [
+        /* @__PURE__ */ f("span", { style: { ...P, color: p.accent }, children: "unsaved" }),
+        /* @__PURE__ */ f("button", { type: "button", style: y, onClick: () => void K(), children: "Save" }),
+        /* @__PURE__ */ f("button", { type: "button", style: y, onClick: V, children: "Discard" })
       ] }) : null,
-      fe ? /* @__PURE__ */ u(
+      he ? /* @__PURE__ */ f(
         "span",
         {
-          style: { ...K, color: f.accent },
+          style: { ...P, color: p.accent },
           title: "The file changed on the server. Reload discards your unsaved edits.",
           children: "changed on server"
         }
       ) : null,
-      d && r ? d({ prompt: re(r), document: r }) : null,
-      !d && o && r ? /* @__PURE__ */ u("button", { type: "button", style: y, onClick: () => o(re(r), r), children: "Edit with AI" }) : null,
-      /* @__PURE__ */ u("button", { type: "button", style: y, onClick: () => void w(), disabled: O, children: O ? "Loading…" : "Reload" }),
-      k ? /* @__PURE__ */ u("button", { type: "button", style: y, onClick: k, "aria-label": "Close canvas", children: "✕" }) : null
+      c && t ? c({ prompt: se(t), document: t }) : null,
+      !c && o && t ? /* @__PURE__ */ f("button", { type: "button", style: y, onClick: () => o(se(t), t), children: "Edit with AI" }) : null,
+      /* @__PURE__ */ f("button", { type: "button", style: y, onClick: () => void w(), disabled: O, children: O ? "Loading…" : "Reload" }),
+      x ? /* @__PURE__ */ f("button", { type: "button", style: y, onClick: x, "aria-label": "Close canvas", children: "✕" }) : null
     ] }),
-    le && F.length ? /* @__PURE__ */ g("div", { style: { padding: "8px 10px", borderBottom: `1px solid ${f.border}`, background: f.panel }, children: [
-      /* @__PURE__ */ u("p", { style: { ...R, margin: "0 0 6px" }, children: "This canvas declares access to:" }),
-      /* @__PURE__ */ u("ul", { style: { margin: 0, paddingLeft: 16, fontSize: 12, lineHeight: 1.5 }, children: F.map((s) => /* @__PURE__ */ g("li", { children: [
-        /* @__PURE__ */ g("strong", { children: [
-          s.label,
+    ce && M.length ? /* @__PURE__ */ v("div", { style: { padding: "8px 10px", borderBottom: `1px solid ${p.border}`, background: p.panel }, children: [
+      /* @__PURE__ */ f("p", { style: { ...z, margin: "0 0 6px" }, children: "This canvas declares access to:" }),
+      /* @__PURE__ */ f("ul", { style: { margin: 0, paddingLeft: 16, fontSize: 12, lineHeight: 1.5 }, children: M.map((r) => /* @__PURE__ */ v("li", { children: [
+        /* @__PURE__ */ v("strong", { children: [
+          r.label,
           ":"
         ] }),
         " ",
-        s.values.join(", ")
-      ] }, s.key)) })
+        r.values.join(", ")
+      ] }, r.key)) })
     ] }) : null,
-    ce ? /* @__PURE__ */ g("div", { style: { padding: "8px 10px", borderBottom: `1px solid ${f.border}`, background: f.panel }, children: [
-      /* @__PURE__ */ g("div", { style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }, children: [
-        /* @__PURE__ */ u("strong", { style: { fontSize: 12 }, children: ne(C) }),
-        /* @__PURE__ */ u("button", { type: "button", style: y, onClick: () => void ve(), disabled: !C, children: "Copy errors" }),
-        /* @__PURE__ */ u(
+    fe ? /* @__PURE__ */ v("div", { style: { padding: "8px 10px", borderBottom: `1px solid ${p.border}`, background: p.panel }, children: [
+      /* @__PURE__ */ v("div", { style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }, children: [
+        /* @__PURE__ */ f("strong", { style: { fontSize: 12 }, children: ie(C) }),
+        /* @__PURE__ */ f("button", { type: "button", style: y, onClick: () => void ye(), disabled: !C, children: "Copy errors" }),
+        /* @__PURE__ */ f(
           "button",
           {
             type: "button",
             style: y,
             onClick: () => {
-              b.current.clear(), D((s) => s + 1);
+              k.current.clear(), R((r) => r + 1);
             },
             disabled: !C,
             children: "Clear"
           }
         )
       ] }),
-      /* @__PURE__ */ u(
+      /* @__PURE__ */ f(
         "pre",
         {
           style: {
@@ -444,28 +469,28 @@ function _e({
             maxHeight: 160,
             overflow: "auto",
             fontSize: 11,
-            color: C ? f.danger : f.muted,
+            color: C ? p.danger : p.muted,
             whiteSpace: "pre-wrap"
           },
-          children: C ? b.current.toText() : "No errors in this canvas."
+          children: C ? k.current.toText() : "No errors in this canvas."
         }
       )
     ] }) : null,
-    /* @__PURE__ */ g("div", { style: { flex: 1, minHeight: 0, position: "relative", overflow: "auto" }, children: [
-      O && !r ? /* @__PURE__ */ u("p", { style: { padding: 16, ...R }, children: "Loading canvas…" }) : null,
-      W ? /* @__PURE__ */ u("p", { style: { padding: 16, color: f.danger, fontSize: 12 }, role: "alert", children: W }) : null,
-      (r == null ? void 0 : r.kind) === "markdown" ? /* @__PURE__ */ g("div", { style: { padding: 16, fontSize: 13, lineHeight: 1.6 }, children: [
-        r.truncated ? /* @__PURE__ */ u("p", { style: { ...R, marginTop: 0 }, children: "Preview truncated — open the file to see all of it." }) : null,
-        n ? n(((Y = p == null ? void 0 : p.files.markdown) == null ? void 0 : Y.text) ?? r.content) : /* @__PURE__ */ u("pre", { style: { whiteSpace: "pre-wrap" }, children: ((Z = p == null ? void 0 : p.files.markdown) == null ? void 0 : Z.text) ?? r.content })
+    /* @__PURE__ */ v("div", { style: { flex: 1, minHeight: 0, position: "relative", overflow: "auto" }, children: [
+      O && !t ? /* @__PURE__ */ f("p", { style: { padding: 16, ...z }, children: "Loading canvas…" }) : null,
+      _ ? /* @__PURE__ */ f("p", { style: { padding: 16, color: p.danger, fontSize: 12 }, role: "alert", children: _ }) : null,
+      (t == null ? void 0 : t.kind) === "markdown" ? /* @__PURE__ */ v("div", { style: { padding: 16, fontSize: 13, lineHeight: 1.6 }, children: [
+        t.truncated ? /* @__PURE__ */ f("p", { style: { ...z, marginTop: 0 }, children: "Preview truncated — open the file to see all of it." }) : null,
+        i ? i(((ee = h == null ? void 0 : h.files.markdown) == null ? void 0 : ee.text) ?? t.content) : /* @__PURE__ */ f("pre", { style: { whiteSpace: "pre-wrap" }, children: ((te = h == null ? void 0 : h.files.markdown) == null ? void 0 : te.text) ?? t.content })
       ] }) : null,
-      (r == null ? void 0 : r.kind) === "mini-app" ? /* @__PURE__ */ u(
+      (t == null ? void 0 : t.kind) === "mini-app" ? /* @__PURE__ */ f(
         "iframe",
         {
-          ref: U,
-          title: `Canvas: ${P}`,
+          ref: X,
+          title: `Canvas: ${B}`,
           sandbox: "allow-scripts",
-          srcDoc: he,
-          onLoad: me,
+          srcDoc: ge,
+          onLoad: ve,
           style: { width: "100%", height: "100%", border: 0, background: "#fff" }
         }
       ) : null
@@ -473,16 +498,16 @@ function _e({
   ] });
 }
 export {
-  _e as CanvasViewer,
-  Fe as applyDraftEdit,
-  Oe as applyEditsToText,
-  re as buildCanvasEditPrompt,
-  ne as canvasErrorSummary,
-  Te as canvasKindLabel,
-  se as canvasPermissionRows,
-  Le as canvasRevision,
-  je as canvasTitle,
-  ie as createCanvasDraft,
-  Pe as draftSavePayload,
-  Me as markDraftSaved
+  Ue as CanvasViewer,
+  Be as applyDraftEdit,
+  Me as applyEditsToText,
+  se as buildCanvasEditPrompt,
+  ie as canvasErrorSummary,
+  De as canvasKindLabel,
+  le as canvasPermissionRows,
+  Re as canvasRevision,
+  Ee as canvasTitle,
+  oe as createCanvasDraft,
+  Ke as draftSavePayload,
+  Ve as markDraftSaved
 };
