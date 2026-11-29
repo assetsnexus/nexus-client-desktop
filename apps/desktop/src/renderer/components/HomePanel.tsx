@@ -249,6 +249,7 @@ export function HomePanel({
         onOpenAgent={onOpenAgent}
         onOpenUrl={openUrl}
         onOpenFile={onOpenFile}
+        onOpenApps={() => openPortal('/user/integrations/app-gallery')}
         onOpenConversation={(_conversationId, agentId) => {
           if (agentId) onOpenAgent(agentId);
         }}

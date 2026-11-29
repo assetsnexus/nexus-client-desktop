@@ -1277,6 +1277,14 @@ export function ChatHost({
         }}
         homePublicFilesBaseUrl={apiBaseUrl}
         homePortalBaseUrl={connection?.portalUrl ?? undefined}
+        onHomeOpenApps={() => {
+          const portal = connection?.portalUrl;
+          if (portal) {
+            void bridge.openExternal(
+              `${portal.replace(/\/+$/, '')}/user/integrations/app-gallery`,
+            );
+          }
+        }}
         themeMode={themeMode}
         notificationsEnabled={notificationsEnabled ?? undefined}
         onToggleNotifications={toggleNotifications}

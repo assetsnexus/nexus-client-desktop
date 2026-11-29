@@ -45,6 +45,7 @@ export type NexusChatAppProps = Record<string, unknown> & {
   homeCache?: import('@nexus/chat-home').HomeCache;
   homePublicFilesBaseUrl?: string;
   homePortalBaseUrl?: string;
+  onHomeOpenApps?: () => void;
   notificationsEnabled?: boolean;
   onToggleNotifications?: (enabled: boolean) => void;
   onConfigureNotifications?: () => void;
@@ -88,6 +89,7 @@ export type ChatHomeProps = Record<string, unknown> & {
   onOpenUrl?: (url: string) => void;
   onOpenFile?: (file: import('@nexus/chat-home').HomeFileRef) => void;
   onOpenConversation?: (conversationId: string, agentId?: string) => void;
+  onOpenApps?: () => void;
   onOpenWidget?: (widgetId: string) => void;
   onActionPerformed?: (widgetId: string, actionId: string) => void;
 };
