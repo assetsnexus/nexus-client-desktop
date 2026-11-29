@@ -1,23 +1,69 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRegionCommandClient } from '@nexus/chat-react';
-import { CanvasViewer } from '@nexus/canvas-react';
+import { CanvasViewer, type CanvasViewerApi } from '@nexus/canvas-react';
 import { bridge, type AuthState, type DesktopConnectionConfig } from '../bridge.js';
 import { createIpcFetch } from '../ipc-fetch.js';
 import { useDesktopTheme } from '../theme/use-desktop-theme.js';
-import type { CanvasLaunch } from '../../shared/canvas-window.js';
+import { canvasWindowKey, type CanvasLaunch } from '../../shared/canvas-window.js';
+import type {
+  SurfaceDescriptor,
+  SurfaceRequestEnvelope,
+  SurfaceResult,
+  SurfaceToolSchema,
+} from '../../shared/surface.js';
+
+/** Tools mirrored from the backend command rail (same names/schemas). */
+const CANVAS_SURFACE_TOOLS: SurfaceToolSchema[] = [
+  {
+    name: 'anx.storage.file.apply-edits',
+    description:
+      'Apply edits to the open canvas. The change is shown live in the canvas window but is NOT persisted; surface_save persists it after the user confirms.',
+    parameters: {
+      type: 'object',
+      properties: {
+        fileId: { type: 'string', description: 'Target file (mini-app); omit for markdown' },
+        edits: {
+          type: 'array',
+          description: '[{start,end,content}]',
+          items: {
+            type: 'object',
+            properties: {
+              start: { type: 'number' },
+              end: { type: 'number' },
+              content: { type: 'string' },
+            },
+            required: ['start', 'end', 'content'],
+          },
+        },
+      },
+      required: ['edits'],
+    },
+  },
+  {
+    name: 'anx.storage.file.read-text',
+    description: 'Read the current live text of the open canvas (including unsaved edits).',
+    parameters: {
+      type: 'object',
+      properties: { fileId: { type: 'string', description: 'Mini-app file to read; omit for markdown/entry' } },
+      required: [],
+    },
+  },
+];
 
 /**
  * Standalone canvas window (one `BrowserWindow`, like a companion).
  *
  * It reuses the normal preload bridge to resolve the signed-in identity and the
- * active region, then renders the shared `CanvasViewer`. Keeping the canvas in
- * its own window lets the agent edit it live while the chat stays in the main
- * window.
+ * active region, renders the shared `CanvasViewer`, and registers the open
+ * canvas as a live surface so the main window's chat page tools can edit it.
  */
 export function CanvasWindowView({ launch }: { launch: CanvasLaunch }) {
   const [auth, setAuth] = useState<AuthState>({ status: 'signed_out' } as AuthState);
   const [connection, setConnection] = useState<DesktopConnectionConfig | null>(null);
+  const [viewerApi, setViewerApi] = useState<CanvasViewerApi | null>(null);
+  const apiRef = useRef<CanvasViewerApi | null>(null);
   const desktopTheme = useDesktopTheme();
+  const surfaceKey = `canvas:${canvasWindowKey(launch)}`;
 
   useEffect(() => {
     let cancelled = false;
@@ -57,6 +103,75 @@ export function CanvasWindowView({ launch }: { launch: CanvasLaunch }) {
     document.title = title;
   }, [title]);
 
+  const handleReady = useCallback((api: CanvasViewerApi | null) => {
+    apiRef.current = api;
+    setViewerApi(api);
+  }, []);
+
+  // Register/unregister this canvas as a live surface for the chat page tools.
+  useEffect(() => {
+    if (!viewerApi) return;
+    const descriptor: SurfaceDescriptor = {
+      key: surfaceKey,
+      kind: 'canvas',
+      label: launch.name ? `${launch.name}` : 'Canvas',
+      tools: CANVAS_SURFACE_TOOLS,
+      context: {
+        ...(launch.fileId ? { fileId: launch.fileId } : {}),
+        ...(launch.folderId ? { folderId: launch.folderId } : {}),
+        ...(launch.workspaceId ? { workspaceId: launch.workspaceId } : {}),
+        surfaceKey,
+      },
+    };
+    void bridge.surfaceRegister(descriptor).catch(() => undefined);
+    return () => {
+      void bridge.surfaceUnregister(surfaceKey).catch(() => undefined);
+    };
+  }, [viewerApi, surfaceKey, launch]);
+
+  // Serve apply/save/discard/reload requests from the main window.
+  useEffect(() => {
+    return bridge.onSurfaceRequest(async (message: SurfaceRequestEnvelope) => {
+      let result: SurfaceResult;
+      const api = apiRef.current;
+      if (!api) {
+        result = { ok: false, error: 'The canvas is still loading' };
+      } else if (message.op === 'apply') {
+        if (message.name === 'anx.storage.file.read-text') {
+          const fileId = typeof message.args?.fileId === 'string' ? message.args.fileId : undefined;
+          const text = api.readText(fileId);
+          result = text === null ? { ok: false, error: 'File not found' } : { ok: true, data: { content: text } };
+        } else if (message.name === 'anx.storage.file.apply-edits') {
+          const applied = api.applyLiveEdit(message.args ?? {});
+          result = applied.ok
+            ? {
+                ok: true,
+                data: { live: true, persisted: false, slot: applied.slot, changed: applied.changed },
+              }
+            : { ok: false, error: applied.error };
+        } else {
+          result = { ok: false, error: `Unsupported live tool: ${message.name ?? message.op}` };
+        }
+      } else if (message.op === 'save') {
+        const saved = await api.save();
+        result = saved.ok ? { ok: true, data: { saved: true } } : { ok: false, error: saved.message };
+      } else if (message.op === 'discard') {
+        api.discard();
+        result = { ok: true };
+      } else if (message.op === 'reload') {
+        await api.reload();
+        result = { ok: true };
+      } else {
+        result = { ok: false, error: `Unknown surface op: ${message.op}` };
+      }
+      try {
+        await bridge.surfaceResult(message.requestId, result);
+      } catch {
+        // Main may have closed the request already.
+      }
+    });
+  }, []);
+
   const fill = { position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column' } as const;
 
   if (!apiBaseUrl || auth.status !== 'signed_in' || !client) {
@@ -75,6 +190,7 @@ export function CanvasWindowView({ launch }: { launch: CanvasLaunch }) {
         command={{ send: (command, payload) => client.send(command, payload) }}
         canvas={launch}
         theme={desktopTheme.baseMode}
+        onReady={handleReady}
         onClose={() => window.close()}
       />
     </div>

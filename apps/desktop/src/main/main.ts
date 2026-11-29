@@ -72,6 +72,8 @@ import { createBonjourBackend } from './mdns-bonjour.js';
 import { createCompanionWindowManager, defaultCompanionPreloadPath } from './companion-window.js';
 import { createCanvasWindowManager } from './canvas-window.js';
 import type { CanvasLaunch } from '../shared/canvas-window.js';
+import { createSurfaceHub } from './surface-hub.js';
+import type { SurfaceDescriptor, SurfaceRequest, SurfaceRequestEnvelope, SurfaceResult } from '../shared/surface.js';
 import { createGlobalCursorTracker } from './global-cursor.js';
 import { createLocalAvatarStore } from './local-avatar-store.js';
 import { createCompanionPositionStore } from './companion-position-store.js';
@@ -554,6 +556,15 @@ const canvasWindows = createCanvasWindowManager({
       openExternal: (url) => void openExternalUrl(url),
     }),
 });
+
+/** Routes chat page tools to the canvas window that owns the live draft. */
+const surfaceHub = createSurfaceHub();
+
+function broadcastSurfaces(): void {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send(IPC.surfacesChanged, surfaceHub.list());
+  }
+}
 
 /**
  * OS-global cursor feed for companion avatars. Started when the first companion
@@ -2360,6 +2371,28 @@ function registerIpc(): void {
   });
   ipcMain.handle(IPC.canvasClose, (_e, key: string) => canvasWindows.close(key));
   ipcMain.handle(IPC.canvasList, () => canvasWindows.list());
+  ipcMain.handle(IPC.surfaceRegister, (event, descriptor: SurfaceDescriptor) => {
+    const send = (message: SurfaceRequestEnvelope) => {
+      if (!event.sender.isDestroyed()) event.sender.send(IPC.surfaceRequest, message);
+    };
+    surfaceHub.register(descriptor, send);
+    event.sender.once('destroyed', () => {
+      surfaceHub.unregisterBy(send);
+      broadcastSurfaces();
+    });
+    broadcastSurfaces();
+  });
+  ipcMain.handle(IPC.surfaceUnregister, (_e, key: string) => {
+    surfaceHub.unregister(key);
+    broadcastSurfaces();
+  });
+  ipcMain.handle(IPC.surfaceResult, (_e, requestId: string, result: SurfaceResult) => {
+    surfaceHub.complete(requestId, result);
+  });
+  ipcMain.handle(IPC.surfaceList, () => surfaceHub.list());
+  ipcMain.handle(IPC.surfaceInvoke, (_e, key: string, request: SurfaceRequest) =>
+    surfaceHub.invoke(key, request),
+  );
   ipcMain.handle(IPC.companionClose, (_e, contactId: string) => {
     const closed = companionWindows.close(contactId);
     if (companionWindows.openContactIds().length === 0) companionCursor.stop();

@@ -6,6 +6,7 @@
  */
 
 import { contextBridge, ipcRenderer, webUtils } from 'electron';
+import type { SurfaceDescriptor, SurfaceRequestEnvelope } from '../shared/surface.js';
 import { IPC, type CertificatePromptInfo, type CompanionAction, type CompanionCursorCoords, type CompanionPresent, type CompanionSessionView, type CompanionSttOwner, type CompanionTitleReport, type CompanionToolPresence, type CompanionToolSnapshot, type CompanionToolSync, type DesktopNotificationPayload, type NexusBridge, type StorageTransferProgress, type SettingsSectionId, type StorageHubSectionId } from '../shared/ipc.js';
 
 const bridge: NexusBridge = {
@@ -210,6 +211,21 @@ const bridge: NexusBridge = {
   canvasOpen: (launch) => ipcRenderer.invoke(IPC.canvasOpen, launch),
   canvasClose: (key) => ipcRenderer.invoke(IPC.canvasClose, key),
   canvasList: () => ipcRenderer.invoke(IPC.canvasList),
+  surfaceRegister: (descriptor) => ipcRenderer.invoke(IPC.surfaceRegister, descriptor),
+  surfaceUnregister: (key) => ipcRenderer.invoke(IPC.surfaceUnregister, key),
+  surfaceResult: (requestId, result) => ipcRenderer.invoke(IPC.surfaceResult, requestId, result),
+  surfaceList: () => ipcRenderer.invoke(IPC.surfaceList),
+  surfaceInvoke: (key, request) => ipcRenderer.invoke(IPC.surfaceInvoke, key, request),
+  onSurfaceRequest: (handler) => {
+    const fn = (_event: unknown, message: SurfaceRequestEnvelope) => handler(message);
+    ipcRenderer.on(IPC.surfaceRequest, fn as never);
+    return () => ipcRenderer.removeListener(IPC.surfaceRequest, fn as never);
+  },
+  onSurfacesChanged: (handler) => {
+    const fn = (_event: unknown, surfaces: SurfaceDescriptor[]) => handler(surfaces);
+    ipcRenderer.on(IPC.surfacesChanged, fn as never);
+    return () => ipcRenderer.removeListener(IPC.surfacesChanged, fn as never);
+  },
   companionSetTitle: (report: CompanionTitleReport) =>
     ipcRenderer.invoke(IPC.companionTitle, report),
   companionSetAlwaysOnTop: (contactId, onTop) =>

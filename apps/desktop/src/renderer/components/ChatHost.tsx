@@ -6,6 +6,8 @@ import {
   findChatContact,
   blobToInlineAudio,
   voiceActivityStore,
+  buildSurfacePageTools,
+  type SurfaceBinding,
   type ActivityEvent,
   type ActivityEventData,
   type ChatIdentitySession,
@@ -28,6 +30,7 @@ import {
   DEFAULT_VOICE_MODE_SETTINGS,
   normalizeVoiceModeSettings,
 } from '../bridge.js';
+import type { SurfaceDescriptor } from '../../shared/surface.js';
 import { DEFAULT_DESKTOP_TOOLS, AUDIO_TOOLS, localCommandTools } from '../tools/descriptors.js';
 import { resolveOrgLogoUrl } from '../../shared/org-logo.js';
 import { setToolAuditContext, resolveToolAuditContext } from '../tools/audit-context.js';
@@ -107,6 +110,8 @@ export function ChatHost({
   /** OS-notification rail state, mirrored into the home Notifications applet. */
   const [notificationsEnabled, setNotificationsEnabled] = useState<boolean | null>(null);
   const [client, setClient] = useState<ReturnType<typeof createRegionCommandClient> | null>(null);
+  /** Live surfaces registered by canvas (or other) windows, via IPC. */
+  const [remoteSurfaces, setRemoteSurfaces] = useState<SurfaceDescriptor[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [tools, setTools] = useState<ToolsConfig | null>(null);
@@ -460,6 +465,53 @@ export function ChatHost({
     sync(chat.getState());
     return chat.subscribe(sync);
   }, [chat]);
+  // Live surfaces owned by other windows (canvas). Subscribed once; the chat
+  // page tools call back over IPC so the canvas window applies them live.
+  useEffect(() => {
+    if (!hasBridgeMethod(bridge, 'surfaceList')) return;
+    let cancelled = false;
+    const apply = (rows: SurfaceDescriptor[]) => {
+      if (!cancelled) setRemoteSurfaces(rows);
+    };
+    void bridge.surfaceList().then(apply).catch(() => undefined);
+    const off = bridge.onSurfacesChanged(apply);
+    return () => {
+      cancelled = true;
+      off();
+    };
+  }, []);
+
+  const remoteSurfaceTools = useMemo(() => {
+    if (!remoteSurfaces.length) return null;
+    const bindings = (): SurfaceBinding[] =>
+      remoteSurfaces.map((row) => ({
+        id: row.key,
+        kind: row.kind,
+        label: row.label,
+        tools: row.tools,
+        context: row.context,
+        apply: async (name, args) => {
+          const result = await bridge.surfaceInvoke(row.key, { op: 'apply', name, args });
+          if (!result.ok) throw new Error(result.error || 'The live canvas edit failed');
+        },
+        save: async () => {
+          const result = await bridge.surfaceInvoke(row.key, { op: 'save' });
+          return { ok: result.ok, message: result.error };
+        },
+        discard: () => {
+          void bridge.surfaceInvoke(row.key, { op: 'discard' }).catch(() => undefined);
+        },
+        dirty: true,
+      }));
+    return buildSurfacePageTools({
+      bindings,
+      confirmSave: (binding) =>
+        typeof window !== 'undefined' && typeof window.confirm === 'function'
+          ? window.confirm(`Save changes to “${binding.label}”?`)
+          : true,
+    });
+  }, [remoteSurfaces]);
+
   useEffect(() => {
     if (!apiBaseUrl) return;
     let cancelled = false;
@@ -1264,6 +1316,7 @@ export function ChatHost({
         features={{ adminPanels: false }}
         tools={registeredTools}
         onInboxEvent={reportInboxNotification}
+        surfacePageTools={remoteSurfaceTools}
         voiceInterruptPolicy={voiceModes.interruptOnSend}
         speakFallback={speakFallback}
         chunkingConfig={chunkingConfig}

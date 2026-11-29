@@ -36,6 +36,12 @@ import type {
 import type { AppLockSettings, AppLockState } from './app-lock.js';
 import type { CompanionPlacementSettings } from './companion-placement.js';
 import type { CanvasLaunch } from './canvas-window.js';
+import type {
+  SurfaceDescriptor,
+  SurfaceRequest,
+  SurfaceRequestEnvelope,
+  SurfaceResult,
+} from './surface.js';
 import {
   DEFAULT_COMPANION_CAMERA,
   normalizeCompanionCamera,
@@ -2316,6 +2322,14 @@ export type NexusBridge = {
   canvasOpen(launch: CanvasLaunch): Promise<{ opened: boolean; key: string } | null>;
   canvasClose(key: string): Promise<boolean>;
   canvasList(): Promise<string[]>;
+  // Live client surfaces (canvas window owns the draft; chat calls the tools).
+  surfaceRegister(descriptor: SurfaceDescriptor): Promise<void>;
+  surfaceUnregister(key: string): Promise<void>;
+  surfaceResult(requestId: string, result: SurfaceResult): Promise<void>;
+  surfaceList(): Promise<SurfaceDescriptor[]>;
+  surfaceInvoke(key: string, request: SurfaceRequest): Promise<SurfaceResult>;
+  onSurfaceRequest(handler: (message: SurfaceRequestEnvelope) => void): () => void;
+  onSurfacesChanged(handler: (surfaces: SurfaceDescriptor[]) => void): () => void;
   /**
    * Report the human label a companion renderer resolved for its own window, so
    * main can apply it with `win.setTitle`.
@@ -2666,6 +2680,13 @@ export const IPC = {
   canvasOpen: 'nexus:canvas:open',
   canvasClose: 'nexus:canvas:close',
   canvasList: 'nexus:canvas:list',
+  surfaceRegister: 'nexus:surface:register',
+  surfaceUnregister: 'nexus:surface:unregister',
+  surfaceResult: 'nexus:surface:result',
+  surfaceList: 'nexus:surface:list',
+  surfaceInvoke: 'nexus:surface:invoke',
+  surfaceRequest: 'nexus:surface:request',
+  surfacesChanged: 'nexus:surface:changed',
   /**
    * Companion renderer → main title report (`win.setTitle`). The launch title is
    * frozen at create time, so the renderer pushes the label it resolved from the
