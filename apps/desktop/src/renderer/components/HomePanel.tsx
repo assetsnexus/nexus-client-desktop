@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { ChatHome, createRegionCommandClient } from '@nexus/chat-react';
+import { ChatHome, createRegionCommandClient, renderChatMarkdown, CHAT_MARKDOWN_ROOT_CLASS } from '@nexus/chat-react';
 import { CanvasViewer } from '@nexus/canvas-react';
 import { CanvasCreateDialog, type CanvasCreateResultRef } from './CanvasCreateDialog.js';
 import { homeCacheFromAdapter, type HomeCache, type HomeIdentityRef } from '@nexus/chat-home';
@@ -307,6 +307,12 @@ export function HomePanel({
               canvas={canvasRef}
               theme={theme}
               onClose={() => setCanvasRef(null)}
+              renderMarkdown={(markdown) => (
+                <div
+                  className={CHAT_MARKDOWN_ROOT_CLASS}
+                  dangerouslySetInnerHTML={{ __html: renderChatMarkdown(markdown) }}
+                />
+              )}
               onEditWithAi={(prompt) => {
                 setAiPrompt(prompt);
                 void navigator.clipboard?.writeText(prompt).catch(() => undefined);
