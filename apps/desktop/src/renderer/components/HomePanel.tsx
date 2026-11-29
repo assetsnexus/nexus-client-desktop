@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { ChatHome, createRegionCommandClient } from '@nexus/chat-react';
+import { CanvasViewer } from '@nexus/canvas-react';
+import { CanvasCreateDialog, type CanvasCreateResultRef } from './CanvasCreateDialog.js';
 import { homeCacheFromAdapter, type HomeCache, type HomeIdentityRef } from '@nexus/chat-home';
 import type { CommandClient } from '@nexus/chat-core';
 import {
@@ -27,6 +29,7 @@ export function HomePanel({
   onOpenView,
   onOpenFile,
   onNotificationsChanged,
+  theme = 'dark',
 }: {
   auth: Extract<AuthState, { status: 'signed_in' }>;
   connection: DesktopConnectionConfig | null;
@@ -44,10 +47,22 @@ export function HomePanel({
   }) => void;
   /** Refresh the shell notification badge after a mark-read. */
   onNotificationsChanged: () => void;
+  /** Shell palette for the canvas viewer/dialog. */
+  theme?: 'dark' | 'light';
 }) {
   const apiBaseUrl = connection?.regionUrl ?? '';
   const portalUrl = connection?.portalUrl ?? null;
   const [client, setClient] = useState<CommandClient | null>(null);
+  /** Canvas viewer target (markdown fileId or mini-app folderId). */
+  const [canvasRef, setCanvasRef] = useState<{
+    fileId?: string;
+    folderId?: string;
+    workspaceId?: string;
+    name?: string;
+    mimeType?: string;
+  } | null>(null);
+  const [showCreateCanvas, setShowCreateCanvas] = useState(false);
+  const [aiPrompt, setAiPrompt] = useState<string | null>(null);
   /** OS-notification rail state, mirrored into the home Notifications applet. */
   const [notificationsEnabled, setNotificationsEnabled] = useState<boolean | null>(null);
   /** Every identity the main process manages (private + org memberships). */
@@ -257,6 +272,11 @@ export function HomePanel({
           if (agentId) onOpenAgent(agentId);
         }}
         onOpenWorkspace={() => onOpenView('storage')}
+        onOpenCanvas={(ref) => {
+          setAiPrompt(null);
+          setCanvasRef(ref);
+        }}
+        onCreateCanvas={() => setShowCreateCanvas(true)}
         onOpenWidget={(widgetId) => {
           if (widgetId === 'notifications') onOpenView('notifications');
         }}
@@ -266,6 +286,84 @@ export function HomePanel({
         onInstallApp={() => openPortal('/user/integrations/app-gallery')}
         onGrant={() => openPortal('/user/ai-employees/approvals')}
       />
+      {canvasRef ? (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 55,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'rgba(0,0,0,0.45)',
+            padding: 24,
+          }}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div style={{ width: 'min(1100px, 96vw)', height: 'min(760px, 90vh)', display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <CanvasViewer
+              command={{ send: (name, payload) => client.send(name, payload) }}
+              canvas={canvasRef}
+              theme={theme}
+              onClose={() => setCanvasRef(null)}
+              onEditWithAi={(prompt) => {
+                setAiPrompt(prompt);
+                void navigator.clipboard?.writeText(prompt).catch(() => undefined);
+              }}
+            />
+            {aiPrompt ? (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  background: 'var(--nx-surface-alt, #12171c)',
+                  border: '1px solid var(--nx-border-soft, #222b34)',
+                  borderRadius: 8,
+                  padding: '6px 10px',
+                  color: 'var(--nx-text-muted, #9aa7b5)',
+                  fontSize: 12,
+                }}
+              >
+                <span style={{ flex: 1 }}>
+                  Edit prompt copied — open Chat and paste it into the composer.
+                </span>
+                <button
+                  type="button"
+                  className="nx-btn"
+                  onClick={() => {
+                    setCanvasRef(null);
+                    onOpenView('chat');
+                  }}
+                >
+                  Open chat
+                </button>
+                <button type="button" className="nx-btn" onClick={() => setAiPrompt(null)}>
+                  Dismiss
+                </button>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+      {showCreateCanvas ? (
+        <CanvasCreateDialog
+          command={{ send: (name, payload) => client.send(name, payload) }}
+          theme={theme}
+          onClose={() => setShowCreateCanvas(false)}
+          onCreated={(ref: CanvasCreateResultRef) => {
+            setShowCreateCanvas(false);
+            setAiPrompt(null);
+            setCanvasRef({
+              ...(ref.fileId ? { fileId: ref.fileId } : {}),
+              ...(ref.folderId ? { folderId: ref.folderId } : {}),
+              workspaceId: ref.workspaceId,
+              name: ref.name,
+            });
+          }}
+        />
+      ) : null}
     </div>
   );
 }

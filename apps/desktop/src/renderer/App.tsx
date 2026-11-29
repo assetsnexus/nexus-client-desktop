@@ -594,6 +594,7 @@ export function App() {
                 <HomePanel
                   auth={auth}
                   connection={connection}
+                  theme={theme.baseMode}
                   onOpenAgent={(agentId) => {
                     setHomeAgentRequest((prev) => ({
                       id: agentId,

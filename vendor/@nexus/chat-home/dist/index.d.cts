@@ -548,6 +548,8 @@ type WorkspaceAppletItem = {
     workspaceName?: string;
     /** Canvas rows: the markdown file to open in the viewer. */
     fileId?: string;
+    /** Canvas rows: a mini-app folder (manifest.json + entry). */
+    folderId?: string;
     fileName?: string;
     mimeType?: string;
     /** Canvas rows: `.plan.md` (an agent/plan doc) rather than a plain markdown canvas. */
