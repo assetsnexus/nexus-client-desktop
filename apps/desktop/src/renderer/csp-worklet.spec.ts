@@ -69,3 +69,19 @@ describe('renderer CSP (local avatar library scheme)', () => {
     expect(directive('img-src').split(/\s+/)).toContain('nexus-avatar:');
   });
 });
+
+/**
+ * App/OAuth logos come from the region (`https:` in production) or, in local
+ * dev and self-hosted setups, from an `http://localhost` / LAN portal
+ * (`/static/img/oauth/...`). Without `http:` in `img-src` Chromium blocks the
+ * logo and the applet shows a broken image.
+ */
+describe('renderer CSP (region/portal images)', () => {
+  it('allows http: images for a local or self-hosted region/portal', () => {
+    expect(directive('img-src').split(/\s+/)).toContain('http:');
+  });
+
+  it('keeps img-src free of a scheme wildcard', () => {
+    expect(directive('img-src').split(/\s+/)).not.toContain('*');
+  });
+});
