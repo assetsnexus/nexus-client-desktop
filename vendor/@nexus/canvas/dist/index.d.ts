@@ -453,4 +453,29 @@ declare function canvasPortalUrl(target: CanvasOpenTarget, input: {
  */
 declare function openCanvas(target: CanvasOpenTarget, host?: CanvasOpenHost): Promise<CanvasOpenResult>;
 
-export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, type CanvasAppDependency, type CanvasAppDependencyGap, type CanvasAppPermissions, type CanvasBucket, type CanvasBucketScope, type CanvasClientEventPermission, type CanvasCommandClient, type CanvasCommandPermissions, type CanvasDocumentRef, CanvasErrorCollector, type CanvasErrorEntry, type CanvasErrorInput, type CanvasErrorKind, type CanvasFileMeta, type CanvasHostBridge, type CanvasHostBridgeOptions, type CanvasHostHandlers, type CanvasHttpPermission, type CanvasHttpRequest, type CanvasHttpResponse, type CanvasKind, type CanvasLibrary, type CanvasManifestParseResult, type CanvasOpenHost, type CanvasOpenResult, type CanvasOpenTarget, type CanvasPermissionSummary, type CanvasSourceFiles, type CanvasTemplate, type CanvasVisibility, type CreateCanvasInput, type CreateCanvasResult, type InstalledCanvasApp, type LoadedCanvas, type LoadedMarkdownCanvas, type LoadedMiniAppCanvas, type NexusCanvasManifest, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, canvasPortalUrl, createCanvas, createCanvasHostBridge, defaultCanvasPath, derivePortalBaseUrl, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, openCanvas, parseCanvasManifest, resolvePortalBaseUrl, slugCanvasName, validateCanvasAppDependencies };
+/**
+ * Canvas file watcher (Phase 4 client rail).
+ *
+ * `anx.storage.file.watch` registers interest; while a canvas window is open we
+ * poll `read-text` with a 1-byte cap (cheap metadata: revision + sha256) and
+ * refresh only when the row changed. This is the documented fallback when a WS
+ * fan-out is not available; the event contract is the same.
+ */
+
+type CanvasWatchSnapshot = {
+    revisionNo: number;
+    sha256?: string;
+};
+type CanvasWatcher = {
+    start(): void;
+    stop(): void;
+    snapshot(): CanvasWatchSnapshot | null;
+};
+declare function createCanvasWatcher(command: CanvasCommandClient, input: {
+    fileId: string;
+    intervalMs?: number;
+    /** Baseline from the loaded document; a change already on the server fires. */
+    initial?: CanvasWatchSnapshot | null;
+}, onChanged: (snapshot: CanvasWatchSnapshot) => void): CanvasWatcher;
+
+export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, type CanvasAppDependency, type CanvasAppDependencyGap, type CanvasAppPermissions, type CanvasBucket, type CanvasBucketScope, type CanvasClientEventPermission, type CanvasCommandClient, type CanvasCommandPermissions, type CanvasDocumentRef, CanvasErrorCollector, type CanvasErrorEntry, type CanvasErrorInput, type CanvasErrorKind, type CanvasFileMeta, type CanvasHostBridge, type CanvasHostBridgeOptions, type CanvasHostHandlers, type CanvasHttpPermission, type CanvasHttpRequest, type CanvasHttpResponse, type CanvasKind, type CanvasLibrary, type CanvasManifestParseResult, type CanvasOpenHost, type CanvasOpenResult, type CanvasOpenTarget, type CanvasPermissionSummary, type CanvasSourceFiles, type CanvasTemplate, type CanvasVisibility, type CanvasWatchSnapshot, type CanvasWatcher, type CreateCanvasInput, type CreateCanvasResult, type InstalledCanvasApp, type LoadedCanvas, type LoadedMarkdownCanvas, type LoadedMiniAppCanvas, type NexusCanvasManifest, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, canvasPortalUrl, createCanvas, createCanvasHostBridge, createCanvasWatcher, defaultCanvasPath, derivePortalBaseUrl, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, openCanvas, parseCanvasManifest, resolvePortalBaseUrl, slugCanvasName, validateCanvasAppDependencies };

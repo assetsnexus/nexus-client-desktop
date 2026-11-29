@@ -1191,6 +1191,63 @@ async function openCanvas(target, host = {}) {
   return "unavailable";
 }
 
+// src/watch.ts
+function unwrap3(result) {
+  const rec = result && typeof result === "object" ? result : null;
+  if (!rec) return null;
+  if (rec.ok === false) return null;
+  if (typeof rec.responseCode === "number" && rec.responseCode >= 400) return null;
+  return rec.responseObject ?? rec.data ?? rec;
+}
+function createCanvasWatcher(command, input, onChanged) {
+  const intervalMs = Math.max(1e3, Number(input.intervalMs) || 3e3);
+  let timer = null;
+  let running = false;
+  let inFlight = false;
+  let last = input.initial ?? null;
+  async function poll() {
+    if (!running || inFlight) return;
+    inFlight = true;
+    try {
+      const body = unwrap3(
+        await command.send("anx.storage.file.read-text", { fileId: input.fileId, maxBytes: 1 })
+      );
+      if (!body) return;
+      const revisionNo = Number(body.revisionNo);
+      if (!Number.isFinite(revisionNo)) return;
+      const sha256 = typeof body.sha256 === "string" ? body.sha256 : void 0;
+      if (last && (last.revisionNo !== revisionNo || sha256 && last.sha256 && sha256 !== last.sha256)) {
+        last = { revisionNo, sha256 };
+        onChanged({ revisionNo, sha256 });
+        return;
+      }
+      last = { revisionNo, sha256 };
+    } catch {
+    } finally {
+      inFlight = false;
+    }
+  }
+  return {
+    start() {
+      if (running) return;
+      running = true;
+      void command.send("anx.storage.file.watch", { fileId: input.fileId }).catch(() => void 0);
+      void poll();
+      timer = setInterval(() => void poll(), intervalMs);
+    },
+    stop() {
+      if (!running) return;
+      running = false;
+      if (timer) clearInterval(timer);
+      timer = null;
+      void command.send("anx.storage.file.unwatch", { fileId: input.fileId }).catch(() => void 0);
+    },
+    snapshot() {
+      return last;
+    }
+  };
+}
+
 exports.CANVAS_ERROR_LIMIT = CANVAS_ERROR_LIMIT;
 exports.CANVAS_SUFFIX = CANVAS_SUFFIX;
 exports.CanvasApiError = CanvasApiError;
@@ -1203,6 +1260,7 @@ exports.canvasLabel = canvasLabel;
 exports.canvasPortalUrl = canvasPortalUrl;
 exports.createCanvas = createCanvas;
 exports.createCanvasHostBridge = createCanvasHostBridge;
+exports.createCanvasWatcher = createCanvasWatcher;
 exports.defaultCanvasPath = defaultCanvasPath;
 exports.derivePortalBaseUrl = derivePortalBaseUrl;
 exports.describeCanvasPermissions = describeCanvasPermissions;
@@ -1218,3 +1276,4 @@ exports.parseCanvasManifest = parseCanvasManifest;
 exports.resolvePortalBaseUrl = resolvePortalBaseUrl;
 exports.slugCanvasName = slugCanvasName;
 exports.validateCanvasAppDependencies = validateCanvasAppDependencies;
+//# sourceMappingURL=index.cjs.map
