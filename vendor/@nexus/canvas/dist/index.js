@@ -1203,6 +1203,7 @@ function createCanvasWatcher(command, input, onChanged) {
   let running = false;
   let inFlight = false;
   let last = input.initial ?? null;
+  let unsubscribeTransport = null;
   async function poll() {
     if (!running || inFlight) return;
     inFlight = true;
@@ -1230,12 +1231,24 @@ function createCanvasWatcher(command, input, onChanged) {
       if (running) return;
       running = true;
       void command.send("anx.storage.file.watch", { fileId: input.fileId }).catch(() => void 0);
+      if (input.transport) {
+        unsubscribeTransport = input.transport({
+          fileId: input.fileId,
+          onChanged: (snapshot) => {
+            last = snapshot;
+            onChanged(snapshot);
+          }
+        });
+        return;
+      }
       void poll();
       timer = setInterval(() => void poll(), intervalMs);
     },
     stop() {
       if (!running) return;
       running = false;
+      unsubscribeTransport?.();
+      unsubscribeTransport = null;
       if (timer) clearInterval(timer);
       timer = null;
       void command.send("anx.storage.file.unwatch", { fileId: input.fileId }).catch(() => void 0);
