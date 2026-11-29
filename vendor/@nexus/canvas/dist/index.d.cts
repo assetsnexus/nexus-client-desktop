@@ -477,6 +477,8 @@ type CanvasWatcher = {
  */
 type CanvasWatchTransport = (input: {
     fileId: string;
+    /** Watch a whole folder (mini-app canvas); the channel is `folder:<folderId>`. */
+    folderId?: string;
     onChanged: (snapshot: CanvasWatchSnapshot) => void;
     onError?: (error: unknown) => void;
 }) => () => void;
@@ -487,6 +489,8 @@ declare function createCanvasWatcher(command: CanvasCommandClient, input: {
     initial?: CanvasWatchSnapshot | null;
     /** Prefer a push transport; polling is the fallback when omitted. */
     transport?: CanvasWatchTransport;
+    /** Watch a whole folder (mini-app canvas): polls the folder revision cursor. */
+    folderId?: string;
 }, onChanged: (snapshot: CanvasWatchSnapshot) => void): CanvasWatcher;
 
 /**
@@ -508,6 +512,8 @@ type CanvasWebSocketLike = {
 };
 type CanvasStreamTransportOptions = {
     fileId: string;
+    /** Watch a whole folder (mini-app canvas); the channel is `folder:<folderId>`. */
+    folderId?: string;
     /** Injectable socket factory (tests / non-browser hosts). */
     connect?: (url: string) => CanvasWebSocketLike;
     reconnectMs?: number;

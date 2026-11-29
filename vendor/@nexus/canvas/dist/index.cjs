@@ -1210,11 +1210,11 @@ function createCanvasWatcher(command, input, onChanged) {
     if (!running || inFlight) return;
     inFlight = true;
     try {
-      const body = unwrap3(
+      const body = input.folderId ? unwrap3(await command.send("anx.storage.folder.revision", { folderId: input.folderId })) : unwrap3(
         await command.send("anx.storage.file.read-text", { fileId: input.fileId, maxBytes: 1 })
       );
       if (!body) return;
-      const revisionNo = Number(body.revisionNo);
+      const revisionNo = Number(body.revisionNo ?? body.revision);
       if (!Number.isFinite(revisionNo)) return;
       const sha256 = typeof body.sha256 === "string" ? body.sha256 : void 0;
       if (last && (last.revisionNo !== revisionNo || sha256 && last.sha256 && sha256 !== last.sha256)) {
@@ -1232,10 +1232,13 @@ function createCanvasWatcher(command, input, onChanged) {
     start() {
       if (running) return;
       running = true;
-      void command.send("anx.storage.file.watch", { fileId: input.fileId }).catch(() => void 0);
+      if (!input.folderId) {
+        void command.send("anx.storage.file.watch", { fileId: input.fileId }).catch(() => void 0);
+      }
       if (input.transport) {
         unsubscribeTransport = input.transport({
           fileId: input.fileId,
+          ...input.folderId ? { folderId: input.folderId } : {},
           onChanged: (snapshot) => {
             last = snapshot;
             onChanged(snapshot);
@@ -1258,7 +1261,9 @@ function createCanvasWatcher(command, input, onChanged) {
       unsubscribeTransport = null;
       if (timer) clearInterval(timer);
       timer = null;
-      void command.send("anx.storage.file.unwatch", { fileId: input.fileId }).catch(() => void 0);
+      if (!input.folderId) {
+        void command.send("anx.storage.file.unwatch", { fileId: input.fileId }).catch(() => void 0);
+      }
     },
     snapshot() {
       return last;
@@ -1279,8 +1284,9 @@ function defaultConnect(url) {
   return new WebSocket(url);
 }
 function createCanvasStreamTransport(command, options) {
-  return ({ fileId, onChanged, onError }) => {
+  return ({ fileId, folderId, onChanged, onError }) => {
     const target = fileId || options.fileId;
+    const folder = folderId || options.folderId;
     const connect = options.connect ?? defaultConnect;
     const baseDelay = Math.max(250, Number(options.reconnectMs) || 1e3);
     const maxDelay = Math.max(baseDelay, Number(options.maxReconnectMs) || 3e4);
@@ -1300,7 +1306,11 @@ function createCanvasStreamTransport(command, options) {
     const open = async () => {
       if (stopped) return;
       try {
-        const body = unwrap4(await command.send("anx.storage.file.stream-token", { fileId: target }));
+        const body = unwrap4(
+          await command.send("anx.storage.file.stream-token", {
+            ...folder ? { folderId: folder } : { fileId: target }
+          })
+        );
         const endpoints = Array.isArray(body?.endpoints) ? body.endpoints.filter((row) => typeof row === "string") : [];
         const token = typeof body?.token === "string" ? body.token : "";
         const resourceId = typeof body?.resourceId === "string" ? body.resourceId : target;
@@ -1453,3 +1463,4 @@ exports.parseCanvasManifest = parseCanvasManifest;
 exports.resolvePortalBaseUrl = resolvePortalBaseUrl;
 exports.slugCanvasName = slugCanvasName;
 exports.validateCanvasAppDependencies = validateCanvasAppDependencies;
+//# sourceMappingURL=index.cjs.map
