@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { ChatHome, createRegionCommandClient, renderChatMarkdown, CHAT_MARKDOWN_ROOT_CLASS, PromptForwardButton, type PromptForwardTarget } from '@nexus/chat-react';
+import { ChatHome, createRegionCommandClient, renderChatMarkdown, CHAT_MARKDOWN_ROOT_CLASS, PromptForwardButton, forwardChatPrompt, type PromptForwardTarget } from '@nexus/chat-react';
 import { CanvasViewer } from '@nexus/canvas-react';
 import { CanvasCreateDialog, type CanvasCreateResultRef } from './CanvasCreateDialog.js';
 import { homeCacheFromAdapter, listFrom, asRecord, firstStr, unwrapCommandResult, type HomeCache, type HomeIdentityRef } from '@nexus/chat-home';
@@ -62,8 +62,40 @@ export function HomePanel({
     mimeType?: string;
   } | null>(null);
   const [showCreateCanvas, setShowCreateCanvas] = useState(false);
+  /** One-off "ask the agent to create/log something" prompt. */
+  const [quickPrompt, setQuickPrompt] = useState<{
+    title: string;
+    placeholder: string;
+    submitLabel: string;
+    source: string;
+    build: (text: string) => string;
+  } | null>(null);
+  const [quickText, setQuickText] = useState('');
   /** Recent conversations + agents offered by the canvas "send to chat" picker. */
   const [promptTargets, setPromptTargets] = useState<PromptForwardTarget[]>([]);
+
+  const openQuickPrompt = useCallback(
+    (config: {
+      title: string;
+      placeholder: string;
+      submitLabel: string;
+      source: string;
+      build: (text: string) => string;
+    }) => {
+      setQuickText('');
+      setQuickPrompt(config);
+    },
+    [],
+  );
+
+  const submitQuickPrompt = useCallback(() => {
+    const text = quickText.trim();
+    if (!quickPrompt || !text) return;
+    forwardChatPrompt({ text: quickPrompt.build(text), source: quickPrompt.source });
+    setQuickPrompt(null);
+    setQuickText('');
+    onOpenView('chat');
+  }, [quickPrompt, quickText, onOpenView]);
 
   /** Open a canvas in its own window; fall back to the in-page modal. */
   const openCanvasTarget = useCallback(
@@ -355,6 +387,75 @@ export function HomePanel({
         onOpenCanvas={(ref) => {
           openCanvasTarget(ref);
         }}
+        appletActions={({ widgetId, variant }) => {
+          const actions: Array<{ id: string; label: string; onClick: () => void }> = [];
+          if (widgetId === 'workspaces') {
+            const newWorkspace = {
+              id: 'new-workspace',
+              label: 'New workspace',
+              onClick: () =>
+                openQuickPrompt({
+                  title: 'New workspace',
+                  placeholder: 'Workspace name or goal',
+                  submitLabel: 'Create',
+                  source: 'home.workspaces',
+                  build: (text) =>
+                    `Create a new workspace called "${text}" with a short description, and suggest which of my agents should own it.`,
+                }),
+            };
+            const newCanvas = {
+              id: 'new-canvas',
+              label: 'New canvas',
+              onClick: () => setShowCreateCanvas(true),
+            };
+            actions.push(...(variant === 'canvases' ? [newCanvas, newWorkspace] : [newWorkspace, newCanvas]));
+          } else if (widgetId === 'work') {
+            if (variant === 'tasks') {
+              actions.push({
+                id: 'new-task',
+                label: 'New task',
+                onClick: () =>
+                  openQuickPrompt({
+                    title: 'New task',
+                    placeholder: 'What needs doing?',
+                    submitLabel: 'Create',
+                    source: 'home.tasks',
+                    build: (text) => `Create a task: ${text}`,
+                  }),
+              });
+            } else if (variant === 'notes') {
+              actions.push({
+                id: 'new-note',
+                label: 'New note',
+                onClick: () =>
+                  openQuickPrompt({
+                    title: 'New note',
+                    placeholder: 'Note title or text',
+                    submitLabel: 'Create',
+                    source: 'home.notes',
+                    build: (text) => `Create a note: ${text}`,
+                  }),
+              });
+            } else if (variant === 'crm') {
+              actions.push({
+                id: 'log-activity',
+                label: 'Log activity',
+                onClick: () =>
+                  openQuickPrompt({
+                    title: 'Log CRM activity',
+                    placeholder: 'Paste the message or reply…',
+                    submitLabel: 'Log',
+                    source: 'home.crm',
+                    build: (text) =>
+                      `Log this as a CRM activity. Find the correct campaign and lead yourself. ` +
+                      'If the sender or channel is missing, ask me before saving.\n\nMessage:\n' +
+                      text,
+                  }),
+              });
+            }
+          }
+          return actions;
+        }}
         onCreateCanvas={() => setShowCreateCanvas(true)}
         onOpenWidget={(widgetId) => {
           if (widgetId === 'notifications') onOpenView('notifications');
@@ -404,6 +505,72 @@ export function HomePanel({
                 />
               )}
             />
+          </div>
+        </div>
+      ) : null}
+      {quickPrompt ? (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 65,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'rgba(0,0,0,0.45)',
+          }}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            style={{
+              width: 460,
+              maxWidth: '94vw',
+              display: 'grid',
+              gap: 10,
+              padding: 16,
+              borderRadius: 12,
+              background: 'var(--nx-surface, #12181e)',
+              border: '1px solid var(--nx-border-soft, #2a3642)',
+              color: 'var(--nx-text, #e8eef6)',
+            }}
+          >
+            <strong style={{ fontSize: 14 }}>{quickPrompt.title}</strong>
+            <textarea
+              value={quickText}
+              onChange={(event) => setQuickText(event.target.value)}
+              placeholder={quickPrompt.placeholder}
+              rows={5}
+              autoFocus
+              style={{
+                width: '100%',
+                boxSizing: 'border-box',
+                resize: 'vertical',
+                padding: '8px 10px',
+                borderRadius: 8,
+                border: '1px solid var(--nx-border-soft, #2a3642)',
+                background: 'var(--nx-surface-alt, #1a232c)',
+                color: 'inherit',
+                font: 'inherit',
+                fontSize: 12,
+              }}
+            />
+            <p style={{ margin: 0, fontSize: 11, color: 'var(--nx-text-muted, #93a1b0)' }}>
+              The agent gets this as a prompt in chat; nothing is sent until you press send.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+              <button type="button" className="nx-btn" onClick={() => setQuickPrompt(null)}>
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="nx-btn"
+                onClick={submitQuickPrompt}
+                disabled={!quickText.trim()}
+              >
+                {quickPrompt.submitLabel}
+              </button>
+            </div>
           </div>
         </div>
       ) : null}
