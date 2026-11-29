@@ -489,4 +489,30 @@ declare function createCanvasWatcher(command: CanvasCommandClient, input: {
     transport?: CanvasWatchTransport;
 }, onChanged: (snapshot: CanvasWatchSnapshot) => void): CanvasWatcher;
 
-export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, type CanvasAppDependency, type CanvasAppDependencyGap, type CanvasAppPermissions, type CanvasBucket, type CanvasBucketScope, type CanvasClientEventPermission, type CanvasCommandClient, type CanvasCommandPermissions, type CanvasDocumentRef, CanvasErrorCollector, type CanvasErrorEntry, type CanvasErrorInput, type CanvasErrorKind, type CanvasFileMeta, type CanvasHostBridge, type CanvasHostBridgeOptions, type CanvasHostHandlers, type CanvasHttpPermission, type CanvasHttpRequest, type CanvasHttpResponse, type CanvasKind, type CanvasLibrary, type CanvasManifestParseResult, type CanvasOpenHost, type CanvasOpenResult, type CanvasOpenTarget, type CanvasPermissionSummary, type CanvasSourceFiles, type CanvasTemplate, type CanvasVisibility, type CanvasWatchSnapshot, type CanvasWatchTransport, type CanvasWatcher, type CreateCanvasInput, type CreateCanvasResult, type InstalledCanvasApp, type LoadedCanvas, type LoadedMarkdownCanvas, type LoadedMiniAppCanvas, type NexusCanvasManifest, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, canvasPortalUrl, createCanvas, createCanvasHostBridge, createCanvasWatcher, defaultCanvasPath, derivePortalBaseUrl, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, openCanvas, parseCanvasManifest, resolvePortalBaseUrl, slugCanvasName, validateCanvasAppDependencies };
+/**
+ * Canvas stream transport (Phase 4 push rail).
+ *
+ * Mints a purpose=canvas stream token through region
+ * (`anx.storage.file.stream-token`, ACL-checked) and connects to the inference
+ * `anx:canvas:<fileId>` stream. Reconnects with backoff; on mint/connect failure
+ * it reports `onError` so the watcher can fall back to polling.
+ */
+
+type CanvasWebSocketLike = {
+    onmessage: ((event: {
+        data: unknown;
+    }) => void) | null;
+    onclose: (() => void) | null;
+    onerror: ((error: unknown) => void) | null;
+    close(): void;
+};
+type CanvasStreamTransportOptions = {
+    fileId: string;
+    /** Injectable socket factory (tests / non-browser hosts). */
+    connect?: (url: string) => CanvasWebSocketLike;
+    reconnectMs?: number;
+    maxReconnectMs?: number;
+};
+declare function createCanvasStreamTransport(command: CanvasCommandClient, options: CanvasStreamTransportOptions): CanvasWatchTransport;
+
+export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, type CanvasAppDependency, type CanvasAppDependencyGap, type CanvasAppPermissions, type CanvasBucket, type CanvasBucketScope, type CanvasClientEventPermission, type CanvasCommandClient, type CanvasCommandPermissions, type CanvasDocumentRef, CanvasErrorCollector, type CanvasErrorEntry, type CanvasErrorInput, type CanvasErrorKind, type CanvasFileMeta, type CanvasHostBridge, type CanvasHostBridgeOptions, type CanvasHostHandlers, type CanvasHttpPermission, type CanvasHttpRequest, type CanvasHttpResponse, type CanvasKind, type CanvasLibrary, type CanvasManifestParseResult, type CanvasOpenHost, type CanvasOpenResult, type CanvasOpenTarget, type CanvasPermissionSummary, type CanvasSourceFiles, type CanvasStreamTransportOptions, type CanvasTemplate, type CanvasVisibility, type CanvasWatchSnapshot, type CanvasWatchTransport, type CanvasWatcher, type CanvasWebSocketLike, type CreateCanvasInput, type CreateCanvasResult, type InstalledCanvasApp, type LoadedCanvas, type LoadedMarkdownCanvas, type LoadedMiniAppCanvas, type NexusCanvasManifest, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, canvasPortalUrl, createCanvas, createCanvasHostBridge, createCanvasStreamTransport, createCanvasWatcher, defaultCanvasPath, derivePortalBaseUrl, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, openCanvas, parseCanvasManifest, resolvePortalBaseUrl, slugCanvasName, validateCanvasAppDependencies };

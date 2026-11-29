@@ -1237,6 +1237,11 @@ function createCanvasWatcher(command, input, onChanged) {
           onChanged: (snapshot) => {
             last = snapshot;
             onChanged(snapshot);
+          },
+          onError: () => {
+            if (!running || timer) return;
+            void poll();
+            timer = setInterval(() => void poll(), intervalMs);
           }
         });
         return;
@@ -1259,5 +1264,89 @@ function createCanvasWatcher(command, input, onChanged) {
   };
 }
 
-export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, CanvasErrorCollector, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, canvasPortalUrl, createCanvas, createCanvasHostBridge, createCanvasWatcher, defaultCanvasPath, derivePortalBaseUrl, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, openCanvas, parseCanvasManifest, resolvePortalBaseUrl, slugCanvasName, validateCanvasAppDependencies };
+// src/stream.ts
+function unwrap4(result) {
+  const rec = result && typeof result === "object" ? result : null;
+  if (!rec) return null;
+  if (rec.ok === false) return null;
+  if (typeof rec.responseCode === "number" && rec.responseCode >= 400) return null;
+  return rec.responseObject ?? rec.data ?? rec;
+}
+function defaultConnect(url) {
+  if (typeof WebSocket === "undefined") throw new Error("WebSocket is not available");
+  return new WebSocket(url);
+}
+function createCanvasStreamTransport(command, options) {
+  return ({ fileId, onChanged, onError }) => {
+    const target = fileId || options.fileId;
+    const connect = options.connect ?? defaultConnect;
+    const baseDelay = Math.max(250, Number(options.reconnectMs) || 1e3);
+    const maxDelay = Math.max(baseDelay, Number(options.maxReconnectMs) || 3e4);
+    let stopped = false;
+    let socket = null;
+    let timer = null;
+    let attempt = 0;
+    const schedule = () => {
+      if (stopped) return;
+      const delay = Math.min(maxDelay, baseDelay * 2 ** attempt);
+      attempt += 1;
+      timer = setTimeout(() => {
+        timer = null;
+        void open();
+      }, delay);
+    };
+    const open = async () => {
+      if (stopped) return;
+      try {
+        const body = unwrap4(await command.send("anx.storage.file.stream-token", { fileId: target }));
+        const endpoints = Array.isArray(body?.endpoints) ? body.endpoints.filter((row) => typeof row === "string") : [];
+        const token = typeof body?.token === "string" ? body.token : "";
+        const resourceId = typeof body?.resourceId === "string" ? body.resourceId : target;
+        if (!token || !endpoints.length) throw new Error("No canvas stream endpoint is available");
+        const url = `${endpoints[0]}?token=${encodeURIComponent(token)}&purpose=canvas&resourceId=${encodeURIComponent(resourceId)}`;
+        const ws = connect(url);
+        socket = ws;
+        ws.onmessage = (event) => {
+          try {
+            const message = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+            const rec = message && typeof message === "object" ? message : null;
+            if (rec?.type !== "file.changed") return;
+            const data = rec.data ?? {};
+            const revisionNo = Number(data.revisionNo);
+            if (!Number.isFinite(revisionNo)) return;
+            const snapshot = {
+              revisionNo,
+              ...typeof data.sha256 === "string" ? { sha256: data.sha256 } : {}
+            };
+            onChanged(snapshot);
+          } catch {
+          }
+        };
+        ws.onerror = () => {
+        };
+        ws.onclose = () => {
+          socket = null;
+          schedule();
+        };
+        attempt = 0;
+      } catch (err) {
+        onError?.(err);
+        schedule();
+      }
+    };
+    void open();
+    return () => {
+      stopped = true;
+      if (timer) clearTimeout(timer);
+      timer = null;
+      try {
+        socket?.close();
+      } catch {
+      }
+      socket = null;
+    };
+  };
+}
+
+export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, CanvasErrorCollector, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, canvasPortalUrl, createCanvas, createCanvasHostBridge, createCanvasStreamTransport, createCanvasWatcher, defaultCanvasPath, derivePortalBaseUrl, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, openCanvas, parseCanvasManifest, resolvePortalBaseUrl, slugCanvasName, validateCanvasAppDependencies };
 //# sourceMappingURL=index.js.map
