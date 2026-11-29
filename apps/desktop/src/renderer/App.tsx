@@ -18,6 +18,7 @@ import { CertTrustPrompt } from './components/CertTrustPrompt.js';
 import { useI18n, type MessageKey } from './i18n/index.js';
 import { onBridge, hasBridgeMethod } from './bridge-compat.js';
 import { WakeBottomBar } from './components/WakeBottomBar.js';
+import { ShellFooter } from './components/ShellFooter.js';
 import { useWakeHost } from './wake/director-host.js';
 import { useRegionEnvironment } from './sandbox/use-region-environment.js';
 import { useRegionInfo } from './sandbox/use-region-info.js';
@@ -659,6 +660,7 @@ export function App() {
       </main>
 
       {signedIn ? <WakeBottomBar /> : null}
+      {signedIn ? <ShellFooter /> : null}
 
       {lockGateVisible({ locked, signedIn, recoveryOpen: showLogout }) ? (
         <AppLockGate
