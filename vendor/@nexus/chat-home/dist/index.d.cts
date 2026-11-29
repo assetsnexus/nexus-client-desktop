@@ -418,6 +418,8 @@ type HomeRecentFileItem = {
     source: HomeFileSource;
     sourceId?: string;
     sourceName?: string;
+    /** Short-lived browser URL, so a click opens the file in the host viewer. */
+    url?: string;
     /** Agent-recognisable open path (`bfstorage://<workspaceId>/<fileId>`). */
     openPath?: string;
 };

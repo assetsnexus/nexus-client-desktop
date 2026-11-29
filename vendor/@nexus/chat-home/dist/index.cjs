@@ -753,7 +753,22 @@ var recentFilesWidget = {
         sourceName: hit?.name ?? item.workspaceId
       };
     });
-    return { status: "ok", data: labelled };
+    const withUrls = await Promise.all(
+      labelled.map(async (item) => {
+        try {
+          const body = asRecord(
+            unwrapCommandResult(
+              await ctx.command.send("anx.file.display-url", { fileId: item.id })
+            )
+          );
+          const url = firstStr(body.url, body.publicUrl, body.downloadUrl);
+          return url ? { ...item, url: resolvePublicAssetUrl(url, ctx.publicFilesBaseUrl) } : item;
+        } catch {
+          return item;
+        }
+      })
+    );
+    return { status: "ok", data: withUrls };
   }
 };
 
@@ -844,3 +859,4 @@ exports.str = str;
 exports.unwrapCommandResult = unwrapCommandResult;
 exports.workWidget = workWidget;
 exports.writeCachedHomeWidget = writeCachedHomeWidget;
+//# sourceMappingURL=index.cjs.map

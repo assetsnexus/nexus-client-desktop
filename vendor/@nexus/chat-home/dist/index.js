@@ -751,7 +751,22 @@ var recentFilesWidget = {
         sourceName: hit?.name ?? item.workspaceId
       };
     });
-    return { status: "ok", data: labelled };
+    const withUrls = await Promise.all(
+      labelled.map(async (item) => {
+        try {
+          const body = asRecord(
+            unwrapCommandResult(
+              await ctx.command.send("anx.file.display-url", { fileId: item.id })
+            )
+          );
+          const url = firstStr(body.url, body.publicUrl, body.downloadUrl);
+          return url ? { ...item, url: resolvePublicAssetUrl(url, ctx.publicFilesBaseUrl) } : item;
+        } catch {
+          return item;
+        }
+      })
+    );
+    return { status: "ok", data: withUrls };
   }
 };
 
@@ -803,3 +818,4 @@ function registerNativeHomeWidgets() {
 }
 
 export { HOME_CACHE_TTL_MS, HomeCommandError, NATIVE_HOME_WIDGETS, WORK_VARIANTS, actionInboxWidget, appsWidget, asArray, asRecord, bool, defineHomeWidget, errorCode, errorMessage, firstStr, getHomeWidgets, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget, recentFilesWidget, registerHomeWidget, registerHomeWidgets, registerNativeHomeWidgets, resetHomeWidgets, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget, str, unwrapCommandResult, workWidget, writeCachedHomeWidget };
+//# sourceMappingURL=index.js.map
