@@ -904,8 +904,8 @@ async function createCanvas(command, input) {
   const segments = canvasPath.split("/").filter(Boolean);
   const canvasName = segments[segments.length - 1] ?? canvasFileName(input.name);
   const baseSegments = segments.slice(0, -1);
-  const encryptionTier = input.bucketScope === "org" && (input.visibility ?? "member") === "org" ? "org" : "user-known";
-  const baseFolderId = await ensureFolderChain(command, input.workspaceId, baseSegments);
+  const encryptionTier = input.encryptionTier ?? (input.bucketScope === "org" && (input.visibility ?? "member") === "org" ? "org" : "user-known");
+  const baseFolderId = input.folderId ? input.folderId : await ensureFolderChain(command, input.workspaceId, baseSegments);
   if (template === "markdown") {
     const fileId = await uploadText(command, {
       workspaceId: input.workspaceId,
@@ -1142,3 +1142,4 @@ exports.loadCanvasDocument = loadCanvasDocument;
 exports.parseCanvasManifest = parseCanvasManifest;
 exports.slugCanvasName = slugCanvasName;
 exports.validateCanvasAppDependencies = validateCanvasAppDependencies;
+//# sourceMappingURL=index.cjs.map

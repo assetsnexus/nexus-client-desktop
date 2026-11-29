@@ -290,6 +290,16 @@ type CreateCanvasInput = {
     template?: CanvasTemplate;
     /** User-edited base folder (optional). */
     basePath?: string;
+    /**
+     * Existing folder to create inside (from the storage picker). Wins over
+     * `basePath`; the folder must belong to `workspaceId`.
+     */
+    folderId?: string;
+    /**
+     * Explicit encryption tier. When omitted it follows bucket scope + visibility
+     * (org-visible org bucket → org DEK, otherwise member key).
+     */
+    encryptionTier?: 'org' | 'user-known';
     /** Markdown body for the markdown template. */
     content?: string;
     /** Entry HTML for the html template (fragment or full document). */

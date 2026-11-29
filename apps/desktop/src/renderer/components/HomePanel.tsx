@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { ChatHome, createRegionCommandClient, renderChatMarkdown, CHAT_MARKDOWN_ROOT_CLASS, PromptForwardButton } from '@nexus/chat-react';
+import { ChatHome, createRegionCommandClient, renderChatMarkdown, CHAT_MARKDOWN_ROOT_CLASS, PromptForwardButton, type PromptForwardTarget } from '@nexus/chat-react';
 import { CanvasViewer } from '@nexus/canvas-react';
 import { CanvasCreateDialog, type CanvasCreateResultRef } from './CanvasCreateDialog.js';
-import { homeCacheFromAdapter, type HomeCache, type HomeIdentityRef } from '@nexus/chat-home';
+import { homeCacheFromAdapter, listFrom, asRecord, firstStr, unwrapCommandResult, type HomeCache, type HomeIdentityRef } from '@nexus/chat-home';
 import type { CommandClient } from '@nexus/chat-core';
 import {
   bridge,
@@ -62,6 +62,8 @@ export function HomePanel({
     mimeType?: string;
   } | null>(null);
   const [showCreateCanvas, setShowCreateCanvas] = useState(false);
+  /** Recent conversations + agents offered by the canvas "send to chat" picker. */
+  const [promptTargets, setPromptTargets] = useState<PromptForwardTarget[]>([]);
   /** OS-notification rail state, mirrored into the home Notifications applet. */
   const [notificationsEnabled, setNotificationsEnabled] = useState<boolean | null>(null);
   /** Every identity the main process manages (private + org memberships). */
@@ -208,6 +210,66 @@ export function HomePanel({
     [clients, client],
   );
 
+  // Recent conversations + agents for the canvas "send to chat" picker.
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      const seen = new Set<string>();
+      const out: PromptForwardTarget[] = [];
+      const push = (target: PromptForwardTarget) => {
+        if (!target.id || seen.has(target.id)) return;
+        seen.add(target.id);
+        out.push(target);
+      };
+      for (const identity of identities) {
+        try {
+          const conv = unwrapCommandResult(
+            await sendAs(identity.key, 'anx.communicate.conversations.list', { limit: 20 }),
+          );
+          for (const raw of listFrom(conv, 'conversations', 'items')) {
+            const rec = asRecord(raw);
+            const id = firstStr(rec.virtualEmployeeId, rec.agentId, rec.contactId);
+            const label = firstStr(rec.agentName, rec.title, rec.name);
+            if (!id || !label) continue;
+            push({
+              kind: 'conversation',
+              id,
+              label,
+              subtitle: firstStr(rec.lastMessagePreview, rec.summary) ?? identity.label,
+            });
+          }
+        } catch {
+          // One identity failing must not empty the picker.
+        }
+        try {
+          const data = unwrapCommandResult(
+            await sendAs(identity.key, 'anx.ai-agents.virtual-employees.list', {}),
+          );
+          for (const raw of listFrom(data, 'employees', 'items', 'virtualEmployees', 'agents')) {
+            const rec = asRecord(raw);
+            const id = firstStr(rec.virtualEmployeeId, rec.employeeId, rec._id, rec.id);
+            const label = firstStr(rec.name, rec.displayName, rec.title);
+            if (!id || !label) continue;
+            push({
+              kind: 'agent',
+              id,
+              label,
+              subtitle: identity.label,
+              avatarUrl: firstStr(rec.profilePictureUrl, rec.avatarUrl),
+            });
+          }
+        } catch {
+          // Agents are optional; recent conversations still populate the list.
+        }
+      }
+      if (!cancelled) setPromptTargets(out.slice(0, 12));
+    };
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, [identities, sendAs]);
+
   const cache = useMemo<HomeCache>(
     () => homeCacheFromAdapter(createDesktopChatCacheAdapter()),
     [],
@@ -315,6 +377,7 @@ export function HomePanel({
                 <PromptForwardButton
                   prompt={prompt}
                   source="canvas"
+                  targets={promptTargets}
                   onForwarded={() => {
                     setCanvasRef(null);
                     onOpenView('chat');
@@ -327,9 +390,20 @@ export function HomePanel({
       ) : null}
       {showCreateCanvas ? (
         <CanvasCreateDialog
-          command={{ send: (name, payload) => client.send(name, payload) }}
+          identities={identities.map((row) => ({
+            key: row.key,
+            label: row.label,
+            userId: row.userId ?? '',
+            ...(row.orgId ? { orgId: row.orgId } : {}),
+          }))}
+          sendAs={sendAs}
+          fallbackCommand={{ send: (name, payload) => client.send(name, payload) }}
           theme={theme}
           onClose={() => setShowCreateCanvas(false)}
+          onOpenExisting={(ref) => {
+            setShowCreateCanvas(false);
+            setCanvasRef({ folderId: ref.folderId, workspaceId: ref.workspaceId, name: ref.name });
+          }}
           onCreated={(ref: CanvasCreateResultRef) => {
             setShowCreateCanvas(false);
             setCanvasRef({

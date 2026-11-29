@@ -902,8 +902,8 @@ async function createCanvas(command, input) {
   const segments = canvasPath.split("/").filter(Boolean);
   const canvasName = segments[segments.length - 1] ?? canvasFileName(input.name);
   const baseSegments = segments.slice(0, -1);
-  const encryptionTier = input.bucketScope === "org" && (input.visibility ?? "member") === "org" ? "org" : "user-known";
-  const baseFolderId = await ensureFolderChain(command, input.workspaceId, baseSegments);
+  const encryptionTier = input.encryptionTier ?? (input.bucketScope === "org" && (input.visibility ?? "member") === "org" ? "org" : "user-known");
+  const baseFolderId = input.folderId ? input.folderId : await ensureFolderChain(command, input.workspaceId, baseSegments);
   if (template === "markdown") {
     const fileId = await uploadText(command, {
       workspaceId: input.workspaceId,
@@ -1118,3 +1118,4 @@ function isCanvasRef(ref) {
 }
 
 export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, CanvasErrorCollector, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, createCanvas, createCanvasHostBridge, defaultCanvasPath, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, parseCanvasManifest, slugCanvasName, validateCanvasAppDependencies };
+//# sourceMappingURL=index.js.map
