@@ -35,7 +35,9 @@ export type NexusChatAppProps = Record<string, unknown> & {
   pageTools?: import('@nexus/chat-core').PageToolSource | null;
   /** Home dashboard layout (widget order / hidden ids). */
   homeLayout?: import('@nexus/chat-home').HomeLayoutConfig;
-  /** Extra home widgets (e.g. a Nexus app's own tools). */
+  /** Extra home applets (e.g. a Nexus app's own tools). */
+  homeApplets?: import('@nexus/chat-home').HomeAppletDefinition[];
+  /** Back-compat alias for applets. */
   homeWidgets?: import('@nexus/chat-home').HomeWidgetDefinition[];
   /** Shared durable cache for home payloads; defaults to the chat cache. */
   homeCache?: import('@nexus/chat-home').HomeCache;
@@ -71,6 +73,7 @@ export type ChatHomeProps = Record<string, unknown> & {
   publicFilesBaseUrl?: string;
   layout?: import('@nexus/chat-home').HomeLayoutConfig;
   widgets?: import('@nexus/chat-home').HomeWidgetDefinition[];
+  applets?: import('@nexus/chat-home').HomeAppletDefinition[];
   onOpenAgent?: (agentId: string) => void | Promise<void>;
   onOpenUrl?: (url: string) => void;
   onOpenFile?: (file: import('@nexus/chat-home').HomeFileRef) => void;
