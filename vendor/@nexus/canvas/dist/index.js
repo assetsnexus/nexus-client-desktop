@@ -1117,4 +1117,77 @@ function isCanvasRef(ref) {
   return !!ref.folderId || !!ref.name && isCanvasName(ref.name);
 }
 
-export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, CanvasErrorCollector, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, createCanvas, createCanvasHostBridge, defaultCanvasPath, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, parseCanvasManifest, slugCanvasName, validateCanvasAppDependencies };
+// src/open.ts
+function derivePortalBaseUrl(regionBaseUrl) {
+  const raw = (regionBaseUrl ?? "").trim();
+  if (!raw) return null;
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    return null;
+  }
+  const host = url.hostname.toLowerCase();
+  const region = /(?:^|\.)region\.(.+)$/.exec(host);
+  if (region) {
+    return `${url.protocol}//portal.${region[1]}${url.port ? `:${url.port}` : ""}`;
+  }
+  if (/^[\d.]+$/.test(host) || host === "localhost" || host === "127.0.0.1") return null;
+  const parts = host.split(".");
+  if (parts.length > 2 && /^(comhub|api|gateway|region\d*)$/i.test(parts[0])) {
+    return `${url.protocol}//portal.${parts.slice(1).join(".")}${url.port ? `:${url.port}` : ""}`;
+  }
+  return null;
+}
+function resolvePortalBaseUrl(input) {
+  const explicit = (input.portalBaseUrl ?? "").trim();
+  if (explicit) return explicit.replace(/\/+$/, "");
+  return derivePortalBaseUrl(input.regionBaseUrl);
+}
+function canvasPortalUrl(target, input) {
+  const base = resolvePortalBaseUrl(input);
+  if (!base) return null;
+  const scope = target.orgId ? "b2b" : "user";
+  const workspace = (target.workspaceId ?? "").trim();
+  const path = workspace ? `/${scope}/workspaces/${encodeURIComponent(workspace)}` : `/${scope}/storage/overview`;
+  const query = new URLSearchParams();
+  if (target.fileId) query.set("fileId", target.fileId);
+  if (target.folderId) query.set("folderId", target.folderId);
+  if (target.name) query.set("name", target.name);
+  const suffix = query.toString();
+  return `${base}${path}${suffix ? `?${suffix}` : ""}`;
+}
+async function openCanvas(target, host = {}) {
+  if (host.openCanvas) {
+    try {
+      const handled = await host.openCanvas(target);
+      if (handled !== false) return "host";
+    } catch {
+    }
+  }
+  const url = canvasPortalUrl(target, {
+    portalBaseUrl: host.portalBaseUrl,
+    regionBaseUrl: host.regionBaseUrl
+  });
+  if (!url) return "unavailable";
+  try {
+    if (host.openExternal) {
+      await host.openExternal(url);
+      return "portal";
+    }
+    if (typeof window !== "undefined") {
+      window.open(url, "_blank", "noopener");
+      return "portal";
+    }
+    if (typeof globalThis !== "undefined" && typeof globalThis.location?.assign === "function") {
+      globalThis.location.assign(url);
+      return "portal";
+    }
+  } catch {
+    return "unavailable";
+  }
+  return "unavailable";
+}
+
+export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, CanvasErrorCollector, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, canvasPortalUrl, createCanvas, createCanvasHostBridge, defaultCanvasPath, derivePortalBaseUrl, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, openCanvas, parseCanvasManifest, resolvePortalBaseUrl, slugCanvasName, validateCanvasAppDependencies };
+//# sourceMappingURL=index.js.map

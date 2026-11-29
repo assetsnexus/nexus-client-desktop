@@ -207,6 +207,9 @@ const bridge: NexusBridge = {
   companionOpen: (launch) => ipcRenderer.invoke(IPC.companionOpen, launch),
   companionClose: (contactId) => ipcRenderer.invoke(IPC.companionClose, contactId),
   companionList: () => ipcRenderer.invoke(IPC.companionList),
+  canvasOpen: (launch) => ipcRenderer.invoke(IPC.canvasOpen, launch),
+  canvasClose: (key) => ipcRenderer.invoke(IPC.canvasClose, key),
+  canvasList: () => ipcRenderer.invoke(IPC.canvasList),
   companionSetTitle: (report: CompanionTitleReport) =>
     ipcRenderer.invoke(IPC.companionTitle, report),
   companionSetAlwaysOnTop: (contactId, onTop) =>

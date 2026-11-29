@@ -70,6 +70,8 @@ import type { StorageWorkspace } from '@nexus/storage-browser';
 import { buildTrayMenu } from './tray-menu.js';
 import { createBonjourBackend } from './mdns-bonjour.js';
 import { createCompanionWindowManager, defaultCompanionPreloadPath } from './companion-window.js';
+import { createCanvasWindowManager } from './canvas-window.js';
+import type { CanvasLaunch } from '../shared/canvas-window.js';
 import { createGlobalCursorTracker } from './global-cursor.js';
 import { createLocalAvatarStore } from './local-avatar-store.js';
 import { createCompanionPositionStore } from './companion-position-store.js';
@@ -537,6 +539,20 @@ const companionWindows = createCompanionWindowManager({
     if (!settings.getUiSettings().companionPlacement.rememberPerAgent) return;
     companionPositions.set(contactId, point);
   },
+});
+
+/**
+ * Canvas windows: a canvas opens in its own window so the agent can edit it
+ * live while the chat stays in the main window.
+ */
+const canvasWindows = createCanvasWindowManager({
+  resolveRendererUrl,
+  preloadPath: defaultCompanionPreloadPath(),
+  harden: (contents) =>
+    hardenWebContents(contents, {
+      trustedUrls: trustedRendererUrls,
+      openExternal: (url) => void openExternalUrl(url),
+    }),
 });
 
 /**
@@ -2335,6 +2351,15 @@ function registerIpc(): void {
 
   // Immersive companion window (Phase 7a).
   ipcMain.handle(IPC.companionOpen, (_e, launch: CompanionLaunch) => openCompanionWindow(launch));
+  ipcMain.handle(IPC.canvasOpen, (_e, launch: CanvasLaunch) => {
+    try {
+      return canvasWindows.open(launch);
+    } catch {
+      return null;
+    }
+  });
+  ipcMain.handle(IPC.canvasClose, (_e, key: string) => canvasWindows.close(key));
+  ipcMain.handle(IPC.canvasList, () => canvasWindows.list());
   ipcMain.handle(IPC.companionClose, (_e, contactId: string) => {
     const closed = companionWindows.close(contactId);
     if (companionWindows.openContactIds().length === 0) companionCursor.stop();

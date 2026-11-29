@@ -35,6 +35,7 @@ import type {
 } from './wake.js';
 import type { AppLockSettings, AppLockState } from './app-lock.js';
 import type { CompanionPlacementSettings } from './companion-placement.js';
+import type { CanvasLaunch } from './canvas-window.js';
 import {
   DEFAULT_COMPANION_CAMERA,
   normalizeCompanionCamera,
@@ -2311,6 +2312,10 @@ export type NexusBridge = {
   companionOpen(launch: CompanionLaunch): Promise<{ opened: boolean; contactId: string }>;
   companionClose(contactId: string): Promise<boolean>;
   companionList(): Promise<string[]>;
+  // Canvas window (one per canvas, like a companion).
+  canvasOpen(launch: CanvasLaunch): Promise<{ opened: boolean; key: string } | null>;
+  canvasClose(key: string): Promise<boolean>;
+  canvasList(): Promise<string[]>;
   /**
    * Report the human label a companion renderer resolved for its own window, so
    * main can apply it with `win.setTitle`.
@@ -2658,6 +2663,9 @@ export const IPC = {
   companionOpen: 'nexus:companion:open',
   companionClose: 'nexus:companion:close',
   companionList: 'nexus:companion:list',
+  canvasOpen: 'nexus:canvas:open',
+  canvasClose: 'nexus:canvas:close',
+  canvasList: 'nexus:canvas:list',
   /**
    * Companion renderer → main title report (`win.setTitle`). The launch title is
    * frozen at create time, so the renderer pushes the label it resolved from the

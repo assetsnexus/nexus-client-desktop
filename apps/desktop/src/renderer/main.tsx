@@ -3,8 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App.js';
 import { CompanionView } from './components/CompanionView.js';
 import { CompanionToolView } from './components/CompanionToolView.js';
+import { CanvasWindowView } from './components/CanvasWindowView.js';
 import { ErrorBoundary } from './components/ErrorBoundary.js';
 import { parseCompanionHash, parseCompanionToolHash } from '../shared/companion.js';
+import { parseCanvasHash } from '../shared/canvas-window.js';
 import { I18nProvider } from './i18n/index.js';
 import { createAssetFetch } from './asset-fetch.js';
 import './theme/theme.css';
@@ -27,12 +29,15 @@ void import('@nexus/character-kit')
 // tools (one BrowserWindow per agent). Any other hash (or none) is the app shell.
 const companionTool = parseCompanionToolHash(window.location.hash);
 const companion = companionTool ? null : parseCompanionHash(window.location.hash);
+const canvasLaunch = companionTool || companion ? null : parseCanvasHash(window.location.hash);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary label="Nexus">
       <I18nProvider>
-        {companionTool ? (
+        {canvasLaunch ? (
+          <CanvasWindowView launch={canvasLaunch} />
+        ) : companionTool ? (
           <CompanionToolView route={companionTool} />
         ) : companion ? (
           <CompanionView launch={companion} />

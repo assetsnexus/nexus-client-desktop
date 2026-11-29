@@ -64,6 +64,25 @@ export function HomePanel({
   const [showCreateCanvas, setShowCreateCanvas] = useState(false);
   /** Recent conversations + agents offered by the canvas "send to chat" picker. */
   const [promptTargets, setPromptTargets] = useState<PromptForwardTarget[]>([]);
+
+  /** Open a canvas in its own window; fall back to the in-page modal. */
+  const openCanvasTarget = useCallback(
+    (ref: {
+      fileId?: string;
+      folderId?: string;
+      workspaceId?: string;
+      name?: string;
+      mimeType?: string;
+      orgId?: string;
+    }) => {
+      if (hasBridgeMethod(bridge, 'canvasOpen')) {
+        void bridge.canvasOpen(ref).catch(() => setCanvasRef(ref));
+        return;
+      }
+      setCanvasRef(ref);
+    },
+    [],
+  );
   /** OS-notification rail state, mirrored into the home Notifications applet. */
   const [notificationsEnabled, setNotificationsEnabled] = useState<boolean | null>(null);
   /** Every identity the main process manages (private + org memberships). */
@@ -334,7 +353,7 @@ export function HomePanel({
         }}
         onOpenWorkspace={() => onOpenView('storage')}
         onOpenCanvas={(ref) => {
-          setCanvasRef(ref);
+          openCanvasTarget(ref);
         }}
         onCreateCanvas={() => setShowCreateCanvas(true)}
         onOpenWidget={(widgetId) => {
@@ -402,11 +421,11 @@ export function HomePanel({
           onClose={() => setShowCreateCanvas(false)}
           onOpenExisting={(ref) => {
             setShowCreateCanvas(false);
-            setCanvasRef({ folderId: ref.folderId, workspaceId: ref.workspaceId, name: ref.name });
+            openCanvasTarget({ folderId: ref.folderId, workspaceId: ref.workspaceId, name: ref.name });
           }}
           onCreated={(ref: CanvasCreateResultRef) => {
             setShowCreateCanvas(false);
-            setCanvasRef({
+            openCanvasTarget({
               ...(ref.fileId ? { fileId: ref.fileId } : {}),
               ...(ref.folderId ? { folderId: ref.folderId } : {}),
               workspaceId: ref.workspaceId,

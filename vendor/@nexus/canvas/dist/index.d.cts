@@ -393,4 +393,64 @@ declare function loadCanvasDocument(command: CanvasCommandClient, ref: CanvasDoc
 /** True when a file/folder reference looks like a canvas (name or folder id). */
 declare function isCanvasRef(ref: CanvasDocumentRef): boolean;
 
-export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, type CanvasAppDependency, type CanvasAppDependencyGap, type CanvasAppPermissions, type CanvasBucket, type CanvasBucketScope, type CanvasClientEventPermission, type CanvasCommandClient, type CanvasCommandPermissions, type CanvasDocumentRef, CanvasErrorCollector, type CanvasErrorEntry, type CanvasErrorInput, type CanvasErrorKind, type CanvasFileMeta, type CanvasHostBridge, type CanvasHostBridgeOptions, type CanvasHostHandlers, type CanvasHttpPermission, type CanvasHttpRequest, type CanvasHttpResponse, type CanvasKind, type CanvasLibrary, type CanvasManifestParseResult, type CanvasPermissionSummary, type CanvasSourceFiles, type CanvasTemplate, type CanvasVisibility, type CreateCanvasInput, type CreateCanvasResult, type InstalledCanvasApp, type LoadedCanvas, type LoadedMarkdownCanvas, type LoadedMiniAppCanvas, type NexusCanvasManifest, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, createCanvas, createCanvasHostBridge, defaultCanvasPath, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, parseCanvasManifest, slugCanvasName, validateCanvasAppDependencies };
+/**
+ * Portable canvas opener for SDK consumers.
+ *
+ * A host may have a native canvas view/window (the desktop). If it does, the
+ * opener hands the canvas over and nothing else happens. If it does not (a web
+ * app, a Nexus OAuth app, the mobile app before it renders canvases), the opener
+ * redirects to the current region's portal deep link instead. The portal origin
+ * is derived from the active region when the host does not pass one.
+ */
+type CanvasOpenTarget = {
+    fileId?: string;
+    /** Mini-app canvas folder. */
+    folderId?: string;
+    workspaceId?: string;
+    name?: string;
+    /** Set for an org-owned canvas so the portal opens the B2B surface. */
+    orgId?: string;
+};
+type CanvasOpenHost = {
+    /**
+     * Host-native canvas view/window. Return `false` to fall through to the
+     * portal (e.g. the view failed to mount).
+     */
+    openCanvas?: (target: CanvasOpenTarget) => boolean | void | Promise<boolean | void>;
+    /** Open an external/browser URL (Electron shell, `window.open`, …). */
+    openExternal?: (url: string) => void | Promise<void>;
+    /** Explicit portal origin; otherwise derived from `regionBaseUrl`. */
+    portalBaseUrl?: string | null;
+    /** Active region REST origin, used to derive the portal origin. */
+    regionBaseUrl?: string | null;
+    /** Optional display name used in the portal deep link. */
+    name?: string;
+};
+type CanvasOpenResult = 'host' | 'portal' | 'unavailable';
+/**
+ * Derive the portal origin from a region URL.
+ *
+ *   `https://1.west.eu.region.sandbox.assetsnexus.org` → `https://portal.sandbox.assetsnexus.org`
+ *   `https://comhub.west.eu.region.sandbox.assetsnexus.org` → same
+ *   `https://127.0.0.1:3005` → `null` (caller must pass `portalBaseUrl`)
+ */
+declare function derivePortalBaseUrl(regionBaseUrl: string | null | undefined): string | null;
+declare function resolvePortalBaseUrl(input: {
+    portalBaseUrl?: string | null;
+    regionBaseUrl?: string | null;
+}): string | null;
+/**
+ * Portal deep link for a canvas. Portal routes are `/user|/b2b/workspaces/:id`
+ * with the file/folder carried as a query so the storage browser can focus it.
+ */
+declare function canvasPortalUrl(target: CanvasOpenTarget, input: {
+    portalBaseUrl?: string | null;
+    regionBaseUrl?: string | null;
+}): string | null;
+/**
+ * Open a canvas: host-native view first, portal deep link otherwise. Safe to
+ * call from any framework; never throws.
+ */
+declare function openCanvas(target: CanvasOpenTarget, host?: CanvasOpenHost): Promise<CanvasOpenResult>;
+
+export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, type CanvasAppDependency, type CanvasAppDependencyGap, type CanvasAppPermissions, type CanvasBucket, type CanvasBucketScope, type CanvasClientEventPermission, type CanvasCommandClient, type CanvasCommandPermissions, type CanvasDocumentRef, CanvasErrorCollector, type CanvasErrorEntry, type CanvasErrorInput, type CanvasErrorKind, type CanvasFileMeta, type CanvasHostBridge, type CanvasHostBridgeOptions, type CanvasHostHandlers, type CanvasHttpPermission, type CanvasHttpRequest, type CanvasHttpResponse, type CanvasKind, type CanvasLibrary, type CanvasManifestParseResult, type CanvasOpenHost, type CanvasOpenResult, type CanvasOpenTarget, type CanvasPermissionSummary, type CanvasSourceFiles, type CanvasTemplate, type CanvasVisibility, type CreateCanvasInput, type CreateCanvasResult, type InstalledCanvasApp, type LoadedCanvas, type LoadedMarkdownCanvas, type LoadedMiniAppCanvas, type NexusCanvasManifest, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, canvasPortalUrl, createCanvas, createCanvasHostBridge, defaultCanvasPath, derivePortalBaseUrl, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, openCanvas, parseCanvasManifest, resolvePortalBaseUrl, slugCanvasName, validateCanvasAppDependencies };
