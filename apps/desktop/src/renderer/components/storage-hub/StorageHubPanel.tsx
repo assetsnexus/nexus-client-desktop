@@ -18,6 +18,7 @@ import { useI18n } from '../../i18n/index.js';
 import { ErrorBoundary } from '../ErrorBoundary.js';
 import { AccessSection } from './AccessSection.js';
 import { AuditSection } from './AuditSection.js';
+import { CanvasesSection } from './CanvasesSection.js';
 import { CloudWorkspacesSection } from './CloudWorkspacesSection.js';
 import { DataRoomsSection } from './DataRoomsSection.js';
 import { FoldersSection } from './FoldersSection.js';
@@ -246,6 +247,7 @@ export function StorageHubPanel({
                 {active === 'sync' ? <SyncSection /> : null}
                 {/* Portal-managed collections: listed here, managed there. */}
                 {active === 'datarooms' ? <DataRoomsSection /> : null}
+                {active === 'canvases' ? <CanvasesSection /> : null}
                 {active === 'workspaces' ? <CloudWorkspacesSection /> : null}
                 {active === 'folders' ? (
                   <FoldersSection

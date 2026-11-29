@@ -176,6 +176,8 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
     y: number;
     kind: ContextTargetKind;
     file: StorageFileRow | null;
+    /** The folder row when the menu targets a sub-folder (null for pane background). */
+    folder: StorageFolderRow | null;
   } | null>(null);
   /**
    * The folder currently open inside the workspace (null = workspace root), and
@@ -684,7 +686,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
    * normalised the selection, so this is the selection the user sees.
    */
   const runAction = useCallback(
-    (action: StorageActionId, target: StorageFileRow | null) => {
+    (action: StorageActionId, target: StorageFileRow | null, folder: StorageFolderRow | null = null) => {
       const targets = target && selection.selectedIds.includes(target.id) ? checkedFiles : target ? [target] : [];
       switch (action) {
         case 'copy-path':
@@ -714,6 +716,18 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
           // chosen — the mount daemon and its confirmation live there, so this
           // surface never invents a second mount rail.
           onNavigate({ section: 'mounts', workspaceId: activeWorkspaceId ?? undefined, remoteFolderId: folderId ?? undefined });
+          return;
+        case 'open-as-canvas':
+          // Open the folder in its own canvas window. The canvas window detects
+          // the manifest/entry and renders the mini-app; a plain folder shows the
+          // folder's files as a canvas-less view.
+          if (folder) {
+            void bridge.canvasOpen({
+              folderId: folder.id,
+              name: folder.name,
+              ...(activeWorkspaceId ? { workspaceId: activeWorkspaceId } : {}),
+            });
+          }
           return;
         case 'refresh':
           refresh();
@@ -1004,7 +1018,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
               // Right-click on empty pane space (not a row) opens the folder
               // menu, whose Refresh item busts the cache for this view.
               e.preventDefault();
-              setContextMenu({ x: e.clientX, y: e.clientY, kind: 'folder', file: null });
+              setContextMenu({ x: e.clientX, y: e.clientY, kind: 'folder', file: null, folder: null });
             }}
           >
             {/*
@@ -1046,7 +1060,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                     onContextMenu={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
-                      setContextMenu({ x: e.clientX, y: e.clientY, kind: 'folder', file: null });
+                      setContextMenu({ x: e.clientX, y: e.clientY, kind: 'folder', file: null, folder });
                     }}
                     style={{
                       display: 'flex',
@@ -1082,7 +1096,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                         textAlign: 'left',
                       }}
                     >
-                      <span aria-hidden>📁</span>
+                      <span aria-hidden>{/\.canvas\.md$/i.test(folder.name) ? '🖼️' : '📁'}</span>
                       <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {folder.name}
                       </span>
@@ -1125,7 +1139,7 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                     setSelection({ selectedIds: [f.id], anchorId: f.id });
                     setSelected(f);
                   }
-                  setContextMenu({ x: e.clientX, y: e.clientY, kind: 'file', file: f });
+                  setContextMenu({ x: e.clientX, y: e.clientY, kind: 'file', file: f, folder: null });
                 }}
                 style={{
                   display: 'flex',
@@ -1448,8 +1462,9 @@ export function StorageExplorer({ baseUrl = null }: { baseUrl?: string | null })
                 }}
                 onClick={() => {
                   const target = contextMenu.file;
+                  const folder = contextMenu.folder;
                   setContextMenu(null);
-                  runAction(action, target);
+                  runAction(action, target, folder);
                 }}
               >
                 {STORAGE_ACTION_LABELS[action]}

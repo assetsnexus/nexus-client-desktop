@@ -137,6 +137,7 @@ const EN: Record<string, string> = {
   // Portal-managed collections. The desktop lists them and deep-links to the
   // portal for create/edit/share; it deliberately has no CRUD of its own.
   'storage.nav.datarooms': 'Data rooms',
+  'storage.nav.canvases': 'Canvases',
   'storage.nav.workspaces': 'Cloud workspaces',
   'storage.collections.loading': 'Loading…',
   'storage.collections.refresh': 'Refresh',
@@ -174,6 +175,23 @@ const EN: Record<string, string> = {
   'storage.workspaces.open': 'Open',
   'storage.workspaces.manage': 'Manage in portal',
   'storage.workspaces.new': 'New workspace',
+
+  // Canvases: markdown documents and mini-apps living in storage buckets.
+  'storage.canvases.title': 'Canvases',
+  'storage.canvases.help':
+    'Markdown documents and mini-apps in your storage buckets. Open one to view or edit it, or create a new canvas.',
+  'storage.canvases.empty': 'No canvases yet. Create one to get started.',
+  'storage.canvases.create': 'New canvas',
+  'storage.canvases.open': 'Open',
+  'storage.canvases.workspace': 'Workspace',
+  'storage.canvases.kind.markdown': 'Markdown',
+  'storage.canvases.kind.miniapp': 'Mini-app',
+  'storage.canvases.kind.plan': 'Plan',
+  'storage.canvases.refresh': 'Refresh',
+  'storage.canvases.count': '{count} canvases',
+  'storage.canvases.loading': 'Loading canvases…',
+  'storage.canvases.signedOut': 'Sign in to see your canvases.',
+  'storage.canvases.error': 'Could not load canvases: {error}',
 
   // Storage access audit (region `anx.storage.access-audit.*`). Read/write/search
   // /share filtering over the region's storage access log, with per-grant revoke.

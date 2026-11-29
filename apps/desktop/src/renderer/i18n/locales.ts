@@ -299,6 +299,7 @@ const en = {
   'storage.done': 'Done',
   'storage.nav.browse': 'Browse',
   'storage.nav.datarooms': 'Data rooms',
+  'storage.nav.canvases': 'Canvases',
   'storage.nav.workspaces': 'Cloud workspaces',
   'storage.nav.mounts': 'Mounts',
   'storage.nav.sync': 'Sync',
@@ -355,6 +356,23 @@ const en = {
   'storage.workspaces.open': 'Open',
   'storage.workspaces.manage': 'Manage in portal',
   'storage.workspaces.new': 'New workspace',
+
+  // Canvases: storage-backed markdown documents and mini-apps.
+  'storage.canvases.title': 'Canvases',
+  'storage.canvases.help':
+    'Canvases are storage-backed markdown documents and mini-apps. Open one in its own window or create a new one.',
+  'storage.canvases.empty': 'No canvases yet. Create one to get started.',
+  'storage.canvases.create': 'New canvas',
+  'storage.canvases.open': 'Open',
+  'storage.canvases.workspace': 'Workspace',
+  'storage.canvases.kind.markdown': 'Markdown',
+  'storage.canvases.kind.miniapp': 'Mini-app',
+  'storage.canvases.kind.plan': 'Plan',
+  'storage.canvases.refresh': 'Refresh',
+  'storage.canvases.count': '{count} canvases',
+  'storage.canvases.loading': 'Loading canvases…',
+  'storage.canvases.signedOut': 'Sign in to see your canvases.',
+  'storage.canvases.error': 'Could not load canvases: {error}',
 
   // Storage access audit (region `anx.storage.access-audit.*`). Read/write/search
   // /share filtering over the region's storage access log, with per-grant revoke.

@@ -300,6 +300,7 @@ export type StorageHubSectionId =
   | 'browse'
   | 'workspaces'
   | 'datarooms'
+  | 'canvases'
   | 'mounts'
   | 'sync'
   | 'folders'

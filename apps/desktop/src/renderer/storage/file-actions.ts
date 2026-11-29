@@ -106,6 +106,7 @@ export type StorageActionId =
   | 'restore'
   | 'mount-folder'
   | 'open-portal'
+  | 'open-as-canvas'
   | 'refresh';
 
 /**
@@ -122,7 +123,7 @@ export function contextMenuActions(context: ContextMenuContext): StorageActionId
   const many = selectionCount > 1;
 
   if (target === 'folder') {
-    return mode === 'active' ? ['refresh', 'mount-folder'] : ['refresh'];
+    return mode === 'active' ? ['refresh', 'mount-folder', 'open-as-canvas'] : ['refresh'];
   }
 
   if (mode === 'trash') return ['restore', 'copy-path'];
@@ -146,6 +147,7 @@ export const STORAGE_ACTION_LABELS: Record<StorageActionId, string> = {
   restore: 'Restore',
   'mount-folder': 'Mount to system dir…',
   'open-portal': 'Open in portal',
+  'open-as-canvas': 'Open as Nexus Canvas',
   refresh: 'Refresh',
 };
 

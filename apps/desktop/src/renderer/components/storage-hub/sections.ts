@@ -39,6 +39,12 @@ export const STORAGE_NAV: readonly StorageNavEntry[] = [
     helpKey: 'storage.datarooms.help',
   },
   {
+    id: 'canvases',
+    labelKey: 'storage.nav.canvases',
+    icon: '🖼️',
+    helpKey: 'storage.canvases.help',
+  },
+  {
     id: 'workspaces',
     labelKey: 'storage.nav.workspaces',
     icon: '🤝',

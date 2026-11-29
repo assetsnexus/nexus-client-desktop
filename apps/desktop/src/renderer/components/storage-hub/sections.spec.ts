@@ -35,6 +35,7 @@ describe('STORAGE_NAV', () => {
     expect(ids).toEqual([
       'browse',
       'datarooms',
+      'canvases',
       'workspaces',
       'mounts',
       'sync',
@@ -44,8 +45,9 @@ describe('STORAGE_NAV', () => {
     ]);
   });
 
-  it('includes the two portal-managed collection sections', () => {
+  it('includes the portal-managed collection sections', () => {
     expect(ids).toContain('datarooms');
+    expect(ids).toContain('canvases');
     expect(ids).toContain('workspaces');
   });
 
@@ -67,7 +69,7 @@ describe('STORAGE_NAV', () => {
 
   it('translates both new section labels in every locale', () => {
     for (const entry of STORAGE_NAV.filter(
-      (e) => e.id === 'datarooms' || e.id === 'workspaces' || e.id === 'audit',
+      (e) => e.id === 'datarooms' || e.id === 'canvases' || e.id === 'workspaces' || e.id === 'audit',
     )) {
       for (const [locale, dictionary] of Object.entries(DICTIONARIES)) {
         expect(
