@@ -32,6 +32,12 @@ type HomeWidgetContext = {
     command: HomeCommandClient;
     cache: HomeCache;
     identity: HomeIdentity;
+    /**
+     * Region/gateway base URL used to absolutize `/public-files/...` assets. An
+     * app origin would turn a relative path into an HTML history fallback, which
+     * is why a logo renders as a broken-image placeholder without it.
+     */
+    publicFilesBaseUrl?: string;
     /** Chat/shell translator. Widgets pass stable keys (see `HOME_I18N`). */
     t?: (key: string, vars?: Record<string, unknown>) => string;
     /** Resume or start a conversation with an agent (used by the Apps widget). */
@@ -79,6 +85,11 @@ type HomeWidgetResult<D = unknown> = {
         message: string;
     };
     /**
+     * Total rows the source holds (not just the page). Lets a renderer offer a
+     * "Show all" footer without a second query.
+     */
+    total?: number;
+    /**
      * `true` when at least one source answered while another was unavailable
      * (aggregated object widgets). Renderers show a "some sources unavailable"
      * hint instead of pretending the list is complete.
@@ -98,6 +109,21 @@ type HomeWidgetVariant = {
     id: string;
     titleKey: string;
 };
+/** A per-row action a widget exposes (e.g. "Mark read"). */
+type HomeWidgetItemAction = {
+    id: string;
+    titleKey: string;
+    perform(ctx: HomeWidgetContext, item: unknown): Promise<void>;
+};
+/** File metadata a renderer can hand to its file viewer. */
+type HomeFileRef = {
+    id: string;
+    name: string;
+    mimeType?: string;
+    url?: string;
+    downloadUrl?: string;
+    openPath?: string;
+};
 type HomeWidgetDefinition<D = unknown> = {
     /** Stable id used in layout config and cache keys. */
     id: string;
@@ -113,6 +139,8 @@ type HomeWidgetDefinition<D = unknown> = {
     defaultVariant?: string;
     /** Push/event names that should invalidate the cached payload. */
     refreshOn?: string[];
+    /** Per-row actions the renderer should offer (mark read, complete, …). */
+    itemActions?: (item: unknown) => HomeWidgetItemAction[];
     load(ctx: HomeWidgetContext, opts?: {
         variant?: string;
     }): Promise<HomeWidgetLoadResult<D>>;
@@ -242,6 +270,30 @@ declare function homeCacheFromAdapter(adapter: KeyValueCacheAdapter, opts?: {
     defaultTtlMs?: number;
 }): HomeCache;
 
+declare function isDirectAssetUrl(value: string): boolean;
+declare function isFileIdRef(value: string): boolean;
+/**
+ * Absolutize a region-relative asset path (`/public-files/...`,
+ * `/ai-agents/ve/...`). Mirrors the portal rule: a relative path resolved
+ * against an app/SPA origin returns HTML, which is what makes a logo a
+ * broken-image placeholder. Absolute and bundled URLs pass through.
+ */
+declare function resolvePublicAssetUrl(ref: string | undefined, baseUrl?: string): string | undefined;
+/**
+ * Resolve an app/agent logo reference to a URL the client can cache normally.
+ *
+ * - absolute / blob / data / `/static` → unchanged
+ * - `/public-files/...` and other root paths → prefixed with the region base
+ * - a legacy bare file id (or `bfstorage://…`) → `anx.file.get-url`
+ *
+ * Returns `undefined` when a file-id lookup fails, so the renderer can fall back
+ * to an initial instead of showing a broken image.
+ */
+declare function resolveLogoUrl(ref: string | undefined, opts: {
+    baseUrl?: string;
+    command?: HomeCommandClient;
+}): Promise<string | undefined>;
+
 /** Typed factory so host apps get inference on their own widget definitions. */
 declare function defineHomeWidget<D = unknown>(def: HomeWidgetDefinition<D>): HomeWidgetDefinition<D>;
 /** Register (or replace) a single widget. Later registrations win. */
@@ -271,14 +323,23 @@ type HomeNotificationItem = {
     priority?: string;
     type?: string;
     urgent?: boolean;
+    /** Priority rank >= `high`, or explicitly urgent — the shell badge counts these. */
+    attention?: boolean;
+    sourceLabel?: string;
+    sourceKind?: string;
+    avatarUrl?: string;
+    tags?: string[];
     deepLink?: string;
     appId?: string;
     actionCount?: number;
 };
+/** True when an unread notification is at or above the `high`/warning band. */
+declare function notificationNeedsAttention(priority: string | undefined, urgent?: boolean): boolean;
 /**
- * Unread notifications for the active identity. The region already scopes the
- * org/user rail from the caller identity, so this never enumerates another
- * org's inbox.
+ * Latest notifications for the active identity, portal-style (priority badge,
+ * source, body, mark read). Only the newest four are shown; `total` drives the
+ * renderer's "Show all" footer. The region scopes the org/user rail from the
+ * caller identity, so this never enumerates another org's inbox.
  */
 declare const notificationsWidget: HomeWidgetDefinition<HomeNotificationItem[]>;
 
@@ -344,6 +405,7 @@ declare const WORK_VARIANTS: readonly [{
  */
 declare const workWidget: HomeWidgetDefinition<HomeWorkItem[]>;
 
+type HomeFileSource = 'storage' | 'workspace' | 'data_room';
 type HomeRecentFileItem = {
     id: string;
     name: string;
@@ -352,12 +414,17 @@ type HomeRecentFileItem = {
     sizeBytes?: number;
     updatedAt?: string;
     workspaceId?: string;
+    /** Where the file lives, so the row can name its source. */
+    source: HomeFileSource;
+    sourceId?: string;
+    sourceName?: string;
     /** Agent-recognisable open path (`bfstorage://<workspaceId>/<fileId>`). */
     openPath?: string;
 };
 /**
- * Recently touched files for the caller's org/user storage. The list command is
- * tenant-scoped from the identity; the widget only asks for a small page.
+ * Recently touched files for the caller's storage, each labelled with its
+ * source (plain storage / workspace / data room) so the row can say where it
+ * lives. The list command is tenant-scoped from the identity.
  */
 declare const recentFilesWidget: HomeWidgetDefinition<HomeRecentFileItem[]>;
 
@@ -390,4 +457,4 @@ declare const NATIVE_HOME_WIDGETS: HomeWidgetDefinition[];
  */
 declare function registerNativeHomeWidgets(): void;
 
-export { HOME_CACHE_TTL_MS, type HomeActionItem, type HomeAppAgent, type HomeAppItem, type HomeCache, type HomeCommandClient, HomeCommandError, type HomeIdentity, type HomeLayoutConfig, type HomeNotificationItem, type HomePermissionGap, type HomeRecentFileItem, type HomeWidgetContext, type HomeWidgetDefinition, type HomeWidgetLoadResult, type HomeWidgetResult, type HomeWidgetSnapshot, type HomeWidgetStatus, type HomeWidgetVariant, type HomeWorkItem, type HomeWorkKind, type HomeWorkVariant, type KeyValueCacheAdapter, NATIVE_HOME_WIDGETS, WORK_VARIANTS, actionInboxWidget, appsWidget, asArray, asRecord, bool, defineHomeWidget, errorCode, errorMessage, firstStr, getHomeWidgets, homeCacheFromAdapter, homeCacheKey, isPermissionError, iso, listFrom, loadHomeWidget, normalizePermissionGap, notificationsWidget, num, readCachedHomeWidget, recentFilesWidget, registerHomeWidget, registerHomeWidgets, registerNativeHomeWidgets, resetHomeWidgets, resolveHomeLayout, runHomeWidget, str, unwrapCommandResult, workWidget, writeCachedHomeWidget };
+export { HOME_CACHE_TTL_MS, type HomeActionItem, type HomeAppAgent, type HomeAppItem, type HomeCache, type HomeCommandClient, HomeCommandError, type HomeFileRef, type HomeFileSource, type HomeIdentity, type HomeLayoutConfig, type HomeNotificationItem, type HomePermissionGap, type HomeRecentFileItem, type HomeWidgetContext, type HomeWidgetDefinition, type HomeWidgetItemAction, type HomeWidgetLoadResult, type HomeWidgetResult, type HomeWidgetSnapshot, type HomeWidgetStatus, type HomeWidgetVariant, type HomeWorkItem, type HomeWorkKind, type HomeWorkVariant, type KeyValueCacheAdapter, NATIVE_HOME_WIDGETS, WORK_VARIANTS, actionInboxWidget, appsWidget, asArray, asRecord, bool, defineHomeWidget, errorCode, errorMessage, firstStr, getHomeWidgets, homeCacheFromAdapter, homeCacheKey, isDirectAssetUrl, isFileIdRef, isPermissionError, iso, listFrom, loadHomeWidget, normalizePermissionGap, notificationNeedsAttention, notificationsWidget, num, readCachedHomeWidget, recentFilesWidget, registerHomeWidget, registerHomeWidgets, registerNativeHomeWidgets, resetHomeWidgets, resolveHomeLayout, resolveLogoUrl, resolvePublicAssetUrl, runHomeWidget, str, unwrapCommandResult, workWidget, writeCachedHomeWidget };

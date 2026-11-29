@@ -10,6 +10,7 @@
  */
 
 import {
+  countNeedsAttention,
   countUnread,
   highestPriority,
   normalizeNotificationList,
@@ -130,6 +131,7 @@ export function createNotificationInbox(options: NotificationInboxOptions) {
         // The server total is an unread-capable count; prefer the local count when
         // it is larger than the page (a full page of unread rows).
         unread: Math.max(unread, 0) || total,
+        attention: countNeedsAttention(unreadRows),
         topPriority: highestPriority(unreadRows),
       };
     },

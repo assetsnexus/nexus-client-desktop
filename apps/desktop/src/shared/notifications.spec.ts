@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   canUnmarkNotification,
+  countNeedsAttention,
   countUnread,
   highestPriority,
   isNotificationUnread,
@@ -108,6 +109,25 @@ describe('unread helpers', () => {
     expect(canUnmarkNotification(row(), now)).toBe(false);
     // A read row with no deadline cannot be undone.
     expect(canUnmarkNotification(row({ readAt: '2026-10-31T10:00:00.000Z' }), now)).toBe(false);
+  });
+
+  it('counts only unread rows at or above the warning band', () => {
+    const read = normalizeNotificationRow({
+      ...base,
+      _id: 'read',
+      priority: 'highest',
+      readAt: '2026-10-31T10:00:00.000Z',
+    })!;
+    expect(
+      countNeedsAttention([
+        row({ priority: 'lowest' }),
+        row({ priority: 'low' }),
+        row({ priority: 'normal' }),
+        row({ priority: 'high' }),
+        row({ priority: 'highest' }),
+        read,
+      ]),
+    ).toBe(2);
   });
 
   it('finds the highest priority for badge tinting', () => {

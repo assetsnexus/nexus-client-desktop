@@ -174,7 +174,7 @@ export function resolveNotificationActionTap(
   return { kind: 'none' };
 }
 
-const EMPTY_SUMMARY: NotificationUnreadSummary = { unread: 0, topPriority: null };
+const EMPTY_SUMMARY: NotificationUnreadSummary = { unread: 0, attention: 0, topPriority: null };
 
 /**
  * Hold inbox state for the Notifications tab: page-in, mutate, and re-derive the

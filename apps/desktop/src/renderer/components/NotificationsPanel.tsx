@@ -87,9 +87,12 @@ export function NotificationsPanel({
   onOpenConversation,
   /** Report the unread count so the shell tab badge can track it. */
   onUnreadChange,
+  /** Report the unread count at/above the warning band (high/highest). */
+  onAttentionChange,
 }: {
   onOpenConversation?: (conversationId?: string) => void;
   onUnreadChange?: (unread: number) => void;
+  onAttentionChange?: (attention: number) => void;
 }) {
   const { t } = useI18n();
   const [state, setState] = useState<InboxState | null>(null);
@@ -142,7 +145,8 @@ export function NotificationsPanel({
   // mark-all-read change the unread count without a new push ping).
   useEffect(() => {
     onUnreadChange?.(state?.summary.unread ?? 0);
-  }, [state?.summary.unread, onUnreadChange]);
+    onAttentionChange?.(state?.summary.attention ?? 0);
+  }, [state?.summary.unread, state?.summary.attention, onUnreadChange, onAttentionChange]);
 
   // A push ping (or the tab regaining focus) refreshes the list, so an inbox left
   // open while a message arrives updates without a manual reload.

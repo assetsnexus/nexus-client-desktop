@@ -129,11 +129,24 @@ export function App() {
     id: string;
     token: number;
   } | null>(null);
+  /** A recent-file click from the Home tab, handed to the chat's file viewer. */
+  const [homeFileRequest, setHomeFileRequest] = useState<{
+    file: {
+      id: string;
+      name: string;
+      mimeType?: string | null;
+      url?: string | null;
+      downloadUrl?: string | null;
+    };
+    token: number;
+  } | null>(null);
   const [showIdentities, setShowIdentities] = useState(false);
   const [version, setVersion] = useState('');
   const [openRoomId, setOpenRoomId] = useState<string | null>(null);
   /** Unread notification count for the tab badge (0 hides the badge). */
   const [unreadNotifications, setUnreadNotifications] = useState(0);
+  /** Unread notifications at/above the warning band; drives the badge number. */
+  const [notificationAttention, setNotificationAttention] = useState(0);
   /**
    * Startup hydration (Deliverable 2): what the shell should show before it
    * knows whether the stored session is still good. `null` = still deciding.
@@ -417,19 +430,27 @@ export function App() {
                 }}
               >
                 {t(tabLabels[tab])}
-                {tab === 'notifications' && unreadNotifications > 0 ? (
+                {tab === 'notifications' && (notificationAttention > 0 || unreadNotifications > 0) ? (
                   <span
+                    title={`${notificationAttention} high priority · ${unreadNotifications} unread`}
                     style={{
                       marginLeft: 6,
                       padding: '1px 6px',
                       borderRadius: 999,
-                      background: 'var(--nx-info, #4c8bf5)',
+                      background:
+                        notificationAttention > 0
+                          ? 'var(--nx-warning, #fbbf24)'
+                          : 'var(--nx-info, #4c8bf5)',
                       color: 'var(--nx-bg-deep, #0b0f14)',
                       fontSize: 11,
                       fontWeight: 600,
                     }}
                   >
-                    {unreadNotifications > 99 ? '99+' : unreadNotifications}
+                    {notificationAttention > 0
+                      ? notificationAttention > 99
+                        ? '99+'
+                        : notificationAttention
+                      : '•'}
                   </span>
                 ) : null}
               </button>
@@ -560,6 +581,14 @@ export function App() {
                     }));
                     setView('chat');
                   }}
+                  onOpenView={(next) => setView(next as (typeof views)[number])}
+                  onOpenFile={(file) => {
+                    setHomeFileRequest((prev) => ({
+                      file,
+                      token: (prev?.token ?? 0) + 1,
+                    }));
+                    setView('chat');
+                  }}
                 />
               ) : view === 'notifications' ? (
                 <NotificationsPanel
@@ -567,6 +596,7 @@ export function App() {
                     setView('chat');
                   }}
                   onUnreadChange={setUnreadNotifications}
+                  onAttentionChange={setNotificationAttention}
                 />
               ) : view === 'approvals' ? (
                 <ApprovalsPanel />
@@ -590,6 +620,8 @@ export function App() {
                   connection={connection}
                   wakeActivation={wakeActivation}
                   openAgentRequest={homeAgentRequest}
+                  openFileRequest={homeFileRequest}
+                  onOpenView={(next) => setView(next as (typeof views)[number])}
                 />
               )
             ) : (

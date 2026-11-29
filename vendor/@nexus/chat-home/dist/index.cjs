@@ -246,6 +246,50 @@ function homeCacheFromAdapter(adapter, opts) {
   };
 }
 
+// src/assets.ts
+var DIRECT_URL = /^(https?:\/\/|blob:|data:|bfstorage:\/\/|\/static\/)/i;
+var FILE_ID = /^[a-f0-9]{24,32}$/i;
+var BF_STORAGE = /^bfstorage:\/\/(?:[^/]+\/)?([a-f0-9]{24,32})$/i;
+function isDirectAssetUrl(value) {
+  return DIRECT_URL.test(value);
+}
+function isFileIdRef(value) {
+  return FILE_ID.test(value);
+}
+function resolvePublicAssetUrl(ref, baseUrl) {
+  const value = (ref ?? "").trim();
+  if (!value) return void 0;
+  if (DIRECT_URL.test(value)) return value;
+  const base = (baseUrl ?? "").trim().replace(/\/+$/, "");
+  if (!base) return value;
+  if (value.startsWith("/")) return `${base}${value}`;
+  return value;
+}
+function fileIdOf(ref) {
+  if (FILE_ID.test(ref)) return ref;
+  const match = BF_STORAGE.exec(ref);
+  return match ? match[1] : void 0;
+}
+async function resolveLogoUrl(ref, opts) {
+  const value = (ref ?? "").trim();
+  if (!value) return void 0;
+  const fileId = fileIdOf(value);
+  if (fileId && opts.command) {
+    try {
+      const raw = unwrapCommandResult(
+        await opts.command.send("anx.file.get-url", { fileId })
+      );
+      const body = asRecord(raw);
+      const url = firstStr(body.url, body.publicUrl, body.downloadUrl);
+      if (url) return resolvePublicAssetUrl(url, opts.baseUrl);
+    } catch {
+      return void 0;
+    }
+    return void 0;
+  }
+  return resolvePublicAssetUrl(value, opts.baseUrl);
+}
+
 // src/registry.ts
 var registry = /* @__PURE__ */ new Map();
 function defineHomeWidget(def) {
@@ -290,6 +334,17 @@ function resolveHomeLayout(config = {}, defs = getHomeWidgets()) {
 
 // src/widgets/notifications.ts
 var DEEP_LINK_KEYS = ["deepLink", "deep_link", "url", "link", "href"];
+var PRIORITY_RANK = {
+  lowest: 0,
+  low: 1,
+  normal: 2,
+  high: 3,
+  highest: 4
+};
+function notificationNeedsAttention(priority, urgent) {
+  if (urgent) return true;
+  return (PRIORITY_RANK[(priority ?? "normal").toLowerCase()] ?? 0) >= PRIORITY_RANK.high;
+}
 function deepLinkOf(rec) {
   for (const container of [rec, asRecord(rec.data), asRecord(rec.presentation), asRecord(rec.meta)]) {
     for (const key of DEEP_LINK_KEYS) {
@@ -299,37 +354,96 @@ function deepLinkOf(rec) {
   }
   return void 0;
 }
+function tagsOf(rec) {
+  const tags = listFrom(rec, "tags").map((tag) => str(tag)).filter((tag) => Boolean(tag));
+  return tags.length ? tags : void 0;
+}
 function toItem(raw) {
   const rec = asRecord(raw);
   const id = firstStr(rec.id, rec._id, rec.notificationId);
   const title = firstStr(rec.title);
   if (!id || !title) return null;
   const actions = listFrom(rec, "actions");
+  const source = asRecord(rec.source);
+  const priority = str(rec.priority);
   return {
     id,
     title,
     body: str(rec.body),
     createdAt: iso(rec.createdAt),
     read: Boolean(rec.readAt) || rec.read === true,
-    priority: str(rec.priority),
+    priority,
     type: str(rec.type),
     urgent: rec.urgent === true,
+    attention: notificationNeedsAttention(priority, rec.urgent === true),
+    sourceLabel: firstStr(rec.sourceLabel, source.label, source.name),
+    sourceKind: firstStr(rec.sourceKind, source.kind),
+    avatarUrl: firstStr(rec.avatarUrl, source.avatarUrl, asRecord(rec.data).avatarUrl),
+    tags: tagsOf(rec),
     deepLink: deepLinkOf(rec),
-    appId: firstStr(rec.oauthClientId, asRecord(rec.source).clientId),
+    appId: firstStr(rec.oauthClientId, source.oauthClientId, source.clientId),
     actionCount: actions.length || void 0
   };
+}
+async function hydrateSourceAvatars(items, ctx) {
+  const appIds = Array.from(
+    new Set(items.map((item) => item.appId).filter((id) => Boolean(id)))
+  );
+  if (!appIds.length) return items;
+  const resolved = /* @__PURE__ */ new Map();
+  await Promise.all(
+    appIds.map(async (appId) => {
+      try {
+        const body = asRecord(
+          unwrapCommandResult(
+            await ctx.command.send("anx.oauth2.client.public-branding", { clientId: appId })
+          )
+        );
+        const url = await resolveLogoUrl(firstStr(body.logoFileRef, body.logoUrl), {
+          baseUrl: ctx.publicFilesBaseUrl,
+          command: ctx.command
+        });
+        if (url) resolved.set(appId, url);
+      } catch {
+      }
+    })
+  );
+  if (!resolved.size) return items;
+  return items.map(
+    (item) => item.appId && !item.avatarUrl && resolved.has(item.appId) ? { ...item, avatarUrl: resolved.get(item.appId) } : item
+  );
+}
+function markReadAction(item) {
+  if (item.read) return [];
+  return [
+    {
+      id: "mark-read",
+      titleKey: "home.notifications.markRead",
+      async perform(ctx) {
+        await ctx.command.send("anx.notification.mark-read", {
+          notificationId: item.id
+        });
+      }
+    }
+  ];
 }
 var notificationsWidget = {
   id: "notifications",
   titleKey: "home.notifications.title",
   order: 10,
   refreshOn: ["notification", "notification:unread"],
+  itemActions: (item) => markReadAction(item),
   async load(ctx) {
     const payload = unwrapCommandResult(
-      await ctx.command.send("anx.notification.list", { unreadOnly: true, limit: 8 })
+      await ctx.command.send("anx.notification.list", { limit: 4 })
     );
-    const items = listFrom(payload, "notifications").map(toItem).filter((item) => item !== null).slice(0, 8);
-    return items.length ? { status: "ok", data: items } : { status: "empty", data: [] };
+    const items = (await hydrateSourceAvatars(
+      listFrom(payload, "notifications").map(toItem).filter((item) => item !== null),
+      ctx
+    )).slice(0, 4);
+    const total = num(asRecord(payload).total);
+    if (!items.length) return { status: "empty", data: [], total: 0 };
+    return { status: "ok", data: items, ...total !== void 0 ? { total } : {} };
   }
 };
 
@@ -438,9 +552,18 @@ var appsWidget = {
         installedOnAgentIds: installsByApp.get(base.clientId) ?? []
       });
     }
-    return apps.length ? {
+    const withLogos = await Promise.all(
+      apps.map(async (app) => ({
+        ...app,
+        logoUrl: await resolveLogoUrl(app.logoUrl, {
+          baseUrl: ctx.publicFilesBaseUrl,
+          command: ctx.command
+        })
+      }))
+    );
+    return withLogos.length ? {
       status: "ok",
-      data: apps,
+      data: withLogos,
       partial: !orgAgents.ok || !publicAgents.ok || !installs.ok
     } : { status: "empty", data: [] };
   }
@@ -574,8 +697,39 @@ function toItem2(raw) {
     sizeBytes: num(rec.sizeBytes),
     updatedAt: iso(rec.updatedAt) ?? iso(rec.createdAt),
     workspaceId,
-    openPath: workspaceId ? `bfstorage://${workspaceId}/${id}` : void 0
+    source: workspaceId ? "workspace" : "storage",
+    sourceId: workspaceId,
+    openPath: workspaceId ? `bfstorage://${workspaceId}/${id}` : `bfstorage://${id}`
   };
+}
+async function settle2(fn) {
+  try {
+    return await fn();
+  } catch {
+    return null;
+  }
+}
+async function loadSourceNames(ctx) {
+  const map = /* @__PURE__ */ new Map();
+  const [workspaces, rooms] = await Promise.all([
+    settle2(
+      () => ctx.command.send("anx.workspace.list.all", { limit: 100, visibility: "all" }).then(unwrapCommandResult)
+    ),
+    settle2(() => ctx.command.send("anx.data-room.list", { limit: 100 }).then(unwrapCommandResult))
+  ]);
+  for (const raw of listFrom(workspaces, "workspaces")) {
+    const rec = asRecord(raw);
+    const id = firstStr(rec.id, rec._id, rec.workspaceId);
+    const name = firstStr(rec.name, rec.title);
+    if (id && name) map.set(id, { kind: "workspace", name });
+  }
+  for (const raw of listFrom(rooms, "dataRooms", "rooms")) {
+    const rec = asRecord(raw);
+    const id = firstStr(rec.id, rec._id, rec.dataRoomId);
+    const name = firstStr(rec.name, rec.title);
+    if (id && name) map.set(id, { kind: "data_room", name });
+  }
+  return map;
 }
 var recentFilesWidget = {
   id: "recent-files",
@@ -584,10 +738,22 @@ var recentFilesWidget = {
   refreshOn: ["file", "storage"],
   async load(ctx) {
     const payload = unwrapCommandResult(
-      await ctx.command.send("anx.file.list", { limit: 6, sort: "recent" })
+      await ctx.command.send("anx.file.list", { limit: 6 })
     );
     const items = listFrom(payload).map(toItem2).filter((item) => item !== null).slice(0, 6);
-    return items.length ? { status: "ok", data: items } : { status: "empty", data: [] };
+    if (!items.length) return { status: "empty", data: [] };
+    const needsLookup = items.some((item) => item.workspaceId);
+    const names = needsLookup ? await loadSourceNames(ctx) : /* @__PURE__ */ new Map();
+    const labelled = items.map((item) => {
+      if (!item.workspaceId) return item;
+      const hit = names.get(item.workspaceId);
+      return {
+        ...item,
+        source: hit?.kind ?? "workspace",
+        sourceName: hit?.name ?? item.workspaceId
+      };
+    });
+    return { status: "ok", data: labelled };
   }
 };
 
@@ -654,11 +820,14 @@ exports.firstStr = firstStr;
 exports.getHomeWidgets = getHomeWidgets;
 exports.homeCacheFromAdapter = homeCacheFromAdapter;
 exports.homeCacheKey = homeCacheKey;
+exports.isDirectAssetUrl = isDirectAssetUrl;
+exports.isFileIdRef = isFileIdRef;
 exports.isPermissionError = isPermissionError;
 exports.iso = iso;
 exports.listFrom = listFrom;
 exports.loadHomeWidget = loadHomeWidget;
 exports.normalizePermissionGap = normalizePermissionGap;
+exports.notificationNeedsAttention = notificationNeedsAttention;
 exports.notificationsWidget = notificationsWidget;
 exports.num = num;
 exports.readCachedHomeWidget = readCachedHomeWidget;
@@ -668,8 +837,11 @@ exports.registerHomeWidgets = registerHomeWidgets;
 exports.registerNativeHomeWidgets = registerNativeHomeWidgets;
 exports.resetHomeWidgets = resetHomeWidgets;
 exports.resolveHomeLayout = resolveHomeLayout;
+exports.resolveLogoUrl = resolveLogoUrl;
+exports.resolvePublicAssetUrl = resolvePublicAssetUrl;
 exports.runHomeWidget = runHomeWidget;
 exports.str = str;
 exports.unwrapCommandResult = unwrapCommandResult;
 exports.workWidget = workWidget;
 exports.writeCachedHomeWidget = writeCachedHomeWidget;
+//# sourceMappingURL=index.cjs.map

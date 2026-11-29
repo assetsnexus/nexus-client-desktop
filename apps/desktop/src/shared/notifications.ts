@@ -151,6 +151,8 @@ export type NotificationVisibleAction = {
 /** Which tab badge the shell should show (cheap count for the tab). */
 export type NotificationUnreadSummary = {
   unread: number;
+  /** Unread rows at or above the warning band (`high`/`highest`). */
+  attention: number;
   /** Highest priority among unread rows, for badge tinting. */
   topPriority: NotificationPriority | null;
 };
@@ -225,6 +227,19 @@ export function canUnmarkNotification(
 /** Unread count over a set of rows. */
 export function countUnread(rows: readonly NotificationRow[]): number {
   return rows.reduce((n, row) => n + (isNotificationUnread(row) ? 1 : 0), 0);
+}
+
+/**
+ * Unread rows at or above the warning band. `high` maps to the portal's
+ * warning badge and `highest` to danger; both deserve the shell badge.
+ */
+export function countNeedsAttention(rows: readonly NotificationRow[]): number {
+  const threshold = priorityRank('high');
+  return rows.reduce(
+    (n, row) =>
+      n + (isNotificationUnread(row) && priorityRank(row.priority) >= threshold ? 1 : 0),
+    0,
+  );
 }
 
 function normalizeActionResults(raw: unknown): NotificationActionOutcome[] {

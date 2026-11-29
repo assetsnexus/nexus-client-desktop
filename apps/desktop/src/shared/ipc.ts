@@ -237,6 +237,7 @@ export type {
 export {
   NOTIFICATION_PRIORITIES,
   canUnmarkNotification,
+  countNeedsAttention,
   countUnread,
   highestPriority,
   isNotificationUnread,

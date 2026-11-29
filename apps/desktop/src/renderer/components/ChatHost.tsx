@@ -74,6 +74,8 @@ export function ChatHost({
   connection,
   wakeActivation,
   openAgentRequest,
+  openFileRequest,
+  onOpenView,
 }: {
   auth: Extract<AuthState, { status: 'signed_in' }>;
   connection: DesktopConnectionConfig | null;
@@ -81,6 +83,19 @@ export function ChatHost({
   wakeActivation?: { phrase: string; agentId: string | null; token: number } | null;
   /** A "chat with app agent" hand-off from the Home tab. */
   openAgentRequest?: { id: string; token: number } | null;
+  /** A file the Home tab asked to open in the chat's file viewer. */
+  openFileRequest?: {
+    file: {
+      id: string;
+      name: string;
+      mimeType?: string | null;
+      url?: string | null;
+      downloadUrl?: string | null;
+    };
+    token: number;
+  } | null;
+  /** Switch the shell to another view (home widget "Show all"). */
+  onOpenView?: (view: string) => void;
 }) {
   const [chat, setChat] = useState<NexusChat | null>(null);
   const [client, setClient] = useState<ReturnType<typeof createRegionCommandClient> | null>(null);
@@ -1229,6 +1244,12 @@ export function ChatHost({
           // rest of the header controls at any window size.
           headerActions: CompanionHeaderActions,
         }}
+        homePublicFilesBaseUrl={apiBaseUrl}
+        onHomeOpenUrl={(url) => void bridge.openExternal(url)}
+        onHomeOpenWidget={(widgetId) => {
+          if (widgetId === 'notifications') onOpenView?.('notifications');
+        }}
+        openFileRequest={openFileRequest}
         onPostToHost={(msg: SdkToHostMessage) => {
           // Renderer-side host messages (open external links, device register).
           const m = msg as unknown as {

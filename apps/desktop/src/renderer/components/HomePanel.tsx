@@ -15,11 +15,23 @@ export function HomePanel({
   auth,
   connection,
   onOpenAgent,
+  onOpenView,
+  onOpenFile,
 }: {
   auth: Extract<AuthState, { status: 'signed_in' }>;
   connection: DesktopConnectionConfig | null;
   /** Open an app agent in the Chat tab. */
   onOpenAgent: (agentId: string) => void;
+  /** Switch the shell view (home widget "Show all"). */
+  onOpenView: (view: string) => void;
+  /** Open a recent file in the Chat tab's file viewer. */
+  onOpenFile: (file: {
+    id: string;
+    name: string;
+    mimeType?: string | null;
+    url?: string | null;
+    downloadUrl?: string | null;
+  }) => void;
 }) {
   const apiBaseUrl = connection?.regionUrl ?? '';
   const portalUrl = connection?.portalUrl ?? null;
@@ -78,8 +90,13 @@ export function HomePanel({
         client={client}
         identity={{ key: `${userId}:${orgId ?? 'personal'}`, userId, orgId }}
         cache={cache}
+        publicFilesBaseUrl={apiBaseUrl}
         onOpenAgent={onOpenAgent}
         onOpenUrl={openUrl}
+        onOpenFile={onOpenFile}
+        onOpenWidget={(widgetId) => {
+          if (widgetId === 'notifications') onOpenView('notifications');
+        }}
         onInstallApp={() => openPortal('/user/integrations/app-gallery')}
         onGrant={() => openPortal('/user/ai-employees/approvals')}
       />

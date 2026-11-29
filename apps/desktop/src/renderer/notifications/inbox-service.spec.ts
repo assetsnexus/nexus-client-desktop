@@ -156,7 +156,7 @@ describe('resolveNotificationActionTap', () => {
 function bridgeOf(overrides: Partial<InboxBridge> = {}): InboxBridge {
   return {
     notifyList: vi.fn(async () => ({ notifications: [], total: 0 })),
-    notifySummary: vi.fn(async () => ({ unread: 0, topPriority: null })),
+    notifySummary: vi.fn(async () => ({ unread: 0, attention: 0, topPriority: null })),
     notifyMarkRead: vi.fn(async () => ({ notification: null })),
     notifyMarkUnread: vi.fn(async () => ({ notification: null })),
     notifyMarkAllRead: vi.fn(async () => ({ marked: 0 })),
@@ -172,7 +172,7 @@ describe('createInboxService', () => {
   it('loads the first page and the unread badge', async () => {
     const bridge = bridgeOf({
       notifyList: vi.fn(async () => ({ notifications: [row()], total: 1 })),
-      notifySummary: vi.fn(async () => ({ unread: 1, topPriority: 'high' as const })),
+      notifySummary: vi.fn(async () => ({ unread: 1, attention: 1, topPriority: 'high' as const })),
     });
     const service = createInboxService({ bridge, getPortalUrl: () => 'https://p' });
     await service.refresh();
@@ -217,7 +217,7 @@ describe('createInboxService', () => {
   });
 
   it('marks all read and refreshes the badge', async () => {
-    const notifySummary = vi.fn(async () => ({ unread: 0, topPriority: null }));
+    const notifySummary = vi.fn(async () => ({ unread: 0, attention: 0, topPriority: null }));
     const service = createInboxService({
       bridge: bridgeOf({
         notifyList: vi.fn(async () => ({ notifications: [row()], total: 1 })),
