@@ -493,6 +493,7 @@ export function ChatHost({
         apply: async (name, args) => {
           const result = await bridge.surfaceInvoke(row.key, { op: 'apply', name, args });
           if (!result.ok) throw new Error(result.error || 'The live canvas edit failed');
+          return result.data;
         },
         save: async () => {
           const result = await bridge.surfaceInvoke(row.key, { op: 'save' });

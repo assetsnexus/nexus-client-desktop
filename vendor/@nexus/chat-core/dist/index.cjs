@@ -777,8 +777,14 @@ function buildSurfacePageTools(options = {}) {
       }
       const binding = findForTool(name);
       if (!binding) return { ok: false, message: `No live surface mirrors ${name}` };
-      await binding.apply(name, args);
-      return { ok: true, live: true, persisted: false, surfaceId: binding.id };
+      const data = await binding.apply(name, args);
+      return {
+        ok: true,
+        live: true,
+        persisted: false,
+        surfaceId: binding.id,
+        ...data !== void 0 ? { data } : {}
+      };
     }
   };
 }

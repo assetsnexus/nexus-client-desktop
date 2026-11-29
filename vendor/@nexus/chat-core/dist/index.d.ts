@@ -1366,8 +1366,12 @@ type SurfaceBinding = {
     label: string;
     /** Backend command schemas this surface mirrors (identical tool names). */
     tools: SurfaceToolSchema[];
-    /** Apply a mirrored command live; never persists. */
-    apply: (name: string, args: Record<string, unknown>) => void | Promise<void>;
+    /**
+     * Apply a mirrored command live; never persists. Return the command's result
+     * payload so read tools (errors, manifest, file text) can answer the agent;
+     * writes may return nothing.
+     */
+    apply: (name: string, args: Record<string, unknown>) => unknown | Promise<unknown>;
     /** Persist pending live changes (called by `surface_save` after confirmation). */
     save?: () => Promise<SurfaceSaveResult>;
     /** Drop live changes. */
