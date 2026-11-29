@@ -246,6 +246,157 @@ function chatPromptToPrefillMessage(request) {
   return contactId ? { type: "prefillComposer", text: request.text, contactId } : { type: "prefillComposer", text: request.text };
 }
 
+// src/surface-binding.ts
+var SURFACE_SAVE_TOOL = "surface_save";
+var SURFACE_DISCARD_TOOL = "surface_discard";
+var SURFACE_LIST_TOOL = "surface_list";
+var bindings = /* @__PURE__ */ new Map();
+var listeners = /* @__PURE__ */ new Set();
+function emit() {
+  for (const listener of listeners) {
+    try {
+      listener();
+    } catch {
+    }
+  }
+}
+function registerSurfaceBinding(binding) {
+  bindings.set(binding.id, binding);
+  emit();
+  return () => clearSurfaceBinding(binding.id);
+}
+function updateSurfaceBinding(id, patch) {
+  const existing = bindings.get(id);
+  if (!existing) return;
+  bindings.set(id, { ...existing, ...patch, id });
+  emit();
+}
+function clearSurfaceBinding(id) {
+  if (bindings.delete(id)) emit();
+}
+function listSurfaceBindings() {
+  return [...bindings.values()];
+}
+function getSurfaceBinding(id) {
+  return bindings.get(id);
+}
+function subscribeSurfaceBindings(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+function resetSurfaceBindingsForTests() {
+  bindings.clear();
+  listeners.clear();
+}
+function surfaceBindingContextNote(list = listSurfaceBindings()) {
+  if (!list.length) return "";
+  const lines = [];
+  for (const binding of list) {
+    const tools = binding.tools.map((tool) => tool.name).join(", ");
+    const ids = binding.context ? Object.entries(binding.context).filter(([, value]) => value !== void 0 && value !== null).map(([key, value]) => `${key}=${String(value)}`).join(", ") : "";
+    lines.push(
+      `- ${binding.kind} "${binding.label}"${ids ? ` (${ids})` : ""}: ${tools || "no tools"}. Calls update the open client live but are NOT persisted.` + (binding.save ? ` Call ${SURFACE_SAVE_TOOL} (asks the user) to save.` : "")
+    );
+  }
+  return [
+    "## Open client surface(s)",
+    "These page tools mirror the same objects as the backend commands. Use them for",
+    "live previews; use the backend commands when the change must be saved without UI",
+    "confirmation. The tools share names/schemas on purpose.",
+    ...lines
+  ].join("\n");
+}
+function buildSurfacePageTools(options = {}) {
+  const getBindings = options.bindings ?? listSurfaceBindings;
+  const findForTool = (name) => getBindings().find((b) => b.tools.some((t) => t.name === name));
+  return {
+    schemas() {
+      const list = getBindings();
+      const byName = /* @__PURE__ */ new Map();
+      for (const binding of list) {
+        for (const tool of binding.tools) {
+          if (byName.has(tool.name)) continue;
+          byName.set(tool.name, {
+            ...tool,
+            description: `[LIVE surface: ${binding.label}] ${tool.description ?? ""}`.trim() + " Applies to the open client immediately but is NOT persisted; call surface_save to persist."
+          });
+        }
+      }
+      if (list.some((b) => b.save)) {
+        byName.set(SURFACE_SAVE_TOOL, {
+          name: SURFACE_SAVE_TOOL,
+          description: "Persist the live changes on the open client surface. Only call after the user agrees; it shows a confirmation prompt.",
+          parameters: {
+            type: "object",
+            properties: { surfaceId: { type: "string", description: "Surface id when several are open" } },
+            required: []
+          }
+        });
+      }
+      if (list.some((b) => b.discard)) {
+        byName.set(SURFACE_DISCARD_TOOL, {
+          name: SURFACE_DISCARD_TOOL,
+          description: "Discard unsaved live changes on the open client surface.",
+          parameters: {
+            type: "object",
+            properties: { surfaceId: { type: "string" } },
+            required: []
+          }
+        });
+      }
+      byName.set(SURFACE_LIST_TOOL, {
+        name: SURFACE_LIST_TOOL,
+        description: "List the live client surfaces currently open and the tools they mirror.",
+        parameters: { type: "object", properties: {}, required: [] }
+      });
+      return [...byName.values()];
+    },
+    canExecute(name) {
+      if (name === SURFACE_LIST_TOOL) return true;
+      if (name === SURFACE_SAVE_TOOL) return getBindings().some((b) => !!b.save);
+      if (name === SURFACE_DISCARD_TOOL) return getBindings().some((b) => !!b.discard);
+      return Boolean(findForTool(name));
+    },
+    async execute(name, args) {
+      const list = getBindings();
+      if (name === SURFACE_LIST_TOOL) {
+        return {
+          ok: true,
+          surfaces: list.map((b) => ({
+            id: b.id,
+            kind: b.kind,
+            label: b.label,
+            dirty: b.dirty ?? false,
+            tools: b.tools.map((t) => t.name),
+            context: b.context ?? {}
+          }))
+        };
+      }
+      const targetId = typeof args.surfaceId === "string" ? args.surfaceId : "";
+      const pick = () => targetId ? list.find((b) => b.id === targetId) : list.find((b) => b.dirty) ?? list[0];
+      if (name === SURFACE_SAVE_TOOL) {
+        const binding2 = pick();
+        if (!binding2?.save) return { ok: false, message: "No open surface can be saved" };
+        if (options.confirmSave) {
+          const confirmed = await options.confirmSave(binding2);
+          if (!confirmed) return { ok: false, message: "The user declined to save" };
+        }
+        return binding2.save();
+      }
+      if (name === SURFACE_DISCARD_TOOL) {
+        const binding2 = pick();
+        if (!binding2?.discard) return { ok: false, message: "No open surface can be discarded" };
+        binding2.discard();
+        return { ok: true };
+      }
+      const binding = findForTool(name);
+      if (!binding) return { ok: false, message: `No live surface mirrors ${name}` };
+      await binding.apply(name, args);
+      return { ok: true, live: true, persisted: false, surfaceId: binding.id };
+    }
+  };
+}
+
 // src/stream/stream-endpoint-resolver.ts
 var StreamEndpointResolver = class {
   constructor() {
@@ -2723,13 +2874,13 @@ function createSpeakTurnController(opts) {
     workloadId: null,
     text: null
   };
-  const listeners = /* @__PURE__ */ new Set();
+  const listeners2 = /* @__PURE__ */ new Set();
   let abort = null;
   let audio = null;
   let disposed = false;
-  const emit = (patch) => {
+  const emit2 = (patch) => {
     state = { ...state, ...patch };
-    listeners.forEach((l) => l(state));
+    listeners2.forEach((l) => l(state));
   };
   const stopAudio = () => {
     if (!audio) return;
@@ -2750,7 +2901,7 @@ function createSpeakTurnController(opts) {
   };
   const playUrl = async (url) => {
     stopAudio();
-    emit({ phase: "playing", errorMessage: null, audioUrl: url });
+    emit2({ phase: "playing", errorMessage: null, audioUrl: url });
     try {
       const el = opts.onPlaybackStream ? await playAudioUrl(url, { onPlaybackStream: opts.onPlaybackStream }) : await playAudioUrl(url);
       audio = el;
@@ -2764,10 +2915,10 @@ function createSpeakTurnController(opts) {
         el.addEventListener("error", done);
       });
       if (!disposed && state.phase === "playing") {
-        emit({ phase: "done" });
+        emit2({ phase: "done" });
       }
     } catch (err) {
-      emit({
+      emit2({
         phase: "error",
         errorMessage: err instanceof Error ? err.message : "Audio playback failed"
       });
@@ -2841,15 +2992,15 @@ function createSpeakTurnController(opts) {
   return {
     getState: () => state,
     subscribe(listener) {
-      listeners.add(listener);
+      listeners2.add(listener);
       listener(state);
-      return () => listeners.delete(listener);
+      return () => listeners2.delete(listener);
     },
     async speak(text, speakOpts) {
       if (disposed) return;
       const trimmed3 = String(text || "").trim();
       if (!trimmed3) {
-        emit({ phase: "error", errorMessage: "Nothing to read aloud." });
+        emit2({ phase: "error", errorMessage: "Nothing to read aloud." });
         return;
       }
       if (!speakOpts?.forceRecreate && state.audioUrl && state.phase === "done" && // Only replay the cached audio for the SAME text. A different chunk must
@@ -2864,18 +3015,18 @@ function createSpeakTurnController(opts) {
       }
       stopAudio();
       abort = typeof AbortController !== "undefined" ? new AbortController() : null;
-      emit({ phase: "processing", errorMessage: null, workloadId: null, text: trimmed3 });
+      emit2({ phase: "processing", errorMessage: null, workloadId: null, text: trimmed3 });
       const result = await synthesize(trimmed3, abort?.signal);
       if (disposed) return;
       if (!result.ok) {
-        emit({
+        emit2({
           phase: result.needsSetup ? "needs_setup" : "error",
           errorMessage: result.errorMessage,
           workloadId: result.workloadId || null
         });
         return;
       }
-      emit({ workloadId: result.workloadId, audioUrl: result.audioUrl });
+      emit2({ workloadId: result.workloadId, audioUrl: result.audioUrl });
       await playUrl(result.audioUrl);
     },
     async prepare(text, prepareOpts) {
@@ -2896,21 +3047,21 @@ function createSpeakTurnController(opts) {
       const workloadId = state.workloadId;
       stopAudio();
       await cancelWorkload(workloadId);
-      emit({ phase: "idle", errorMessage: null, text: null });
+      emit2({ phase: "idle", errorMessage: null, text: null });
     },
     async replay() {
       if (state.audioUrl) {
         await playUrl(state.audioUrl);
         return;
       }
-      emit({ phase: "error", errorMessage: "Nothing to replay yet." });
+      emit2({ phase: "error", errorMessage: "Nothing to replay yet." });
     },
     dispose() {
       disposed = true;
       if (abort) abort.abort();
       stopAudio();
       state = { ...state, text: null };
-      listeners.clear();
+      listeners2.clear();
     }
   };
 }
@@ -3357,16 +3508,16 @@ var DEFAULT_VOICE_MODE = {
 };
 function createVoiceModeState(initial) {
   let state = { ...DEFAULT_VOICE_MODE, ...initial };
-  const listeners = /* @__PURE__ */ new Set();
+  const listeners2 = /* @__PURE__ */ new Set();
   return {
     get: () => state,
     set: (patch) => {
       state = { ...state, ...patch };
-      listeners.forEach((l) => l(state));
+      listeners2.forEach((l) => l(state));
     },
     subscribe: (listener) => {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
+      listeners2.add(listener);
+      return () => listeners2.delete(listener);
     }
   };
 }
@@ -3471,7 +3622,7 @@ function createWakeController(deps) {
   let armed = false;
   let message = null;
   let disposed = false;
-  const listeners = /* @__PURE__ */ new Set();
+  const listeners2 = /* @__PURE__ */ new Set();
   const isUnlocked = deps.isUnlocked ?? (() => true);
   const isSurfaceOpen = deps.isSurfaceOpen ?? (() => true);
   function snapshot() {
@@ -3487,16 +3638,16 @@ function createWakeController(deps) {
       surface: deps.surface
     };
   }
-  function emit() {
+  function emit2() {
     const snap = snapshot();
     deps.onStateChange?.(snap);
-    listeners.forEach((l) => l(snap));
+    listeners2.forEach((l) => l(snap));
   }
   function setState(next, nextMessage = null) {
     if (state === next && message === nextMessage) return;
     state = next;
     message = nextMessage;
-    emit();
+    emit2();
   }
   function gatesOpen() {
     if (!config?.enabled) return false;
@@ -3562,8 +3713,8 @@ function createWakeController(deps) {
       return snapshot();
     },
     subscribe(listener) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
+      listeners2.add(listener);
+      return () => listeners2.delete(listener);
     },
     /** Install / replace the agent-level wake config (from the presence payload). */
     configure(next, nextEngine) {
@@ -3584,7 +3735,7 @@ function createWakeController(deps) {
       } else {
         setState(state === "off" ? "off" : "off");
       }
-      emit();
+      emit2();
     },
     /** User opts in to wake listening (portal/app toggle). */
     async optIn() {
@@ -3628,7 +3779,7 @@ function createWakeController(deps) {
         engine?.dispose();
       } catch {
       }
-      listeners.clear();
+      listeners2.clear();
       setState("off");
     }
   };
@@ -7015,9 +7166,9 @@ function useModeTransition(opts = {}) {
   const tickMs = Math.max(16, opts.tickMs ?? 50);
   const reducedMotion = opts.reducedMotion ?? detectReducedMotion();
   let state = idleState(reducedMotion);
-  const listeners = /* @__PURE__ */ new Set();
+  const listeners2 = /* @__PURE__ */ new Set();
   let timer = null;
-  const emit = () => listeners.forEach((l) => l(state));
+  const emit2 = () => listeners2.forEach((l) => l(state));
   const clearTimer = () => {
     if (timer != null) clearInterval(timer);
     timer = null;
@@ -7025,7 +7176,7 @@ function useModeTransition(opts = {}) {
   const settle = () => {
     clearTimer();
     state = { ...state, phase: "settled", progress: 1, remainingMs: 0 };
-    emit();
+    emit2();
   };
   const tick = () => {
     if (state.phase !== "transitioning" || state.startedAt == null) {
@@ -7035,7 +7186,7 @@ function useModeTransition(opts = {}) {
     const elapsed = now() - state.startedAt;
     const progress = state.durationMs > 0 ? Math.min(1, elapsed / state.durationMs) : 1;
     state = { ...state, progress, remainingMs: Math.max(0, state.durationMs - elapsed) };
-    emit();
+    emit2();
     if (progress >= 1) settle();
   };
   const start = (to, startOpts) => {
@@ -7052,7 +7203,7 @@ function useModeTransition(opts = {}) {
         remainingMs: 0,
         reducedMotion: true
       };
-      emit();
+      emit2();
       return;
     }
     state = {
@@ -7065,25 +7216,25 @@ function useModeTransition(opts = {}) {
       remainingMs: durationMs,
       reducedMotion: false
     };
-    emit();
+    emit2();
     timer = setInterval(tick, tickMs);
   };
   const cancel = () => {
     clearTimer();
     state = idleState(reducedMotion);
-    emit();
+    emit2();
   };
   return {
     getState: () => state,
     subscribe: (listener) => {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
+      listeners2.add(listener);
+      return () => listeners2.delete(listener);
     },
     start,
     cancel,
     destroy: () => {
       clearTimer();
-      listeners.clear();
+      listeners2.clear();
     }
   };
 }
@@ -9289,16 +9440,16 @@ var DEFAULT_I18N = {
 };
 function createStore(initial) {
   let state = initial;
-  const listeners = /* @__PURE__ */ new Set();
+  const listeners2 = /* @__PURE__ */ new Set();
   return {
     getState: () => state,
     setState: (patch) => {
       state = { ...state, ...patch, aiDisclosureVisible: true };
-      listeners.forEach((l) => l(state));
+      listeners2.forEach((l) => l(state));
     },
     subscribe: (listener) => {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
+      listeners2.add(listener);
+      return () => listeners2.delete(listener);
     }
   };
 }
@@ -12986,6 +13137,9 @@ export {
   PRECEDENT_NOT_APPLICABLE_DEFAULT_REASON,
   SCHEDULE_CHECK_BACK_TOOL_NAME,
   SPEAK_NEEDS_SETUP_MESSAGE,
+  SURFACE_DISCARD_TOOL,
+  SURFACE_LIST_TOOL,
+  SURFACE_SAVE_TOOL,
   StreamEndpointResolver,
   SubAgentObserver,
   SubAgentSeqTracker,
@@ -13014,6 +13168,7 @@ export {
   buildPermissionSummary,
   buildQuestionAnswer,
   buildStorageExplorerUrl,
+  buildSurfacePageTools,
   buildThreadSkeleton,
   buildWorkingOnSummary,
   cacheHitPercent,
@@ -13034,6 +13189,7 @@ export {
   clearAllDrafts,
   clearContactTts,
   clearDraft,
+  clearSurfaceBinding,
   clientToolAccessOf,
   clientToolAvailabilityOf,
   collapseRepeatedToolRows,
@@ -13107,6 +13263,7 @@ export {
   getBrowserRealtimeCallRuntime,
   getContactTts,
   getSttJobResult,
+  getSurfaceBinding,
   guestContinuePresentation,
   hasChatPromptForwarder,
   hashContent,
@@ -13151,6 +13308,7 @@ export {
   listAgentRuns,
   listAudioModels,
   listAvailableChatModels,
+  listSurfaceBindings,
   listTtsVoices,
   loadDraft,
   localClientToolIndexFingerprint,
@@ -13236,8 +13394,10 @@ export {
   recognitionFailureCode,
   reduceReachLatch,
   registerChatPromptForwarder,
+  registerSurfaceBinding,
   rehydrateToolRunsFromHistory,
   resetChatPromptForwarderForTests,
+  resetSurfaceBindingsForTests,
   resolveClientToolEntry,
   resolveConversationAvatarUrl,
   resolveConversationLabel,
@@ -13271,8 +13431,10 @@ export {
   storageConsolePrefix,
   subAgentPhaseForRunStatus,
   subscribeConversationActivity,
+  subscribeSurfaceBindings,
   summarizeArgs,
   summarizePlanTodos,
+  surfaceBindingContextNote,
   threadEmptyLabel,
   tierIcon,
   tierSortKey,
@@ -13284,6 +13446,7 @@ export {
   unreachableLabelVisible,
   unwrapCommand,
   updateAgentRunTask,
+  updateSurfaceBinding,
   uploadAttachment,
   uploadOptsForChatFileDestination,
   usableAvatarUrl,

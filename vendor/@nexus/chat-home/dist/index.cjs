@@ -1315,6 +1315,7 @@ function toItem2(raw) {
   return {
     id,
     name,
+    kind: /\.canvas\.md$/i.test(name) ? "canvas" : "file",
     module: firstStr(rec.module),
     contentType: firstStr(rec.contentType, rec.mimeType),
     sizeBytes: num(rec.sizeBytes),
@@ -1556,3 +1557,4 @@ exports.workWidget = workWidget;
 exports.workspacesWidget = workspacesWidget;
 exports.writeCachedHomeApplet = writeCachedHomeWidget;
 exports.writeCachedHomeWidget = writeCachedHomeWidget;
+//# sourceMappingURL=index.cjs.map

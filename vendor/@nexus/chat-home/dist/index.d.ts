@@ -575,6 +575,8 @@ type HomeFileSource = 'storage' | 'workspace' | 'data_room';
 type HomeRecentFileItem = {
     id: string;
     name: string;
+    /** `canvas` rows open in the canvas viewer; others in the host file viewer. */
+    kind?: 'canvas' | 'file';
     module?: string;
     contentType?: string;
     sizeBytes?: number;

@@ -1142,4 +1142,3 @@ exports.loadCanvasDocument = loadCanvasDocument;
 exports.parseCanvasManifest = parseCanvasManifest;
 exports.slugCanvasName = slugCanvasName;
 exports.validateCanvasAppDependencies = validateCanvasAppDependencies;
-//# sourceMappingURL=index.cjs.map
