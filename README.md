@@ -179,6 +179,38 @@ installer on Linux needs extra tooling). The native `nexus-mount` helper is
 optional: without Rust/libfuse the app still packages and falls back to the
 pure-JS mirror daemon.
 
+### One-command install / update
+
+Builds for the current OS and installs/updates the app in one step:
+
+```bash
+./install.sh          # Linux / macOS
+install.cmd           # Windows (double-click or run in cmd)
+```
+
+or via npm:
+
+```bash
+npm run install:app
+```
+
+`update.sh` / `update.cmd` / `npm run update:app` are aliases — install and
+update are the same operation (pull, build, install).
+
+The script pulls the latest code, installs dependencies, builds the native
+helper when Rust is available, packages with electron-builder, then installs:
+
+| OS | Installs |
+| --- | --- |
+| Linux | `.deb` via `dpkg` (falls back to `.rpm` or the AppImage) |
+| macOS | copies `Nexus.app` from the `.dmg` to `/Applications` |
+| Windows | runs the NSIS installer (or launches the portable `.exe`) |
+
+Flags: `--no-pull`, `--no-start`, `--build-only`, `--portable` (Linux AppImage).
+The script needs Node.js >= 18; it discards a locally rewritten
+`package-lock.json` before pulling, so a previous `npm install` on another OS
+does not block the update.
+
 A packaged build reads connection settings from **Settings → Connection** on
 first run. To point it at a local region node without touching the UI, launch it
 with an env file:
