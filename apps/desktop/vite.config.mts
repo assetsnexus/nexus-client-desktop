@@ -4,6 +4,8 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const repoRoot = resolve(__dirname, '..', '..', '..');
+/** The desktop repo root (`anx-desktop-app`), where `vendor/@nexus/*` lives. */
+const desktopRoot = resolve(__dirname, '..', '..');
 const characterReact = resolve(
   repoRoot,
   'anx-libs/nexus-collaboration-vr/packages/character-react/src/index.ts',
@@ -40,7 +42,11 @@ const notificationsCore = resolve(
  * `vendor/@nexus/theme` (a clean clone).
  */
 const themeSource = resolve(repoRoot, 'anx-npm-modules/packages/theme/src/index.ts');
-const themeVendored = resolve(__dirname, 'vendor/@nexus/theme/dist/index.js');
+// `vendor/@nexus/*` is a workspace of the desktop repo, not of `apps/desktop`.
+// Resolving from `__dirname` pointed at `apps/desktop/vendor/...`, which does not
+// exist in a clean clone (no sibling `anx-npm-modules`), so the renderer build
+// failed with UNLOADABLE_DEPENDENCY.
+const themeVendored = resolve(desktopRoot, 'vendor/@nexus/theme/dist/index.js');
 
 /**
  * Renderer build. Mirrors `chat-react/vite.webview.config.ts` aliasing so the
