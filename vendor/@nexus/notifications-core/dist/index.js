@@ -303,11 +303,18 @@ var NOTIFICATION_ROUTE_RULES = [
     id: "asset",
     match: {
       resource: "asset",
-      eventKeys: ["assets.lifecycle.state_changed", "assets.lifecycle.offline"],
-      categoryKeys: ["assets.lifecycle"]
+      eventKeys: [
+        "assets.lifecycle.state_changed",
+        "assets.lifecycle.offline",
+        "assets.port.load_alert"
+      ],
+      categoryKeys: ["assets.lifecycle", "assets.port"]
     },
     params: ["assetId"],
-    portal: { sectionPath: "/b2b/assets/list" },
+    portal: {
+      path: "/sp/asset-integrator/assets/prototypes/:assetId",
+      sectionPath: "/b2b/assets/list"
+    },
     app: { screen: "AssetDiscovery", params: { assetId: ":assetId" } }
   },
   {
@@ -936,6 +943,118 @@ function classifyInbox(rows, opts) {
   };
 }
 
+// src/avatars.ts
+var FALLBACK_LABEL = {
+  app: "App",
+  asset: "Asset",
+  ai_employee: "AI agent",
+  org: "Organization",
+  system: "Nexus"};
+function inferNotificationSource(row) {
+  const source = row?.source;
+  const data = row?.data || {};
+  const dataAssetId = typeof data.assetInstanceId === "string" ? data.assetInstanceId : data.assetId;
+  const assetId = typeof dataAssetId === "string" && dataAssetId.trim() ? dataAssetId.trim() : "";
+  if (source && typeof source === "object" && source.kind) {
+    if (source.kind === "asset" && !source.assetId && !source.blueprintId && assetId) {
+      return { ...source, assetId };
+    }
+    return source;
+  }
+  if (assetId) return { kind: "asset", assetId };
+  return { kind: "system" };
+}
+function srcOf(media) {
+  if (!media) return "";
+  if (typeof media === "string") return media;
+  return typeof media.src === "string" ? media.src : "";
+}
+async function resolveAsset(source, loaders) {
+  let blueprintId = source.blueprintId;
+  if (!blueprintId && source.assetId && loaders.getAssetInstance) {
+    const instance = await loaders.getAssetInstance(source.assetId).catch(() => null);
+    blueprintId = instance?.blueprintId;
+  }
+  if (!blueprintId || !loaders.getBlueprintMedia) return { url: "", label: FALLBACK_LABEL.asset };
+  const media = await loaders.getBlueprintMedia(blueprintId, "thumbnail").catch(() => null);
+  return { url: srcOf(media), label: FALLBACK_LABEL.asset };
+}
+async function resolveOne(source, loaders) {
+  switch (source.kind) {
+    case "asset":
+      return resolveAsset(source, loaders);
+    case "ai_employee": {
+      if (!source.virtualEmployeeId || !loaders.getVirtualEmployeeMedia) {
+        return { url: "", label: FALLBACK_LABEL.ai_employee };
+      }
+      const media = await loaders.getVirtualEmployeeMedia(source.virtualEmployeeId, "profilePicture").catch(() => null);
+      return { url: srcOf(media), label: FALLBACK_LABEL.ai_employee };
+    }
+    case "app": {
+      if (!source.oauthClientId || !loaders.getAppBranding) {
+        return { url: "", label: FALLBACK_LABEL.app };
+      }
+      const branding = await loaders.getAppBranding(source.oauthClientId).catch(() => null);
+      return { url: branding?.logo || "", label: branding?.name || FALLBACK_LABEL.app };
+    }
+    case "org": {
+      if (!source.orgId || !loaders.getOrgBranding) {
+        return { url: "", label: FALLBACK_LABEL.org };
+      }
+      const branding = await loaders.getOrgBranding(source.orgId).catch(() => null);
+      return { url: branding?.logo || "", label: branding?.name || FALLBACK_LABEL.org };
+    }
+    case "system": {
+      if (!loaders.getRegionBranding) return { url: "", label: FALLBACK_LABEL.system };
+      const branding = await loaders.getRegionBranding().catch(() => null);
+      return { url: branding?.logo || "", label: branding?.name || FALLBACK_LABEL.system };
+    }
+    default:
+      return { url: "", label: source.kind || "Notification" };
+  }
+}
+async function hydrateNotificationAvatars(rows, loaders) {
+  const items = Array.isArray(rows) ? rows : [];
+  const cache = /* @__PURE__ */ new Map();
+  const keyOf = (source) => {
+    switch (source.kind) {
+      case "asset":
+        return `asset:${source.blueprintId || source.assetId || ""}`;
+      case "ai_employee":
+        return `ve:${source.virtualEmployeeId || ""}`;
+      case "app":
+        return `app:${source.oauthClientId || ""}`;
+      case "org":
+        return `org:${source.orgId || ""}`;
+      case "user":
+        return `user:${source.userId || ""}`;
+      default:
+        return "system";
+    }
+  };
+  for (const row of items) {
+    const source = inferNotificationSource(row);
+    const key = keyOf(source);
+    if (cache.has(key)) continue;
+    try {
+      cache.set(key, await resolveOne(source, loaders));
+    } catch {
+      cache.set(key, { url: "", label: "" });
+    }
+  }
+  return items.map((row) => {
+    const source = inferNotificationSource(row);
+    const hit = cache.get(keyOf(source));
+    return {
+      ...row,
+      source,
+      sourceKind: source.kind || "system",
+      avatarUrl: hit?.url || row.avatarUrl || "",
+      sourceLabel: hit?.label || row.sourceLabel || ""
+    };
+  });
+}
+
 // src/catalog.snapshot.ts
 var NOTIFICATION_EVENT_KEYS = [
   "system.general.updated",
@@ -1098,4 +1217,6 @@ function createNotificationListener(opts = {}) {
   };
 }
 
-export { CHAT_ENTITY_REFERENCE_TYPES, KNOWN_ROUTE_GAPS, KNOWN_ROUTE_GAP_COUNT, NOTIFICATION_COMMANDS, NOTIFICATION_EVENT_KEYS, NOTIFICATION_ROUTE_RULES, actionTarget, alignConsoleRoot, auditCatalog, buildNotificationAskContext, classifyInbox, collectParamValues, createNotificationListener, createNotificationsClient, explain, explainNotification, extractNotificationObject, formatAskFragment, isHttpsUrl, isInternalAppPath, isSafeId, keyMatches, matchesNotificationFilter, readCategoryKey, readEventKey, readTags, readTypes, resolveNotificationTarget, visibleActions };
+export { CHAT_ENTITY_REFERENCE_TYPES, KNOWN_ROUTE_GAPS, KNOWN_ROUTE_GAP_COUNT, NOTIFICATION_COMMANDS, NOTIFICATION_EVENT_KEYS, NOTIFICATION_ROUTE_RULES, actionTarget, alignConsoleRoot, auditCatalog, buildNotificationAskContext, classifyInbox, collectParamValues, createNotificationListener, createNotificationsClient, explain, explainNotification, extractNotificationObject, formatAskFragment, hydrateNotificationAvatars, inferNotificationSource, isHttpsUrl, isInternalAppPath, isSafeId, keyMatches, matchesNotificationFilter, readCategoryKey, readEventKey, readTags, readTypes, resolveNotificationTarget, visibleActions };
+//# sourceMappingURL=index.js.map
+//# sourceMappingURL=index.js.map

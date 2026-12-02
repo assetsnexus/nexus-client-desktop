@@ -15,8 +15,10 @@
 
 import {
   actionTarget as coreActionTarget,
+  hydrateNotificationAvatars,
   resolveNotificationTarget,
   visibleActions,
+  type NotificationAvatarLoaders,
   type NotificationRouteInput,
 } from '@nexus/notifications-core';
 import type {
@@ -54,6 +56,8 @@ export type InboxServiceOptions = {
   getUserId?: () => string | null;
   /** How many rows a page holds. */
   pageSize?: number;
+  /** Optional avatar loaders; when set, rows get the same avatar the portal shows. */
+  avatarLoaders?: NotificationAvatarLoaders;
 };
 
 export type InboxState = {
@@ -222,8 +226,12 @@ export function createInboxService(options: InboxServiceOptions) {
         offset: 0,
       });
       if (seq !== requestSeq) return;
+      const rows = options.avatarLoaders
+        ? await hydrateNotificationAvatars(result.notifications, options.avatarLoaders)
+        : result.notifications;
+      if (seq !== requestSeq) return;
       emit({
-        rows: result.notifications,
+        rows,
         total: result.total,
         hasMore: result.notifications.length >= pageSize,
         loading: false,
@@ -248,8 +256,12 @@ export function createInboxService(options: InboxServiceOptions) {
         offset: state.rows.length,
       });
       if (seq !== requestSeq) return;
+      const more = options.avatarLoaders
+        ? await hydrateNotificationAvatars(result.notifications, options.avatarLoaders)
+        : result.notifications;
+      if (seq !== requestSeq) return;
       emit({
-        rows: [...state.rows, ...result.notifications],
+        rows: [...state.rows, ...more],
         total: result.total,
         hasMore: result.notifications.length >= pageSize,
         loadingMore: false,

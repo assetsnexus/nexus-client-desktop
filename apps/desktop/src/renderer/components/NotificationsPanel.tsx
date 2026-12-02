@@ -116,6 +116,33 @@ export function NotificationsPanel({
         bridge,
         getPortalUrl: () => portalUrl,
         getUserId: () => userId,
+        // Same avatar the portal shows: asset → blueprint thumbnail, etc.
+        avatarLoaders: {
+          async getAssetInstance(assetId: string) {
+            const res = await callBridge<{ responseObject?: { blueprintId?: string } | null }>(
+              bridge,
+              'sendCommand',
+              { responseObject: null },
+              'anx.asset.instance.get',
+              { id: assetId },
+            );
+            const inst = res?.responseObject;
+            return inst ? { blueprintId: inst.blueprintId } : null;
+          },
+          async getBlueprintMedia(blueprintId: string, slot?: string) {
+            const res = await callBridge<{
+              responseObject?: { media?: { src?: string } | null } | null;
+            }>(
+              bridge,
+              'sendCommand',
+              { responseObject: null },
+              'anx.asset.blueprint.media.get',
+              { blueprintId, slot: slot || 'thumbnail' },
+            );
+            const media = res?.responseObject?.media;
+            return media ? { src: media.src } : null;
+          },
+        },
       }),
     [portalUrl, userId],
   );
