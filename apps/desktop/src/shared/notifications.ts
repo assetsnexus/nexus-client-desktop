@@ -41,7 +41,15 @@ export type NotificationRow = {
   /** Free-form id bag. Carried for routing; never rendered wholesale. */
   data: Record<string, unknown> | null;
   /** `app` sender, when the notification came from an OAuth app. */
-  source: { kind?: string; oauthClientId?: string } | null;
+  source: {
+    kind?: string;
+    oauthClientId?: string;
+    assetId?: string;
+    blueprintId?: string;
+    virtualEmployeeId?: string;
+    orgId?: string;
+    userId?: string;
+  } | null;
   oauthClientId: string | null;
   recipientOrgId: string | null;
   /** ISO timestamp the row was read, or null while unread. */
@@ -271,9 +279,22 @@ function normalizeActionResults(raw: unknown): NotificationActionOutcome[] {
 function normalizeSource(raw: unknown, oauthClientId: string | null): NotificationRow['source'] {
   const rec = record(raw);
   if (rec) {
-    const kind = str(rec.kind) ?? undefined;
-    const client = str(rec.oauthClientId) ?? undefined;
-    return { ...(kind ? { kind } : {}), ...(client ? { oauthClientId: client } : {}) };
+    const source: NonNullable<NotificationRow['source']> = {};
+    const kind = str(rec.kind);
+    const client = str(rec.oauthClientId);
+    const assetId = str(rec.assetId);
+    const blueprintId = str(rec.blueprintId);
+    const virtualEmployeeId = str(rec.virtualEmployeeId);
+    const orgId = str(rec.orgId);
+    const userId = str(rec.userId);
+    if (kind) source.kind = kind;
+    if (client) source.oauthClientId = client;
+    if (assetId) source.assetId = assetId;
+    if (blueprintId) source.blueprintId = blueprintId;
+    if (virtualEmployeeId) source.virtualEmployeeId = virtualEmployeeId;
+    if (orgId) source.orgId = orgId;
+    if (userId) source.userId = userId;
+    return Object.keys(source).length ? source : null;
   }
   if (oauthClientId) return { kind: 'app', oauthClientId };
   return null;

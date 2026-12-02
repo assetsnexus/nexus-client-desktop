@@ -296,6 +296,71 @@ declare function auditCatalog(eventKeys: readonly string[], opts?: Partial<Resol
 declare function classifyInbox(rows: readonly NotificationRouteInput[], opts: ResolveNotificationOptions): InboxClassification;
 
 /**
+ * Generic notification avatar hydration for the React clients.
+ *
+ * Mirrors the portal's `notification-source-avatars`: inbox rows carry a
+ * `source` id only (no image bytes), and the client resolves the same avatar a
+ * chat row would — asset → blueprint thumbnail, AI employee → profile picture,
+ * org → logo, app → OAuth branding, system → region branding.
+ *
+ * Loaders are injected so the SDK stays headless (no region/portal imports).
+ */
+type NotificationSourceLike = {
+    kind?: string;
+    oauthClientId?: string;
+    assetId?: string;
+    blueprintId?: string;
+    virtualEmployeeId?: string;
+    orgId?: string;
+    userId?: string;
+};
+type NotificationAvatarLoaders = {
+    getAssetInstance?: (assetId: string) => Promise<{
+        blueprintId?: string;
+        name?: string;
+    } | null>;
+    getBlueprintMedia?: (blueprintId: string, slot?: string) => Promise<{
+        src?: string;
+    } | null>;
+    getVirtualEmployeeMedia?: (id: string, slot?: string) => Promise<{
+        src?: string;
+    } | null>;
+    /** Resolve the agent's display name (the media loader only returns an image). */
+    getVirtualEmployee?: (id: string) => Promise<{
+        name?: string;
+    } | null>;
+    getAppBranding?: (clientId: string) => Promise<{
+        logo?: string;
+        name?: string;
+    } | null>;
+    getOrgBranding?: (orgId: string) => Promise<{
+        logo?: string;
+        name?: string;
+    } | null>;
+    getRegionBranding?: () => Promise<{
+        logo?: string;
+        name?: string;
+    } | null>;
+};
+type AvatarHydratable = {
+    source?: NotificationSourceLike | null;
+    avatarUrl?: string;
+    sourceLabel?: string;
+    sourceKind?: string;
+    data?: Record<string, unknown> | null;
+};
+declare function inferNotificationSource(row: AvatarHydratable): NotificationSourceLike;
+/**
+ * Attach client-only `avatarUrl` / `sourceLabel` / `sourceKind` to each row.
+ * Never mutates the input; resolved URLs are cached per source for the call.
+ */
+declare function hydrateNotificationAvatars<T extends AvatarHydratable>(rows: readonly T[], loaders: NotificationAvatarLoaders): Promise<Array<T & {
+    avatarUrl: string;
+    sourceLabel: string;
+    sourceKind: string;
+}>>;
+
+/**
  * Starter catalog. Portal asset detail and conversation detail are intentionally
  * absent: those rows stay on the section path until dedicated routes exist.
  * App asset and conversation rows still open a native screen when the id is present.
@@ -399,4 +464,4 @@ declare function isHttpsUrl(value: unknown): boolean;
  */
 declare function alignConsoleRoot(path: string, currentPath?: string): string;
 
-export { CHAT_ENTITY_REFERENCE_TYPES, type CatalogAudit, type DispatchNotificationInput, type DispatchResult, type ExtractedNotificationObject, type InboxClassification, KNOWN_ROUTE_GAPS, KNOWN_ROUTE_GAP_COUNT, type ListNotificationsInput, NOTIFICATION_COMMANDS, NOTIFICATION_EVENT_KEYS, NOTIFICATION_ROUTE_RULES, type NotificationAction, type NotificationActionKind, type NotificationActionResult, type NotificationActionStyle, type NotificationAppTarget, type NotificationAskContext, type NotificationAskContextBody, type NotificationAskReference, type NotificationCommandClient, type NotificationIcon, type NotificationIconSymbol, type NotificationInboxItem, type NotificationLike, type NotificationLink, type NotificationListener, type NotificationListenerFilter, type NotificationListenerHandle, type NotificationPortalTarget, type NotificationPresentation, type NotificationPriority, type NotificationResolveStep, type NotificationRouteExplanation, type NotificationRouteInput, type NotificationRouteMatch, type NotificationRouteResource, type NotificationRouteRule, type NotificationUrgency, type NotificationsClient, type ResolveNotificationOptions, type ResolvedNotificationTarget, actionTarget, alignConsoleRoot, auditCatalog, buildNotificationAskContext, classifyInbox, collectParamValues, createNotificationListener, createNotificationsClient, explain, explainNotification, extractNotificationObject, formatAskFragment, isHttpsUrl, isInternalAppPath, isSafeId, keyMatches, matchesNotificationFilter, readCategoryKey, readEventKey, readTags, readTypes, resolveNotificationTarget, visibleActions };
+export { type AvatarHydratable, CHAT_ENTITY_REFERENCE_TYPES, type CatalogAudit, type DispatchNotificationInput, type DispatchResult, type ExtractedNotificationObject, type InboxClassification, KNOWN_ROUTE_GAPS, KNOWN_ROUTE_GAP_COUNT, type ListNotificationsInput, NOTIFICATION_COMMANDS, NOTIFICATION_EVENT_KEYS, NOTIFICATION_ROUTE_RULES, type NotificationAction, type NotificationActionKind, type NotificationActionResult, type NotificationActionStyle, type NotificationAppTarget, type NotificationAskContext, type NotificationAskContextBody, type NotificationAskReference, type NotificationAvatarLoaders, type NotificationCommandClient, type NotificationIcon, type NotificationIconSymbol, type NotificationInboxItem, type NotificationLike, type NotificationLink, type NotificationListener, type NotificationListenerFilter, type NotificationListenerHandle, type NotificationPortalTarget, type NotificationPresentation, type NotificationPriority, type NotificationResolveStep, type NotificationRouteExplanation, type NotificationRouteInput, type NotificationRouteMatch, type NotificationRouteResource, type NotificationRouteRule, type NotificationSourceLike, type NotificationUrgency, type NotificationsClient, type ResolveNotificationOptions, type ResolvedNotificationTarget, actionTarget, alignConsoleRoot, auditCatalog, buildNotificationAskContext, classifyInbox, collectParamValues, createNotificationListener, createNotificationsClient, explain, explainNotification, extractNotificationObject, formatAskFragment, hydrateNotificationAvatars, inferNotificationSource, isHttpsUrl, isInternalAppPath, isSafeId, keyMatches, matchesNotificationFilter, readCategoryKey, readEventKey, readTags, readTypes, resolveNotificationTarget, visibleActions };

@@ -116,31 +116,53 @@ export function NotificationsPanel({
         bridge,
         getPortalUrl: () => portalUrl,
         getUserId: () => userId,
-        // Same avatar the portal shows: asset → blueprint thumbnail, etc.
+        // Same avatar + originator label the portal shows: asset → name +
+        // blueprint thumbnail, agent → name + profile picture, org → name + logo.
         avatarLoaders: {
           async getAssetInstance(assetId: string) {
-            const res = await callBridge<{ responseObject?: { blueprintId?: string } | null }>(
-              bridge,
-              'sendCommand',
-              { responseObject: null },
-              'anx.asset.instance.get',
-              { id: assetId },
-            );
+            const res = await callBridge<{
+              responseObject?: { blueprintId?: string; name?: string } | null;
+            }>(bridge, 'sendCommand', { responseObject: null }, 'anx.asset.instance.get', {
+              id: assetId,
+            });
             const inst = res?.responseObject;
-            return inst ? { blueprintId: inst.blueprintId } : null;
+            return inst ? { blueprintId: inst.blueprintId, name: inst.name } : null;
           },
           async getBlueprintMedia(blueprintId: string, slot?: string) {
             const res = await callBridge<{
               responseObject?: { media?: { src?: string } | null } | null;
-            }>(
-              bridge,
-              'sendCommand',
-              { responseObject: null },
-              'anx.asset.blueprint.media.get',
-              { blueprintId, slot: slot || 'thumbnail' },
-            );
+            }>(bridge, 'sendCommand', { responseObject: null }, 'anx.asset.blueprint.media.get', {
+              blueprintId,
+              slot: slot || 'thumbnail',
+            });
             const media = res?.responseObject?.media;
             return media ? { src: media.src } : null;
+          },
+          async getVirtualEmployeeMedia(id: string, slot?: string) {
+            const res = await callBridge<{
+              responseObject?: { media?: { src?: string } | null } | null;
+            }>(bridge, 'sendCommand', { responseObject: null }, 'anx.ai-agents.virtual-employees.media.get', {
+              id,
+              slot: slot || 'profilePicture',
+              delivery: 'url',
+            });
+            const media = res?.responseObject?.media;
+            return media ? { src: media.src } : null;
+          },
+          async getVirtualEmployee(id: string) {
+            const res = await callBridge<{
+              responseObject?: Array<{ id?: string; _id?: string; name?: string }> | null;
+            }>(bridge, 'sendCommand', { responseObject: null }, 'anx.ai-agents.virtual-employees.list', {});
+            const list = Array.isArray(res?.responseObject) ? res.responseObject : [];
+            const match = list.find((ve) => String(ve.id || ve._id || '') === id);
+            return match ? { name: match.name } : null;
+          },
+          async getOrgBranding(orgId: string) {
+            const res = await callBridge<{
+              responseObject?: { orgs?: Array<{ name?: string; logo?: string }> } | null;
+            }>(bridge, 'sendCommand', { responseObject: null }, 'anx.organization.list', { orgId });
+            const org = res?.responseObject?.orgs?.[0];
+            return org ? { name: org.name, logo: org.logo } : null;
           },
         },
       }),

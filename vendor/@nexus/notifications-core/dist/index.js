@@ -971,24 +971,29 @@ function srcOf(media) {
 }
 async function resolveAsset(source, loaders) {
   let blueprintId = source.blueprintId;
-  if (!blueprintId && source.assetId && loaders.getAssetInstance) {
+  let name;
+  if (source.assetId && loaders.getAssetInstance) {
     const instance = await loaders.getAssetInstance(source.assetId).catch(() => null);
-    blueprintId = instance?.blueprintId;
+    if (!blueprintId) blueprintId = instance?.blueprintId;
+    name = instance?.name?.trim() || void 0;
   }
-  if (!blueprintId || !loaders.getBlueprintMedia) return { url: "", label: FALLBACK_LABEL.asset };
+  const label = name || FALLBACK_LABEL.asset;
+  if (!blueprintId || !loaders.getBlueprintMedia) return { url: "", label };
   const media = await loaders.getBlueprintMedia(blueprintId, "thumbnail").catch(() => null);
-  return { url: srcOf(media), label: FALLBACK_LABEL.asset };
+  return { url: srcOf(media), label };
 }
 async function resolveOne(source, loaders) {
   switch (source.kind) {
     case "asset":
       return resolveAsset(source, loaders);
     case "ai_employee": {
+      const name = source.virtualEmployeeId && loaders.getVirtualEmployee ? (await loaders.getVirtualEmployee(source.virtualEmployeeId).catch(() => null))?.name?.trim() : void 0;
+      const label = name || FALLBACK_LABEL.ai_employee;
       if (!source.virtualEmployeeId || !loaders.getVirtualEmployeeMedia) {
-        return { url: "", label: FALLBACK_LABEL.ai_employee };
+        return { url: "", label };
       }
       const media = await loaders.getVirtualEmployeeMedia(source.virtualEmployeeId, "profilePicture").catch(() => null);
-      return { url: srcOf(media), label: FALLBACK_LABEL.ai_employee };
+      return { url: srcOf(media), label };
     }
     case "app": {
       if (!source.oauthClientId || !loaders.getAppBranding) {

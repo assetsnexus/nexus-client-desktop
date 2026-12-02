@@ -317,12 +317,17 @@ type NotificationSourceLike = {
 type NotificationAvatarLoaders = {
     getAssetInstance?: (assetId: string) => Promise<{
         blueprintId?: string;
+        name?: string;
     } | null>;
     getBlueprintMedia?: (blueprintId: string, slot?: string) => Promise<{
         src?: string;
     } | null>;
     getVirtualEmployeeMedia?: (id: string, slot?: string) => Promise<{
         src?: string;
+    } | null>;
+    /** Resolve the agent's display name (the media loader only returns an image). */
+    getVirtualEmployee?: (id: string) => Promise<{
+        name?: string;
     } | null>;
     getAppBranding?: (clientId: string) => Promise<{
         logo?: string;

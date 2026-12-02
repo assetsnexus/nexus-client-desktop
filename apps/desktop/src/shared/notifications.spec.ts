@@ -68,6 +68,34 @@ describe('normalizeNotificationRow', () => {
     expect(row?.sourceKind).toBe('app');
   });
 
+  it('keeps every source id so the originator can be resolved', () => {
+    const row = normalizeNotificationRow({
+      ...base,
+      source: {
+        kind: 'asset',
+        assetId: 'asset-1',
+        blueprintId: 'bp-1',
+        orgId: 'org-1',
+        userId: 'user-1',
+        virtualEmployeeId: 've-1',
+      },
+    });
+    expect(row?.source).toEqual({
+      kind: 'asset',
+      assetId: 'asset-1',
+      blueprintId: 'bp-1',
+      orgId: 'org-1',
+      userId: 'user-1',
+      virtualEmployeeId: 've-1',
+    });
+    expect(row?.sourceKind).toBe('asset');
+  });
+
+  it('drops an empty source object', () => {
+    const row = normalizeNotificationRow({ ...base, source: {} });
+    expect(row?.source).toBeNull();
+  });
+
   it('keeps action results and drops malformed entries', () => {
     const row = normalizeNotificationRow({
       ...base,
