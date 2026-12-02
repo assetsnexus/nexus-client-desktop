@@ -239,6 +239,14 @@ const en = {
   'approvals.rejected': 'Request rejected.',
   'approvals.actionFailed': 'Could not complete that action.',
   'approvals.unavailable': 'Approvals need a signed-in session.',
+  'approvals.verify.title': 'Verify to approve',
+  'approvals.verify.hint': 'This approval needs a stronger proof before it counts.',
+  'approvals.verify.password': 'Password',
+  'approvals.verify.code': '2FA code',
+  'approvals.verify.method': 'Method',
+  'approvals.reject.title': 'Reject request',
+  'approvals.reject.hint': 'Optionally tell the agent what to change.',
+  'approvals.requiredApprovals': '{approved} of {required} approvals',
 
   // Shell chrome
   'shell.tab.chat': 'Chat',

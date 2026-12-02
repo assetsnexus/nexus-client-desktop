@@ -30,6 +30,8 @@
   "dependencies": {},
   "devDependencies": {
     "@nexus/asset-agent-discovery": "*",
+    "@nexus/approvals-core": "*",
+    "@nexus/approvals-react": "*",
     "@nexus/asset-control": "*",
     "@nexus/asset-control-react": "*",
     "@nexus/live-metrics": "*",
