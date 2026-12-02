@@ -140,7 +140,7 @@ describe('notification inbox', () => {
       total: 2,
     }));
     const inbox = createNotificationInbox({ getSender: async () => sender });
-    expect(await inbox.unreadSummary()).toEqual({ unread: 2, topPriority: 'highest' });
+    expect(await inbox.unreadSummary()).toEqual({ unread: 2, attention: 1, topPriority: 'highest' });
   });
 
   it('returns null for a push row that is no longer visible', async () => {

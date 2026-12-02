@@ -2,8 +2,7 @@ import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { bridge, type AuthState, type DesktopConnectionConfig, type SessionHydrationState, type SettingsSectionId, type StorageHubSectionId } from './bridge.js';
 import { LoginForm } from './components/LoginForm.js';
 import { ChatHost } from './components/ChatHost.js';
-import { ApprovalsPanel } from './components/ApprovalsPanel.js';
-import { NotificationsPanel } from './components/NotificationsPanel.js';
+import { InboxPanel } from './components/InboxPanel.js';
 import { HomePanel } from './components/HomePanel.js';
 import { ErrorBoundary } from './components/ErrorBoundary.js';
 import { SettingsPanel } from './components/SettingsPanel.js';
@@ -39,7 +38,7 @@ import nexusLogoOnLight from './assets/nexus-logo-on-light.png';
 import nexusLogoOnDark from './assets/nexus-logo-on-dark.png';
 
 /** Shell tabs, in display order. */
-const views = ['home', 'chat', 'notifications', 'approvals', 'storage', 'calendar', 'meetings'] as const;
+const views = ['home', 'chat', 'notifications', 'storage', 'calendar', 'meetings'] as const;
 
 /** `assets` is an icon-only tab (tooltip "My Assets"), not a text tab. */
 type View = (typeof views)[number] | 'assets';
@@ -388,7 +387,6 @@ export function App() {
     home: 'shell.tab.home',
     chat: 'shell.tab.chat',
     notifications: 'shell.tab.notifications',
-    approvals: 'shell.tab.approvals',
     storage: 'shell.tab.storage',
     calendar: 'shell.tab.calendar',
     meetings: 'shell.tab.meetings',
@@ -676,15 +674,13 @@ export function App() {
                   onNotificationsChanged={() => void refreshNotificationBadge()}
                 />
               ) : view === 'notifications' ? (
-                <NotificationsPanel
+                <InboxPanel
                   onOpenConversation={() => {
                     setView('chat');
                   }}
                   onUnreadChange={setUnreadNotifications}
                   onAttentionChange={setNotificationAttention}
                 />
-              ) : view === 'approvals' ? (
-                <ApprovalsPanel />
               ) : view === 'storage' ? (
                 <StorageHubPanel
                   initialSection={storageSection}

@@ -72,6 +72,15 @@ const metaStyle: CSSProperties = {
   flexWrap: 'wrap',
 };
 
+/** Originator line above the title, so the sender is always visible. */
+const sourceStyle: CSSProperties = {
+  fontSize: 11,
+  fontWeight: 600,
+  letterSpacing: 0.3,
+  textTransform: 'uppercase',
+  color: 'var(--nx-text-secondary, #9aa7b5)',
+};
+
 const priorityStyle = (color: string): CSSProperties => ({
   padding: '1px 6px',
   borderRadius: 999,
@@ -177,6 +186,7 @@ export function NotificationRow({
           onClick={open}
           style={{ all: 'unset', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 4 }}
         >
+          {sourceLabel ? <span style={sourceStyle}>{sourceLabel}</span> : null}
           <span style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <strong style={titleStyle}>{row.title}</strong>
             {badgeKey ? (
@@ -199,7 +209,6 @@ export function NotificationRow({
         </button>
 
         <span style={metaStyle}>
-          {sourceLabel ? <span>{sourceLabel}</span> : null}
           <span>{formatRelativeTime(row.createdAt, locale)}</span>
           {row.tags.slice(0, 3).map((tag) => (
             <span key={tag} style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
