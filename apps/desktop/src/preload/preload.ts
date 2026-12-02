@@ -210,6 +210,8 @@ const bridge: NexusBridge = {
   companionList: () => ipcRenderer.invoke(IPC.companionList),
   canvasOpen: (launch) => ipcRenderer.invoke(IPC.canvasOpen, launch),
   canvasClose: (key) => ipcRenderer.invoke(IPC.canvasClose, key),
+  openRemoteControlWindow: (assetId, assetName) =>
+    ipcRenderer.invoke(IPC.remoteControlOpen, assetId, assetName),
   canvasList: () => ipcRenderer.invoke(IPC.canvasList),
   surfaceRegister: (descriptor) => ipcRenderer.invoke(IPC.surfaceRegister, descriptor),
   surfaceUnregister: (key) => ipcRenderer.invoke(IPC.surfaceUnregister, key),

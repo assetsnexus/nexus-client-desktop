@@ -1,0 +1,1 @@
+{"version":3,"file":"useGamepadState.d.ts","sourceRoot":"","sources":["../../src/hooks/useGamepadState.ts"],"names":[],"mappings":"AAEA,MAAM,MAAM,YAAY,GAAG;IAAE,IAAI,EAAE,MAAM,EAAE,CAAC;IAAC,OAAO,EAAE,OAAO,EAAE,CAAA;CAAE,CAAA;AAEjE;;;GAGG;AACH,wBAAgB,eAAe,IAAI,YAAY,GAAG,IAAI,CAyBrD"}

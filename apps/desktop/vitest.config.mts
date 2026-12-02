@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 // the `asset-cache` / `presence-moods` subpaths MUST be declared BEFORE it —
 // otherwise `@nexus/character-kit/asset-cache` (imported by `@nexus/chat-react`)
 // is rewritten to `<kit>/src/index.ts/asset-cache` and resolution fails.
-const repoRoot = resolve(__dirname, '..', '..', '..');
+const repoRoot = resolve(import.meta.dirname, '..', '..', '..');
 const characterReact = resolve(
   repoRoot,
   'anx-libs/nexus-collaboration-vr/packages/character-react/src/index.ts',

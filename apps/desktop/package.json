@@ -30,6 +30,9 @@
   "dependencies": {},
   "devDependencies": {
     "@nexus/asset-agent-discovery": "*",
+    "@nexus/asset-control": "*",
+    "@nexus/asset-control-react": "*",
+    "@nexus/live-metrics": "*",
     "@nexus/calendar-client": "*",
     "@nexus/canvas": "*",
     "@nexus/canvas-react": "*",

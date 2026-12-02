@@ -1,0 +1,27 @@
+{
+  "name": "@nexus/asset-control-react",
+  "version": "0.1.0",
+  "description": "React UI for @nexus/asset-control: mobile-first remote control (connect wizard, control screen, virtual pad, camera, metrics)",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": ["dist", "README.md"],
+  "peerDependencies": {
+    "@nexus/asset-control": "*",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  }
+}

@@ -4,9 +4,11 @@ import { App } from './App.js';
 import { CompanionView } from './components/CompanionView.js';
 import { CompanionToolView } from './components/CompanionToolView.js';
 import { CanvasWindowView } from './components/CanvasWindowView.js';
+import { RemoteControlWindowView } from './components/RemoteControlWindowView.js';
 import { ErrorBoundary } from './components/ErrorBoundary.js';
 import { parseCompanionHash, parseCompanionToolHash } from '../shared/companion.js';
 import { parseCanvasHash } from '../shared/canvas-window.js';
+import { parseRemoteControlHash } from '../shared/remote-control-window.js';
 import { I18nProvider } from './i18n/index.js';
 import { createAssetFetch } from './asset-fetch.js';
 import './theme/theme.css';
@@ -30,6 +32,8 @@ void import('@nexus/character-kit')
 const companionTool = parseCompanionToolHash(window.location.hash);
 const companion = companionTool ? null : parseCompanionHash(window.location.hash);
 const canvasLaunch = companionTool || companion ? null : parseCanvasHash(window.location.hash);
+const remoteControlLaunch =
+  companionTool || companion || canvasLaunch ? null : parseRemoteControlHash(window.location.hash);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -37,6 +41,8 @@ createRoot(document.getElementById('root')!).render(
       <I18nProvider>
         {canvasLaunch ? (
           <CanvasWindowView launch={canvasLaunch} />
+        ) : remoteControlLaunch ? (
+          <RemoteControlWindowView launch={remoteControlLaunch} />
         ) : companionTool ? (
           <CompanionToolView route={companionTool} />
         ) : companion ? (

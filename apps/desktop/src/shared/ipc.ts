@@ -2322,6 +2322,11 @@ export type NexusBridge = {
   // Canvas window (one per canvas, like a companion).
   canvasOpen(launch: CanvasLaunch): Promise<{ opened: boolean; key: string } | null>;
   canvasClose(key: string): Promise<boolean>;
+  /** Open the remote control for an asset in its own window (desktop). */
+  openRemoteControlWindow(
+    assetId: string,
+    assetName?: string,
+  ): Promise<{ opened: boolean; key: string } | null>;
   canvasList(): Promise<string[]>;
   // Live client surfaces (canvas window owns the draft; chat calls the tools).
   surfaceRegister(descriptor: SurfaceDescriptor): Promise<void>;
@@ -2680,6 +2685,7 @@ export const IPC = {
   companionList: 'nexus:companion:list',
   canvasOpen: 'nexus:canvas:open',
   canvasClose: 'nexus:canvas:close',
+  remoteControlOpen: 'nexus:remote-control:open',
   canvasList: 'nexus:canvas:list',
   surfaceRegister: 'nexus:surface:register',
   surfaceUnregister: 'nexus:surface:unregister',

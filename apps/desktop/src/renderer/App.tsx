@@ -12,11 +12,14 @@ import { IdentitySwitcher } from './components/IdentitySwitcher.js';
 import { CalendarPanel } from './components/CalendarPanel.js';
 import { MeetingRoomPanel } from './components/MeetingRoomPanel.js';
 import { MeetingsPanel } from './components/MeetingsPanel.js';
+import { AssetsPanel } from './components/assets/AssetsPanel.js';
+import { AssetDetailPanel } from './components/assets/AssetDetailPanel.js';
+import { AssetRemoteControlPanel } from './components/assets/AssetRemoteControlPanel.js';
 import { AppLockGate } from './components/AppLockGate.js';
 import { LogoutDialog } from './components/LogoutDialog.js';
 import { CertTrustPrompt } from './components/CertTrustPrompt.js';
 import { useI18n, type MessageKey } from './i18n/index.js';
-import { onBridge, hasBridgeMethod } from './bridge-compat.js';
+import { onBridge, hasBridgeMethod, callBridge } from './bridge-compat.js';
 import { WakeBottomBar } from './components/WakeBottomBar.js';
 import { ShellFooter } from './components/ShellFooter.js';
 import { useWakeHost } from './wake/director-host.js';
@@ -37,6 +40,9 @@ import nexusLogoOnDark from './assets/nexus-logo-on-dark.png';
 
 /** Shell tabs, in display order. */
 const views = ['home', 'chat', 'notifications', 'approvals', 'storage', 'calendar', 'meetings'] as const;
+
+/** `assets` is an icon-only tab (tooltip "My Assets"), not a text tab. */
+type View = (typeof views)[number] | 'assets';
 
 const shellStyle: CSSProperties = {
   height: '100vh',
@@ -122,7 +128,11 @@ export function App() {
    * the hub without a section, while a deep-link jumps to one.
    */
   const [storageSection, setStorageSection] = useState<StorageHubSectionId | null>(null);
-  const [view, setView] = useState<(typeof views)[number]>('chat');
+  const [view, setView] = useState<View>('chat');
+  /** Asset opened in the remote-control screen (null = the assets list). */
+  const [assetControl, setAssetControl] = useState<{ id: string; name: string } | null>(null);
+  /** Asset opened in the details page (null = the assets list). */
+  const [assetDetail, setAssetDetail] = useState<{ id: string; name: string } | null>(null);
   /**
    * A "chat with app agent" hand-off from the Home tab. The token forces
    * ChatHost to act even when the same agent is picked twice.
@@ -471,6 +481,29 @@ export function App() {
                 ) : null}
               </button>
             ))}
+            <button
+              type="button"
+              title="My Assets"
+              aria-label="My Assets"
+              onClick={() => {
+                setView('assets');
+                setOpenRoomId(null);
+                setShowSettings(false);
+              }}
+              style={{
+                ...btnStyle,
+                border: 'none',
+                borderRadius: 0,
+                background:
+                  view === 'assets' && !showSettings && !openRoomId
+                    ? 'var(--nx-surface-raised, #243244)'
+                    : 'var(--nx-surface-raised, #1c2430)',
+              }}
+            >
+              <span aria-hidden style={{ fontSize: 15 }}>
+                ▦
+              </span>
+            </button>
           </div>
         ) : null}
         {connection ? (
@@ -561,7 +594,7 @@ export function App() {
           </div>
         ) : (
           <ErrorBoundary
-            label={showSettings ? t('shell.settings') : t(tabLabels[view])}
+            label={showSettings ? t('shell.settings') : view === 'assets' ? 'My Assets' : t(tabLabels[view])}
             key={`${view}:${showSettings}:${openRoomId ?? ''}:${showIdentities}`}
           >
           <>
@@ -590,6 +623,36 @@ export function App() {
                   connection={connection}
                   onClose={() => setOpenRoomId(null)}
                 />
+              ) : view === 'assets' ? (
+                assetControl ? (
+                  <AssetRemoteControlPanel
+                    assetId={assetControl.id}
+                    assetName={assetControl.name}
+                    theme={theme.baseMode}
+                    onBack={() => setAssetControl(null)}
+                  />
+                ) : assetDetail ? (
+                  <AssetDetailPanel
+                    assetId={assetDetail.id}
+                    assetName={assetDetail.name}
+                    onBack={() => setAssetDetail(null)}
+                    onOpenRemoteControl={(asset) => {
+                      // Desktop: open the remote control in its own window so it
+                      // can go fullscreen. Older preloads fall back to inline.
+                      if (hasBridgeMethod(bridge, 'openRemoteControlWindow')) {
+                        void callBridge(bridge, 'openRemoteControlWindow', null, asset.id, asset.name);
+                      } else {
+                        setAssetControl(asset);
+                      }
+                    }}
+                    onOpenAgent={(agentId) => {
+                      setHomeAgentRequest((prev) => ({ id: agentId, token: (prev?.token ?? 0) + 1 }));
+                      setView('chat');
+                    }}
+                  />
+                ) : (
+                  <AssetsPanel onOpenDetail={setAssetDetail} />
+                )
               ) : view === 'home' ? (
                 <HomePanel
                   auth={auth}

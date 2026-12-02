@@ -72,6 +72,8 @@ import { createBonjourBackend } from './mdns-bonjour.js';
 import { createCompanionWindowManager, defaultCompanionPreloadPath } from './companion-window.js';
 import { createCanvasWindowManager } from './canvas-window.js';
 import type { CanvasLaunch } from '../shared/canvas-window.js';
+import { createRemoteControlWindowManager } from './remote-control-window.js';
+import type { RemoteControlLaunch } from '../shared/remote-control-window.js';
 import { createSurfaceHub } from './surface-hub.js';
 import type { SurfaceDescriptor, SurfaceRequest, SurfaceRequestEnvelope, SurfaceResult } from '../shared/surface.js';
 import { createGlobalCursorTracker } from './global-cursor.js';
@@ -548,6 +550,17 @@ const companionWindows = createCompanionWindowManager({
  * live while the chat stays in the main window.
  */
 const canvasWindows = createCanvasWindowManager({
+  resolveRendererUrl,
+  preloadPath: defaultCompanionPreloadPath(),
+  harden: (contents) =>
+    hardenWebContents(contents, {
+      trustedUrls: trustedRendererUrls,
+      openExternal: (url) => void openExternalUrl(url),
+    }),
+});
+
+/** Remote control opens in its own window so it can go fullscreen. */
+const remoteControlWindows = createRemoteControlWindowManager({
   resolveRendererUrl,
   preloadPath: defaultCompanionPreloadPath(),
   harden: (contents) =>
@@ -2371,6 +2384,22 @@ function registerIpc(): void {
   });
   ipcMain.handle(IPC.canvasClose, (_e, key: string) => canvasWindows.close(key));
   ipcMain.handle(IPC.canvasList, () => canvasWindows.list());
+  ipcMain.handle(
+    IPC.remoteControlOpen,
+    (_e, assetId: string, assetName?: string) => {
+      const id = typeof assetId === 'string' ? assetId.trim() : '';
+      if (!id) return null;
+      const launch: RemoteControlLaunch = {
+        assetId: id,
+        ...(typeof assetName === 'string' && assetName.trim() ? { assetName: assetName.trim() } : {}),
+      };
+      try {
+        return remoteControlWindows.open(launch);
+      } catch {
+        return null;
+      }
+    },
+  );
   ipcMain.handle(IPC.surfaceRegister, (event, descriptor: SurfaceDescriptor) => {
     const send = (message: SurfaceRequestEnvelope) => {
       if (!event.sender.isDestroyed()) event.sender.send(IPC.surfaceRequest, message);

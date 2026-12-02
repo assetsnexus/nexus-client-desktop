@@ -2,10 +2,14 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const repoRoot = resolve(__dirname, '..', '..', '..');
+/** `import.meta.dirname` (Node 20.11+) with a Node 18 fallback. */
+const here = import.meta.dirname ?? resolve(fileURLToPath(new URL('.', import.meta.url)));
+
+const repoRoot = resolve(here, '..', '..', '..');
 /** The desktop repo root (`anx-desktop-app`), where `vendor/@nexus/*` lives. */
-const desktopRoot = resolve(__dirname, '..', '..');
+const desktopRoot = resolve(here, '..', '..');
 const characterReact = resolve(
   repoRoot,
   'anx-libs/nexus-collaboration-vr/packages/character-react/src/index.ts',
@@ -74,7 +78,7 @@ alias['@nexus/theme'] = existsSync(themeSource) ? themeSource : themeVendored;
 
 export default defineConfig({
   plugins: [react()],
-  root: resolve(__dirname, 'src/renderer'),
+  root: resolve(here, 'src/renderer'),
   base: './',
   resolve: {
     alias,
@@ -82,7 +86,7 @@ export default defineConfig({
   },
   build: {
     target: 'esnext',
-    outDir: resolve(__dirname, 'dist/renderer'),
+    outDir: resolve(here, 'dist/renderer'),
     emptyOutDir: true,
     rollupOptions: {
       output: {
