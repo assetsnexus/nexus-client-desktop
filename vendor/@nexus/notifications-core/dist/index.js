@@ -1018,7 +1018,7 @@ async function resolveOne(source, loaders) {
       return { url: "", label: source.kind || "Notification" };
   }
 }
-async function hydrateNotificationAvatars(rows, loaders) {
+async function hydrateNotificationAvatars(rows, loaders, options = {}) {
   const items = Array.isArray(rows) ? rows : [];
   const cache = /* @__PURE__ */ new Map();
   const keyOf = (source) => {
@@ -1037,16 +1037,27 @@ async function hydrateNotificationAvatars(rows, loaders) {
         return "system";
     }
   };
+  const pending = /* @__PURE__ */ new Map();
   for (const row of items) {
     const source = inferNotificationSource(row);
     const key = keyOf(source);
-    if (cache.has(key)) continue;
-    try {
-      cache.set(key, await resolveOne(source, loaders));
-    } catch {
-      cache.set(key, { url: "", label: "" });
-    }
+    if (!cache.has(key) && !pending.has(key)) pending.set(key, source);
   }
+  const entries = [...pending.entries()];
+  const concurrency = Math.max(1, Math.min(options.concurrency ?? 4, entries.length || 1));
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < entries.length) {
+      const [key, source] = entries[cursor];
+      cursor += 1;
+      try {
+        cache.set(key, await resolveOne(source, loaders));
+      } catch {
+        cache.set(key, { url: "", label: "" });
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, () => worker()));
   return items.map((row) => {
     const source = inferNotificationSource(row);
     const hit = cache.get(keyOf(source));
@@ -1223,5 +1234,3 @@ function createNotificationListener(opts = {}) {
 }
 
 export { CHAT_ENTITY_REFERENCE_TYPES, KNOWN_ROUTE_GAPS, KNOWN_ROUTE_GAP_COUNT, NOTIFICATION_COMMANDS, NOTIFICATION_EVENT_KEYS, NOTIFICATION_ROUTE_RULES, actionTarget, alignConsoleRoot, auditCatalog, buildNotificationAskContext, classifyInbox, collectParamValues, createNotificationListener, createNotificationsClient, explain, explainNotification, extractNotificationObject, formatAskFragment, hydrateNotificationAvatars, inferNotificationSource, isHttpsUrl, isInternalAppPath, isSafeId, keyMatches, matchesNotificationFilter, readCategoryKey, readEventKey, readTags, readTypes, resolveNotificationTarget, visibleActions };
-//# sourceMappingURL=index.js.map
-//# sourceMappingURL=index.js.map

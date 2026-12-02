@@ -1020,7 +1020,7 @@ async function resolveOne(source, loaders) {
       return { url: "", label: source.kind || "Notification" };
   }
 }
-async function hydrateNotificationAvatars(rows, loaders) {
+async function hydrateNotificationAvatars(rows, loaders, options = {}) {
   const items = Array.isArray(rows) ? rows : [];
   const cache = /* @__PURE__ */ new Map();
   const keyOf = (source) => {
@@ -1039,16 +1039,27 @@ async function hydrateNotificationAvatars(rows, loaders) {
         return "system";
     }
   };
+  const pending = /* @__PURE__ */ new Map();
   for (const row of items) {
     const source = inferNotificationSource(row);
     const key = keyOf(source);
-    if (cache.has(key)) continue;
-    try {
-      cache.set(key, await resolveOne(source, loaders));
-    } catch {
-      cache.set(key, { url: "", label: "" });
-    }
+    if (!cache.has(key) && !pending.has(key)) pending.set(key, source);
   }
+  const entries = [...pending.entries()];
+  const concurrency = Math.max(1, Math.min(options.concurrency ?? 4, entries.length || 1));
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < entries.length) {
+      const [key, source] = entries[cursor];
+      cursor += 1;
+      try {
+        cache.set(key, await resolveOne(source, loaders));
+      } catch {
+        cache.set(key, { url: "", label: "" });
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, () => worker()));
   return items.map((row) => {
     const source = inferNotificationSource(row);
     const hit = cache.get(keyOf(source));

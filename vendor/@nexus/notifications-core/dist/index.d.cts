@@ -353,8 +353,13 @@ declare function inferNotificationSource(row: AvatarHydratable): NotificationSou
 /**
  * Attach client-only `avatarUrl` / `sourceLabel` / `sourceKind` to each row.
  * Never mutates the input; resolved URLs are cached per source for the call.
+ *
+ * Unique sources are resolved with a small concurrency pool so a page of rows
+ * does not serialize dozens of network lookups.
  */
-declare function hydrateNotificationAvatars<T extends AvatarHydratable>(rows: readonly T[], loaders: NotificationAvatarLoaders): Promise<Array<T & {
+declare function hydrateNotificationAvatars<T extends AvatarHydratable>(rows: readonly T[], loaders: NotificationAvatarLoaders, options?: {
+    concurrency?: number;
+}): Promise<Array<T & {
     avatarUrl: string;
     sourceLabel: string;
     sourceKind: string;

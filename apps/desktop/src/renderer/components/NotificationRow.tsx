@@ -107,6 +107,16 @@ const PRIORITY_COLOR: Record<string, string> = {
   lowest: 'var(--nx-text-muted, #6b7784)',
 };
 
+/** Shown until the originator name resolves (or when it cannot be resolved). */
+const SOURCE_FALLBACK_LABEL: Record<string, string> = {
+  app: 'App',
+  asset: 'Asset',
+  ai_employee: 'AI agent',
+  org: 'Organization',
+  system: 'Nexus',
+  user: 'User',
+};
+
 /** Relative time in the active locale, falling back to a short date. */
 export function formatRelativeTime(iso: string | null, locale: string, now = Date.now()): string {
   if (!iso) return '';
@@ -143,6 +153,7 @@ export function NotificationRow({
   const { t, locale } = useI18n();
   const unread = !row.readAt;
   const [expanded, setExpanded] = useState(false);
+  const sourceLabel = row.sourceLabel || SOURCE_FALLBACK_LABEL[row.sourceKind] || '';
   // Only the urgent buckets carry a badge; `normal`/low are the quiet default.
   const badgeKey =
     row.priority === 'highest'
@@ -188,7 +199,7 @@ export function NotificationRow({
         </button>
 
         <span style={metaStyle}>
-          {row.sourceLabel ? <span>{row.sourceLabel}</span> : null}
+          {sourceLabel ? <span>{sourceLabel}</span> : null}
           <span>{formatRelativeTime(row.createdAt, locale)}</span>
           {row.tags.slice(0, 3).map((tag) => (
             <span key={tag} style={{ color: 'var(--nx-text-muted, #6b7784)' }}>

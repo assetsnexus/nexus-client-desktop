@@ -181,6 +181,31 @@ describe('createInboxService', () => {
     expect(service.getState().loading).toBe(false);
   });
 
+  it('hydrates the originator label and avatar from the loaders', async () => {
+    const bridge = bridgeOf({
+      notifyList: vi.fn(async () => ({
+        notifications: [
+          row({
+            source: { kind: 'asset', assetId: 'a1' },
+            data: { assetInstanceId: 'a1' },
+          }),
+        ],
+        total: 1,
+      })),
+    });
+    const service = createInboxService({
+      bridge,
+      getPortalUrl: () => 'https://p',
+      avatarLoaders: {
+        getAssetInstance: async () => ({ blueprintId: 'bp1', name: 'RaspTank' }),
+        getBlueprintMedia: async () => ({ src: 'https://cdn.example/bp.png' }),
+      },
+    });
+    await service.refresh();
+    expect(service.getState().rows[0].sourceLabel).toBe('RaspTank');
+    expect(service.getState().rows[0].avatarUrl).toBe('https://cdn.example/bp.png');
+  });
+
   it('reports a load failure instead of dropping the list silently', async () => {
     const bridge = bridgeOf({
       notifyList: vi.fn(async () => {

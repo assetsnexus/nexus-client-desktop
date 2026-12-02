@@ -226,16 +226,18 @@ export function createInboxService(options: InboxServiceOptions) {
         offset: 0,
       });
       if (seq !== requestSeq) return;
-      const rows = options.avatarLoaders
-        ? await hydrateNotificationAvatars(result.notifications, options.avatarLoaders)
-        : result.notifications;
-      if (seq !== requestSeq) return;
+      // Emit the rows immediately so the list is never blocked on avatar/name
+      // lookups; the hydrated rows replace them when the lookups finish.
       emit({
-        rows,
+        rows: result.notifications,
         total: result.total,
         hasMore: result.notifications.length >= pageSize,
         loading: false,
       });
+      if (!options.avatarLoaders) return;
+      const hydrated = await hydrateNotificationAvatars(result.notifications, options.avatarLoaders);
+      if (seq !== requestSeq) return;
+      emit({ rows: hydrated });
     } catch (err) {
       if (seq !== requestSeq) return;
       emit({
@@ -256,16 +258,17 @@ export function createInboxService(options: InboxServiceOptions) {
         offset: state.rows.length,
       });
       if (seq !== requestSeq) return;
-      const more = options.avatarLoaders
-        ? await hydrateNotificationAvatars(result.notifications, options.avatarLoaders)
-        : result.notifications;
-      if (seq !== requestSeq) return;
       emit({
-        rows: [...state.rows, ...more],
+        rows: [...state.rows, ...result.notifications],
         total: result.total,
         hasMore: result.notifications.length >= pageSize,
         loadingMore: false,
       });
+      if (!options.avatarLoaders) return;
+      const hydrated = await hydrateNotificationAvatars(result.notifications, options.avatarLoaders);
+      if (seq !== requestSeq) return;
+      const byId = new Map(hydrated.map((row) => [row.id, row]));
+      emit({ rows: state.rows.map((row) => byId.get(row.id) ?? row) });
     } catch {
       if (seq !== requestSeq) return;
       emit({ loadingMore: false, hasMore: false });

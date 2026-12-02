@@ -1432,4 +1432,3 @@ function createCanvasPresence(command, options) {
 }
 
 export { CANVAS_ERROR_LIMIT, CANVAS_SUFFIX, CanvasApiError, CanvasErrorCollector, buildCanvasCsp, buildCanvasSrcdoc, canvasFileName, canvasKindFromName, canvasLabel, canvasPortalUrl, createCanvas, createCanvasHostBridge, createCanvasPresence, createCanvasStreamTransport, createCanvasWatcher, defaultCanvasPath, derivePortalBaseUrl, describeCanvasPermissions, isCanvasName, isCanvasRef, isClientEventAllowed, isCommandAllowed, isHttpAllowed, listCanvasBuckets, loadCanvasDocument, openCanvas, parseCanvasManifest, resolvePortalBaseUrl, slugCanvasName, validateCanvasAppDependencies };
-//# sourceMappingURL=index.js.map
