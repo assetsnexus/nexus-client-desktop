@@ -21,4 +21,3 @@ export type SettingsWizardProps = {
     onClose: () => void;
 };
 export declare function SettingsWizard({ session, snapshot, certTrust, onOpenUrl, onClose }: SettingsWizardProps): React.ReactElement;
-//# sourceMappingURL=SettingsWizard.d.ts.map

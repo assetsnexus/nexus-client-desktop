@@ -6,4 +6,3 @@ export type ActionsPopupProps = {
     onClose: () => void;
 };
 export declare function ActionsPopup({ catalog, onInvoke, onClose }: ActionsPopupProps): React.ReactElement;
-//# sourceMappingURL=ActionsPopup.d.ts.map

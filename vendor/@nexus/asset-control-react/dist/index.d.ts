@@ -13,4 +13,3 @@ export { SettingsWizard, type SettingsWizardProps, type CertTrustAdapter, type T
 export { useControlSender } from './hooks/useControlSender.js';
 export { useAssetMetrics, type AssetMetrics } from './hooks/useAssetMetrics.js';
 export { useGamepadState, type GamepadState } from './hooks/useGamepadState.js';
-//# sourceMappingURL=index.d.ts.map

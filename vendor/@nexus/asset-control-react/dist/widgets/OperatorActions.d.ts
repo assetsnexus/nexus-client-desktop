@@ -5,4 +5,3 @@ export type OperatorActionsProps = {
     onInvoke: (actionId: string) => void;
 };
 export declare function OperatorActions({ catalog, onInvoke }: OperatorActionsProps): React.ReactElement;
-//# sourceMappingURL=OperatorActions.d.ts.map

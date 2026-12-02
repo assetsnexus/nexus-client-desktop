@@ -16,4 +16,3 @@ export type VirtualControllerPadProps = {
     showLabels?: boolean;
 };
 export declare function VirtualControllerPad(props: VirtualControllerPadProps): React.ReactElement;
-//# sourceMappingURL=VirtualControllerPad.d.ts.map

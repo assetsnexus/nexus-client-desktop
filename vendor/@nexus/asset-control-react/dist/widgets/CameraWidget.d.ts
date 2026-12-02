@@ -7,4 +7,3 @@ export type CameraWidgetProps = {
     onSelectCamera: (id: string) => void;
 };
 export declare function CameraWidget({ session, cameras, activeCameraId, onSelectCamera }: CameraWidgetProps): React.ReactElement;
-//# sourceMappingURL=CameraWidget.d.ts.map

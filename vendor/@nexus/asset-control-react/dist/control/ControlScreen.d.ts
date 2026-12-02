@@ -11,4 +11,3 @@ export type ControlScreenProps = {
     onExit?: () => void;
 };
 export declare function ControlScreen({ session, snapshot, assetName, layout, certTrust, onOpenUrl, onExit }: ControlScreenProps): React.ReactElement;
-//# sourceMappingURL=ControlScreen.d.ts.map

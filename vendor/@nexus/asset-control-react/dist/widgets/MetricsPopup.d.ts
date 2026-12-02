@@ -6,4 +6,3 @@ export type MetricsPopupProps = {
     onClose: () => void;
 };
 export declare function MetricsPopup({ latest, seriesFor, onClose }: MetricsPopupProps): React.ReactElement;
-//# sourceMappingURL=MetricsPopup.d.ts.map

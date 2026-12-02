@@ -8,4 +8,3 @@ import React from 'react';
 export declare function BatteryWidget({ latest }: {
     latest: Record<string, number>;
 }): React.ReactElement | null;
-//# sourceMappingURL=BatteryWidget.d.ts.map

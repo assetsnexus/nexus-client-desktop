@@ -1643,5 +1643,3 @@ exports.workWidget = workWidget;
 exports.workspacesWidget = workspacesWidget;
 exports.writeCachedHomeApplet = writeCachedHomeWidget;
 exports.writeCachedHomeWidget = writeCachedHomeWidget;
-//# sourceMappingURL=index.cjs.map
-//# sourceMappingURL=index.cjs.map

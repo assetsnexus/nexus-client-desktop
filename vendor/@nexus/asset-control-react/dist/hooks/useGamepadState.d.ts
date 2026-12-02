@@ -7,4 +7,3 @@ export type GamepadState = {
  * Polled at ~20 Hz (visualization only; the input source sends the events).
  */
 export declare function useGamepadState(): GamepadState | null;
-//# sourceMappingURL=useGamepadState.d.ts.map

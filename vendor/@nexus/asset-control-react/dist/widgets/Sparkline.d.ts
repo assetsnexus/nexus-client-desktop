@@ -5,4 +5,3 @@ export declare function Sparkline({ points, width, height, }: {
     width?: number;
     height?: number;
 }): React.ReactElement;
-//# sourceMappingURL=Sparkline.d.ts.map

@@ -23,4 +23,3 @@ export type RemoteControlAppProps = {
     onExit?: () => void;
 };
 export declare function RemoteControlApp(props: RemoteControlAppProps): React.ReactElement;
-//# sourceMappingURL=RemoteControlApp.d.ts.map

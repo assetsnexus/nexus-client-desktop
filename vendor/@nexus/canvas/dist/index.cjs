@@ -1463,4 +1463,3 @@ exports.parseCanvasManifest = parseCanvasManifest;
 exports.resolvePortalBaseUrl = resolvePortalBaseUrl;
 exports.slugCanvasName = slugCanvasName;
 exports.validateCanvasAppDependencies = validateCanvasAppDependencies;
-//# sourceMappingURL=index.cjs.map

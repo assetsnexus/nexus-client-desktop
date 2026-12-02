@@ -9,4 +9,3 @@ export type ConnectWizardProps = {
     onExit?: () => void;
 };
 export declare function ConnectWizard({ session, snapshot, assetName, onOpenUrl, onExit }: ConnectWizardProps): React.ReactElement;
-//# sourceMappingURL=ConnectWizard.d.ts.map

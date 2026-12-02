@@ -6,4 +6,3 @@ export type AssetMetrics = {
 };
 /** Open the live metrics socket once and expose latest values + series. */
 export declare function useAssetMetrics(session: AssetSession): AssetMetrics;
-//# sourceMappingURL=useAssetMetrics.d.ts.map

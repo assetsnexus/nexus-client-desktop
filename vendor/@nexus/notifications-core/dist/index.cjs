@@ -1266,5 +1266,3 @@ exports.readTags = readTags;
 exports.readTypes = readTypes;
 exports.resolveNotificationTarget = resolveNotificationTarget;
 exports.visibleActions = visibleActions;
-//# sourceMappingURL=index.cjs.map
-//# sourceMappingURL=index.cjs.map
