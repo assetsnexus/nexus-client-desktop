@@ -327,7 +327,7 @@ export function NotificationsPanel({
           {state?.unreadOnly ? t('notifications.emptyUnread') : t('notifications.empty')}
         </p>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           {rows.map((row) => (
             <NotificationRow
               key={row.id}

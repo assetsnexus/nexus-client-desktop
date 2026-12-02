@@ -1,10 +1,10 @@
 /**
  * One notification row in the inbox list.
  *
- * Split out from the panel so the row's presentation (unread dot, priority
- * badge, action CTAs, media caption) is a self-contained unit and neither file
- * grows large. All copy comes from `t()`; timestamps are rendered relative to the
- * user's locale.
+ * Mirrors the home-screen notification applet (`@nexus/chat-react` ChatHome):
+ * a compact row with a round avatar, a title line (priority badge + title), a
+ * two-line body, tags, and a right-aligned meta column (originator + time +
+ * mark-read). Action CTAs render below the row.
  */
 
 import { useCallback, useState, type CSSProperties } from 'react';
@@ -15,84 +15,131 @@ import type {
 import { useI18n } from '../i18n/index.js';
 
 const rowStyle = (unread: boolean): CSSProperties => ({
+  position: 'relative',
   display: 'flex',
-  gap: 12,
-  padding: 14,
-  borderRadius: 10,
-  border: '1px solid var(--nx-border, #2a333d)',
-  // An unread row is tinted + gets a dot so it stands out without shouting.
+  gap: 8,
+  alignItems: 'flex-start',
+  padding: 8,
+  borderRadius: 8,
   background: unread
-    ? 'color-mix(in srgb, var(--nx-info, #4c8bf5) 10%, var(--nx-surface, #151b22))'
-    : 'var(--nx-surface, #151b22)',
-  borderColor: unread
-    ? 'color-mix(in srgb, var(--nx-info, #4c8bf5) 35%, var(--nx-border, #2a333d))'
-    : 'var(--nx-border, #2a333d)',
+    ? 'color-mix(in srgb, var(--nx-info, #4c8bf5) 8%, transparent)'
+    : 'transparent',
 });
 
-const dotStyle: CSSProperties = {
-  width: 8,
-  height: 8,
+const unreadDotStyle: CSSProperties = {
+  position: 'absolute',
+  left: 2,
+  top: 16,
+  width: 4,
+  height: 4,
   borderRadius: '50%',
   background: 'var(--nx-info, #4c8bf5)',
-  flexShrink: 0,
-  marginTop: 6,
 };
 
 const avatarStyle: CSSProperties = {
-  width: 34,
-  height: 34,
-  borderRadius: 8,
+  width: 28,
+  height: 28,
+  borderRadius: '50%',
   flexShrink: 0,
   objectFit: 'cover',
-  background: 'var(--nx-bg, #0f1419)',
-  border: '1px solid var(--nx-border, #2a333d)',
+  background: 'var(--nx-border, #2a333d)',
+};
+
+const avatarFallbackStyle: CSSProperties = {
+  ...avatarStyle,
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  color: 'var(--nx-text, #e8eef4)',
+  fontSize: 11,
+  fontWeight: 600,
+};
+
+const copyStyle: CSSProperties = {
+  flex: 1,
+  minWidth: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 2,
+};
+
+const titleRowStyle: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 6,
+  flexWrap: 'wrap',
 };
 
 const titleStyle: CSSProperties = {
-  margin: 0,
-  fontSize: 14,
-  fontWeight: 600,
+  fontSize: 13,
+  fontWeight: 500,
   color: 'var(--nx-text, #e8eef4)',
 };
 
 const bodyStyle: CSSProperties = {
   margin: 0,
-  fontSize: 13,
+  fontSize: 12,
   color: 'var(--nx-text-secondary, #9aa7b5)',
-  whiteSpace: 'pre-wrap',
+  overflow: 'hidden',
+  display: '-webkit-box',
+  WebkitLineClamp: 2,
+  WebkitBoxOrient: 'vertical',
   wordBreak: 'break-word',
+};
+
+const tagsStyle: CSSProperties = { display: 'flex', gap: 4, flexWrap: 'wrap' };
+
+const tagStyle: CSSProperties = {
+  fontSize: 10,
+  padding: '0 6px',
+  borderRadius: 999,
+  background: 'color-mix(in srgb, var(--nx-info, #4c8bf5) 12%, transparent)',
+  color: 'var(--nx-text-muted, #6b7784)',
 };
 
 const metaStyle: CSSProperties = {
   display: 'flex',
-  alignItems: 'center',
-  gap: 8,
+  flexDirection: 'column',
+  alignItems: 'flex-end',
+  gap: 2,
   fontSize: 11,
   color: 'var(--nx-text-muted, #6b7784)',
-  flexWrap: 'wrap',
+  whiteSpace: 'nowrap',
+  flexShrink: 0,
 };
 
-/** Originator line above the title, so the sender is always visible. */
 const sourceStyle: CSSProperties = {
-  fontSize: 11,
-  fontWeight: 600,
-  letterSpacing: 0.3,
+  fontSize: 10,
   textTransform: 'uppercase',
+  letterSpacing: '0.04em',
   color: 'var(--nx-text-secondary, #9aa7b5)',
+  maxWidth: 160,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+};
+
+const linkButtonStyle: CSSProperties = {
+  border: 0,
+  background: 'transparent',
+  color: 'var(--nx-info, #4c8bf5)',
+  fontSize: 11,
+  cursor: 'pointer',
+  padding: 0,
 };
 
 const priorityStyle = (color: string): CSSProperties => ({
-  padding: '1px 6px',
+  fontSize: 9,
+  textTransform: 'uppercase',
+  letterSpacing: '0.05em',
+  lineHeight: 1.6,
+  padding: '0 6px',
   borderRadius: 999,
   border: `1px solid ${color}`,
   color,
-  fontSize: 10,
-  textTransform: 'uppercase',
-  letterSpacing: 0.4,
 });
 
 const actionStyle: CSSProperties = {
-  padding: '5px 10px',
+  padding: '4px 9px',
   borderRadius: 7,
   border: '1px solid var(--nx-border-strong, #3a4654)',
   background: 'var(--nx-surface-raised, #1c2430)',
@@ -125,6 +172,15 @@ const SOURCE_FALLBACK_LABEL: Record<string, string> = {
   system: 'Nexus',
   user: 'User',
 };
+
+function initials(value: string): string {
+  return value
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
+}
 
 /** Relative time in the active locale, falling back to a short date. */
 export function formatRelativeTime(iso: string | null, locale: string, now = Date.now()): string {
@@ -163,7 +219,6 @@ export function NotificationRow({
   const unread = !row.readAt;
   const [expanded, setExpanded] = useState(false);
   const sourceLabel = row.sourceLabel || SOURCE_FALLBACK_LABEL[row.sourceKind] || '';
-  // Only the urgent buckets carry a badge; `normal`/low are the quiet default.
   const badgeKey =
     row.priority === 'highest'
       ? 'notifications.priority.highest'
@@ -178,46 +233,58 @@ export function NotificationRow({
 
   return (
     <article style={rowStyle(unread)} aria-label={row.title}>
-      {unread ? <span style={dotStyle} aria-hidden /> : <span style={{ width: 8, flexShrink: 0 }} />}
-      {row.avatarUrl ? <img src={row.avatarUrl} alt="" style={avatarStyle} /> : null}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1, minWidth: 0 }}>
+      {unread ? <span style={unreadDotStyle} aria-hidden /> : null}
+      {row.avatarUrl ? (
+        <img src={row.avatarUrl} alt="" style={avatarStyle} />
+      ) : (
+        <span style={avatarFallbackStyle} aria-hidden>
+          {initials(sourceLabel || row.title)}
+        </span>
+      )}
+      <div style={copyStyle}>
         <button
           type="button"
           onClick={open}
-          style={{ all: 'unset', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 4 }}
+          style={{ all: 'unset', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 2 }}
         >
-          {sourceLabel ? <span style={sourceStyle}>{sourceLabel}</span> : null}
-          <span style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-            <strong style={titleStyle}>{row.title}</strong>
+          <span style={titleRowStyle}>
             {badgeKey ? (
-              <span style={priorityStyle(PRIORITY_COLOR[row.priority] ?? 'var(--nx-text-muted, #6b7784)')}>{t(badgeKey)}</span>
+              <span style={priorityStyle(PRIORITY_COLOR[row.priority] ?? 'var(--nx-text-muted, #6b7784)')}>
+                {t(badgeKey)}
+              </span>
             ) : null}
+            <strong style={titleStyle}>{row.title}</strong>
           </span>
-          {row.body && expanded ? <span style={bodyStyle}>{row.body}</span> : null}
-          {row.body && !expanded ? (
-            <span
-              style={{
-                ...bodyStyle,
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-              }}
-            >
+          {row.body ? (
+            <span style={{ ...bodyStyle, ...(expanded ? { WebkitLineClamp: 'unset' } : {}) }}>
               {row.body}
             </span>
           ) : null}
         </button>
-
-        <span style={metaStyle}>
-          <span>{formatRelativeTime(row.createdAt, locale)}</span>
-          {row.tags.slice(0, 3).map((tag) => (
-            <span key={tag} style={{ color: 'var(--nx-text-muted, #6b7784)' }}>
-              #{tag}
-            </span>
-          ))}
-        </span>
-
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        {row.tags.length ? (
+          <span style={tagsStyle}>
+            {row.tags.slice(0, 3).map((tag) => (
+              <span key={tag} style={tagStyle}>
+                {tag}
+              </span>
+            ))}
+          </span>
+        ) : null}
+      </div>
+      <div style={metaStyle}>
+        {sourceLabel ? <span style={sourceStyle}>{sourceLabel}</span> : null}
+        <span>{formatRelativeTime(row.createdAt, locale)}</span>
+        <button
+          type="button"
+          disabled={busy || (!unread && !canUnmark)}
+          style={linkButtonStyle}
+          onClick={onToggleRead}
+        >
+          {unread ? t('notifications.markRead') : t('notifications.markUnread')}
+        </button>
+      </div>
+      {actions.length ? (
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginLeft: 36, marginTop: 4 }}>
           {actions.map((action) => (
             <button
               key={action.id}
@@ -229,17 +296,8 @@ export function NotificationRow({
               {action.label}
             </button>
           ))}
-          <button
-            type="button"
-            disabled={busy || (!unread && !canUnmark)}
-            style={{ ...actionStyle, borderColor: 'var(--nx-border, #2a333d)' }}
-            onClick={onToggleRead}
-          >
-            {unread ? t('notifications.markRead') : t('notifications.markUnread')}
-          </button>
         </div>
-      </div>
+      ) : null}
     </article>
   );
 }
-

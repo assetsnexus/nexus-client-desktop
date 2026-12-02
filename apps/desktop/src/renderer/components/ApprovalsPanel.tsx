@@ -291,6 +291,30 @@ export function ApprovalsPanel() {
     void bridge.openExternal(`${portalUrl.replace(/\/+$/, '')}/user/ai-employees/approvals`);
   }, [portalUrl]);
 
+  const revokeGrant = useCallback(
+    async (grant: CommandGrant) => {
+      if (!client) return;
+      setBusyId(grant.grantId);
+      setNotice(null);
+      try {
+        const res = (await client.send('anx.ai-agents.command-grants.revoke', {
+          grantId: grant.grantId,
+        })) as CommandResult;
+        if (res.ok) {
+          setNotice(t('approvals.rejected'));
+          await load();
+        } else {
+          setError(res.message || t('approvals.actionFailed'));
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : t('approvals.actionFailed'));
+      } finally {
+        setBusyId(null);
+      }
+    },
+    [client, load, t],
+  );
+
   // While the identity/connection resolves, show the loading state rather than
   // flashing the signed-out message.
   if (loading) {
@@ -412,11 +436,30 @@ export function ApprovalsPanel() {
                     {grant.createdAt ? <span>{formatDate(grant.createdAt)}</span> : null}
                   </div>
                   {portalUrl ? (
-                    <button type="button" style={reviewLink} onClick={reviewGrants}>
-                      {t('approvals.grants.review')}
-                    </button>
+                    <div style={actions}>
+                      <button
+                        type="button"
+                        style={rejectButton}
+                        disabled={busyId === grant.grantId}
+                        onClick={() => void revokeGrant(grant)}
+                      >
+                        {t('approvals.pending.reject')}
+                      </button>
+                      <button type="button" style={reviewLink} onClick={reviewGrants}>
+                        {t('approvals.grants.review')}
+                      </button>
+                    </div>
                   ) : (
-                    <p style={muted}>{t('approvals.grants.reviewUnavailable')}</p>
+                    <div style={actions}>
+                      <button
+                        type="button"
+                        style={rejectButton}
+                        disabled={busyId === grant.grantId}
+                        onClick={() => void revokeGrant(grant)}
+                      >
+                        {t('approvals.pending.reject')}
+                      </button>
+                    </div>
                   )}
                 </article>
               ))
