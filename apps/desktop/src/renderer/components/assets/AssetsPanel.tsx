@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { bridge, callBridge } from '../../bridge.js';
-import { deriveAssetBadge, type AssetBadge } from '@nexus/asset-control';
+import type { AssetStatusSummary } from '@nexus/asset-control';
+import { AssetStatusPill, type AssetStatusRowLike } from './AssetStatusPill.js';
 import { immediateThumbnailSrc, type BlueprintLike } from './thumbnails.js';
 
 type AssetRow = {
@@ -11,11 +12,19 @@ type AssetRow = {
   status?: string;
   registrationStatus?: string;
   hosting?: { mode?: string };
+  primaryRegistryId?: string;
+  lastHeartbeat?: number | string | null;
+  runtime?: {
+    activeSide?: string;
+    edgeLastHeartbeatAt?: number | string | null;
+    twinLastHeartbeatAt?: number | string | null;
+  };
   runtimeState?: {
     activeSide?: string;
     edgeLastHeartbeatAt?: number | string | null;
     twinLastHeartbeatAt?: number | string | null;
   };
+  selfDowntime?: { schedules?: Array<{ returnedAt?: string | null; shutdownAt?: string; latestWakeAt?: string; reason?: string }> };
 };
 
 type ListResult = {
@@ -28,18 +37,10 @@ type ListResult = {
 type ViewMode = 'list' | 'cards';
 
 const VIEW_KEY = 'anx.assets.view';
-const BADGE_RANK: Record<AssetBadge, number> = { green: 0, blue: 1, gray: 2 };
-const BADGE_COLOR: Record<AssetBadge, string> = {
-  green: '#28a745',
-  blue: '#2d7dff',
-  gray: '#6b7280',
-};
-
-/** blueprintId -> resolved thumbnail URL (or null when none). */
-const thumbnailCache = new Map<string, string | null>();
+const EDGE_FRESH_MS = 3 * 60 * 1000;
 
 function toMs(value: number | string | null | undefined): number | null {
-  if (typeof value === 'number') return value;
+  if (typeof value === 'number') return Number.isFinite(value) ? value : null;
   if (typeof value === 'string') {
     const ms = Date.parse(value);
     return Number.isFinite(ms) ? ms : null;
@@ -47,25 +48,15 @@ function toMs(value: number | string | null | undefined): number | null {
   return null;
 }
 
-function badgeFor(row: AssetRow): AssetBadge {
-  return deriveAssetBadge({
-    hostingMode: (row.hosting?.mode as 'edge' | 'registry_hosted' | 'virtual' | undefined) ?? null,
-    registrationStatus:
-      (row.registrationStatus as 'unregistered' | 'pending' | 'registered' | undefined) ?? null,
-    status:
-      (row.status as 'pre-registered' | 'registered' | 'online' | 'offline' | 'error' | undefined) ??
-      null,
-    runtimeState: row.runtimeState
-      ? {
-          activeSide: (row.runtimeState.activeSide as 'edge' | 'twin' | undefined) ?? null,
-          edgeLastHeartbeatAt: toMs(row.runtimeState.edgeLastHeartbeatAt),
-          twinLastHeartbeatAt: toMs(row.runtimeState.twinLastHeartbeatAt),
-        }
-      : null,
-    blueprintPlansEdge: row.hosting?.mode !== 'virtual',
-    now: Date.now(),
-  });
+function isEdgeOnline(row: AssetRow, summary: AssetStatusSummary | undefined): boolean {
+  if (summary?.edge?.online != null) return summary.edge.online;
+  const runtime = row.runtime || row.runtimeState;
+  const at = toMs(runtime?.edgeLastHeartbeatAt ?? row.lastHeartbeat);
+  return at != null && Date.now() - at <= EDGE_FRESH_MS;
 }
+
+/** blueprintId -> resolved thumbnail URL (or null when none). */
+const thumbnailCache = new Map<string, string | null>();
 
 async function resolveThumbnails(blueprintIds: string[]): Promise<Record<string, string | null>> {
   const out: Record<string, string | null> = {};
@@ -119,6 +110,7 @@ export function AssetsPanel({ onOpenDetail }: AssetsPanelProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [thumbnails, setThumbnails] = useState<Record<string, string | null>>({});
+  const [statusById, setStatusById] = useState<Record<string, AssetStatusSummary>>({});
   const [view, setView] = useState<ViewMode>(() => {
     try {
       return localStorage.getItem(VIEW_KEY) === 'cards' ? 'cards' : 'list';
@@ -146,6 +138,31 @@ export function AssetsPanel({ onOpenDetail }: AssetsPanelProps) {
     } else {
       const list = Array.isArray(body.instances) ? body.instances : [];
       setRows(list);
+      const ids = [...new Set(list.map((r) => String(r.id || r._id || '')).filter(Boolean))];
+      if (ids.length) {
+        const next: Record<string, AssetStatusSummary> = {};
+        try {
+          const statusRes = await callBridge<ListResult>(
+            bridge,
+            'sendCommand',
+            { ok: false, responseCode: 0, responseObject: null },
+            'anx.asset.instance.status-summary',
+            { assetInstanceIds: ids },
+          );
+          const statusRows =
+            statusRes.responseCode === 200
+              ? ((statusRes.responseObject as { instances?: AssetStatusSummary[] } | null)?.instances || [])
+              : [];
+          for (const row of statusRows) {
+            if (row?.assetInstanceId) next[row.assetInstanceId] = row;
+          }
+        } catch {
+          /* fall back to the instance row */
+        }
+        setStatusById(next);
+      } else {
+        setStatusById({});
+      }
       const blueprintIds = [...new Set(list.map((r) => String(r.blueprintId || '')).filter(Boolean))];
       if (blueprintIds.length) {
         void resolveThumbnails(blueprintIds)
@@ -169,14 +186,16 @@ export function AssetsPanel({ onOpenDetail }: AssetsPanelProps) {
     }
   };
 
-  // Twin online (green) first, then blue, then gray; name as the tie-break.
+  // Online edges first, then stale/off, name as the tie-break.
   const sorted = useMemo(() => {
     return [...rows].sort((a, b) => {
-      const rank = BADGE_RANK[badgeFor(a)] - BADGE_RANK[badgeFor(b)];
+      const aId = String(a.id || a._id || '');
+      const bId = String(b.id || b._id || '');
+      const rank = Number(isEdgeOnline(b, statusById[bId])) - Number(isEdgeOnline(a, statusById[aId]));
       if (rank !== 0) return rank;
       return String(a.name || a.id || '').localeCompare(String(b.name || b.id || ''));
     });
-  }, [rows]);
+  }, [rows, statusById]);
 
   const open = (row: AssetRow) => {
     const id = String(row.id || row._id || '');
@@ -237,7 +256,6 @@ export function AssetsPanel({ onOpenDetail }: AssetsPanelProps) {
         >
           {sorted.map((row) => {
             const id = String(row.id || row._id || '');
-            const badge = badgeFor(row);
             const thumb = thumbFor(row);
             return (
               <button
@@ -280,16 +298,12 @@ export function AssetsPanel({ onOpenDetail }: AssetsPanelProps) {
                   )}
                 </div>
                 <div style={{ padding: '8px 10px', display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span
-                    title={badge}
-                    style={{ width: 10, height: 10, borderRadius: '50%', background: BADGE_COLOR[badge], flexShrink: 0 }}
-                  />
                   <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {row.name || id}
                   </span>
-                  <span style={{ fontSize: 11, color: 'var(--nx-muted, #8b9bb0)' }}>
-                    {row.registrationStatus || row.status || ''}
-                  </span>
+                </div>
+                <div style={{ padding: '0 10px 8px' }}>
+                  <AssetStatusPill summary={statusById[id]} row={row as unknown as AssetStatusRowLike} layout="stacked" />
                 </div>
               </button>
             );
@@ -299,7 +313,6 @@ export function AssetsPanel({ onOpenDetail }: AssetsPanelProps) {
         <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
           {sorted.map((row) => {
             const id = String(row.id || row._id || '');
-            const badge = badgeFor(row);
             const thumb = thumbFor(row);
             return (
               <li key={id}>
@@ -345,16 +358,10 @@ export function AssetsPanel({ onOpenDetail }: AssetsPanelProps) {
                       <span style={{ fontSize: 16, opacity: 0.4 }}>▦</span>
                     )}
                   </span>
-                  <span
-                    title={badge}
-                    style={{ width: 10, height: 10, borderRadius: '50%', background: BADGE_COLOR[badge], flexShrink: 0 }}
-                  />
                   <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {row.name || id}
                   </span>
-                  <span style={{ fontSize: 11, color: 'var(--nx-muted, #8b9bb0)' }}>
-                    {row.registrationStatus || row.status || ''}
-                  </span>
+                  <AssetStatusPill summary={statusById[id]} row={row as unknown as AssetStatusRowLike} layout="bar" />
                 </button>
               </li>
             );

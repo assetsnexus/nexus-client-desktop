@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { bridge, callBridge, hasBridgeMethod } from '../../bridge.js';
-import { createAvatarResolver, deriveAssetBadge, type AssetBadge } from '@nexus/asset-control';
+import { createAvatarResolver } from '@nexus/asset-control';
+import { AssetStatusPill, type AssetStatusRowLike } from './AssetStatusPill.js';
 import { createDesktopAssetSession } from './desktop-session.js';
 import { immediateThumbnailSrc, type BlueprintLike } from './thumbnails.js';
 
@@ -60,7 +61,7 @@ type CommandResult = {
   message?: string;
 };
 
-const BADGE_COLOR: Record<AssetBadge, string> = {
+const BADGE_COLOR: Record<'green' | 'blue' | 'gray', string> = {
   green: '#28a745',
   blue: '#2d7dff',
   gray: '#6b7280',
@@ -90,27 +91,6 @@ function toMs(value: unknown): number | null {
     return Number.isFinite(ms) ? ms : null;
   }
   return null;
-}
-
-function badgeFor(instance: Instance | null): AssetBadge {
-  if (!instance) return 'gray';
-  return deriveAssetBadge({
-    hostingMode: (instance.hosting?.mode as 'edge' | 'registry_hosted' | 'virtual' | undefined) ?? null,
-    registrationStatus:
-      (instance.registrationStatus as 'unregistered' | 'pending' | 'registered' | undefined) ?? null,
-    status:
-      (instance.status as 'pre-registered' | 'registered' | 'online' | 'offline' | 'error' | undefined) ??
-      null,
-    runtimeState: (instance.runtime || instance.runtimeState)
-      ? {
-          activeSide: ((instance.runtime || instance.runtimeState)!.activeSide as 'edge' | 'twin' | undefined) ?? null,
-          edgeLastHeartbeatAt: toMs((instance.runtime || instance.runtimeState)!.edgeLastHeartbeatAt),
-          twinLastHeartbeatAt: toMs((instance.runtime || instance.runtimeState)!.twinLastHeartbeatAt),
-        }
-      : null,
-    blueprintPlansEdge: instance.hosting?.mode !== 'virtual',
-    now: Date.now(),
-  });
 }
 
 function initials(name: string): string {
@@ -266,7 +246,6 @@ export function AssetDetailPanel({
       }),
     [],
   );
-  const badge = badgeFor(instance);
   const runtime = instance?.runtime || instance?.runtimeState || null;
 
   const load = useCallback(async () => {
@@ -498,7 +477,7 @@ export function AssetDetailPanel({
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <StatusDot status={badge} />
+            <AssetStatusPill row={instance as unknown as AssetStatusRowLike} layout="bar" />
             {editingName ? (
               <input
                 autoFocus

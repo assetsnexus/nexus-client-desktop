@@ -403,6 +403,142 @@ type AssetBadgeInput = {
 };
 declare function deriveAssetBadge(input: AssetBadgeInput): AssetBadge;
 
+/**
+ * Split-face asset status for list surfaces.
+ *
+ * The left face is the registry (twin) liveness; the right face is the edge
+ * heartbeat. The edge face is the important one: it says whether the machine is
+ * actually talking to us, and when it is not, why (scheduled downtime,
+ * unscheduled outage, registry offline, not registered yet, active alerts).
+ *
+ * Pure and framework-free so the portal, the Nexus app, the desktop app and
+ * partner SDK consumers all render the same status.
+ */
+type AssetStatusTone = 'ok' | 'warn' | 'error' | 'unknown';
+type AssetRegistryHealth = 'online' | 'stale' | 'offline' | 'unknown';
+type AssetOffReason = 'scheduled' | 'unscheduled' | 'registry_offline' | 'registry_stale' | 'not_registered' | 'never_connected' | 'error_alerts' | null;
+interface AssetStatusSignals {
+    hostingMode?: 'edge' | 'registry_hosted' | 'virtual' | null;
+    registrationStatus?: 'unregistered' | 'pending' | 'registered' | null;
+    status?: 'pre-registered' | 'registered' | 'online' | 'offline' | 'error' | null;
+    /** Edge heartbeat only. Registry-twin heartbeats are not edge heartbeats. */
+    edgeLastHeartbeatAt?: number | string | null;
+    twinLastHeartbeatAt?: number | string | null;
+    /** Registry node heartbeat (integration.lastHeartbeatAt), not the twin asset heartbeat. */
+    registryLastHeartbeatAt?: number | string | null;
+    registryLinked?: boolean;
+    activeAlerts?: number;
+    errorAlerts?: number;
+    scheduledOff?: boolean;
+    scheduledReason?: string | null;
+    scheduledUntil?: number | string | null;
+    now?: number;
+    /** Edge heartbeat online window (default 3 min). */
+    edgeFreshMs?: number;
+    /** Registry heartbeat online window (default 3 min). */
+    registryFreshMs?: number;
+    /** Registry heartbeat stale window (default 15 min). */
+    registryStaleMs?: number;
+}
+interface AssetStatusFace {
+    tone: AssetStatusTone;
+    label: string;
+    detail: string;
+    /** Number of standing alerts behind the label (edge face only). */
+    alertCount?: number;
+    /** Label without the alert suffix, for rendering the count as a link. */
+    labelPrefix?: string;
+    /** The alert suffix itself, e.g. "2 alerts". */
+    alertLabel?: string;
+}
+interface AssetSplitFaceStatus {
+    registry: AssetStatusFace;
+    edge: AssetStatusFace;
+    tone: AssetStatusTone;
+    offReason: AssetOffReason;
+    edgeAgeMs: number | null;
+    edgeOnline: boolean;
+    registryHealth: AssetRegistryHealth;
+    scheduledOff: boolean;
+}
+/** Raw batch payload from `anx.asset.instance.status-summary`. */
+interface AssetStatusSummary {
+    assetInstanceId: string;
+    name?: string | null;
+    blueprintId?: string | null;
+    hostingMode?: 'edge' | 'registry_hosted' | 'virtual' | null;
+    registrationStatus?: 'unregistered' | 'pending' | 'registered' | null;
+    status?: 'pre-registered' | 'registered' | 'online' | 'offline' | 'error' | null;
+    registry?: {
+        linked?: boolean;
+        id?: string | null;
+        health?: AssetRegistryHealth;
+        lastHeartbeatAt?: number | string | null;
+    } | null;
+    edge?: {
+        lastHeartbeatAt?: number | string | null;
+        ageMs?: number | null;
+        online?: boolean;
+    } | null;
+    scheduledOff?: boolean;
+    scheduledReason?: string | null;
+    scheduledUntil?: number | string | null;
+    activeAlerts?: number;
+    errorAlerts?: number;
+}
+declare const ASSET_EDGE_FRESH_MS: number;
+declare const ASSET_REGISTRY_FRESH_MS: number;
+declare const ASSET_REGISTRY_STALE_MS: number;
+/** Minimal instance shape shared by the portal, app and desktop list rows. */
+interface AssetInstanceStatusLike {
+    hosting?: {
+        mode?: string | null;
+        registryId?: string | null;
+    } | null;
+    primaryRegistryId?: string | null;
+    registrationStatus?: 'unregistered' | 'pending' | 'registered' | null;
+    status?: 'pre-registered' | 'registered' | 'online' | 'offline' | 'error' | null;
+    lastHeartbeat?: number | string | null;
+    runtime?: {
+        edgeLastHeartbeatAt?: number | string | null;
+        twinLastHeartbeatAt?: number | string | null;
+    } | null;
+    runtimeState?: {
+        edgeLastHeartbeatAt?: number | string | null;
+        twinLastHeartbeatAt?: number | string | null;
+    } | null;
+    selfDowntime?: {
+        schedules?: Array<{
+            returnedAt?: string | null;
+            shutdownAt?: string;
+            latestWakeAt?: string;
+            reason?: string;
+        }>;
+    } | null;
+}
+interface AssetInstanceStatusOptions {
+    alerts?: Array<{
+        resolvedAt?: unknown;
+        severity?: string;
+        state?: string;
+    }>;
+    now?: number;
+}
+/** "9s ago", "3m ago", "2h ago", "4d ago"; "never" when there is no timestamp. */
+declare function formatAssetAge(ms: number | null | undefined): string;
+/**
+ * Derive the split-face status from cached signals. No network calls.
+ */
+declare function deriveAssetSplitFace(signals?: AssetStatusSignals): AssetSplitFaceStatus;
+/** Map the batch command payload to the pure signals. */
+declare function deriveAssetStatusFromSummary(summary: AssetStatusSummary, now?: number): AssetSplitFaceStatus;
+/**
+ * Derive the split-face status from a cached list row (no status-summary
+ * command). Useful as an immediate fallback and for clients that only hold the
+ * instance list.
+ */
+declare function deriveAssetSplitFaceFromInstance(instance: AssetInstanceStatusLike | null | undefined, options?: AssetInstanceStatusOptions): AssetSplitFaceStatus;
+
 /** Browser `fetch` adapter for the asset node (CORS allows any origin). */
 declare function createBrowserFetch(): EdgeFetch;
 /** Browser `WebSocket` adapter for the metrics/control sockets. */
@@ -449,4 +585,4 @@ type AvatarResolver = {
  */
 declare function createAvatarResolver(options: AvatarResolverOptions): AvatarResolver;
 
-export { type AssetBadge, type AssetBadgeInput, type AssetInstanceLike, type AssetMetricsClient, type AssetSession, type AssetSessionOptions, type AvatarCache, type AvatarResolver, type AvatarResolverOptions, type AvatarSlot, type CameraEntry, type CameraStreamClient, type CertChallenge, type CommandResult, type CommandSender, type ConnectStep, type ControlAction, type ControlCatalog, type ControlEvent, DEFAULT_KEYBOARD_KEYS, type EdgeFetch, type GamepadSource, type GamepadSourceOptions, type KeyboardSource, type KeyboardSourceOptions, type MetricCategory, type OperationMode, type RouteCandidate, type RouteErrorKind, type RoutingMode, type SessionCache, type SessionPhase, type SessionRecord, type SessionSnapshot, type SocketFactory, type SocketLike, VIRTUAL_CONTROLLER_DEFINITIONS, type VirtualControllerDefinition, type VirtualPadMode, type VirtualPadState, categorizeMetric, collectEdgeUrls, createAssetMetricsClient, createAssetSession, createAvatarCache, createAvatarResolver, createBrowserFetch, createBrowserSocket, createCameraStreamClient, createGamepadSource, createKeyboardSource, createSessionCache, deriveAssetBadge, emptyPadState, groupMetricsByCategory, padStateToEvents };
+export { ASSET_EDGE_FRESH_MS, ASSET_REGISTRY_FRESH_MS, ASSET_REGISTRY_STALE_MS, type AssetBadge, type AssetBadgeInput, type AssetInstanceLike, type AssetInstanceStatusLike, type AssetInstanceStatusOptions, type AssetMetricsClient, type AssetOffReason, type AssetRegistryHealth, type AssetSession, type AssetSessionOptions, type AssetSplitFaceStatus, type AssetStatusFace, type AssetStatusSignals, type AssetStatusSummary, type AssetStatusTone, type AvatarCache, type AvatarResolver, type AvatarResolverOptions, type AvatarSlot, type CameraEntry, type CameraStreamClient, type CertChallenge, type CommandResult, type CommandSender, type ConnectStep, type ControlAction, type ControlCatalog, type ControlEvent, DEFAULT_KEYBOARD_KEYS, type EdgeFetch, type GamepadSource, type GamepadSourceOptions, type KeyboardSource, type KeyboardSourceOptions, type MetricCategory, type OperationMode, type RouteCandidate, type RouteErrorKind, type RoutingMode, type SessionCache, type SessionPhase, type SessionRecord, type SessionSnapshot, type SocketFactory, type SocketLike, VIRTUAL_CONTROLLER_DEFINITIONS, type VirtualControllerDefinition, type VirtualPadMode, type VirtualPadState, categorizeMetric, collectEdgeUrls, createAssetMetricsClient, createAssetSession, createAvatarCache, createAvatarResolver, createBrowserFetch, createBrowserSocket, createCameraStreamClient, createGamepadSource, createKeyboardSource, createSessionCache, deriveAssetBadge, deriveAssetSplitFace, deriveAssetSplitFaceFromInstance, deriveAssetStatusFromSummary, emptyPadState, formatAssetAge, groupMetricsByCategory, padStateToEvents };

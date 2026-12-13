@@ -20,6 +20,9 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 // src/index.ts
 var index_exports = {};
 __export(index_exports, {
+  ASSET_EDGE_FRESH_MS: () => ASSET_EDGE_FRESH_MS,
+  ASSET_REGISTRY_FRESH_MS: () => ASSET_REGISTRY_FRESH_MS,
+  ASSET_REGISTRY_STALE_MS: () => ASSET_REGISTRY_STALE_MS,
   DEFAULT_KEYBOARD_KEYS: () => DEFAULT_KEYBOARD_KEYS,
   VIRTUAL_CONTROLLER_DEFINITIONS: () => VIRTUAL_CONTROLLER_DEFINITIONS,
   categorizeMetric: () => categorizeMetric,
@@ -35,7 +38,11 @@ __export(index_exports, {
   createKeyboardSource: () => createKeyboardSource,
   createSessionCache: () => createSessionCache,
   deriveAssetBadge: () => deriveAssetBadge,
+  deriveAssetSplitFace: () => deriveAssetSplitFace,
+  deriveAssetSplitFaceFromInstance: () => deriveAssetSplitFaceFromInstance,
+  deriveAssetStatusFromSummary: () => deriveAssetStatusFromSummary,
   emptyPadState: () => emptyPadState,
+  formatAssetAge: () => formatAssetAge,
   groupMetricsByCategory: () => groupMetricsByCategory,
   padStateToEvents: () => padStateToEvents
 });
@@ -1029,6 +1036,246 @@ function deriveAssetBadge(input) {
   return "gray";
 }
 
+// src/status.ts
+var ASSET_EDGE_FRESH_MS = 3 * 60 * 1e3;
+var ASSET_REGISTRY_FRESH_MS = 3 * 60 * 1e3;
+var ASSET_REGISTRY_STALE_MS = 15 * 60 * 1e3;
+function toMs(value) {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value === "string") {
+    const ms = Date.parse(value);
+    return Number.isFinite(ms) ? ms : null;
+  }
+  return null;
+}
+function formatAssetAge(ms) {
+  if (ms == null || !Number.isFinite(ms)) return "never";
+  const s = Math.max(0, Math.round(ms / 1e3));
+  if (s < 60) return `${s}s ago`;
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m}m ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.round(h / 24)}d ago`;
+}
+function plural(n, one, many) {
+  return `${n} ${n === 1 ? one : many}`;
+}
+function registryFace(linked, health, ageMs) {
+  if (!linked) {
+    return { tone: "unknown", label: "No registry", detail: "No Assets Registry is linked to this asset" };
+  }
+  if (health === "online") {
+    return { tone: "ok", label: "Registry online", detail: `Registry heartbeat ${formatAssetAge(ageMs)}` };
+  }
+  if (health === "stale") {
+    return { tone: "warn", label: "Registry stale", detail: `Last registry heartbeat ${formatAssetAge(ageMs)}` };
+  }
+  if (health === "offline") {
+    return { tone: "error", label: "Registry offline", detail: `Last registry heartbeat ${formatAssetAge(ageMs)}` };
+  }
+  return { tone: "unknown", label: "Registry unknown", detail: "No registry heartbeat reported yet" };
+}
+function edgeFace(input) {
+  const { edgeOnline, edgeAgeMs, offReason } = input;
+  if (input.errorAlerts > 0) {
+    const alertLabel = edgeOnline ? plural(input.errorAlerts, "alert", "alerts") : plural(input.errorAlerts, "error alert", "error alerts");
+    const labelPrefix = edgeOnline ? `Edge live \xB7 ${formatAssetAge(edgeAgeMs)}` : "Off";
+    return {
+      tone: "error",
+      label: `${labelPrefix} \xB7 ${alertLabel}`,
+      detail: `${plural(input.activeAlerts, "active alert", "active alerts")} reported by the registry` + (edgeOnline ? `; last edge heartbeat ${formatAssetAge(edgeAgeMs)}` : ""),
+      alertCount: input.errorAlerts,
+      labelPrefix,
+      alertLabel
+    };
+  }
+  if (edgeOnline) {
+    if (input.activeAlerts > 0) {
+      const alertLabel = plural(input.activeAlerts, "alert", "alerts");
+      const labelPrefix = `Edge live \xB7 ${formatAssetAge(edgeAgeMs)}`;
+      return {
+        tone: "warn",
+        label: `${labelPrefix} \xB7 ${alertLabel}`,
+        detail: `${plural(input.activeAlerts, "active warning alert", "active warning alerts")} reported by the registry`,
+        alertCount: input.activeAlerts,
+        labelPrefix,
+        alertLabel
+      };
+    }
+    return {
+      tone: "ok",
+      label: `Edge live \xB7 ${formatAssetAge(edgeAgeMs)}`,
+      detail: `Last edge heartbeat ${formatAssetAge(edgeAgeMs)}`
+    };
+  }
+  switch (offReason) {
+    case "scheduled": {
+      const until = toMs(input.scheduledUntil);
+      const reason = (input.scheduledReason || "").trim();
+      return {
+        tone: "warn",
+        label: "Off \xB7 scheduled",
+        detail: `Scheduled downtime${reason ? ` (${reason})` : ""}` + (until != null ? `; expected back ${new Date(until).toISOString()}` : "")
+      };
+    }
+    case "error_alerts":
+      return {
+        tone: "error",
+        label: `Off \xB7 ${plural(input.errorAlerts, "error alert", "error alerts")}`,
+        detail: `${plural(input.activeAlerts, "active alert", "active alerts")} reported by the registry`
+      };
+    case "not_registered":
+      return {
+        tone: "unknown",
+        label: "Off \xB7 not registered",
+        detail: "Register this asset before it can report an edge heartbeat"
+      };
+    case "registry_offline":
+      return {
+        tone: "error",
+        label: "Off \xB7 registry offline",
+        detail: "The registry twin is not heartbeating, so the edge cannot be reached through it"
+      };
+    case "registry_stale":
+      return {
+        tone: "warn",
+        label: "Off \xB7 registry stale",
+        detail: "The registry twin heartbeat is stale; the edge is not reporting either"
+      };
+    case "never_connected":
+      return {
+        tone: "unknown",
+        label: "Off \xB7 never connected",
+        detail: "This asset has never reported an edge heartbeat"
+      };
+    default:
+      return {
+        tone: "warn",
+        label: edgeAgeMs == null ? "Off \xB7 unscheduled" : `Off \xB7 unscheduled \xB7 ${formatAssetAge(edgeAgeMs)}`,
+        detail: edgeAgeMs == null ? "Unscheduled outage; no edge heartbeat reported" : `Unscheduled outage; last edge heartbeat ${formatAssetAge(edgeAgeMs)}`
+      };
+  }
+}
+function deriveAssetSplitFace(signals = {}) {
+  const now = signals.now ?? Date.now();
+  const edgeFreshMs = signals.edgeFreshMs ?? ASSET_EDGE_FRESH_MS;
+  const registryFreshMs = signals.registryFreshMs ?? ASSET_REGISTRY_FRESH_MS;
+  const registryStaleMs = signals.registryStaleMs ?? ASSET_REGISTRY_STALE_MS;
+  const edgeAt = toMs(signals.edgeLastHeartbeatAt);
+  const edgeAgeMs = edgeAt == null ? null : Math.max(0, now - edgeAt);
+  const edgeOnline = edgeAgeMs != null && edgeAgeMs <= edgeFreshMs;
+  const registryAt = toMs(signals.registryLastHeartbeatAt);
+  const registryLinked = signals.registryLinked ?? (registryAt != null || signals.hostingMode === "registry_hosted");
+  let registryHealth = "unknown";
+  let registryAgeMs = null;
+  if (registryLinked && registryAt != null) {
+    registryAgeMs = Math.max(0, now - registryAt);
+    registryHealth = registryAgeMs <= registryFreshMs ? "online" : registryAgeMs <= registryStaleMs ? "stale" : "offline";
+  }
+  const registered = signals.registrationStatus === "registered" || signals.status === "online";
+  const scheduledOff = signals.scheduledOff === true;
+  const activeAlerts = Math.max(0, signals.activeAlerts ?? 0);
+  const errorAlerts = Math.max(0, signals.errorAlerts ?? 0);
+  let offReason = null;
+  if (!edgeOnline) {
+    if (scheduledOff) offReason = "scheduled";
+    else if (errorAlerts > 0) offReason = "error_alerts";
+    else if (!registered) offReason = "not_registered";
+    else if (registryHealth === "offline") offReason = "registry_offline";
+    else if (registryHealth === "stale") offReason = "registry_stale";
+    else if (edgeAt == null) offReason = "never_connected";
+    else offReason = "unscheduled";
+  }
+  const registry = registryFace(registryLinked, registryHealth, registryAgeMs);
+  if (signals.hostingMode === "virtual" && !edgeOnline) {
+    const edge2 = {
+      tone: "unknown",
+      label: "No edge (virtual)",
+      detail: "This asset runs on the registry twin only"
+    };
+    const tone2 = registry.tone === "ok" ? "ok" : registry.tone === "unknown" ? "unknown" : registry.tone;
+    return {
+      registry,
+      edge: edge2,
+      tone: tone2,
+      offReason: null,
+      edgeAgeMs: null,
+      edgeOnline: false,
+      registryHealth,
+      scheduledOff: false
+    };
+  }
+  const edge = edgeFace({
+    edgeOnline,
+    edgeAgeMs,
+    offReason,
+    scheduledReason: signals.scheduledReason,
+    scheduledUntil: signals.scheduledUntil,
+    errorAlerts,
+    activeAlerts
+  });
+  let tone = "unknown";
+  if (edge.tone === "error") tone = "error";
+  else if (edge.tone === "warn" || registry.tone === "warn") tone = "warn";
+  else if (edge.tone === "ok") tone = registry.tone === "error" ? "warn" : "ok";
+  else tone = registry.tone === "error" ? "error" : "unknown";
+  return {
+    registry,
+    edge,
+    tone,
+    offReason,
+    edgeAgeMs,
+    edgeOnline,
+    registryHealth,
+    scheduledOff
+  };
+}
+function deriveAssetStatusFromSummary(summary, now = Date.now()) {
+  return deriveAssetSplitFace({
+    hostingMode: summary.hostingMode ?? null,
+    registrationStatus: summary.registrationStatus ?? null,
+    status: summary.status ?? null,
+    edgeLastHeartbeatAt: summary.edge?.lastHeartbeatAt ?? null,
+    registryLastHeartbeatAt: summary.registry?.lastHeartbeatAt ?? null,
+    registryLinked: summary.registry?.linked,
+    activeAlerts: summary.activeAlerts,
+    errorAlerts: summary.errorAlerts,
+    scheduledOff: summary.scheduledOff,
+    scheduledReason: summary.scheduledReason,
+    scheduledUntil: summary.scheduledUntil,
+    now
+  });
+}
+function deriveAssetSplitFaceFromInstance(instance, options = {}) {
+  const now = options.now ?? Date.now();
+  const runtime = instance?.runtime || instance?.runtimeState || null;
+  const schedules = instance?.selfDowntime?.schedules;
+  const open = Array.isArray(schedules) ? schedules.find((row) => row && !row.returnedAt) : null;
+  const shutdownMs = open ? toMs(open.shutdownAt) : null;
+  const latestWakeMs = open ? toMs(open.latestWakeAt) : null;
+  const scheduledOff = !!open && (shutdownMs == null || now >= shutdownMs) && (latestWakeMs == null || now <= latestWakeMs);
+  const active = (options.alerts || []).filter((a) => a && !a.resolvedAt);
+  const errorAlerts = active.filter((a) => {
+    const sev = String(a.severity || a.state || "").toLowerCase();
+    return sev === "critical" || sev === "error";
+  }).length;
+  return deriveAssetSplitFace({
+    hostingMode: instance?.hosting?.mode ?? null,
+    registrationStatus: instance?.registrationStatus ?? null,
+    status: instance?.status ?? null,
+    edgeLastHeartbeatAt: runtime?.edgeLastHeartbeatAt ?? instance?.lastHeartbeat ?? null,
+    registryLastHeartbeatAt: runtime?.twinLastHeartbeatAt ?? null,
+    registryLinked: !!(instance?.primaryRegistryId || instance?.hosting?.registryId),
+    activeAlerts: active.length,
+    errorAlerts,
+    scheduledOff,
+    scheduledReason: scheduledOff ? open?.reason ?? null : null,
+    scheduledUntil: scheduledOff ? open?.latestWakeAt ?? null : null,
+    now
+  });
+}
+
 // src/transport/browser.ts
 function createBrowserFetch() {
   return async (url, init) => {
@@ -1179,6 +1426,9 @@ function createAvatarResolver(options) {
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
+  ASSET_EDGE_FRESH_MS,
+  ASSET_REGISTRY_FRESH_MS,
+  ASSET_REGISTRY_STALE_MS,
   DEFAULT_KEYBOARD_KEYS,
   VIRTUAL_CONTROLLER_DEFINITIONS,
   categorizeMetric,
@@ -1194,7 +1444,11 @@ function createAvatarResolver(options) {
   createKeyboardSource,
   createSessionCache,
   deriveAssetBadge,
+  deriveAssetSplitFace,
+  deriveAssetSplitFaceFromInstance,
+  deriveAssetStatusFromSummary,
   emptyPadState,
+  formatAssetAge,
   groupMetricsByCategory,
   padStateToEvents
 });
