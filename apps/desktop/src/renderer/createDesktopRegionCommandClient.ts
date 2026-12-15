@@ -10,6 +10,10 @@ import { createRegionCommandClient } from '@nexus/chat-react';
 import type { RegionCommandClientOptions } from '@nexus/chat-react';
 import { createDesktopCommandCryptoAdapter } from './command-crypto-adapter.js';
 
+// Publish the device key once per user per process (the adapter is rebuilt per
+// client, but the key is stable).
+const publishedUsers = new Set<string>();
+
 function isEnabled(userId: string | null | undefined): boolean {
   try {
     const key = userId ? `anx_command_crypto_mode:${userId}` : 'anx_command_crypto_mode';
@@ -34,7 +38,11 @@ export function createDesktopRegionCommandClient(
     return (result as { data?: unknown })?.data ?? result;
   };
   const crypto = createDesktopCommandCryptoAdapter({ sendPlain, userId });
-  crypto.publish().catch(() => undefined);
+  const publishKey = userId || 'anon';
+  if (!publishedUsers.has(publishKey)) {
+    publishedUsers.add(publishKey);
+    crypto.publish().catch(() => publishedUsers.delete(publishKey));
+  }
 
   return createRegionCommandClient({ ...opts, crypto });
 }
