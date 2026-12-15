@@ -848,6 +848,61 @@ type BrowserCallRuntimeOptions = {
 };
 
 /**
+ * Client-side E2E (`client_v1`) room crypto.
+ *
+ * The client generates a P-256 device keypair, publishes the public key, and
+ * wraps the per-room key for each member device via ECDH. The server stores the
+ * public keys and the wrapped keys; it never sees the room key.
+ *
+ * Wire (wrapped key): `base64url(ephemeralSpki || iv || tag || ct)`.
+ * Message payload: `{ encrypted: true, keyScope: 'client', ciphertext, iv, authTag }`.
+ */
+type StoredDeviceKey = {
+    deviceId: string;
+    algorithm: 'p256';
+    /** base64url SPKI. */
+    publicKey: string;
+    /** Private key JWK (never leaves the client). */
+    privateKeyJwk: JsonWebKey;
+};
+type RoomCryptoStore = {
+    loadDeviceKey(): Promise<StoredDeviceKey | null>;
+    saveDeviceKey(key: StoredDeviceKey): Promise<void>;
+    loadRoomKey(roomId: string): Promise<string | null>;
+    saveRoomKey(roomId: string, key: string | null): Promise<void>;
+};
+type RoomCryptoClient = {
+    send(command: string, payload?: Record<string, unknown>): Promise<unknown>;
+};
+type RoomCrypto = {
+    ensureDeviceKey(): Promise<StoredDeviceKey>;
+    getRoomKey(roomId: string): Promise<string | null>;
+    upgradeRoom(roomId: string): Promise<void>;
+    downgradeRoom(roomId: string): Promise<void>;
+    encryptPayload(roomKey: string, plaintext: string): Promise<string>;
+    decryptPayload(roomKey: string, payload: string): Promise<string>;
+};
+/** Wrap a room key for one recipient device (P-256 ECDH + AES-GCM). */
+declare function wrapRoomKeyForDevice(roomKeyBase64: string, recipientPublicKeySpki: string): Promise<string>;
+/** Unwrap a room key with this device's private key. */
+declare function unwrapRoomKeyForDevice(wrapped: string, device: StoredDeviceKey): Promise<string>;
+/** Encrypt a room message body with the room key (client-scoped payload). */
+declare function encryptRoomPayload(roomKeyBase64: string, plaintext: string): Promise<string>;
+/** Decrypt a client-scoped room message body; a plaintext body is returned as-is. */
+declare function decryptRoomPayload(roomKeyBase64: string, payload: string): Promise<string>;
+/**
+ * localStorage-backed store for the room crypto. Suitable for browsers and
+ * Electron renderers; a host with a stronger store (OS keychain, IndexedDB)
+ * can implement `RoomCryptoStore` itself.
+ */
+declare function createWebRoomCryptoStore(prefix?: string): RoomCryptoStore;
+declare function createRoomCrypto(opts: {
+    client: RoomCryptoClient;
+    store: RoomCryptoStore;
+    deviceId?: string;
+}): RoomCrypto;
+
+/**
  * Structured context the host app sets on a chat turn.
  *
  * Optional. `projectId` is one field an app may set; it is not required.
@@ -1275,6 +1330,31 @@ declare function phaseFromPanel(panel: Pick<PanelState, 'streaming' | 'generatio
 declare function detectClientTimezone(): string | undefined;
 
 /**
+ * Commands the chat surface needs, grouped by capability.
+ *
+ * A host declares these on its OAuth2 app so the chat's features work. The
+ * `voice` group is TTS/STT (speak a turn, dictation, live STT); `chat`,
+ * `directory` and `files` cover the rest. A host that wants the whole surface
+ * can request `chatCommandsFor('chat', 'directory', 'voice', 'files')`.
+ *
+ * Keep this list in sync with the commands the chat actually sends: a missing
+ * command is a runtime "Command not allowed for this OAuth2 app grant".
+ */
+declare const CHAT_COMMAND_CAPABILITIES: {
+    /** Send and read conversations. */
+    readonly chat: readonly ["anx.communicate.conversations.list", "anx.communicate.conversations.create", "anx.communicate.conversations.get", "anx.communicate.conversations.messages.list", "anx.communicate.message.send", "anx.communicate.stream-init", "anx.communicate.client-tool.result"];
+    /** The agent/contact directory behind the "Message agent" and DM pickers. */
+    readonly directory: readonly ["anx.communicate.contacts.list", "anx.communicate.contacts.asset-agents.list", "anx.ai-agents.virtual-employees.list", "anx.ai-agents.virtual-employees.list-public"];
+    /** Text-to-speech and speech-to-text (speak a turn, dictation, live STT). */
+    readonly voice: readonly ["anx.inference.tts.create", "anx.inference.tts.voices.list", "anx.inference.stt.create", "anx.inference.stt.get", "anx.inference.stt.live-session.create", "anx.inference.stt.models.list", "anx.inference.workloads.get"];
+    /** Attachments upload into the user's Nexus storage. */
+    readonly files: readonly ["anx.file.upload-init", "anx.file.upload-complete", "anx.file.upload-complete-presign", "anx.storage.presign.put"];
+};
+type ChatCommandCapability = keyof typeof CHAT_COMMAND_CAPABILITIES;
+/** Flatten one or more capabilities into a de-duplicated command list. */
+declare function chatCommandsFor(...capabilities: ChatCommandCapability[]): string[];
+
+/**
  * Prompt-forwarding rail (framework-free).
  *
  * Any surface (canvas viewer, Nexus OAuth app, portal widget) can hand a prompt
@@ -1411,6 +1491,65 @@ declare function buildSurfacePageTools(options?: {
     bindings?: () => SurfaceBinding[];
     confirmSave?: (binding: SurfaceBinding) => Promise<boolean> | boolean;
 }): SurfacePageToolSource;
+
+/**
+ * CRM lead live surface (framework-free).
+ *
+ * The generic surface rail (`surface-binding.ts`) lets an open client view
+ * mirror backend commands as page tools: applying a change updates the UI live
+ * without persisting, and an explicit `surface_save` persists after the user
+ * confirms. Canvas is one consumer; this is the CRM lead consumer.
+ *
+ * The agent sees the *same* command names as the backend rail
+ * (`anx.crm.lead.update`, `anx.crm.lead.get`). The difference is only where the
+ * change lands: the live surface mutates the open lead detail view, the backend
+ * command writes immediately. `surfaceBindingContextNote()` teaches that
+ * overlap, so the agent can choose.
+ *
+ * The binding is deliberately field-scoped: `save()` sends only the fields that
+ * actually changed, so a live edit of `summary` never wholesale-replaces `tags`
+ * or `metadata` (the region's `lead.update` replaces those bags).
+ */
+
+/** Editable lead fields the live surface mirrors. */
+declare const CRM_LEAD_EDITABLE_FIELDS: readonly ["title", "summary", "priority", "expectedValue", "currency", "tags", "fitScore", "wave", "waveLabel", "primaryLanguage"];
+type CrmLeadEditableField = (typeof CRM_LEAD_EDITABLE_FIELDS)[number];
+type CrmLeadSurfaceSnapshot = {
+    leadId: string;
+    title?: string;
+    summary?: string;
+    priority?: 'low' | 'normal' | 'high' | 'urgent';
+    expectedValue?: number | null;
+    currency?: string;
+    tags?: string[];
+    fitScore?: number | null;
+    wave?: number | null;
+    waveLabel?: string | null;
+    primaryLanguage?: string | null;
+    /** Any extra read-only fields the host wants to expose to the agent. */
+    [key: string]: unknown;
+};
+type CrmLeadSurfaceOptions = {
+    leadId: string;
+    /** The lead as currently loaded in the detail view. */
+    lead: CrmLeadSurfaceSnapshot;
+    /** Send a command through the host's rail (region command envelope). */
+    sendCommand: (command: string, payload: Record<string, unknown>) => Promise<unknown>;
+    /** Called whenever the live draft changes, so the UI can re-render. */
+    onDraftChange?: (draft: CrmLeadSurfaceSnapshot) => void;
+    /** Called after a successful save with the persisted lead payload. */
+    onSaved?: (lead: unknown) => void;
+};
+/** Fields whose draft value differs from the saved snapshot. */
+declare function changedCrmLeadFields(saved: CrmLeadSurfaceSnapshot, draft: CrmLeadSurfaceSnapshot): Partial<CrmLeadSurfaceSnapshot>;
+/**
+ * Build a `SurfaceBinding` for one open CRM lead detail view.
+ *
+ * Register it with `registerSurfaceBinding()` on mount and call the returned
+ * cleanup on unmount. The host's chat page-tools source merges the binding's
+ * mirrored tools via `buildSurfacePageTools()`.
+ */
+declare function buildCrmLeadSurfaceBinding(options: CrmLeadSurfaceOptions): SurfaceBinding;
 
 /**
  * Resolves ordered stream endpoints + token from anx.communicate.stream-init.
@@ -1780,6 +1919,12 @@ type AudioModelListItem = {
     dataPolicyBadges: string[];
 };
 /** List entitled runnable STT/TTS models (`anx.inference.stt.models.list`). */
+type AudioModelsResult = {
+    models: AudioModelListItem[];
+    /** Platform default for the requested modality, resolved by the inference side. */
+    defaultModelId: string | null;
+};
+declare function listAudioModelsWithDefault(client: CommandClient$1, modality?: AudioModalityFilter): Promise<AudioModelsResult>;
 declare function listAudioModels(client: CommandClient$1, modality?: AudioModalityFilter): Promise<AudioModelListItem[]>;
 type SttCreateResult = {
     jobId: string;
@@ -1880,7 +2025,8 @@ type TtsPlaybackResult = {
  * Reuses backend 7-day chat-audio retention when `resultServeUrl` / `audioUrl` is returned.
  */
 declare function createAndPollTts(client: CommandClient$1, input: {
-    model: string;
+    /** Omit (or `default`) to let the inference resolve the platform default. */
+    model?: string | null;
     text: string;
     voice?: string | null;
     speed?: number | null;
@@ -3912,6 +4058,26 @@ declare function applySessionSummaryToPanel(panel: PanelState, summary: ChatSess
 /** Merge list-item fields onto an existing session row (portal host). */
 declare function mergeSessionRowWithListItem<T extends Record<string, unknown>>(row: T, listItem: Record<string, unknown>): T & ReturnType<typeof sessionBadgeFieldsFromSummary>;
 
+/**
+ * Merge per-node conversation lists into one client list.
+ *
+ * A user's conversations can live on several nodes (home region + hosted
+ * Spheres). The client fetches each node's list through the directory and
+ * merges them here: dedupe by `conversationId`, keep the freshest row, and sort
+ * newest-first. Pure so it is unit-tested without a transport.
+ */
+
+/** A row plus the epoch-ms timestamp the node reported for it. */
+type MergeableConversationRow = ChatSessionSummary & {
+    /** Epoch ms of the last activity; used for ordering. */
+    updatedAt?: number;
+};
+/**
+ * Merge several per-node lists into one, deduped by `conversationId` and sorted
+ * newest-first. Rows without an `updatedAt` sort last but are kept.
+ */
+declare function mergeConversationLists(lists: Array<Array<MergeableConversationRow>>): MergeableConversationRow[];
+
 type ActivityEventData = {
     conversationId: string;
     /** Persona org, or null for a private identity. Absent means the client refreshes every identity. */
@@ -5227,6 +5393,20 @@ declare function selectClientToolHandler(name: string, registered: Map<string, {
     descriptor: ChatToolDescriptor;
     handler: (args: unknown) => unknown;
 }>, pageTools: PageToolSource | null | undefined): ((args: Record<string, unknown>, context: PageToolExecuteContext) => unknown) | undefined;
+/**
+ * Merge several page-tool sources into one.
+ *
+ * Earlier sources win on a name collision; execution dispatches to the first
+ * source that can handle the tool. `afterResult` runs on every source that
+ * provides it (each decides whether the result is relevant), and `pointer`
+ * returns the first non-null pointer.
+ *
+ * Framework-free so the portal (`chat-vue2`), desktop (`chat-react`) and any SDK
+ * consumer can merge a host page source with live-surface sources without a
+ * second mechanism. The desktop's `chat-react` helper predates this one; new
+ * hosts should use this so the merge semantics stay identical.
+ */
+declare function mergePageToolSources(...sources: Array<PageToolSource | null | undefined>): PageToolSource | null;
 type NexusChat = {
     getState: () => ChatState;
     subscribe: (listener: Listener) => () => void;
@@ -5518,6 +5698,8 @@ type NexusChat = {
     downgradeRoomEncryption: (input: {
         roomId: string;
         targetMode: string;
+        /** Current plaintext room key (required by the server for client_v1 → server_group_v1). */
+        plainRoomKey?: string;
     }) => Promise<{
         roomId: string;
         encryptionMode: string;
@@ -6043,9 +6225,14 @@ type CreateNexusChatOptions = {
     cacheScope?: string | null;
     /** Initial turns fetched when a thread opens with no cache. Default 20. */
     historyInitialLimit?: number;
+    /**
+     * Client-side E2E (`client_v1`) room crypto. When set, a room send encrypts
+     * the body with the room key and a room read decrypts client-scoped bodies.
+     */
+    roomCrypto?: RoomCrypto;
 };
 declare function createNexusChat(opts: CreateNexusChatOptions): NexusChat;
 
 declare function assertAiDisclosureAlwaysOn(state: ChatState): void;
 
-export { AI_DISCLOSURE_REQUIRED, ALL_REASONING_EFFORT_LEVELS, type AccessCommandClient, type AccessDecision, type ActivityBarState, type ActivityConnectionStatus, type ActivityEvent, type ActivityEventData, type ActivitySubscribeOptions, type AgentAccessClient, AgentAccessCommandError, type AgentAccessTarget, type AgentRunOrigin, type AgentRunPlan, type AgentRunPlanStep, type AgentRunStatus, type AgentRunSummary, type AgentRunTask, type AgentRunTaskStatus, type AgentSource, type AiDispatchSummary, type AppRouteContext, type AudioModalityFilter, type AudioModalityTransport, type AudioModelListItem, type AvailableChatModel, type AvatarValidationStatus, BrowserCallRuntime, type BrowserCallRuntimeOptions, BrowserCallSession, CHAT_CACHE_KEY_PREFIX, CHAT_CONVERSATION_ATTACHMENT_TTL_MS, COMPUTE_TIER_META, CONTACT_BANNED_CODE, CONVERSATIONS_LIST_ACCEPTS_VIRTUAL_EMPLOYEE_ID, type CachedConversationList, type CachedConversationListItem, type CachedThreadSkeleton, type CachedTurnSkeleton, type CallBannerView, type CallInProgressState, type ChatAttachmentEncryptionTier, type ChatAttachmentFileLike, type ChatAttachmentReject, type ChatAttachmentRejectReason, type ChatAttachmentRetentionPolicy, type ChatBillingIssueCode, type ChatBillingIssueState, type ChatCacheAdapter, type ChatCacheKeyParts, type ChatCacheStats, ChatCacheStore, type ChatCacheStoreOptions, type ChatClientToolAccess, type ChatContact, type ChatContextSnapshot, type ChatCreditsState, type ChatDeliveryStatus, type ChatExecutionMode, type ChatFeatures, type ChatFileDestination, type ChatFileUploadOpts, type ChatHooks, type ChatModeChangedEvent, type ChatModelOverride, type ChatPickerModelFields, type ChatPromptForwarder, type ChatPromptRequest, type ChatPromptTarget, type ChatRoomDetail, type ChatRoomLeaveAction, type ChatRoomOrchestration, type ChatRoomParticipant, type ChatRoomParticipantAiConfig, type ChatRoomPresence, type ChatRoomSummary, type ChatSendOutcomeCode, type ChatSessionSummary, type ChatSpendLimitsState, type ChatState, type ChatThrottleState, type ChatToolDescriptor, type ChatToolRun, type ChatToolRunStatus, type ChatTransport, type ChatTurn, type ChatUsageSnapshot, type ChatVoiceCallSession, type ChatVoiceMessageFields, type ClientToolAccess, type ClientToolFunctionSchema, type ClientToolIndexEntry, type ClientToolRegistration, ClientToolRegistry, type CommandClient, type CommandClientLike, type CommandOutcome, type CompanionPhase, type CompanionReactionBeat, type CompanionState, type ComputeTier, type ContactThreadApi, type ContactThreadIndexEntry, type ContactTtsView, type ContactVoiceSampleRef, type ContextUsageModel, type ConversationHistoryItem, type ConversationListMode, type ConversationRole, type ConversationRow, type ConversationSummaryResult, type ConversationSummaryTodo, type ConversationSummaryTopic, type CoverageRow, type CreateNexusChatOptions, DATA_POLICY_BADGE_LABELS, DEFAULT_CHAT_CACHE_MAX_BYTES, DEFAULT_FEATURES, DEFAULT_I18N, DEFAULT_SPEECH_CHUNKING_CONFIG, type DataAccessApprovalInfo, type DictationCaptureDecision, type DictationCaptureInput, DictationFailure, type DictationFailureCode, type DictationRail, EMPTY_CALL_STATE, ElevationPromptTracker, type ExplainAction, type ExplainActionInput, type ExplainableToolRun, type FallbackChatCard, type FallbackChatCompletion, type FallbackChatMessage, type FallbackChatRequest, type FallbackChatTransport, type FundedModality, type FundingGatePhase, type FundingGateState, type FundingQuickSelectModel, type GuestContinueInput, type GuestContinuePresentation, type GuestContinueSurface, HOSTING_BADGE_LABELS, type HostPageContext, type HostingType, INITIAL_COMPANION_STATE, type IoDescriptor, LIVE_ATTACH_IDLE_CHECK_MS, LOCKED_AGENT_SEND_CONVERSATION, LOCKED_AGENT_SEND_ROOM, LOCKED_AGENT_SEND_UNKNOWN, type LiveAttachOutcome, type LiveAttachResult, LiveAttachSession, type LiveSttSession, type LiveSttSocket, type LockedAgent, MAX_CHAT_ATTACHMENTS_PER_MESSAGE, MAX_CHAT_ATTACHMENT_BYTES, MIN_CAPTURE_MS, type MediaCarouselImage, MemoryChatCacheAdapter, type MentionToken, type MessageDelivery, type ModeTransitionController, type ModeTransitionListener, type ModeTransitionOptions, type ModeTransitionPhase, type ModeTransitionState, type ModelTier, type ModelsAvailableCatalog, NON_CHAT_AGENT_CAPABILITIES, NON_CHAT_AGENT_CATEGORIES, type NexusChat, OUTGOING_QUEUE_METRIC, OUTGOING_QUEUE_OUTCOMES, type OutgoingFlushSendResult, type OutgoingHold, type OutgoingQueueMetrics, type OutgoingQueueOutcome, type OutgoingQueuedMessage, type OutgoingSendQueue, type OwnerAttribution, PRECEDENT_NOT_APPLICABLE_DEFAULT_REASON, type PageToolExecuteContext, type PageToolPointer, type PageToolSchema, type PageToolSource, type PanelState, type PartialTranscriptEvent, type ParticipantPresenceV1, type PendingApprovalCard, type PendingClientToolCard, type PendingModeSwitchCard, type PendingOrgContextCard, type PendingPauseCard, type PendingPauseKind, type PermissionElevationInfo, type PermissionSummary, type PermissionSummaryInput, type PermissionSummarySection, type PersistChoice, type PersistScope, type PlanCard, type PlanCardStatus, type PlanPointer, type PlanTodoItem, type PlanTodoStatus, type PrecedentUse, type PresentFileItem, type QuestionAnswer, type ReasoningEffortLevel, SCHEDULE_CHECK_BACK_TOOL_NAME, SPEAK_NEEDS_SETUP_MESSAGE, SURFACE_DISCARD_TOOL, SURFACE_LIST_TOOL, SURFACE_SAVE_TOOL, type ScheduleCheckBackResult, type SendMessageResult, type SendResult, type SessionListPresence, type SpeakSetupProbe, type SpeakTurnController, type SpeakTurnPhase, type SpeakTurnState, type SpeechChunk, type SpeechChunkKind, type SpeechChunkingConfig, type SpeechCutRule, type StartCallFromRoomCheck, StreamEndpointResolver, type StreamEvent, type SttCreateResult, type SttGetResult, type SttPollOptions, type SubAgentFinalStatus, SubAgentObserver, type SubAgentPendingApproval, type SubAgentPhase, type SubAgentRunState, SubAgentSeqTracker, type SubAgentStripItem, type SubscriptionLimitSwitch, type SurfaceBinding, type SurfacePageToolSource, type SurfaceSaveResult, type SurfaceToolSchema, type ToolCallNameParts, type ToolRunRowModel, type ToolTimelineLane, type TranscriptMessage, type TtsPlaybackResult, type TtsVoiceListItem, type TtsVoicePickerOption, type TtsVoicesListResult, type TurnSenderLineOpts, UNTITLED_CONVERSATION_LABEL, type UploadAttachmentClient, type UploadAttachmentFile, type UploadAttachmentOpts, type UploadAttachmentResult, type UploadProgressEvent, type UsageBarModel, type UserChoiceOption, type UserChoiceQuestion, type UserChoiceQuestionOption, type UserChoiceQuestionStatus, type UserChoiceQuestionTarget, VOICE_MEMORY_TTL_MS, type VoiceActivityEvent, type VoiceActivityListener, type VoiceActivitySource, type VoiceActivityState, VoiceActivityStore, type VoiceBridgeEventPayload, type VoiceCallSurface, type VoiceChunkState, type VoiceLayoutMode, type VoiceMessageModality, type VoiceModeState, type WakeArtifactFetcherLike, type WakeController, type WakeControllerDeps, type WakeDetectionLike, type WakeSurfaceState, type WakeSurfaceStateSnapshot, type WakeVoiceOpenRequest, type WakeWordEngineLike, type WakeWordSurfaceConfig, type WorkingOnItem, type WorkingOnLedgerInput, type WorkingOnRunInput, type WorkingOnSummary, type WorkloadPollOptions, absolutizeAvatarUrl, activeSubAgentCountFromTurns, annotateCoverage, appRouteToBrowserContext, applyAccessDecision, applyChatVisibility, applyCompanionMood, applyPanelAvatarOnContactSwitch, applySessionSummaryToPanel, applyStreamEventToTurns, applySubAgentRunStatesToTurns, applyTranscriptEvent, applyTurnFailure, applyTurnsToCompanionState, assertAiDisclosureAlwaysOn, assistantFromFallbackCompletion, buildCallBanner, buildChatModelOverride, buildContactThreadIndex, buildPermissionSummary, buildQuestionAnswer, buildStorageExplorerUrl, buildSurfacePageTools, buildThreadSkeleton, buildWorkingOnSummary, cacheHitPercent, canStartCallFromRoom, canSwitchFunding, cancelAgentRun, chatCacheListKey, chatCacheThreadKey, chatContactIdentityKeys, chatContactsAreSameIdentity, chatModelPriceLevel, chatPromptToPrefillMessage, checkBackProgress, checkBackRemainingMs, checkBackWakeAtMs, classifyChatBillingIssue, classifyToolRun, clearAllDrafts, clearContactTts, clearDraft, clearSurfaceBinding, clientToolAccessOf, clientToolAvailabilityOf, collapseRepeatedToolRows, collectFilesFromClipboard, collectFilesFromDataTransfer, collectSubAgentRuns, computeActivityBar, computeTierIcon, computeTierSortKey, connectLiveSttWebSocket, contactTtsNeedsSetup, contextFillPercent, contextUsageModel, conversationAttachmentDescriptor, conversationBelongsToContact, conversationHighlightsAgent, conversationIdFromRow, conversationPartnerNameOf, coverageByModality, createAgentAccessClient, createAndPollStt, createAndPollTts, createContactThreadApi, createLiveSttSession, createNexusChat, createOutgoingQueueMetrics, createOutgoingSendQueue, createPresenceStore, createSpeakTurnController, createSttJob, createVoiceApi, createVoiceModeState, createWakeController, dataAccessApprovalInfoFrom, dataTransferHasFiles, decideDictationCapture, deliveredHint, destroyBrowserRealtimeCallRuntime, detectClientTimezone, dictationFailureMessage, discardableUnsentTurnIds, displayToolCallName, ensureNamedFile, explainHasReason, explainInputFromRun, explainLastAction, extFromMime, fabBadgeCount, fabBadgeLabel, fallbackMessagesFromTurns, fallbackTransportSelected, fileIdFromStorageExplorerUrl, filterConversationsForLockedAgent, filterSttModelsForPicker, findChatContact, findSttModel, flushOutgoingMessages, formatCatalogModelLabel, formatCheckBackCountdown, formatMillicents, formatMinor, formatModeTransitionCountdown, formatToolResultText, formatTurnSenderLine, formatTurnTime, formatUsageTokensLabel, forwardChatPrompt, fundingQuickSelectModel, getAgentRun, getAgentRunPlan, getBrowserRealtimeCallRuntime, getContactTts, getSttJobResult, getSurfaceBinding, guestContinuePresentation, hasChatPromptForwarder, hashContent, historyForContact, humanAgentLabel, indexChatContactsById, inferSupportsReasoning, initialFundingGate, isActiveSubAgentStripStatus, isBrowserRealtimeCallConnected, isChatAgentPickerModel, isChatBillingIssueCode, isCheckBackAlreadyCompletedError, isCheckBackInProgressError, isCheckBackNoPendingError, isCheckBackOverdue, isCheckBackTriggerSettledError, isCheckBackWaiting, isDataAccessApprovalResult, isDiscardableUnsentUserTurn, isEmptyAssistantTurn, isGenerationStartStreamEvent, isGrantFailureCode, isIndexedClientTool, isNavigationTool, isObservedEventType, isPostedFromVoice, isResumeInFlight, isRetryableOutgoingFailure, isScheduleCheckBackTool, isSubAgentApprovalEvent, isToolOnlyPlaceholderText, isUnreachableLabel, isUploadAbortError, isVoiceBubble, isWorkloadResultApiPath, lastSentenceBoundary, latestUnsentUserTurnId, linkConversationAttachments, linkConversationWorkspaceItem, listAgentRunTasks, listAgentRuns, listAudioModels, listAvailableChatModels, listSurfaceBindings, listTtsVoices, loadDraft, localClientToolIndexFingerprint, lockedAgentVisibleName, looksLikeImageFile, looksLikeInternalId, mapAgentRunRow, mapAvailableChatModels, mapConversationListItem, maskAudience, mergeContactAvatarUrl, mergeParticipantPresenceV1, mergeSessionRowWithListItem, mergeStoredWithLive, mergeToolStreamEvents, messageAgentRun, micFailureCode, micFailureMessage, modeLabel, modelHasSttCapability, modelPriceSymbols, modelSupportsSttStream, modelSupportsToolCalling, moodFromTurns, nextSpeechChunk, normalizeAppRouteContext, normalizeClientToolAccess, normalizeComputeTier, normalizeFallbackCards, normalizeHostPageContext, normalizePendingPauseKind, normalizePendingResumeDecision, normalizePlanTodoStatus, normalizeToolRunStatus, outgoingQueueBannerText, outgoingThreadKey, ownerMarkUrl, paidModesOffered, parseHighlightAgentId, parseLockedAgent, parseMediaAudioUrl, parseMediaImages, parseMediaWorkloadId, parseMentions, parseModeChangedEvent, parseOwnerAttribution, parseParticipantPresenceV1, parsePendingApprovalCard, parsePendingClientToolCard, parsePendingModeSwitchCard, parsePendingPauseCard, parsePlanCard, parsePlanPointer, parsePlanTodos, parsePrecedentUse, parsePresentFileItem, parsePresentFileItems, parseScheduleCheckBackResult, parseStreamMessage, parseUserChoiceOptions, parseUserChoiceQuestion, parseWorkloadMediaImages, partitionChatAttachmentFiles, partitionTimelineRuns, patchToolRunStatus, pauseAgentRun, pendingReactionBeat, permissionElevationInfoFromEvent, permissionSummaryIsEmpty, phaseFromPanel, pickLatestOpenConversation, planProgressLabel, playAudioUrl, pollSttJob, pollWorkload, postedFromVoiceMarker, presentFileKind, presentToolRunRow, probeSpeakSetup, questionAnswerIsActionable, readMoodFields, readPresenceFromProfile, recognitionFailureCode, reduceReachLatch, registerChatPromptForwarder, registerSurfaceBinding, rehydrateToolRunsFromHistory, resetChatPromptForwarderForTests, resetSurfaceBindingsForTests, resolveClientToolEntry, resolveConversationAvatarUrl, resolveConversationLabel, resolveConversationListMode, resolveDisplayAvatar, resolveHostingFallback, resolveOwnerAvatarUrl, resolvePlaybackSinks, resolvePromptTarget, resolveReasoningEffortLevels, restoreCompanionMood, resumeAgentRun, rowCoversModality, saveDraft, selectClientToolHandler, selectFunding, selectPromotedCheckBackRun, sessionBadgeFieldsFromSummary, sessionErrorAfterFailure, sessionListPresence, setAudioOutputSinkProvider, setCompanionDefaultMood, setCompanionPhase, setContactTts, shouldAutoFlushOutgoing, shouldDropReplayedStreamEvent, shouldHoldOutgoingForNexus, snapshotChatFiles, speakText, splitSpeechChunks, storageConsolePrefix, subAgentPhaseForRunStatus, subscribeConversationActivity, subscribeSurfaceBindings, summarizeArgs, summarizePlanTodos, surfaceBindingContextNote, threadEmptyLabel, tierIcon, tierSortKey, toConsoleStorageExplorerUrl, transcribeOrNull, transcriptionFailureCode, transcriptionFailureMessage, ttsVoicesForPicker, unreachableLabelVisible, unwrapCommand, updateAgentRunTask, updateSurfaceBinding, uploadAttachment, uploadOptsForChatFileDestination, usableAvatarUrl, usageBarModel, useModeTransition, userChoiceQuestionIsExpired, visibleSubAgentStripRuns, voiceActivityStore, voiceSpeakerLabel, waitForIceGatheringComplete, workingOnRunsFromTurns, workloadResultPathsNeedFileUrl, writePresenceIntoProfilePatch };
+export { AI_DISCLOSURE_REQUIRED, ALL_REASONING_EFFORT_LEVELS, type AccessCommandClient, type AccessDecision, type ActivityBarState, type ActivityConnectionStatus, type ActivityEvent, type ActivityEventData, type ActivitySubscribeOptions, type AgentAccessClient, AgentAccessCommandError, type AgentAccessTarget, type AgentRunOrigin, type AgentRunPlan, type AgentRunPlanStep, type AgentRunStatus, type AgentRunSummary, type AgentRunTask, type AgentRunTaskStatus, type AgentSource, type AiDispatchSummary, type AppRouteContext, type AudioModalityFilter, type AudioModalityTransport, type AudioModelListItem, type AudioModelsResult, type AvailableChatModel, type AvatarValidationStatus, BrowserCallRuntime, type BrowserCallRuntimeOptions, BrowserCallSession, CHAT_CACHE_KEY_PREFIX, CHAT_COMMAND_CAPABILITIES, CHAT_CONVERSATION_ATTACHMENT_TTL_MS, COMPUTE_TIER_META, CONTACT_BANNED_CODE, CONVERSATIONS_LIST_ACCEPTS_VIRTUAL_EMPLOYEE_ID, CRM_LEAD_EDITABLE_FIELDS, type CachedConversationList, type CachedConversationListItem, type CachedThreadSkeleton, type CachedTurnSkeleton, type CallBannerView, type CallInProgressState, type ChatAttachmentEncryptionTier, type ChatAttachmentFileLike, type ChatAttachmentReject, type ChatAttachmentRejectReason, type ChatAttachmentRetentionPolicy, type ChatBillingIssueCode, type ChatBillingIssueState, type ChatCacheAdapter, type ChatCacheKeyParts, type ChatCacheStats, ChatCacheStore, type ChatCacheStoreOptions, type ChatClientToolAccess, type ChatCommandCapability, type ChatContact, type ChatContextSnapshot, type ChatCreditsState, type ChatDeliveryStatus, type ChatExecutionMode, type ChatFeatures, type ChatFileDestination, type ChatFileUploadOpts, type ChatHooks, type ChatModeChangedEvent, type ChatModelOverride, type ChatPickerModelFields, type ChatPromptForwarder, type ChatPromptRequest, type ChatPromptTarget, type ChatRoomDetail, type ChatRoomLeaveAction, type ChatRoomOrchestration, type ChatRoomParticipant, type ChatRoomParticipantAiConfig, type ChatRoomPresence, type ChatRoomSummary, type ChatSendOutcomeCode, type ChatSessionSummary, type ChatSpendLimitsState, type ChatState, type ChatThrottleState, type ChatToolDescriptor, type ChatToolRun, type ChatToolRunStatus, type ChatTransport, type ChatTurn, type ChatUsageSnapshot, type ChatVoiceCallSession, type ChatVoiceMessageFields, type ClientToolAccess, type ClientToolFunctionSchema, type ClientToolIndexEntry, type ClientToolRegistration, ClientToolRegistry, type CommandClient, type CommandClientLike, type CommandOutcome, type CompanionPhase, type CompanionReactionBeat, type CompanionState, type ComputeTier, type ContactThreadApi, type ContactThreadIndexEntry, type ContactTtsView, type ContactVoiceSampleRef, type ContextUsageModel, type ConversationHistoryItem, type ConversationListMode, type ConversationRole, type ConversationRow, type ConversationSummaryResult, type ConversationSummaryTodo, type ConversationSummaryTopic, type CoverageRow, type CreateNexusChatOptions, type CrmLeadEditableField, type CrmLeadSurfaceOptions, type CrmLeadSurfaceSnapshot, DATA_POLICY_BADGE_LABELS, DEFAULT_CHAT_CACHE_MAX_BYTES, DEFAULT_FEATURES, DEFAULT_I18N, DEFAULT_SPEECH_CHUNKING_CONFIG, type DataAccessApprovalInfo, type DictationCaptureDecision, type DictationCaptureInput, DictationFailure, type DictationFailureCode, type DictationRail, EMPTY_CALL_STATE, ElevationPromptTracker, type ExplainAction, type ExplainActionInput, type ExplainableToolRun, type FallbackChatCard, type FallbackChatCompletion, type FallbackChatMessage, type FallbackChatRequest, type FallbackChatTransport, type FundedModality, type FundingGatePhase, type FundingGateState, type FundingQuickSelectModel, type GuestContinueInput, type GuestContinuePresentation, type GuestContinueSurface, HOSTING_BADGE_LABELS, type HostPageContext, type HostingType, INITIAL_COMPANION_STATE, type IoDescriptor, LIVE_ATTACH_IDLE_CHECK_MS, LOCKED_AGENT_SEND_CONVERSATION, LOCKED_AGENT_SEND_ROOM, LOCKED_AGENT_SEND_UNKNOWN, type LiveAttachOutcome, type LiveAttachResult, LiveAttachSession, type LiveSttSession, type LiveSttSocket, type LockedAgent, MAX_CHAT_ATTACHMENTS_PER_MESSAGE, MAX_CHAT_ATTACHMENT_BYTES, MIN_CAPTURE_MS, type MediaCarouselImage, MemoryChatCacheAdapter, type MentionToken, type MergeableConversationRow, type MessageDelivery, type ModeTransitionController, type ModeTransitionListener, type ModeTransitionOptions, type ModeTransitionPhase, type ModeTransitionState, type ModelTier, type ModelsAvailableCatalog, NON_CHAT_AGENT_CAPABILITIES, NON_CHAT_AGENT_CATEGORIES, type NexusChat, OUTGOING_QUEUE_METRIC, OUTGOING_QUEUE_OUTCOMES, type OutgoingFlushSendResult, type OutgoingHold, type OutgoingQueueMetrics, type OutgoingQueueOutcome, type OutgoingQueuedMessage, type OutgoingSendQueue, type OwnerAttribution, PRECEDENT_NOT_APPLICABLE_DEFAULT_REASON, type PageToolExecuteContext, type PageToolPointer, type PageToolSchema, type PageToolSource, type PanelState, type PartialTranscriptEvent, type ParticipantPresenceV1, type PendingApprovalCard, type PendingClientToolCard, type PendingModeSwitchCard, type PendingOrgContextCard, type PendingPauseCard, type PendingPauseKind, type PermissionElevationInfo, type PermissionSummary, type PermissionSummaryInput, type PermissionSummarySection, type PersistChoice, type PersistScope, type PlanCard, type PlanCardStatus, type PlanPointer, type PlanTodoItem, type PlanTodoStatus, type PrecedentUse, type PresentFileItem, type QuestionAnswer, type ReasoningEffortLevel, type RoomCrypto, type RoomCryptoClient, type RoomCryptoStore, SCHEDULE_CHECK_BACK_TOOL_NAME, SPEAK_NEEDS_SETUP_MESSAGE, SURFACE_DISCARD_TOOL, SURFACE_LIST_TOOL, SURFACE_SAVE_TOOL, type ScheduleCheckBackResult, type SendMessageResult, type SendResult, type SessionListPresence, type SpeakSetupProbe, type SpeakTurnController, type SpeakTurnPhase, type SpeakTurnState, type SpeechChunk, type SpeechChunkKind, type SpeechChunkingConfig, type SpeechCutRule, type StartCallFromRoomCheck, type StoredDeviceKey, StreamEndpointResolver, type StreamEvent, type SttCreateResult, type SttGetResult, type SttPollOptions, type SubAgentFinalStatus, SubAgentObserver, type SubAgentPendingApproval, type SubAgentPhase, type SubAgentRunState, SubAgentSeqTracker, type SubAgentStripItem, type SubscriptionLimitSwitch, type SurfaceBinding, type SurfacePageToolSource, type SurfaceSaveResult, type SurfaceToolSchema, type ToolCallNameParts, type ToolRunRowModel, type ToolTimelineLane, type TranscriptMessage, type TtsPlaybackResult, type TtsVoiceListItem, type TtsVoicePickerOption, type TtsVoicesListResult, type TurnSenderLineOpts, UNTITLED_CONVERSATION_LABEL, type UploadAttachmentClient, type UploadAttachmentFile, type UploadAttachmentOpts, type UploadAttachmentResult, type UploadProgressEvent, type UsageBarModel, type UserChoiceOption, type UserChoiceQuestion, type UserChoiceQuestionOption, type UserChoiceQuestionStatus, type UserChoiceQuestionTarget, VOICE_MEMORY_TTL_MS, type VoiceActivityEvent, type VoiceActivityListener, type VoiceActivitySource, type VoiceActivityState, VoiceActivityStore, type VoiceBridgeEventPayload, type VoiceCallSurface, type VoiceChunkState, type VoiceLayoutMode, type VoiceMessageModality, type VoiceModeState, type WakeArtifactFetcherLike, type WakeController, type WakeControllerDeps, type WakeDetectionLike, type WakeSurfaceState, type WakeSurfaceStateSnapshot, type WakeVoiceOpenRequest, type WakeWordEngineLike, type WakeWordSurfaceConfig, type WorkingOnItem, type WorkingOnLedgerInput, type WorkingOnRunInput, type WorkingOnSummary, type WorkloadPollOptions, absolutizeAvatarUrl, activeSubAgentCountFromTurns, annotateCoverage, appRouteToBrowserContext, applyAccessDecision, applyChatVisibility, applyCompanionMood, applyPanelAvatarOnContactSwitch, applySessionSummaryToPanel, applyStreamEventToTurns, applySubAgentRunStatesToTurns, applyTranscriptEvent, applyTurnFailure, applyTurnsToCompanionState, assertAiDisclosureAlwaysOn, assistantFromFallbackCompletion, buildCallBanner, buildChatModelOverride, buildContactThreadIndex, buildCrmLeadSurfaceBinding, buildPermissionSummary, buildQuestionAnswer, buildStorageExplorerUrl, buildSurfacePageTools, buildThreadSkeleton, buildWorkingOnSummary, cacheHitPercent, canStartCallFromRoom, canSwitchFunding, cancelAgentRun, changedCrmLeadFields, chatCacheListKey, chatCacheThreadKey, chatCommandsFor, chatContactIdentityKeys, chatContactsAreSameIdentity, chatModelPriceLevel, chatPromptToPrefillMessage, checkBackProgress, checkBackRemainingMs, checkBackWakeAtMs, classifyChatBillingIssue, classifyToolRun, clearAllDrafts, clearContactTts, clearDraft, clearSurfaceBinding, clientToolAccessOf, clientToolAvailabilityOf, collapseRepeatedToolRows, collectFilesFromClipboard, collectFilesFromDataTransfer, collectSubAgentRuns, computeActivityBar, computeTierIcon, computeTierSortKey, connectLiveSttWebSocket, contactTtsNeedsSetup, contextFillPercent, contextUsageModel, conversationAttachmentDescriptor, conversationBelongsToContact, conversationHighlightsAgent, conversationIdFromRow, conversationPartnerNameOf, coverageByModality, createAgentAccessClient, createAndPollStt, createAndPollTts, createContactThreadApi, createLiveSttSession, createNexusChat, createOutgoingQueueMetrics, createOutgoingSendQueue, createPresenceStore, createRoomCrypto, createSpeakTurnController, createSttJob, createVoiceApi, createVoiceModeState, createWakeController, createWebRoomCryptoStore, dataAccessApprovalInfoFrom, dataTransferHasFiles, decideDictationCapture, decryptRoomPayload, deliveredHint, destroyBrowserRealtimeCallRuntime, detectClientTimezone, dictationFailureMessage, discardableUnsentTurnIds, displayToolCallName, encryptRoomPayload, ensureNamedFile, explainHasReason, explainInputFromRun, explainLastAction, extFromMime, fabBadgeCount, fabBadgeLabel, fallbackMessagesFromTurns, fallbackTransportSelected, fileIdFromStorageExplorerUrl, filterConversationsForLockedAgent, filterSttModelsForPicker, findChatContact, findSttModel, flushOutgoingMessages, formatCatalogModelLabel, formatCheckBackCountdown, formatMillicents, formatMinor, formatModeTransitionCountdown, formatToolResultText, formatTurnSenderLine, formatTurnTime, formatUsageTokensLabel, forwardChatPrompt, fundingQuickSelectModel, getAgentRun, getAgentRunPlan, getBrowserRealtimeCallRuntime, getContactTts, getSttJobResult, getSurfaceBinding, guestContinuePresentation, hasChatPromptForwarder, hashContent, historyForContact, humanAgentLabel, indexChatContactsById, inferSupportsReasoning, initialFundingGate, isActiveSubAgentStripStatus, isBrowserRealtimeCallConnected, isChatAgentPickerModel, isChatBillingIssueCode, isCheckBackAlreadyCompletedError, isCheckBackInProgressError, isCheckBackNoPendingError, isCheckBackOverdue, isCheckBackTriggerSettledError, isCheckBackWaiting, isDataAccessApprovalResult, isDiscardableUnsentUserTurn, isEmptyAssistantTurn, isGenerationStartStreamEvent, isGrantFailureCode, isIndexedClientTool, isNavigationTool, isObservedEventType, isPostedFromVoice, isResumeInFlight, isRetryableOutgoingFailure, isScheduleCheckBackTool, isSubAgentApprovalEvent, isToolOnlyPlaceholderText, isUnreachableLabel, isUploadAbortError, isVoiceBubble, isWorkloadResultApiPath, lastSentenceBoundary, latestUnsentUserTurnId, linkConversationAttachments, linkConversationWorkspaceItem, listAgentRunTasks, listAgentRuns, listAudioModels, listAudioModelsWithDefault, listAvailableChatModels, listSurfaceBindings, listTtsVoices, loadDraft, localClientToolIndexFingerprint, lockedAgentVisibleName, looksLikeImageFile, looksLikeInternalId, mapAgentRunRow, mapAvailableChatModels, mapConversationListItem, maskAudience, mergeContactAvatarUrl, mergeConversationLists, mergePageToolSources, mergeParticipantPresenceV1, mergeSessionRowWithListItem, mergeStoredWithLive, mergeToolStreamEvents, messageAgentRun, micFailureCode, micFailureMessage, modeLabel, modelHasSttCapability, modelPriceSymbols, modelSupportsSttStream, modelSupportsToolCalling, moodFromTurns, nextSpeechChunk, normalizeAppRouteContext, normalizeClientToolAccess, normalizeComputeTier, normalizeFallbackCards, normalizeHostPageContext, normalizePendingPauseKind, normalizePendingResumeDecision, normalizePlanTodoStatus, normalizeToolRunStatus, outgoingQueueBannerText, outgoingThreadKey, ownerMarkUrl, paidModesOffered, parseHighlightAgentId, parseLockedAgent, parseMediaAudioUrl, parseMediaImages, parseMediaWorkloadId, parseMentions, parseModeChangedEvent, parseOwnerAttribution, parseParticipantPresenceV1, parsePendingApprovalCard, parsePendingClientToolCard, parsePendingModeSwitchCard, parsePendingPauseCard, parsePlanCard, parsePlanPointer, parsePlanTodos, parsePrecedentUse, parsePresentFileItem, parsePresentFileItems, parseScheduleCheckBackResult, parseStreamMessage, parseUserChoiceOptions, parseUserChoiceQuestion, parseWorkloadMediaImages, partitionChatAttachmentFiles, partitionTimelineRuns, patchToolRunStatus, pauseAgentRun, pendingReactionBeat, permissionElevationInfoFromEvent, permissionSummaryIsEmpty, phaseFromPanel, pickLatestOpenConversation, planProgressLabel, playAudioUrl, pollSttJob, pollWorkload, postedFromVoiceMarker, presentFileKind, presentToolRunRow, probeSpeakSetup, questionAnswerIsActionable, readMoodFields, readPresenceFromProfile, recognitionFailureCode, reduceReachLatch, registerChatPromptForwarder, registerSurfaceBinding, rehydrateToolRunsFromHistory, resetChatPromptForwarderForTests, resetSurfaceBindingsForTests, resolveClientToolEntry, resolveConversationAvatarUrl, resolveConversationLabel, resolveConversationListMode, resolveDisplayAvatar, resolveHostingFallback, resolveOwnerAvatarUrl, resolvePlaybackSinks, resolvePromptTarget, resolveReasoningEffortLevels, restoreCompanionMood, resumeAgentRun, rowCoversModality, saveDraft, selectClientToolHandler, selectFunding, selectPromotedCheckBackRun, sessionBadgeFieldsFromSummary, sessionErrorAfterFailure, sessionListPresence, setAudioOutputSinkProvider, setCompanionDefaultMood, setCompanionPhase, setContactTts, shouldAutoFlushOutgoing, shouldDropReplayedStreamEvent, shouldHoldOutgoingForNexus, snapshotChatFiles, speakText, splitSpeechChunks, storageConsolePrefix, subAgentPhaseForRunStatus, subscribeConversationActivity, subscribeSurfaceBindings, summarizeArgs, summarizePlanTodos, surfaceBindingContextNote, threadEmptyLabel, tierIcon, tierSortKey, toConsoleStorageExplorerUrl, transcribeOrNull, transcriptionFailureCode, transcriptionFailureMessage, ttsVoicesForPicker, unreachableLabelVisible, unwrapCommand, unwrapRoomKeyForDevice, updateAgentRunTask, updateSurfaceBinding, uploadAttachment, uploadOptsForChatFileDestination, usableAvatarUrl, usageBarModel, useModeTransition, userChoiceQuestionIsExpired, visibleSubAgentStripRuns, voiceActivityStore, voiceSpeakerLabel, waitForIceGatheringComplete, workingOnRunsFromTurns, workloadResultPathsNeedFileUrl, wrapRoomKeyForDevice, writePresenceIntoProfilePatch };

@@ -26,10 +26,12 @@ __export(index_exports, {
   BrowserCallRuntime: () => BrowserCallRuntime,
   BrowserCallSession: () => BrowserCallSession,
   CHAT_CACHE_KEY_PREFIX: () => CHAT_CACHE_KEY_PREFIX,
+  CHAT_COMMAND_CAPABILITIES: () => CHAT_COMMAND_CAPABILITIES,
   CHAT_CONVERSATION_ATTACHMENT_TTL_MS: () => CHAT_CONVERSATION_ATTACHMENT_TTL_MS,
   COMPUTE_TIER_META: () => COMPUTE_TIER_META,
   CONTACT_BANNED_CODE: () => CONTACT_BANNED_CODE,
   CONVERSATIONS_LIST_ACCEPTS_VIRTUAL_EMPLOYEE_ID: () => CONVERSATIONS_LIST_ACCEPTS_VIRTUAL_EMPLOYEE_ID,
+  CRM_LEAD_EDITABLE_FIELDS: () => CRM_LEAD_EDITABLE_FIELDS,
   ChatCacheStore: () => ChatCacheStore,
   ClientToolRegistry: () => ClientToolRegistry,
   DATA_POLICY_BADGE_LABELS: () => DATA_POLICY_BADGE_LABELS,
@@ -86,6 +88,7 @@ __export(index_exports, {
   buildCallBanner: () => buildCallBanner,
   buildChatModelOverride: () => buildChatModelOverride,
   buildContactThreadIndex: () => buildContactThreadIndex,
+  buildCrmLeadSurfaceBinding: () => buildCrmLeadSurfaceBinding,
   buildPermissionSummary: () => buildPermissionSummary,
   buildQuestionAnswer: () => buildQuestionAnswer,
   buildStorageExplorerUrl: () => buildStorageExplorerUrl,
@@ -96,8 +99,10 @@ __export(index_exports, {
   canStartCallFromRoom: () => canStartCallFromRoom,
   canSwitchFunding: () => canSwitchFunding,
   cancelAgentRun: () => cancelAgentRun,
+  changedCrmLeadFields: () => changedCrmLeadFields,
   chatCacheListKey: () => chatCacheListKey,
   chatCacheThreadKey: () => chatCacheThreadKey,
+  chatCommandsFor: () => chatCommandsFor,
   chatContactIdentityKeys: () => chatContactIdentityKeys,
   chatContactsAreSameIdentity: () => chatContactsAreSameIdentity,
   chatModelPriceLevel: () => chatModelPriceLevel,
@@ -139,20 +144,24 @@ __export(index_exports, {
   createOutgoingQueueMetrics: () => createOutgoingQueueMetrics,
   createOutgoingSendQueue: () => createOutgoingSendQueue,
   createPresenceStore: () => createPresenceStore,
+  createRoomCrypto: () => createRoomCrypto,
   createSpeakTurnController: () => createSpeakTurnController,
   createSttJob: () => createSttJob,
   createVoiceApi: () => createVoiceApi,
   createVoiceModeState: () => createVoiceModeState,
   createWakeController: () => createWakeController,
+  createWebRoomCryptoStore: () => createWebRoomCryptoStore,
   dataAccessApprovalInfoFrom: () => dataAccessApprovalInfoFrom,
   dataTransferHasFiles: () => dataTransferHasFiles,
   decideDictationCapture: () => decideDictationCapture,
+  decryptRoomPayload: () => decryptRoomPayload,
   deliveredHint: () => deliveredHint,
   destroyBrowserRealtimeCallRuntime: () => destroyBrowserRealtimeCallRuntime,
   detectClientTimezone: () => detectClientTimezone,
   dictationFailureMessage: () => dictationFailureMessage,
   discardableUnsentTurnIds: () => discardableUnsentTurnIds,
   displayToolCallName: () => displayToolCallName,
+  encryptRoomPayload: () => encryptRoomPayload,
   ensureNamedFile: () => ensureNamedFile,
   explainHasReason: () => explainHasReason,
   explainInputFromRun: () => explainInputFromRun,
@@ -228,6 +237,7 @@ __export(index_exports, {
   listAgentRunTasks: () => listAgentRunTasks,
   listAgentRuns: () => listAgentRuns,
   listAudioModels: () => listAudioModels,
+  listAudioModelsWithDefault: () => listAudioModelsWithDefault,
   listAvailableChatModels: () => listAvailableChatModels,
   listSurfaceBindings: () => listSurfaceBindings,
   listTtsVoices: () => listTtsVoices,
@@ -241,6 +251,8 @@ __export(index_exports, {
   mapConversationListItem: () => mapConversationListItem,
   maskAudience: () => maskAudience,
   mergeContactAvatarUrl: () => mergeContactAvatarUrl,
+  mergeConversationLists: () => mergeConversationLists,
+  mergePageToolSources: () => mergePageToolSources,
   mergeParticipantPresenceV1: () => mergeParticipantPresenceV1,
   mergeSessionRowWithListItem: () => mergeSessionRowWithListItem,
   mergeStoredWithLive: () => mergeStoredWithLive,
@@ -366,6 +378,7 @@ __export(index_exports, {
   ttsVoicesForPicker: () => ttsVoicesForPicker,
   unreachableLabelVisible: () => unreachableLabelVisible,
   unwrapCommand: () => unwrapCommand,
+  unwrapRoomKeyForDevice: () => unwrapRoomKeyForDevice,
   updateAgentRunTask: () => updateAgentRunTask,
   updateSurfaceBinding: () => updateSurfaceBinding,
   uploadAttachment: () => uploadAttachment,
@@ -380,6 +393,7 @@ __export(index_exports, {
   waitForIceGatheringComplete: () => waitForIceGatheringComplete,
   workingOnRunsFromTurns: () => workingOnRunsFromTurns,
   workloadResultPathsNeedFileUrl: () => workloadResultPathsNeedFileUrl,
+  wrapRoomKeyForDevice: () => wrapRoomKeyForDevice,
   writePresenceIntoProfilePatch: () => writePresenceIntoProfilePatch
 });
 module.exports = __toCommonJS(index_exports);
@@ -569,6 +583,51 @@ function phaseFromPanel(panel) {
   if (!panel) return "idle";
   if (panel.streaming || panel.generationInProgress) return "thinking";
   return "idle";
+}
+
+// src/capabilities.ts
+var CHAT_COMMAND_CAPABILITIES = {
+  /** Send and read conversations. */
+  chat: [
+    "anx.communicate.conversations.list",
+    "anx.communicate.conversations.create",
+    "anx.communicate.conversations.get",
+    "anx.communicate.conversations.messages.list",
+    "anx.communicate.message.send",
+    "anx.communicate.stream-init",
+    "anx.communicate.client-tool.result"
+  ],
+  /** The agent/contact directory behind the "Message agent" and DM pickers. */
+  directory: [
+    "anx.communicate.contacts.list",
+    "anx.communicate.contacts.asset-agents.list",
+    "anx.ai-agents.virtual-employees.list",
+    "anx.ai-agents.virtual-employees.list-public"
+  ],
+  /** Text-to-speech and speech-to-text (speak a turn, dictation, live STT). */
+  voice: [
+    "anx.inference.tts.create",
+    "anx.inference.tts.voices.list",
+    "anx.inference.stt.create",
+    "anx.inference.stt.get",
+    "anx.inference.stt.live-session.create",
+    "anx.inference.stt.models.list",
+    "anx.inference.workloads.get"
+  ],
+  /** Attachments upload into the user's Nexus storage. */
+  files: [
+    "anx.file.upload-init",
+    "anx.file.upload-complete",
+    "anx.file.upload-complete-presign",
+    "anx.storage.presign.put"
+  ]
+};
+function chatCommandsFor(...capabilities) {
+  const out = /* @__PURE__ */ new Set();
+  for (const capability of capabilities) {
+    for (const command of CHAT_COMMAND_CAPABILITIES[capability]) out.add(command);
+  }
+  return [...out];
 }
 
 // src/prompt-forward.ts
@@ -787,6 +846,160 @@ function buildSurfacePageTools(options = {}) {
       };
     }
   };
+}
+
+// src/crm-lead-surface.ts
+var CRM_LEAD_EDITABLE_FIELDS = [
+  "title",
+  "summary",
+  "priority",
+  "expectedValue",
+  "currency",
+  "tags",
+  "fitScore",
+  "wave",
+  "waveLabel",
+  "primaryLanguage"
+];
+var UPDATE_COMMAND = "anx.crm.lead.update";
+var GET_COMMAND = "anx.crm.lead.get";
+var EDITABLE_SET = new Set(CRM_LEAD_EDITABLE_FIELDS);
+function unwrap(result) {
+  if (!result || typeof result !== "object") return { ok: false, payload: null, message: "empty response" };
+  const rec = result;
+  const code = Number(rec.responseCode ?? 200);
+  if (Number.isFinite(code) && code >= 400) {
+    const errors = rec.errorObjects;
+    const first = Array.isArray(errors) && errors[0] && typeof errors[0] === "object" ? errors[0] : null;
+    const message = typeof first?.message === "string" && first.message || typeof rec.message === "string" && rec.message || `command failed (${code})`;
+    return { ok: false, payload: null, message };
+  }
+  return { ok: true, payload: rec.responseObject ?? rec.data ?? rec };
+}
+function pickEditable(args) {
+  const out = {};
+  for (const [key, value] of Object.entries(args)) {
+    if (key === "leadId" || key === "metadata" || key === "metadataMerge") continue;
+    if (EDITABLE_SET.has(key)) out[key] = value;
+  }
+  return out;
+}
+function sameValue(a, b) {
+  if (a === b) return true;
+  if (Array.isArray(a) && Array.isArray(b)) {
+    if (a.length !== b.length) return false;
+    return a.every((value, index) => sameValue(value, b[index]));
+  }
+  if (a && b && typeof a === "object" && typeof b === "object") {
+    const ak = Object.keys(a);
+    const bk = Object.keys(b);
+    if (ak.length !== bk.length) return false;
+    return ak.every(
+      (key) => sameValue(a[key], b[key])
+    );
+  }
+  return false;
+}
+function changedCrmLeadFields(saved, draft) {
+  const changed = {};
+  for (const field of CRM_LEAD_EDITABLE_FIELDS) {
+    if (!sameValue(saved[field], draft[field])) changed[field] = draft[field];
+  }
+  return changed;
+}
+var UPDATE_SCHEMA = {
+  name: UPDATE_COMMAND,
+  description: "Update the open CRM lead live (not persisted until surface_save). Field-scoped: only the fields you pass change. Lifecycle fields (status/closedReason) are not editable here \u2014 use the dedicated submit/engage/accept/decline/close commands.",
+  parameters: {
+    type: "object",
+    properties: {
+      leadId: { type: "string", description: "The open lead id." },
+      title: { type: "string" },
+      summary: { type: "string" },
+      priority: { type: "string", enum: ["low", "normal", "high", "urgent"] },
+      expectedValue: { type: ["number", "null"] },
+      currency: { type: "string" },
+      tags: { type: "array", items: { type: "string" } },
+      fitScore: { type: ["number", "null"] },
+      wave: { type: ["number", "null"] },
+      waveLabel: { type: ["string", "null"] },
+      primaryLanguage: { type: ["string", "null"] }
+    },
+    required: ["leadId"]
+  }
+};
+var GET_SCHEMA = {
+  name: GET_COMMAND,
+  description: "Read the open CRM lead as currently shown in the detail view (live draft).",
+  parameters: {
+    type: "object",
+    properties: { leadId: { type: "string" } },
+    required: ["leadId"]
+  }
+};
+function buildCrmLeadSurfaceBinding(options) {
+  const { leadId } = options;
+  let saved = { ...options.lead, leadId };
+  let draft = { ...saved };
+  let saving = false;
+  const emit2 = () => options.onDraftChange?.({ ...draft });
+  const binding = {
+    id: `crm-lead:${leadId}`,
+    kind: "crm-lead",
+    label: draft.title || "CRM lead",
+    tools: [UPDATE_SCHEMA, GET_SCHEMA],
+    context: { leadId },
+    get dirty() {
+      return Object.keys(changedCrmLeadFields(saved, draft)).length > 0;
+    },
+    apply(name, args) {
+      if (name === GET_COMMAND) {
+        return { ok: true, lead: { ...draft } };
+      }
+      if (name !== UPDATE_COMMAND) {
+        return { ok: false, error: `unsupported live tool: ${name}` };
+      }
+      const patch = pickEditable(args || {});
+      draft = { ...draft, ...patch, leadId };
+      emit2();
+      return { ok: true, live: true, lead: { ...draft } };
+    },
+    async save() {
+      if (saving) return { ok: false, message: "A save is already in progress." };
+      const changed = changedCrmLeadFields(saved, draft);
+      if (Object.keys(changed).length === 0) {
+        return { ok: true, message: "No changes to save." };
+      }
+      saving = true;
+      try {
+        const result = await options.sendCommand(UPDATE_COMMAND, { leadId, ...changed });
+        const { ok, payload, message } = unwrap(result);
+        if (!ok) return { ok: false, message: message || "Could not save the lead." };
+        const lead = payload && typeof payload === "object" && "lead" in payload ? payload.lead : payload;
+        if (lead && typeof lead === "object") {
+          saved = { ...lead, leadId };
+          draft = { ...saved };
+          emit2();
+        } else {
+          saved = { ...draft };
+        }
+        options.onSaved?.(lead);
+        return { ok: true };
+      } catch (error) {
+        return {
+          ok: false,
+          message: error instanceof Error ? error.message : "Could not save the lead."
+        };
+      } finally {
+        saving = false;
+      }
+    },
+    discard() {
+      draft = { ...saved };
+      emit2();
+    }
+  };
+  return binding;
 }
 
 // src/stream/stream-endpoint-resolver.ts
@@ -2597,12 +2810,12 @@ async function blobToBase64(blob) {
   const dataBase64 = typeof btoa === "function" ? btoa(binary) : Buffer.from(bytes).toString("base64");
   return { dataBase64, byteLength, mimeType };
 }
-async function listAudioModels(client, modality = "both") {
+async function listAudioModelsWithDefault(client, modality = "both") {
   const result = await client.send("anx.inference.stt.models.list", { modality });
   assertOk(result, "stt.models.list failed");
   const data = unwrapData2(result);
   const rows = Array.isArray(data.models) ? data.models : [];
-  return rows.map((row) => {
+  const models = rows.map((row) => {
     const r = row && typeof row === "object" ? row : {};
     const id = String(r.id || r._id || "");
     if (!id) return null;
@@ -2632,6 +2845,11 @@ async function listAudioModels(client, modality = "both") {
     if (modality === "both") return true;
     return x.modality === modality || x.modalities.includes(modality);
   });
+  const defaultModelId = typeof data.defaultModelId === "string" && data.defaultModelId ? data.defaultModelId : null;
+  return { models, defaultModelId };
+}
+async function listAudioModels(client, modality = "both") {
+  return (await listAudioModelsWithDefault(client, modality)).models;
 }
 async function createSttJob(client, input) {
   const encoded = await blobToBase64(input.audio);
@@ -2858,11 +3076,11 @@ async function createAndPollTts(client, input, pollOpts) {
     return { ok: false, errorMessage: "Nothing to read aloud." };
   }
   const payload = {
-    model: input.model,
     text: trimmed3,
     outputFormat: input.outputFormat || "mp3",
     output: { kind: "inline" }
   };
+  if (input.model && input.model !== "default") payload.model = input.model;
   if (input.voice) payload.voice = input.voice;
   if (typeof input.speed === "number") payload.speed = input.speed;
   if (input.voiceSampleRef?.bucketId && input.voiceSampleRef?.objectKey) {
@@ -3198,9 +3416,8 @@ function contactTtsNeedsSetup(view) {
 var SPEAK_NEEDS_SETUP_MESSAGE = "Configure a TTS model to speak replies.";
 async function resolveSubscriptionTtsModel(client) {
   try {
-    const models = await listAudioModels(client, "tts");
-    const model = models.find((m) => m.runnable !== false);
-    return model?.id ?? null;
+    const { defaultModelId } = await listAudioModelsWithDefault(client, "tts");
+    return defaultModelId;
   } catch {
     return null;
   }
@@ -3317,7 +3534,6 @@ function createSpeakTurnController(opts) {
     }
   };
   let cachedContactView;
-  let cachedSubscriptionModel;
   async function resolveVoiceSettings() {
     let modelId = opts.fallbackModelId || null;
     const usingFallback = Boolean(modelId);
@@ -3347,26 +3563,12 @@ function createSpeakTurnController(opts) {
         voiceSampleTranscript = contactView.effectiveVoiceSampleTranscript;
       }
     }
-    if (!modelId) {
-      if (cachedSubscriptionModel === void 0) {
-        cachedSubscriptionModel = await resolveSubscriptionTtsModel(opts.client);
-      }
-      if (cachedSubscriptionModel) {
-        modelId = cachedSubscriptionModel;
-        voice = null;
-        voiceSampleRef = null;
-        voiceSampleTranscript = null;
-      }
-    }
     return { modelId, voice, voiceSampleRef, voiceSampleTranscript };
   }
   async function synthesize(text, signal) {
     const trimmed3 = String(text || "").trim();
     if (!trimmed3) return { ok: false, errorMessage: "Nothing to read aloud." };
     const { modelId, voice, voiceSampleRef, voiceSampleTranscript } = await resolveVoiceSettings();
-    if (!modelId) {
-      return { ok: false, needsSetup: true, errorMessage: SPEAK_NEEDS_SETUP_MESSAGE };
-    }
     const result = await createAndPollTts(
       opts.client,
       { model: modelId, text: trimmed3, voice, voiceSampleRef, voiceSampleTranscript },
@@ -8167,6 +8369,31 @@ function mergeSessionRowWithListItem(row, listItem) {
   return { ...row, ...sessionBadgeFieldsFromSummary(summary) };
 }
 
+// src/session/merge-conversation-lists.ts
+function fresher(a, b) {
+  const at = a.updatedAt ?? 0;
+  const bt = b.updatedAt ?? 0;
+  if (at !== bt) return at > bt ? a : b;
+  if (a.generationInProgress !== b.generationInProgress) {
+    return a.generationInProgress ? a : b;
+  }
+  if ((a.unreadCount || 0) !== (b.unreadCount || 0)) {
+    return (a.unreadCount || 0) > (b.unreadCount || 0) ? a : b;
+  }
+  return a;
+}
+function mergeConversationLists(lists) {
+  const byId = /* @__PURE__ */ new Map();
+  for (const list of lists) {
+    for (const row of list) {
+      if (!row || !row.conversationId) continue;
+      const existing = byId.get(row.conversationId);
+      byId.set(row.conversationId, existing ? fresher(existing, row) : row);
+    }
+  }
+  return [...byId.values()].sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
+}
+
 // src/session/activity-subscribe.ts
 function unwrapData8(result) {
   if (!result || typeof result !== "object") return {};
@@ -9822,6 +10049,363 @@ function usageBarModel(usage) {
   };
 }
 
+// src/rooms/room-crypto.ts
+var IV_LEN = 12;
+var TAG_LEN = 16;
+var P256_SPKI_LEN = 91;
+var HKDF_INFO = "anx-room-key-v1";
+function subtle() {
+  const s = globalThis.crypto?.subtle;
+  if (!s) throw new Error("WebCrypto is not available");
+  return s;
+}
+function randomBytes(len) {
+  const c = globalThis.crypto;
+  if (!c?.getRandomValues) throw new Error("getRandomValues is not available");
+  return c.getRandomValues(new Uint8Array(len));
+}
+function b64url(bytes) {
+  let base64;
+  if (typeof btoa === "function") {
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+    base64 = btoa(binary);
+  } else {
+    base64 = Buffer.from(bytes).toString("base64");
+  }
+  return base64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function fromB64url(value) {
+  const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = base64 + "=".repeat((4 - base64.length % 4) % 4);
+  if (typeof atob === "function") {
+    const binary = atob(padded);
+    const out = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) out[i] = binary.charCodeAt(i);
+    return out;
+  }
+  return new Uint8Array(Buffer.from(padded, "base64"));
+}
+function utf8(value) {
+  return new Uint8Array(new TextEncoder().encode(value));
+}
+function fromUtf8(bytes) {
+  return new TextDecoder().decode(bytes);
+}
+function concat(parts) {
+  const total = parts.reduce((n, p) => n + p.length, 0);
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const part of parts) {
+    out.set(part, offset);
+    offset += part.length;
+  }
+  return out;
+}
+async function deriveAesKey(shared) {
+  const hkdf = await subtle().importKey("raw", shared, "HKDF", false, ["deriveBits"]);
+  const bits = await subtle().deriveBits(
+    { name: "HKDF", hash: "SHA-256", salt: new Uint8Array(0), info: utf8(HKDF_INFO) },
+    hkdf,
+    256
+  );
+  return subtle().importKey("raw", bits, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+async function importRoomKey(roomKeyBase64) {
+  return subtle().importKey("raw", fromB64url(roomKeyBase64), "AES-GCM", false, [
+    "encrypt",
+    "decrypt"
+  ]);
+}
+async function wrapRoomKeyForDevice(roomKeyBase64, recipientPublicKeySpki) {
+  const recipient = await subtle().importKey(
+    "spki",
+    fromB64url(recipientPublicKeySpki),
+    { name: "ECDH", namedCurve: "P-256" },
+    true,
+    []
+  );
+  const ephemeral = await subtle().generateKey({ name: "ECDH", namedCurve: "P-256" }, true, [
+    "deriveBits"
+  ]);
+  const shared = await subtle().deriveBits(
+    { name: "ECDH", public: recipient },
+    ephemeral.privateKey,
+    256
+  );
+  const key = await deriveAesKey(shared);
+  const iv = randomBytes(IV_LEN);
+  const encrypted = new Uint8Array(
+    await subtle().encrypt({ name: "AES-GCM", iv }, key, utf8(roomKeyBase64))
+  );
+  const ct = encrypted.slice(0, encrypted.length - TAG_LEN);
+  const tag = encrypted.slice(encrypted.length - TAG_LEN);
+  const encSpki = new Uint8Array(await subtle().exportKey("spki", ephemeral.publicKey));
+  return b64url(concat([encSpki, iv, tag, ct]));
+}
+async function unwrapRoomKeyForDevice(wrapped, device) {
+  const buf = fromB64url(wrapped);
+  if (buf.length < P256_SPKI_LEN + IV_LEN + TAG_LEN) {
+    throw new Error("wrapped room key is truncated");
+  }
+  const encSpki = buf.slice(0, P256_SPKI_LEN);
+  const iv = buf.slice(P256_SPKI_LEN, P256_SPKI_LEN + IV_LEN);
+  const tag = buf.slice(P256_SPKI_LEN + IV_LEN, P256_SPKI_LEN + IV_LEN + TAG_LEN);
+  const ct = buf.slice(P256_SPKI_LEN + IV_LEN + TAG_LEN);
+  const privateKey = await subtle().importKey(
+    "jwk",
+    device.privateKeyJwk,
+    { name: "ECDH", namedCurve: "P-256" },
+    false,
+    ["deriveBits"]
+  );
+  const ephemeral = await subtle().importKey(
+    "spki",
+    encSpki,
+    { name: "ECDH", namedCurve: "P-256" },
+    true,
+    []
+  );
+  const shared = await subtle().deriveBits(
+    { name: "ECDH", public: ephemeral },
+    privateKey,
+    256
+  );
+  const key = await deriveAesKey(shared);
+  const plain = await subtle().decrypt(
+    { name: "AES-GCM", iv },
+    key,
+    concat([ct, tag])
+  );
+  return fromUtf8(new Uint8Array(plain));
+}
+async function encryptRoomPayload(roomKeyBase64, plaintext) {
+  const key = await importRoomKey(roomKeyBase64);
+  const iv = randomBytes(IV_LEN);
+  const encrypted = new Uint8Array(
+    await subtle().encrypt({ name: "AES-GCM", iv }, key, utf8(plaintext))
+  );
+  const ct = encrypted.slice(0, encrypted.length - TAG_LEN);
+  const tag = encrypted.slice(encrypted.length - TAG_LEN);
+  return JSON.stringify({
+    encrypted: true,
+    keyScope: "client",
+    ciphertext: b64url(ct),
+    iv: b64url(iv),
+    authTag: b64url(tag)
+  });
+}
+async function decryptRoomPayload(roomKeyBase64, payload) {
+  let parsed;
+  try {
+    parsed = JSON.parse(payload);
+  } catch {
+    return payload;
+  }
+  const row = parsed;
+  if (!row || row.encrypted !== true || row.keyScope !== "client") return payload;
+  if (!row.ciphertext || !row.iv || !row.authTag) return payload;
+  const key = await importRoomKey(roomKeyBase64);
+  const plain = await subtle().decrypt(
+    { name: "AES-GCM", iv: fromB64url(row.iv) },
+    key,
+    concat([fromB64url(row.ciphertext), fromB64url(row.authTag)])
+  );
+  return fromUtf8(new Uint8Array(plain));
+}
+function unwrapData9(result) {
+  if (result && typeof result === "object" && "ok" in result) {
+    const r = result;
+    if (!r.ok) throw new Error(r.message || "command failed");
+    return r.data;
+  }
+  return result;
+}
+function newDeviceId() {
+  const c = globalThis.crypto;
+  if (c && typeof c.randomUUID === "function") return c.randomUUID();
+  return b64url(randomBytes(16));
+}
+function createWebRoomCryptoStore(prefix = "anx.roomCrypto") {
+  const deviceKey = `${prefix}.deviceKey`;
+  const roomPrefix = `${prefix}.roomKey.`;
+  const storage = globalThis.localStorage;
+  const read = (key) => {
+    try {
+      const raw = storage?.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  };
+  const write = (key, value) => {
+    try {
+      if (value == null) storage?.removeItem(key);
+      else storage?.setItem(key, JSON.stringify(value));
+    } catch {
+    }
+  };
+  return {
+    async loadDeviceKey() {
+      return read(deviceKey);
+    },
+    async saveDeviceKey(key) {
+      write(deviceKey, key);
+    },
+    async loadRoomKey(roomId) {
+      const row = read(roomPrefix + roomId);
+      return row && typeof row.key === "string" ? row.key : null;
+    },
+    async saveRoomKey(roomId, key) {
+      write(roomPrefix + roomId, key ? { key } : null);
+    }
+  };
+}
+function createRoomCrypto(opts) {
+  const { client, store } = opts;
+  async function ensureDeviceKey() {
+    const existing = await store.loadDeviceKey();
+    if (existing) return existing;
+    const pair = await subtle().generateKey({ name: "ECDH", namedCurve: "P-256" }, true, [
+      "deriveBits"
+    ]);
+    const publicKey = b64url(new Uint8Array(await subtle().exportKey("spki", pair.publicKey)));
+    const privateKeyJwk = await subtle().exportKey("jwk", pair.privateKey);
+    const deviceId = opts.deviceId || newDeviceId();
+    const stored = {
+      deviceId,
+      algorithm: "p256",
+      publicKey,
+      privateKeyJwk
+    };
+    await store.saveDeviceKey(stored);
+    unwrapData9(
+      await client.send("anx.communicate.rooms.device-keys.upsert", {
+        deviceId,
+        algorithm: "p256",
+        publicKey
+      })
+    );
+    return stored;
+  }
+  async function getRoomKey(roomId) {
+    const cached = await store.loadRoomKey(roomId);
+    if (cached) return cached;
+    const room = unwrapData9(await client.send("anx.communicate.rooms.get", { roomId }));
+    if (room?.encryptionMode !== "client_v1") return null;
+    const device = await ensureDeviceKey();
+    const wrapped = Array.isArray(room?.wrappedKeys) ? room.wrappedKeys : [];
+    const entry = wrapped.find(
+      (row) => row && row.deviceId === device.deviceId
+    );
+    if (!entry?.wrappedKey) return null;
+    const roomKey = await unwrapRoomKeyForDevice(entry.wrappedKey, device);
+    await store.saveRoomKey(roomId, roomKey);
+    try {
+      await rewrapForNewDevices(roomId, roomKey, device);
+    } catch {
+    }
+    return roomKey;
+  }
+  async function rewrapForNewDevices(roomId, roomKey, device) {
+    const room = unwrapData9(await client.send("anx.communicate.rooms.get", { roomId }));
+    if (room?.encryptionMode !== "client_v1") return;
+    const existing = new Set(
+      (Array.isArray(room.wrappedKeys) ? room.wrappedKeys : []).map(
+        (row) => row?.deviceId
+      )
+    );
+    const members = (Array.isArray(room.participants) ? room.participants : []).filter((p) => p && p.type === "user").map((p) => p.id);
+    for (const userId of members) {
+      let devices = [];
+      try {
+        devices = unwrapData9(
+          await client.send("anx.communicate.rooms.device-keys.peer", { targetUserId: userId })
+        );
+      } catch {
+        continue;
+      }
+      for (const d of devices || []) {
+        if (!d?.deviceId || !d?.publicKey || existing.has(d.deviceId)) continue;
+        unwrapData9(
+          await client.send("anx.communicate.rooms.wrapped-keys.upsert", {
+            roomId,
+            recipientUserId: userId,
+            deviceId: d.deviceId,
+            algorithm: "p256",
+            wrappedKey: await wrapRoomKeyForDevice(roomKey, d.publicKey),
+            senderDeviceId: device.deviceId
+          })
+        );
+      }
+    }
+  }
+  async function upgradeRoom(roomId) {
+    const device = await ensureDeviceKey();
+    const roomKey = b64url(randomBytes(32));
+    const room = unwrapData9(await client.send("anx.communicate.rooms.get", { roomId }));
+    const members = (Array.isArray(room?.participants) ? room.participants : []).filter((p) => p && p.type === "user").map((p) => p.id);
+    const wrappedKeys = [];
+    for (const userId of members) {
+      let devices = [];
+      try {
+        devices = unwrapData9(
+          await client.send("anx.communicate.rooms.device-keys.peer", { targetUserId: userId })
+        );
+      } catch (err) {
+        throw new Error(
+          `Cannot upgrade: device keys for member ${userId} are unavailable (${err instanceof Error ? err.message : String(err)})`
+        );
+      }
+      const usable = (devices || []).filter((d) => d?.deviceId && d?.publicKey);
+      if (!usable.length) {
+        throw new Error(`Cannot upgrade: member ${userId} has no published device key`);
+      }
+      for (const d of usable) {
+        wrappedKeys.push({
+          recipientUserId: userId,
+          deviceId: d.deviceId,
+          algorithm: "p256",
+          wrappedKey: await wrapRoomKeyForDevice(roomKey, d.publicKey),
+          senderDeviceId: device.deviceId
+        });
+      }
+    }
+    unwrapData9(
+      await client.send("anx.communicate.rooms.encryption.upgrade", {
+        roomId,
+        targetMode: "client_v1"
+      })
+    );
+    for (const row of wrappedKeys) {
+      unwrapData9(
+        await client.send("anx.communicate.rooms.wrapped-keys.upsert", { roomId, ...row })
+      );
+    }
+    await store.saveRoomKey(roomId, roomKey);
+  }
+  async function downgradeRoom(roomId) {
+    const roomKey = await getRoomKey(roomId);
+    if (!roomKey) throw new Error("Room key unavailable; cannot downgrade");
+    unwrapData9(
+      await client.send("anx.communicate.rooms.encryption.downgrade", {
+        roomId,
+        targetMode: "server_group_v1",
+        plainRoomKey: roomKey
+      })
+    );
+    await store.saveRoomKey(roomId, null);
+  }
+  return {
+    ensureDeviceKey,
+    getRoomKey,
+    upgradeRoom,
+    downgradeRoom,
+    encryptPayload: encryptRoomPayload,
+    decryptPayload: decryptRoomPayload
+  };
+}
+
 // src/index.ts
 var lockedOpenInflight = /* @__PURE__ */ new Map();
 var openingRequested = /* @__PURE__ */ new Set();
@@ -9867,7 +10451,7 @@ function emptyPanel() {
     pausedCallId: null
   };
 }
-function unwrapData9(result) {
+function unwrapData10(result) {
   if (!result || typeof result !== "object") return {};
   const r = result;
   if (r.data && typeof r.data === "object") return r.data;
@@ -10082,7 +10666,7 @@ async function hydrateAgentAvatars(contacts, client, publicFilesBaseUrl) {
         if (result && typeof result === "object" && "ok" in result && result.ok === false) {
           continue;
         }
-        const data = unwrapData9(result);
+        const data = unwrapData10(result);
         const media = data.media && typeof data.media === "object" ? data.media : data;
         const src = typeof media.src === "string" ? media.src : null;
         if (src && (isFetchableAvatarUrl(src) || src.startsWith("data:image/"))) {
@@ -10120,6 +10704,42 @@ function selectClientToolHandler(name, registered, pageTools) {
   if (entry) return (args) => entry.handler(args);
   if (pageTools?.canExecute?.(name)) return (args, context) => pageTools.execute(name, args, context);
   return void 0;
+}
+function mergePageToolSources(...sources) {
+  const list = sources.filter((source) => Boolean(source));
+  if (!list.length) return null;
+  if (list.length === 1) return list[0];
+  return {
+    schemas() {
+      const byName = /* @__PURE__ */ new Map();
+      for (const source of list) {
+        for (const schema of source.schemas()) {
+          if (!byName.has(schema.name)) byName.set(schema.name, schema);
+        }
+      }
+      return [...byName.values()];
+    },
+    canExecute(name) {
+      return list.some((source) => source.canExecute(name));
+    },
+    async execute(name, args, context) {
+      const hit = list.find((source) => source.canExecute(name));
+      if (!hit) throw new Error(`No page tool source can execute ${name}`);
+      return hit.execute(name, args, context);
+    },
+    async afterResult(result, context) {
+      for (const source of list) {
+        if (source.afterResult) await source.afterResult(result, context);
+      }
+    },
+    pointer() {
+      for (const source of list) {
+        const pointer = source.pointer?.();
+        if (pointer) return pointer;
+      }
+      return null;
+    }
+  };
 }
 function resolveClientTimezone(preferred) {
   if (preferred === null) return void 0;
@@ -10373,7 +10993,7 @@ function createNexusChat(opts) {
     if (!declaredProps || !Object.keys(declaredProps).length) return wireArgs;
     try {
       const got = await opts.client.send("anx.communicate.conversations.get", { conversationId });
-      const data = unwrapData9(got);
+      const data = unwrapData10(got);
       const pendingPause = data.pendingPause ?? null;
       if (pendingPause && pendingPause.kind === "client_tool" && pendingPause.callId === callId && pendingPause.arguments && typeof pendingPause.arguments === "object" && Object.keys(pendingPause.arguments).length > 0) {
         log("client_tool_args_hydrated_from_row", { callId, tool: toolName });
@@ -10453,7 +11073,7 @@ function createNexusChat(opts) {
     setState: (patch) => store.setState(patch),
     patchCurrentPanel,
     syncMessagesFromTurns,
-    unwrapData: unwrapData9
+    unwrapData: unwrapData10
   });
   let wakeAgentId = null;
   let wakeUnlocked = true;
@@ -10563,7 +11183,7 @@ function createNexusChat(opts) {
       if (got && typeof got === "object" && "ok" in got && got.ok === false) {
         return null;
       }
-      const data = unwrapData9(got);
+      const data = unwrapData10(got);
       const rawUsage = data.usage && typeof data.usage === "object" ? data.usage : null;
       return rawUsage ? usageFromData(rawUsage) : null;
     } catch (err) {
@@ -10606,7 +11226,7 @@ function createNexusChat(opts) {
       conversationId: convId,
       limit: 20
     });
-    const listedData = unwrapData9(listed);
+    const listedData = unwrapData10(listed);
     const msgs = listedData.messages;
     return Array.isArray(msgs) ? msgs : [];
   };
@@ -10929,7 +11549,7 @@ function createNexusChat(opts) {
       }
       throw new Error(result.message || "stream-init failed");
     }
-    const payload = unwrapData9(result);
+    const payload = unwrapData10(result);
     const resourceId = typeof payload?.resourceId === "string" ? payload.resourceId : null;
     const adopted = guardLockedChannel({
       roomId: initOpts.roomId,
@@ -11048,7 +11668,7 @@ function createNexusChat(opts) {
       }
       throw commandFailureError(result, "conversations.create failed");
     }
-    const data = unwrapData9(result);
+    const data = unwrapData10(result);
     const conversationId = String(data.conversationId || "");
     const resolvedAgentId = data.agentId ? String(data.agentId) : void 0;
     const requestedTitle = typeof openOpts?.title === "string" ? openOpts.title.trim() : "";
@@ -11103,7 +11723,7 @@ function createNexusChat(opts) {
       const fail = result;
       throw new Error(fail.message || "conversations.summary.get failed");
     }
-    const data = unwrapData9(result);
+    const data = unwrapData10(result);
     const raw = data.structuredSummary;
     return {
       conversationId: String(data.conversationId || conversationId),
@@ -11184,9 +11804,9 @@ function createNexusChat(opts) {
       handleFail(veResult, "anx.ai-agents.virtual-employees.list");
       handleFail(vePublicResult, "anx.ai-agents.virtual-employees.list-public");
       if (denied.length) store.setState({ permissionDenied: [...denied] });
-      const humanData = unwrapData9(humanResult);
-      const veData = unwrapData9(veResult);
-      const vePublicData = unwrapData9(vePublicResult);
+      const humanData = unwrapData10(humanResult);
+      const veData = unwrapData10(veResult);
+      const vePublicData = unwrapData10(vePublicResult);
       const humanRows = Array.isArray(humanData.contacts) ? humanData.contacts : Array.isArray(humanResult) ? humanResult : [];
       const veRows = Array.isArray(veData) ? veData : Array.isArray(veData.employees) ? veData.employees : Array.isArray(veData.items) ? veData.items : Array.isArray(veResult) ? veResult : [];
       const vePublicRows = Array.isArray(vePublicData) ? vePublicData : Array.isArray(vePublicData.employees) ? vePublicData.employees : Array.isArray(vePublicData.items) ? vePublicData.items : Array.isArray(vePublicResult) ? vePublicResult : [];
@@ -11213,7 +11833,7 @@ function createNexusChat(opts) {
         const before = denied.length;
         handleFail(resolvedAssets, "anx.communicate.contacts.asset-agents.list");
         if (denied.length !== before) store.setState({ permissionDenied: [...denied] });
-        const assetAgentsData = unwrapData9(resolvedAssets);
+        const assetAgentsData = unwrapData10(resolvedAssets);
         const assetAgentRows = Array.isArray(assetAgentsData.contacts) ? assetAgentsData.contacts : Array.isArray(assetAgentsData) ? assetAgentsData : Array.isArray(resolvedAssets) ? resolvedAssets : [];
         const merged = /* @__PURE__ */ new Map();
         for (const contact of store.getState().contacts) {
@@ -11293,7 +11913,7 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.list failed");
       }
-      const data = unwrapData9(result);
+      const data = unwrapData10(result);
       const rows = Array.isArray(data.rooms) ? data.rooms : Array.isArray(data.items) ? data.items : Array.isArray(result) ? result : [];
       const rooms = rows.map((row, i) => {
         const participantNames = Array.isArray(row.participantNames) ? row.participantNames.map((n) => String(n || "").trim()).filter(Boolean) : [];
@@ -11343,7 +11963,7 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.create failed");
       }
-      const data = unwrapData9(result);
+      const data = unwrapData10(result);
       const roomId = String(data.roomId || data.id || "");
       if (roomId && Array.isArray(input.aiParticipants)) {
         for (const p of input.aiParticipants) {
@@ -11383,7 +12003,7 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.update failed");
       }
-      const data = unwrapData9(result);
+      const data = unwrapData10(result);
       const name = data.name == null || data.name === "" ? null : String(data.name);
       store.setState({
         rooms: store.getState().rooms.map(
@@ -11409,7 +12029,7 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.participants.add failed");
       }
-      return unwrapData9(result);
+      return unwrapData10(result);
     },
     async getRoomBillingSummary(roomId) {
       const result = await opts.client.send("anx.communicate.rooms.billing.summary", {
@@ -11419,7 +12039,7 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.billing.summary failed");
       }
-      return unwrapData9(result);
+      return unwrapData10(result);
     },
     async getRoom(roomId) {
       const result = await opts.client.send("anx.communicate.rooms.get", {
@@ -11429,7 +12049,7 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.get failed");
       }
-      const data = unwrapData9(result);
+      const data = unwrapData10(result);
       const participantsRaw = Array.isArray(data.participants) ? data.participants : [];
       const orchestrationRaw = data.orchestration && typeof data.orchestration === "object" ? data.orchestration : null;
       const orchestration = orchestrationRaw ? orchestrationRaw : {
@@ -11498,7 +12118,7 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.leave failed");
       }
-      const data = unwrapData9(result);
+      const data = unwrapData10(result);
       store.setState({
         rooms: store.getState().rooms.filter((room) => room.id !== input.roomId)
       });
@@ -11522,9 +12142,14 @@ function createNexusChat(opts) {
         logLockedAgentRefusal(gated);
         return { ok: false, code: gated.code, message: gated.message };
       }
+      let body = text;
+      if (opts.roomCrypto) {
+        const roomKey = await opts.roomCrypto.getRoomKey(roomId);
+        if (roomKey) body = await opts.roomCrypto.encryptPayload(roomKey, text);
+      }
       const result = await opts.client.send("anx.communicate.rooms.message.send", {
         roomId,
-        text
+        text: body
       });
       return result;
     },
@@ -11538,7 +12163,7 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.participants.remove failed");
       }
-      return unwrapData9(result);
+      return unwrapData10(result);
     },
     async updateRoomOrchestration(input) {
       const nested = input.orchestration && typeof input.orchestration === "object" ? input.orchestration : {};
@@ -11561,7 +12186,7 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.orchestration.update failed");
       }
-      return unwrapData9(result);
+      return unwrapData10(result);
     },
     async createRoomInvite(input) {
       const result = await opts.client.send("anx.communicate.rooms.invite.create", {
@@ -11573,7 +12198,7 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.invite.create failed");
       }
-      const data = unwrapData9(result);
+      const data = unwrapData10(result);
       return {
         inviteCode: String(data.inviteToken || data.inviteCode || data.code || ""),
         expiresAt: typeof data.expiresAt === "string" ? data.expiresAt : void 0
@@ -11588,7 +12213,7 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.retention.set failed");
       }
-      const data = unwrapData9(result);
+      const data = unwrapData10(result);
       return {
         roomId: String(data.roomId || input.roomId),
         messageTtlSeconds: data.messageTtlSeconds === null ? null : typeof data.messageTtlSeconds === "number" ? data.messageTtlSeconds : input.messageTtlSeconds
@@ -11602,13 +12227,17 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.invite.redeem failed");
       }
-      const data = unwrapData9(result);
+      const data = unwrapData10(result);
       return {
         roomId: String(data.roomId || ""),
         joined: Boolean(data.joined)
       };
     },
     async upgradeRoomEncryption(input) {
+      if (opts.roomCrypto) {
+        await opts.roomCrypto.upgradeRoom(input.roomId);
+        return { roomId: input.roomId, encryptionMode: "client_v1" };
+      }
       const result = await opts.client.send("anx.communicate.rooms.encryption.upgrade", {
         roomId: input.roomId,
         targetMode: input.targetMode
@@ -11617,22 +12246,31 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.encryption.upgrade failed");
       }
-      const data = unwrapData9(result);
+      const data = unwrapData10(result);
       return {
         roomId: String(data.roomId || input.roomId),
         encryptionMode: String(data.encryptionMode || input.targetMode)
       };
     },
     async downgradeRoomEncryption(input) {
-      const result = await opts.client.send("anx.communicate.rooms.encryption.downgrade", {
+      if (opts.roomCrypto) {
+        await opts.roomCrypto.downgradeRoom(input.roomId);
+        return { roomId: input.roomId, encryptionMode: "server_group_v1" };
+      }
+      const payload = {
         roomId: input.roomId,
         targetMode: input.targetMode
-      });
+      };
+      if (input.plainRoomKey) payload.plainRoomKey = input.plainRoomKey;
+      const result = await opts.client.send(
+        "anx.communicate.rooms.encryption.downgrade",
+        payload
+      );
       if (result && typeof result === "object" && "ok" in result && result.ok === false) {
         const fail = result;
         throw new Error(fail.message || "rooms.encryption.downgrade failed");
       }
-      const data = unwrapData9(result);
+      const data = unwrapData10(result);
       return {
         roomId: String(data.roomId || input.roomId),
         encryptionMode: String(data.encryptionMode || input.targetMode)
@@ -11667,7 +12305,7 @@ function createNexusChat(opts) {
         const fail = result;
         throw new Error(fail.message || "rooms.ai-participant.upsert failed");
       }
-      return unwrapData9(result);
+      return unwrapData10(result);
     },
     updateRoomPresence(presence) {
       const next = { ...store.getState().roomPresence };
@@ -12080,7 +12718,7 @@ function createNexusChat(opts) {
         }
         throw new Error(fail.message || "check-back.trigger failed");
       }
-      const data = unwrapData9(result);
+      const data = unwrapData10(result);
       return {
         triggered: true,
         status: String(data.status || "scheduled")
@@ -12419,7 +13057,7 @@ function createNexusChat(opts) {
             kind: result.kind
           };
         }
-        const data = unwrapData9(result);
+        const data = unwrapData10(result);
         if (command === "anx.communicate.message.send" && discoverableIndex.length && data && typeof data === "object" && typeof data.clientToolIndexHash === "string") {
           clientToolIndexHashState = {
             hash: data.clientToolIndexHash,
@@ -12671,7 +13309,7 @@ function createNexusChat(opts) {
           conversationId
         });
         if (!liveRes || liveRes.ok !== false) {
-          generationLive = unwrapData9(liveRes).generationInProgress === true;
+          generationLive = unwrapData10(liveRes).generationInProgress === true;
         }
       } catch (err) {
         opts.logger?.warn?.("live_attach_liveness_check_failed", {
@@ -12722,7 +13360,7 @@ function createNexusChat(opts) {
               conversationId
             });
             if (res && res.ok === false) return true;
-            return unwrapData9(res).generationInProgress === true;
+            return unwrapData10(res).generationInProgress === true;
           } catch (err) {
             opts.logger?.warn?.("live_attach_liveness_check_failed", { conversationId, message: String(err) });
             return true;
@@ -13299,7 +13937,7 @@ function createNexusChat(opts) {
           });
           const failed = got && typeof got === "object" && "ok" in got && got.ok === false;
           if (!failed) {
-            const data = unwrapData9(got);
+            const data = unwrapData10(got);
             const ve = String(data.virtualEmployeeId || data.anxVeId || "").trim();
             const serverAgentId = typeof data.agentId === "string" ? data.agentId.trim() : "";
             if (!ve || ve === virtualEmployeeId) {
@@ -13362,7 +14000,7 @@ function createNexusChat(opts) {
           const got = await opts.client.send("anx.communicate.conversations.get", { conversationId });
           const failed = got && typeof got === "object" && "ok" in got && got.ok === false;
           if (!failed) {
-            const data = unwrapData9(got);
+            const data = unwrapData10(got);
             if (data.usage && typeof data.usage === "object") {
               openedUsage = data.usage;
             }
@@ -13498,10 +14136,12 @@ function assertAiDisclosureAlwaysOn(state) {
   BrowserCallRuntime,
   BrowserCallSession,
   CHAT_CACHE_KEY_PREFIX,
+  CHAT_COMMAND_CAPABILITIES,
   CHAT_CONVERSATION_ATTACHMENT_TTL_MS,
   COMPUTE_TIER_META,
   CONTACT_BANNED_CODE,
   CONVERSATIONS_LIST_ACCEPTS_VIRTUAL_EMPLOYEE_ID,
+  CRM_LEAD_EDITABLE_FIELDS,
   ChatCacheStore,
   ClientToolRegistry,
   DATA_POLICY_BADGE_LABELS,
@@ -13558,6 +14198,7 @@ function assertAiDisclosureAlwaysOn(state) {
   buildCallBanner,
   buildChatModelOverride,
   buildContactThreadIndex,
+  buildCrmLeadSurfaceBinding,
   buildPermissionSummary,
   buildQuestionAnswer,
   buildStorageExplorerUrl,
@@ -13568,8 +14209,10 @@ function assertAiDisclosureAlwaysOn(state) {
   canStartCallFromRoom,
   canSwitchFunding,
   cancelAgentRun,
+  changedCrmLeadFields,
   chatCacheListKey,
   chatCacheThreadKey,
+  chatCommandsFor,
   chatContactIdentityKeys,
   chatContactsAreSameIdentity,
   chatModelPriceLevel,
@@ -13611,20 +14254,24 @@ function assertAiDisclosureAlwaysOn(state) {
   createOutgoingQueueMetrics,
   createOutgoingSendQueue,
   createPresenceStore,
+  createRoomCrypto,
   createSpeakTurnController,
   createSttJob,
   createVoiceApi,
   createVoiceModeState,
   createWakeController,
+  createWebRoomCryptoStore,
   dataAccessApprovalInfoFrom,
   dataTransferHasFiles,
   decideDictationCapture,
+  decryptRoomPayload,
   deliveredHint,
   destroyBrowserRealtimeCallRuntime,
   detectClientTimezone,
   dictationFailureMessage,
   discardableUnsentTurnIds,
   displayToolCallName,
+  encryptRoomPayload,
   ensureNamedFile,
   explainHasReason,
   explainInputFromRun,
@@ -13700,6 +14347,7 @@ function assertAiDisclosureAlwaysOn(state) {
   listAgentRunTasks,
   listAgentRuns,
   listAudioModels,
+  listAudioModelsWithDefault,
   listAvailableChatModels,
   listSurfaceBindings,
   listTtsVoices,
@@ -13713,6 +14361,8 @@ function assertAiDisclosureAlwaysOn(state) {
   mapConversationListItem,
   maskAudience,
   mergeContactAvatarUrl,
+  mergeConversationLists,
+  mergePageToolSources,
   mergeParticipantPresenceV1,
   mergeSessionRowWithListItem,
   mergeStoredWithLive,
@@ -13838,6 +14488,7 @@ function assertAiDisclosureAlwaysOn(state) {
   ttsVoicesForPicker,
   unreachableLabelVisible,
   unwrapCommand,
+  unwrapRoomKeyForDevice,
   updateAgentRunTask,
   updateSurfaceBinding,
   uploadAttachment,
@@ -13852,5 +14503,6 @@ function assertAiDisclosureAlwaysOn(state) {
   waitForIceGatheringComplete,
   workingOnRunsFromTurns,
   workloadResultPathsNeedFileUrl,
+  wrapRoomKeyForDevice,
   writePresenceIntoProfilePatch
 });
