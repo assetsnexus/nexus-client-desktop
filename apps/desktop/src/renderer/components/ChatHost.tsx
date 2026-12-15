@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import {
   NexusChatApp,
   createNexusChat,
+  createRoomCrypto,
   createRegionCommandClient,
   findChatContact,
   blobToInlineAudio,
@@ -15,6 +16,7 @@ import {
   type SdkToHostMessage,
 } from '@nexus/chat-react';
 import '@nexus/chat-react/style.css';
+import { createDesktopRoomCryptoStore } from '../roomCryptoStore';
 import { runDictation, encodeWavBlob, type Transcriber } from '@nexus/voice-capture';
 import {
   bridge,
@@ -531,6 +533,13 @@ export function ChatHost({
       );
       const nextChat = createNexusChat({
         client: nextClient,
+        roomCrypto: createRoomCrypto({
+          client: {
+            send: (command: string, payload?: Record<string, unknown>) =>
+              nextClient.send(command, payload),
+          },
+          store: createDesktopRoomCryptoStore(),
+        }),
         features: { adminPanels: false },
         publicFilesBaseUrl: apiBaseUrl,
         // Durable, metadata-only cache (main-process file store via IPC) so a

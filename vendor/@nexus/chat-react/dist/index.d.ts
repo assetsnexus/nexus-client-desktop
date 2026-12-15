@@ -2,6 +2,7 @@ import type { ComponentType, PointerEvent, ReactNode } from 'react';
 export type {
   NexusChat,
   CreateNexusChatOptions,
+  RoomCrypto,
   ChatContact,
   ChatTurn,
   ChatFeatures,
@@ -23,9 +24,12 @@ export type {
 export declare function createNexusChat(...args: unknown[]): import('@nexus/chat-core').NexusChat;
 export declare const DEFAULT_FEATURES: import('@nexus/chat-core').ChatFeatures;
 export declare function findChatContact(...args: unknown[]): import('@nexus/chat-core').ChatContact | null;
+export declare function createRoomCrypto(...args: unknown[]): import('@nexus/chat-core').RoomCrypto;
 
 export declare const NexusChatApp: ComponentType<NexusChatAppProps>;
 export type NexusChatAppProps = Record<string, unknown> & {
+  /** Client-side E2E (client_v1) room crypto (device key + room-key wrap). */
+  roomCrypto?: import('@nexus/chat-core').RoomCrypto;
   /** Active theme mode for the 3D stage (dark/light). */
   themeMode?: 'dark' | 'light';
   /** Standing client tools, registered on the internal controller. */
@@ -139,6 +143,11 @@ export type PromptForwardButtonProps = {
 };
 export declare function PromptForwardButton(props: PromptForwardButtonProps): JSX.Element;
 export type { ChatPromptRequest, ChatPromptTarget } from '@nexus/chat-core';
+export {
+  CHAT_COMMAND_CAPABILITIES,
+  chatCommandsFor,
+  type ChatCommandCapability,
+} from '@nexus/chat-core';
 export declare function forwardChatPrompt(request: import('@nexus/chat-core').ChatPromptRequest): {
   queued: boolean;
 };
@@ -162,7 +171,7 @@ export declare function buildSurfacePageTools(options?: {
 export declare function mergePageToolSources(
   ...sources: Array<import('@nexus/chat-core').PageToolSource | null | undefined>
 ): import('@nexus/chat-core').PageToolSource | null;
-export type NexusChatWidgetMode = 'floating' | 'split';
+export type NexusChatWidgetMode = 'floating' | 'docked' | 'split';
 export type NexusChatWidgetShellProps = NexusChatAppProps & {
   title?: string;
   storageKey?: string;
@@ -173,9 +182,28 @@ export type NexusChatWidgetShellProps = NexusChatAppProps & {
   minHeight?: number;
   maxWidthRatio?: number;
   maxHeightRatio?: number;
-  splitRatio?: number;
+  defaultDockWidth?: number;
+  minDockWidth?: number;
+  maxDockWidthRatio?: number;
+  /** Element to narrow while docked (CSS selector); restores its padding on float/close. */
+  dockTargetSelector?: string;
+  /** Controlled open state. Omit to let the shell own it. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Persist the open/closed state in storageKey (default true). */
+  persistOpen?: boolean;
+  /** Hide the built-in FAB (the host renders its own trigger). */
+  showFab?: boolean;
+  fabPosition?: 'bottom-left' | 'bottom-right';
   onModeChange?: (mode: NexusChatWidgetMode) => void;
 };
+export type ChatShellPersistedState = {
+  open?: boolean;
+  mode?: NexusChatWidgetMode;
+  layout?: { x: number; y: number; width: number; height: number };
+  dockWidth?: number;
+};
+export declare function readChatShellState(storageKey: string): ChatShellPersistedState;
 export declare const NexusChatWidgetShell: ComponentType<NexusChatWidgetShellProps>;
 export declare const ContactList: ComponentType<Record<string, unknown>>;
 export declare const ThreadView: ComponentType<Record<string, unknown>>;
