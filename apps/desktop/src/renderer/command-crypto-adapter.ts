@@ -158,6 +158,44 @@ async function openSealed(
 
 type StoredIdentity = { keyId: string; publicKey: string; privateKey: string };
 
+const IDB_NAME = 'anx_cmd_crypto';
+const IDB_STORE = 'keys';
+
+function hasIndexedDb(): boolean {
+  return typeof indexedDB !== 'undefined' && indexedDB !== null;
+}
+
+function idbOpen(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbGet(key: string): Promise<unknown> {
+  const db = await idbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readonly');
+    const req = tx.objectStore(IDB_STORE).get(key);
+    req.onsuccess = () => resolve(req.result ?? null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbPut(key: string, value: unknown): Promise<void> {
+  const db = await idbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).put(value, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
 export function createDesktopCommandCryptoAdapter(opts: {
   sendPlain: (command: string, payload?: Record<string, unknown>) => Promise<unknown>;
   userId?: string | null;
@@ -173,6 +211,22 @@ export function createDesktopCommandCryptoAdapter(opts: {
   let cachedRecipient: { keyId: string; publicKey: string } | null = null;
 
   async function loadIdentity() {
+    const storeKey = opts.userId || 'anon';
+    // IndexedDB first: a non-extractable CryptoKey cannot be exported by XSS.
+    if (hasIndexedDb()) {
+      try {
+        const row = (await idbGet(storeKey)) as {
+          keyId: string;
+          publicKey: string;
+          privateKey: CryptoKey;
+        } | null;
+        if (row?.privateKey) {
+          return { keyId: row.keyId, publicKey: row.publicKey, privateKey: row.privateKey };
+        }
+      } catch {
+        /* fall through to localStorage */
+      }
+    }
     let stored: StoredIdentity | null = null;
     try {
       stored = storage ? JSON.parse(storage.getItem(storageKey) || 'null') : null;
@@ -194,13 +248,29 @@ export function createDesktopCommandCryptoAdapter(opts: {
     ]);
     const publicKey = b64url(new Uint8Array(await subtle().exportKey('spki', pair.publicKey)));
     const pkcs8 = b64url(new Uint8Array(await subtle().exportKey('pkcs8', pair.privateKey)));
+    // Re-import non-extractable so the persisted key cannot be exported.
+    const privateKey = await subtle().importKey(
+      'pkcs8',
+      fromB64url(pkcs8),
+      { name: 'ECDH', namedCurve: 'P-256' },
+      false,
+      ['deriveBits'],
+    );
     const keyId = `device:${opts.userId || 'anon'}`;
+    if (hasIndexedDb()) {
+      try {
+        await idbPut(storeKey, { keyId, publicKey, privateKey });
+        return { keyId, publicKey, privateKey };
+      } catch {
+        /* fall through to localStorage */
+      }
+    }
     try {
       storage?.setItem(storageKey, JSON.stringify({ keyId, publicKey, privateKey: pkcs8 }));
     } catch {
       /* storage unavailable */
     }
-    return { keyId, publicKey, privateKey: pair.privateKey };
+    return { keyId, publicKey, privateKey };
   }
 
   async function ensureIdentity() {
