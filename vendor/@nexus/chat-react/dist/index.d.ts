@@ -360,12 +360,23 @@ export type RegionIdentity = {
   deviceId?: string | null;
   token: string;
 };
+export type RegionCommandCryptoAdapter = {
+  enabled: boolean;
+  seal(
+    command: string,
+    payload: Record<string, unknown>,
+    requestId: string,
+  ): Promise<{ crypto: unknown; payload: Record<string, unknown> } | null>;
+  unseal(response: unknown): Promise<unknown>;
+};
 export type RegionCommandClientOptions = {
   apiBaseUrl: string;
   identity: RegionIdentity;
   fetchFn?: typeof fetch;
   /** Host hook: fetch a JWT-gated audio URL with auth, return a playable URL. */
   fetchAudio?: (url: string) => Promise<string | null>;
+  /** Optional command-payload crypto adapter (off by default). */
+  crypto?: RegionCommandCryptoAdapter;
 };
 export declare function createRegionCommandClient(
   opts: RegionCommandClientOptions,

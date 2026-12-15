@@ -27,6 +27,7 @@ import {
   type ParticipantPresenceV1,
 } from '@nexus/chat-react';
 import '@nexus/chat-react/style.css';
+import { createDesktopRegionCommandClient } from '../createDesktopRegionCommandClient.js';
 // Reuse the character library's cached avatar image (same avatar-asset cache the
 // chat surface uses). Imported from `@nexus/character-react` because the
 // published `@nexus/chat-react` type entry does not re-export it.
@@ -750,7 +751,7 @@ export function CompanionView({ launch }: { launch: CompanionLaunch }) {
     if (!apiBaseUrl || !identity) return;
     let cancelled = false;
     const client = instrumentVoiceCommandClient(
-      createRegionCommandClient({
+      createDesktopRegionCommandClient({
         apiBaseUrl,
         identity,
         fetchFn: createIpcFetch(),

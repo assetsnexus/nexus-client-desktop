@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { ChatHome, createRegionCommandClient, renderChatMarkdown, CHAT_MARKDOWN_ROOT_CLASS, PromptForwardButton, forwardChatPrompt, type PromptForwardTarget } from '@nexus/chat-react';
+import { ChatHome, renderChatMarkdown, CHAT_MARKDOWN_ROOT_CLASS, PromptForwardButton, forwardChatPrompt, type PromptForwardTarget } from '@nexus/chat-react';
+import { createDesktopRegionCommandClient } from '../createDesktopRegionCommandClient.js';
 import { CanvasViewer } from '@nexus/canvas-react';
 import { CanvasCreateDialog, type CanvasCreateResultRef } from './CanvasCreateDialog.js';
 import { homeCacheFromAdapter, listFrom, asRecord, firstStr, unwrapCommandResult, type HomeCache, type HomeIdentityRef } from '@nexus/chat-home';
@@ -150,7 +151,7 @@ export function HomePanel({
     }
     try {
       setClient(
-        createRegionCommandClient({
+        createDesktopRegionCommandClient({
           apiBaseUrl,
           identity,
           fetchFn: createIpcFetch(),
@@ -211,7 +212,7 @@ export function HomePanel({
       try {
         map.set(
           row.key,
-          createRegionCommandClient({
+          createDesktopRegionCommandClient({
             apiBaseUrl,
             identity: {
               token: row.token,

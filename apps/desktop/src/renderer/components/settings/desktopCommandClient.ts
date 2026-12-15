@@ -15,6 +15,7 @@
 import type { CommandClient } from '@nexus/chat-core';
 import { createIpcFetch } from '../../ipc-fetch.js';
 import { instrumentVoiceCommandClient } from '../../voice/usage-instrument.js';
+import type { DesktopCommandCryptoAdapter } from '../../command-crypto-adapter.js';
 
 export type DesktopIdentity = {
   token: string;
@@ -28,6 +29,8 @@ export function createDesktopCommandClient(input: {
   apiBaseUrl: string;
   identity: DesktopIdentity;
   fetchFn?: typeof fetch;
+  /** Optional command-payload crypto adapter (off by default). */
+  crypto?: DesktopCommandCryptoAdapter | null;
 }): CommandClient {
   // Default to the IPC-backed fetch: the renderer's direct browser fetch to the
   // region is blocked by the region's CORS policy and bypasses the main
@@ -42,10 +45,20 @@ export function createDesktopCommandClient(input: {
         typeof crypto !== 'undefined' && 'randomUUID' in crypto
           ? crypto.randomUUID()
           : `req_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+      let outboundPayload = payload || {};
+      let cryptoBlock: unknown = null;
+      if (input.crypto?.enabled) {
+        const sealed = await input.crypto.seal(command, outboundPayload, requestId);
+        if (sealed?.crypto) {
+          outboundPayload = sealed.payload;
+          cryptoBlock = sealed.crypto;
+        }
+      }
       const body = {
         command,
         requestId,
-        payload: payload || {},
+        payload: outboundPayload,
+        ...(cryptoBlock ? { crypto: cryptoBlock } : {}),
         identity: {
           userId: identity.userId || undefined,
           orgId: identity.orgId || undefined,
@@ -66,7 +79,14 @@ export function createDesktopCommandClient(input: {
       });
       const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
       const responseCode = Number(json.responseCode ?? json.status ?? res.status ?? 0);
-      const data = json.responseObject ?? json.data ?? json;
+      let data = json.responseObject ?? json.data ?? json;
+      if (cryptoBlock && json.crypto && input.crypto?.unseal) {
+        try {
+          data = (await input.crypto.unseal(json)) as typeof data;
+        } catch {
+          /* leave the response sealed */
+        }
+      }
       return {
         ok: responseCode >= 200 && responseCode < 300,
         data,
