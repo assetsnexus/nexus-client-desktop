@@ -1005,6 +1005,11 @@ export type MembershipRow = {
   orgName: string | null;
   /** Organisation logo (`orgLogo` from `anx.organization.membership.list`). */
   orgLogo: string | null;
+  /**
+   * Org classification. `virtual` is a Sphere (collaboration container), which
+   * the switcher groups separately from real org memberships.
+   */
+  orgKind: string | null;
 };
 
 /**

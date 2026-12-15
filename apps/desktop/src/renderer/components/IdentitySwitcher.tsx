@@ -416,6 +416,12 @@ export function IdentitySwitcher({
     if (m.orgId) orgById.set(m.orgId, m);
   }
 
+  // Spheres are virtual orgs (context containers), not login identities. Keep
+  // them out of the org-membership list so a user with many Spheres never sees
+  // them mixed into their real orgs.
+  const orgMemberships = memberships ? memberships.filter((m) => m.orgKind !== 'virtual') : null;
+  const sphereMemberships = memberships ? memberships.filter((m) => m.orgKind === 'virtual') : null;
+
   return (
     <div style={panelStyle}>
       <style>{SPIN_KEYFRAMES}</style>
@@ -545,7 +551,7 @@ export function IdentitySwitcher({
           </button>
         </div>
 
-        {memberships?.map((m) => {
+        {orgMemberships?.map((m) => {
           const name = humanLabel(m.orgName, 'Unnamed organisation');
           const logoUrl = resolveOrgLogoUrl(m.orgLogo, baseUrl);
           const rowKey = `membership:${m.membershipId}`;
@@ -567,11 +573,47 @@ export function IdentitySwitcher({
             </div>
           );
         })}
-        {memberships && memberships.length === 0 ? (
+        {orgMemberships && orgMemberships.length === 0 ? (
           <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>No org memberships.</p>
         ) : null}
         {!memberships && loadingMemberships ? (
           <p style={{ margin: 0, color: 'var(--nx-text-muted, #6b7784)', fontSize: 11 }}>Loading memberships…</p>
+        ) : null}
+
+        {sphereMemberships && sphereMemberships.length ? (
+          <div
+            style={{
+              borderTop: '1px solid var(--nx-border, #2a333d)',
+              paddingTop: 8,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8,
+            }}
+          >
+            <strong style={{ fontSize: 12 }}>Spheres</strong>
+            {sphereMemberships.map((m) => {
+              const name = humanLabel(m.orgName, 'Unnamed Sphere');
+              const logoUrl = resolveOrgLogoUrl(m.orgLogo, baseUrl);
+              const rowKey = `membership:${m.membershipId}`;
+              const pending = ui.pendingKey === rowKey;
+              return (
+                <div key={m.membershipId} style={rowStyle}>
+                  <OrgAvatar name={name} logoUrl={logoUrl} />
+                  <span style={labelStyle}>{name}</span>
+                  <span style={{ fontSize: 10, color: 'var(--nx-text-muted, #6b7784)' }}>{m.role ?? ''}</span>
+                  <button
+                    type="button"
+                    style={{ ...btnStyle, display: 'inline-flex', gap: 6, alignItems: 'center' }}
+                    disabled={pending}
+                    onClick={() => void startOrgSwitch(m)}
+                  >
+                    {pending ? <Spinner /> : null}
+                    Use
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         ) : null}
       </div>
 

@@ -25,6 +25,12 @@ export type MembershipRow = {
    * region path — the renderer resolves it via `resolveOrgLogoUrl`.
    */
   orgLogo: string | null;
+  /**
+   * Org classification (`business` | `personal` | `family` | `virtual`). A
+   * `virtual` row is a Sphere (collaboration container), not a real org, so the
+   * switcher groups it separately instead of mixing it into org memberships.
+   */
+  orgKind: string | null;
 };
 
 export type MembershipLoginResult =
@@ -116,6 +122,7 @@ export async function listMemberships(send: MembershipSend): Promise<MembershipR
       // `orgLogo` is the denormalised field; the nested `org.logo` is the fallback
       // for a payload that only carried the org slice.
       orgLogo: str(r.orgLogo ?? org.logo),
+      orgKind: str(r.orgKind ?? org.orgKind),
     };
   });
 }

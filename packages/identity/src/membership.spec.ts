@@ -13,14 +13,29 @@ describe('listMemberships', () => {
       responseCode: 200,
       responseObject: {
         memberships: [
-          { membershipId: 'm1', orgId: 'o1', role: 'admin', businessEmail: 'a@b.c', orgName: 'Acme', orgLogo: 'https://cdn/x.png' },
+          { membershipId: 'm1', orgId: 'o1', role: 'admin', businessEmail: 'a@b.c', orgName: 'Acme', orgLogo: 'https://cdn/x.png', orgKind: 'business' },
           { _id: 'm2', orgId: 'o2' },
         ],
       },
     }));
     const rows = await listMemberships(send as never);
-    expect(rows[0]).toMatchObject({ membershipId: 'm1', orgId: 'o1', role: 'admin', orgName: 'Acme', orgLogo: 'https://cdn/x.png' });
-    expect(rows[1]).toMatchObject({ membershipId: 'm2', orgId: 'o2', role: null, orgLogo: null });
+    expect(rows[0]).toMatchObject({ membershipId: 'm1', orgId: 'o1', role: 'admin', orgName: 'Acme', orgLogo: 'https://cdn/x.png', orgKind: 'business' });
+    expect(rows[1]).toMatchObject({ membershipId: 'm2', orgId: 'o2', role: null, orgLogo: null, orgKind: null });
+  });
+
+  it('carries orgKind so a Sphere can be told apart from a real org', async () => {
+    const send = vi.fn(async () => ({
+      responseCode: 200,
+      responseObject: {
+        memberships: [
+          { membershipId: 'm1', orgId: 's1', orgName: 'Initiative', orgKind: 'virtual' },
+          { membershipId: 'm2', orgId: 'o1', org: { name: 'Acme', orgKind: 'business' } },
+        ],
+      },
+    }));
+    const rows = await listMemberships(send as never);
+    expect(rows[0].orgKind).toBe('virtual');
+    expect(rows[1].orgKind).toBe('business');
   });
 
   it('falls back to the nested org slice for name + logo', async () => {
