@@ -8,6 +8,14 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+# Least privilege by default; the release job opts into contents: write.
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build (${{ matrix.os }})
@@ -24,22 +32,17 @@ jobs:
             artifact: macos
     steps:
       - uses: actions/checkout@v4
-        with:
-          # anx-npm-modules and anx-libs sibling repos are file: deps.
-          submodules: recursive
 
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
+      # The @nexus/* SDK packages are vendored under vendor/@nexus, so no
+      # sibling repos are needed. `build:native` is OS-aware and exits 0 when
+      # cargo/FUSE is unavailable, so packaging never fails on the helper.
       - name: Install
         run: npm install --no-audit --no-fund
-
-      - name: Approve native install scripts
-        run: |
-          npm approve-scripts electron || true
-          npm approve-scripts esbuild || true
-        shell: bash
 
       - name: Typecheck
         run: npm run typecheck
