@@ -5,10 +5,19 @@ release/
 *.log
 .DS_Store
 
-# Vendored SDK builds are committed so a clean clone builds without sibling
-# checkouts. Re-include their dist/ (the broad `dist/` rule above ignores it).
+# Prebuilt vendored SDK builds are committed so a clean clone builds without
+# sibling checkouts. Re-include their dist/ (the broad `dist/` rule above
+# ignores it).
 !vendor/@nexus/*/dist/
 !vendor/@nexus/*/dist/**
+
+# Source-mode vendored packages build at install (`prepare`), so their dist is
+# generated and must not be committed. These rules come after the re-include
+# above so they win.
+vendor/@nexus/payments-core/dist/
+vendor/@nexus/payments-core/dist/**
+vendor/@nexus/work-core/dist/
+vendor/@nexus/work-core/dist/**
 
 # Local dev overrides — never commit a real .env (it may hold a CA or tokens).
 # Commit `.env.example` instead.
