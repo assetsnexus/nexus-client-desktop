@@ -31,29 +31,50 @@ jobs:
           - os: macos-latest
             artifact: macos
     steps:
-      - uses: actions/checkout@v7
+      # The model-picker specs import the chat-react *source* (not the vendored
+      # dist) so a stale build cannot make them pass. That import is a sibling
+      # path (`../../../../../../anx-npm-modules/...`), so check both repos out
+      # side by side under the workspace.
+      - name: Checkout app
+        uses: actions/checkout@v7
+        with:
+          path: nexus-client-desktop
+
+      - name: Checkout SDK source
+        uses: actions/checkout@v7
+        with:
+          repository: assetsnexus/nexus-clients-lib
+          ref: sdk-v0.5.42
+          path: anx-npm-modules
 
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: nexus-client-desktop/package-lock.json
 
-      # The @nexus/* SDK packages are vendored under vendor/@nexus, so no
-      # sibling repos are needed. `build:native` is OS-aware and exits 0 when
-      # cargo/FUSE is unavailable, so packaging never fails on the helper.
+      # The @nexus/* runtime packages are vendored under vendor/@nexus, so the
+      # app itself needs no sibling checkout. `build:native` is OS-aware and
+      # exits 0 when cargo/FUSE is unavailable, so packaging never fails on the
+      # helper.
       - name: Install
+        working-directory: nexus-client-desktop
         run: npm install --no-audit --no-fund
 
       - name: Typecheck
+        working-directory: nexus-client-desktop
         run: npm run typecheck
 
       - name: Test
+        working-directory: nexus-client-desktop
         run: npm test
 
       - name: Build
+        working-directory: nexus-client-desktop
         run: npm run build
 
       - name: Package
+        working-directory: nexus-client-desktop
         run: npm run package
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -63,12 +84,12 @@ jobs:
         with:
           name: nexus-desktop-${{ matrix.artifact }}
           path: |
-            apps/desktop/release/*.AppImage
-            apps/desktop/release/*.deb
-            apps/desktop/release/*.rpm
-            apps/desktop/release/*.exe
-            apps/desktop/release/*.dmg
-            apps/desktop/release/*.zip
+            nexus-client-desktop/apps/desktop/release/*.AppImage
+            nexus-client-desktop/apps/desktop/release/*.deb
+            nexus-client-desktop/apps/desktop/release/*.rpm
+            nexus-client-desktop/apps/desktop/release/*.exe
+            nexus-client-desktop/apps/desktop/release/*.dmg
+            nexus-client-desktop/apps/desktop/release/*.zip
           if-no-files-found: warn
 
   release:
