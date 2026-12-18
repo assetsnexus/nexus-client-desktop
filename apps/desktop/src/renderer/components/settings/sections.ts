@@ -67,6 +67,12 @@ export const SETTINGS_NAV: readonly SettingsNavEntry[] = [
     icon: '🧩',
     helpKey: 'settings.integrations.help',
   },
+  {
+    id: 'billing',
+    labelKey: 'settings.nav.billing',
+    icon: '💳',
+    helpKey: 'settings.billing.help',
+  },
   { id: 'security', labelKey: 'settings.nav.security', icon: '🔒', helpKey: 'settings.security.help' },
   {
     id: 'connection',

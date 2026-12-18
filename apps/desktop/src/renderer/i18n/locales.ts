@@ -600,6 +600,23 @@ const en = {
   'settings.wake.help': 'Wake an agent with a spoken word and choose what a wake does.',
   'settings.localAi.help': 'On-device models, speech, and audio device routing.',
   'settings.integrations.help': 'Nexus apps, trusted certificates, and your LAN asset agents.',
+  'settings.nav.billing': 'Billing',
+  'settings.billing.help':
+    'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+  'settings.billing.title': 'Billing',
+  'settings.billing.empty': 'No offers are available for this account.',
+  'settings.billing.buy': 'Buy',
+  'settings.billing.working': 'Working…',
+  'settings.billing.pay': 'Pay',
+  'settings.billing.cancel': 'Cancel',
+  'settings.billing.payFor': 'Pay for {title}',
+  'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+  'settings.billing.recurringNote':
+    'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+  'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+  'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+  'settings.billing.paymentFailed': 'The payment could not be completed.',
+  'settings.billing.signInRequired': 'Sign in to see billing options.',
   'settings.security.help': 'Lock the interface behind a PIN after a period of inactivity.',
   'settings.connection.help': 'The region, gateway and portal this desktop connects to.',
   'settings.developer.help':

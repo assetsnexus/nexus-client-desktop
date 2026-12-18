@@ -93,6 +93,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
       'Where the models you use actually run — public cloud, a private node, or on this device — and which pipeline stages stay local.',
     'settings.integrations.help':
       'Nexus apps, trusted certificates, and your LAN asset agents.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help': 'Lock the interface behind a PIN after a period of inactivity.',
     'settings.connection.help': 'The region, gateway and portal this desktop connects to.',
     'settings.developer.help':
@@ -432,6 +449,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.localAi.help': 'Modelle auf dem Gerät, Sprache und Audioausgabe.',
     'settings.integrations.help':
       'Nexus-Apps, vertrauenswürdige Zertifikate und Ihre LAN-Asset-Agenten.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help':
       'Sperren Sie die Oberfläche nach einer Zeit der Inaktivität mit einer PIN.',
     'settings.connection.help':
@@ -805,6 +839,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.localAi.help': 'Modelos en el dispositivo, voz y enrutado de audio.',
     'settings.integrations.help':
       'Apps de Nexus, certificados de confianza y tus agentes de activos en la LAN.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help':
       'Bloquea la interfaz con un PIN tras un periodo de inactividad.',
     'settings.connection.help': 'La región, la pasarela y el portal a los que se conecta este escritorio.',
@@ -1178,6 +1229,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.localAi.help': 'Modèles sur l’appareil, voix et routage audio.',
     'settings.integrations.help':
       'Applications Nexus, certificats approuvés et vos agents d’actifs sur le LAN.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help':
       'Verrouillez l’interface derrière un code PIN après une période d’inactivité.',
     'settings.connection.help':
@@ -1553,6 +1621,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.localAi.help': 'Модели на устройстве, речь и маршрутизация звука.',
     'settings.integrations.help':
       'Приложения Nexus, доверенные сертификаты и ваши агенты-устройства в локальной сети.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help':
       'Блокируйте интерфейс PIN-кодом после периода бездействия.',
     'settings.connection.help': 'Регион, шлюз и портал, к которым подключается этот клиент.',
@@ -1927,6 +2012,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.localAi.help': 'Моделі на пристрої, мовлення та маршрутизація звуку.',
     'settings.integrations.help':
       'Застосунки Nexus, довірені сертифікати та ваші агенти-пристрої в локальній мережі.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help':
       'Блокуйте інтерфейс PIN-кодом після періоду бездіяльності.',
     'settings.connection.help': 'Регіон, шлюз і портал, до яких підключається цей клієнт.',
@@ -2302,6 +2404,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.localAi.help': 'Seadmes olevad mudelid, kõne ja heliväljundi suunamine.',
     'settings.integrations.help':
       'Nexuse rakendused, usaldusväärsed sertifikaadid ja teie LAN-i varavagendid.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help':
       'Lukustage liides PIN-koodiga pärast tegevusetuse perioodi.',
     'settings.connection.help': 'Regioon, lüüs ja portaal, millega see töölaud ühendub.',
@@ -2676,6 +2795,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.localAi.help': 'Modelli sul dispositivo, voce e instradamento audio.',
     'settings.integrations.help':
       'App Nexus, certificati attendibili e i tuoi agenti asset in LAN.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help':
       'Blocca l’interfaccia con un PIN dopo un periodo di inattività.',
     'settings.connection.help': 'La regione, il gateway e il portale a cui si connette questo desktop.',
@@ -3049,6 +3185,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.localAi.help': 'Modelos no dispositivo, voz e encaminhamento de áudio.',
     'settings.integrations.help':
       'Aplicações Nexus, certificados fidedignos e os seus agentes de ativos na LAN.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help':
       'Bloqueie a interface com um PIN após um período de inatividade.',
     'settings.connection.help': 'A região, o gateway e o portal a que este desktop se liga.',
@@ -3423,6 +3576,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.localAi.help': 'Modellen op het apparaat, spraak en audiorouting.',
     'settings.integrations.help':
       'Nexus-apps, vertrouwde certificaten en je LAN-assetagenten.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help':
       'Vergrendel de interface met een pincode na een periode van inactiviteit.',
     'settings.connection.help': 'De regio, gateway en portal waarmee deze desktop verbindt.',
@@ -3796,6 +3966,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.localAi.help': 'Modele na urządzeniu, mowa i kierowanie dźwiękiem.',
     'settings.integrations.help':
       'Aplikacje Nexus, zaufane certyfikaty i Twoi agenci zasobów w sieci LAN.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help':
       'Zablokuj interfejs kodem PIN po okresie bezczynności.',
     'settings.connection.help': 'Region, brama i portal, z którymi łączy się ten klient.',
@@ -4170,6 +4357,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.localAi.help': 'Cihazdaki modeller, konuşma ve ses yönlendirmesi.',
     'settings.integrations.help':
       'Nexus uygulamaları, güvenilen sertifikalar ve LAN varlık ajanlarınız.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help':
       'Hareketsizlik süresinden sonra arayüzü bir PIN ile kilitleyin.',
     'settings.connection.help': 'Bu masaüstünün bağlandığı bölge, ağ geçidi ve portal.',
@@ -4543,6 +4747,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.localAi.help': 'النماذج على الجهاز والكلام وتوجيه الصوت.',
     'settings.integrations.help':
       'تطبيقات Nexus والشهادات الموثوقة ووكلاء الأصول على شبكتك المحلية.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help': 'اقفل الواجهة برمز PIN بعد فترة من الخمول.',
     'settings.connection.help': 'المنطقة والبوابة والبوابة الإلكترونية التي يتصل بها هذا التطبيق.',
     'settings.developer.help':
@@ -4914,6 +5135,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.localAi.help': 'डिवाइस पर मौजूद मॉडल, वाणी और ऑडियो रूटिंग।',
     'settings.integrations.help':
       'Nexus ऐप्स, विश्वसनीय प्रमाणपत्र और LAN एसेट एजेंट।',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help': 'निष्क्रियता के बाद इंटरफ़ेस को PIN से लॉक करें।',
     'settings.connection.help': 'यह डेस्कटॉप जिस क्षेत्र, गेटवे और पोर्टल से जुड़ता है।',
     'settings.developer.help':
@@ -5280,6 +5518,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.wake.help': '用说出的词语唤醒智能体，并选择唤醒时执行的操作。',
     'settings.localAi.help': '设备上的模型、语音和音频路由。',
     'settings.integrations.help': 'Nexus 应用、受信任证书以及你的局域网资产智能体。',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help': '在一段时间无操作后用 PIN 锁定界面。',
     'settings.connection.help': '此桌面客户端连接的区域、网关和门户。',
     'settings.developer.help': '工作区、本地命令技能、审计记录和聊天缓存。',
@@ -5630,6 +5885,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.wake.help': '話した言葉でエージェントを呼び出し、呼び出し時の動作を選びます。',
     'settings.localAi.help': 'デバイス上のモデル、音声、オーディオ出力のルーティング。',
     'settings.integrations.help': 'Nexus アプリ、信頼済み証明書、LAN のアセットエージェント。',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help': '一定時間操作がないと PIN でインターフェースをロックします。',
     'settings.connection.help': 'このデスクトップが接続するリージョン、ゲートウェイ、ポータル。',
     'settings.developer.help':
@@ -6000,6 +6272,23 @@ export const SETTINGS_LOCALE_MESSAGES: Record<Locale, Record<string, string>> = 
     'settings.wake.help': '말한 단어로 에이전트를 깨우고 웨이크 시 동작을 선택하세요.',
     'settings.localAi.help': '기기 내 모델, 음성, 오디오 출력 라우팅.',
     'settings.integrations.help': 'Nexus 앱, 신뢰할 수 있는 인증서, LAN 자산 에이전트.',
+    'settings.nav.billing': 'Billing',
+    'settings.billing.help':
+      'Buy an offer or top up credits. Card, Wero, SEPA and other methods are offered where the seller supports them.',
+    'settings.billing.title': 'Billing',
+    'settings.billing.empty': 'No offers are available for this account.',
+    'settings.billing.buy': 'Buy',
+    'settings.billing.working': 'Working…',
+    'settings.billing.pay': 'Pay',
+    'settings.billing.cancel': 'Cancel',
+    'settings.billing.payFor': 'Pay for {title}',
+    'settings.billing.oneTimeNote': 'One-time payment. Wero is available for this offer.',
+    'settings.billing.recurringNote':
+      'Renews automatically. Wero is one-time only, so renewals use a saved card or SEPA.',
+    'settings.billing.walletCompleted': 'Purchase completed from your wallet balance.',
+    'settings.billing.paymentSucceeded': 'Payment received. Your subscription is active.',
+    'settings.billing.paymentFailed': 'The payment could not be completed.',
+    'settings.billing.signInRequired': 'Sign in to see billing options.',
     'settings.security.help': '일정 시간 입력이 없으면 PIN으로 인터페이스를 잠급니다.',
     'settings.connection.help': '이 데스크톱이 연결하는 리전, 게이트웨이, 포털.',
     'settings.developer.help':

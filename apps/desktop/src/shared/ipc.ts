@@ -286,6 +286,7 @@ export type SettingsSectionId =
   | 'privacy'
   | 'localAi'
   | 'integrations'
+  | 'billing'
   | 'security'
   | 'connection'
   | 'developer';

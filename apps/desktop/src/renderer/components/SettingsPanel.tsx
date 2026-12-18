@@ -27,6 +27,7 @@ import { GeneralSection } from './settings/GeneralSection.js';
 import { IntegrationsSection } from './settings/IntegrationsSection.js';
 import { LocalAiSection } from './settings/LocalAiSection.js';
 import { NotificationsSection } from './settings/NotificationsSection.js';
+import { BillingSection } from './settings/BillingSection.js';
 import { PrivacySection } from './settings/PrivacySection.js';
 import { SecuritySection } from './settings/SecuritySection.js';
 import { VoiceSection } from './settings/VoiceSection.js';
@@ -225,6 +226,7 @@ export function SettingsPanel({
               {active === 'localAi' ? <LocalAiSection /> : null}
               {active === 'privacy' ? <PrivacySection /> : null}
               {active === 'integrations' ? <IntegrationsSection /> : null}
+              {active === 'billing' ? <BillingSection /> : null}
               {active === 'security' ? <SecuritySection /> : null}
               {active === 'connection' ? (
                 <ConnectionSection

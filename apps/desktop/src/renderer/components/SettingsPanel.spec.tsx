@@ -75,6 +75,13 @@ vi.mock('./settings/IntegrationsSection.js', () => ({
     return null;
   },
 }));
+vi.mock('./settings/BillingSection.js', () => ({
+  BillingSection: () => {
+    h.current = 'BillingSection';
+    h.rendered.push('BillingSection');
+    return null;
+  },
+}));
 // Every section in SETTINGS_NAV must be stubbed above: this spec exercises the
 // shell only, and a live section would call the real `bridge`/`@nexus/chat-core`
 // peers (e.g. `VoiceSection` needs the `normalizeVoiceModeSettings` re-export,
