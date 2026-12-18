@@ -53,6 +53,7 @@
     "@nexus/meetings-react": "*",
     "@nexus/node-core": "*",
     "@nexus/notifications-core": "*",
+    "@nexus/payments-core": "*",
     "@nexus/scene-client": "*",
     "@nexus/storage-browser": "*",
     "@nexus/voice-capture": "*",
