@@ -58,6 +58,7 @@
     "@nexus/storage-browser": "*",
     "@nexus/voice-capture": "*",
     "@nexus/wake-word": "*",
+    "@nexus/work-core": "*",
     "@pixiv/three-vrm": "^3.5.5",
     "@pixiv/three-vrm-animation": "^3.5.5",
     "@types/react": "^19.0.0",

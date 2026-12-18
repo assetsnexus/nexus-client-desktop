@@ -10006,6 +10006,60 @@ function createRoomCrypto(opts) {
   };
 }
 
+// src/agent-settings/presence-greeting.ts
+var PRESENCE_GREETING_DEFAULTS = Object.freeze({
+  enabled: false,
+  minGapHours: 2,
+  maxPerDay: 3
+});
+var PRESENCE_GREETING_MIN_GAP_HOURS_MIN = 0;
+var PRESENCE_GREETING_MIN_GAP_HOURS_MAX = 720;
+var PRESENCE_GREETING_MAX_PER_DAY_MIN = 1;
+var PRESENCE_GREETING_MAX_PER_DAY_MAX = 24;
+var PRESENCE_GREETING_MAX_CONVERSATIONS = 20;
+function isRecord2(value) {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
+function clampInt(value, min, max, fallback) {
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, Math.trunc(n)));
+}
+function normalizePresenceGreeting(raw) {
+  if (!isRecord2(raw)) return null;
+  const conversationIds = Array.isArray(raw.conversationIds) ? raw.conversationIds.map((id) => typeof id === "string" ? id.trim() : "").filter(Boolean).slice(0, PRESENCE_GREETING_MAX_CONVERSATIONS) : void 0;
+  return {
+    enabled: raw.enabled === true,
+    minGapHours: clampInt(
+      raw.minGapHours,
+      PRESENCE_GREETING_MIN_GAP_HOURS_MIN,
+      PRESENCE_GREETING_MIN_GAP_HOURS_MAX,
+      PRESENCE_GREETING_DEFAULTS.minGapHours
+    ),
+    maxPerDay: clampInt(
+      raw.maxPerDay,
+      PRESENCE_GREETING_MAX_PER_DAY_MIN,
+      PRESENCE_GREETING_MAX_PER_DAY_MAX,
+      PRESENCE_GREETING_DEFAULTS.maxPerDay
+    ),
+    ...conversationIds?.length ? { conversationIds } : {}
+  };
+}
+function presenceGreetingOrDefaults(raw) {
+  return normalizePresenceGreeting(raw) ?? { ...PRESENCE_GREETING_DEFAULTS };
+}
+function patchPresenceGreeting(current, patch) {
+  return normalizePresenceGreeting({ ...presenceGreetingOrDefaults(current), ...patch }) ?? {
+    ...PRESENCE_GREETING_DEFAULTS
+  };
+}
+function presenceGreetingSummary(raw) {
+  const settings = normalizePresenceGreeting(raw);
+  if (!settings?.enabled) return "off";
+  const gap = settings.minGapHours === 1 ? "1 hour" : `${settings.minGapHours} hours`;
+  return `on \xB7 after ${gap} away \xB7 max ${settings.maxPerDay}/day`;
+}
+
 // src/index.ts
 var lockedOpenInflight = /* @__PURE__ */ new Map();
 var openingRequested = /* @__PURE__ */ new Set();
@@ -13767,6 +13821,12 @@ export {
   OUTGOING_QUEUE_METRIC,
   OUTGOING_QUEUE_OUTCOMES,
   PRECEDENT_NOT_APPLICABLE_DEFAULT_REASON,
+  PRESENCE_GREETING_DEFAULTS,
+  PRESENCE_GREETING_MAX_CONVERSATIONS,
+  PRESENCE_GREETING_MAX_PER_DAY_MAX,
+  PRESENCE_GREETING_MAX_PER_DAY_MIN,
+  PRESENCE_GREETING_MIN_GAP_HOURS_MAX,
+  PRESENCE_GREETING_MIN_GAP_HOURS_MIN,
   SCHEDULE_CHECK_BACK_TOOL_NAME,
   SPEAK_NEEDS_SETUP_MESSAGE,
   SURFACE_DISCARD_TOOL,
@@ -13984,6 +14044,7 @@ export {
   normalizePendingPauseKind,
   normalizePendingResumeDecision,
   normalizePlanTodoStatus,
+  normalizePresenceGreeting,
   normalizeToolRunStatus,
   outgoingQueueBannerText,
   outgoingThreadKey,
@@ -14015,6 +14076,7 @@ export {
   parseWorkloadMediaImages,
   partitionChatAttachmentFiles,
   partitionTimelineRuns,
+  patchPresenceGreeting,
   patchToolRunStatus,
   pauseAgentRun,
   pendingReactionBeat,
@@ -14027,6 +14089,8 @@ export {
   pollSttJob,
   pollWorkload,
   postedFromVoiceMarker,
+  presenceGreetingOrDefaults,
+  presenceGreetingSummary,
   presentFileKind,
   presentToolRunRow,
   probeSpeakSetup,
