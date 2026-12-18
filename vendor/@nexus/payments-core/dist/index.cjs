@@ -60,11 +60,20 @@ function unwrap(row) {
     throw new NexusPaymentsError(
       err.message || "Payment request failed",
       err.code || "PAYMENT_FAILED",
-      row.kind === "rate_limited" ? 429 : 400
+      row.response?.responseCode ?? (row.kind === "rate_limited" ? 429 : 400)
     );
   }
   if (row && typeof row === "object" && "responseCode" in row) {
     if (row.responseCode === 200) return row.responseObject ?? row.data;
+    if (row.responseCode === 202) {
+      const authRequestId = row.responseObject?.authRequestId ?? row.errorObjects?.[0]?.details?.authRequestId;
+      throw new NexusPaymentsError(
+        "Strong customer authentication is required for this payment.",
+        "SCA_REQUIRED",
+        202,
+        authRequestId
+      );
+    }
     const err = row.errorObjects?.[0] || {};
     throw new NexusPaymentsError(
       err.message || "Payment request failed",
@@ -137,7 +146,8 @@ function mountStripePaymentElement(opts) {
   };
 }
 async function handleStripeReturn(opts) {
-  const clientSecret = opts.query.payment_intent_client_secret;
+  const raw = opts.query.payment_intent_client_secret;
+  const clientSecret = Array.isArray(raw) ? raw[0] : raw;
   if (!clientSecret) return null;
   const { paymentIntent } = await opts.stripe.retrievePaymentIntent(clientSecret);
   if (!paymentIntent) return null;

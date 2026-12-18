@@ -221,7 +221,7 @@ declare function mountStripePaymentElement(opts: {
  */
 declare function handleStripeReturn(opts: {
     stripe: StripeLike;
-    query: Record<string, string | undefined>;
+    query: Record<string, string | string[] | null | undefined>;
 }): Promise<{
     paymentIntentId: string;
     subscriptionId?: string;
