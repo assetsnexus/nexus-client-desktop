@@ -68,9 +68,12 @@ function formatMinor(amountMinor: number, currency: string): string {
   }
 }
 
+type Subscriber = { type: 'USER' | 'ORG'; id: string };
+
 export function BillingSection() {
   const { t } = useI18n();
   const [payments, setPayments] = useState<NexusPaymentsClient | null>(null);
+  const [subscriber, setSubscriber] = useState<Subscriber | null>(null);
   const [offers, setOffers] = useState<NexusOffer[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -112,6 +115,15 @@ export function BillingSection() {
         });
         const client = createNexusPaymentsClient({ send: commandClient.send });
         setPayments(client);
+        // A user buys for themselves; an org member buys for the org when the
+        // session carries an org id. The command validates the caller anyway.
+        setSubscriber(
+          auth.identity.orgId
+            ? { type: 'ORG', id: auth.identity.orgId }
+            : auth.identity.userId
+              ? { type: 'USER', id: auth.identity.userId }
+              : null,
+        );
         const list = await client.listOffers();
         if (!cancelled) setOffers(list);
       } catch (err) {
@@ -152,20 +164,20 @@ export function BillingSection() {
 
   const startCheckout = useCallback(
     async (offer: NexusOffer) => {
-      if (!payments) return;
+      if (!payments || !subscriber) return;
       setBusyOfferId(offer.offerId);
       setError(null);
       setStatus(null);
       try {
         const quote = await payments.quote({
           offerId: offer.offerId,
-          subscriberType: 'USER',
-          subscriberId: '',
+          subscriberType: subscriber.type,
+          subscriberId: subscriber.id,
         });
         const purchase = await payments.purchase({
           offerId: offer.offerId,
-          subscriberType: 'USER',
-          subscriberId: '',
+          subscriberType: subscriber.type,
+          subscriberId: subscriber.id,
         });
         if (!purchase.clientSecret) {
           setStatus(t('settings.billing.walletCompleted'));
@@ -182,7 +194,7 @@ export function BillingSection() {
         setBusyOfferId(null);
       }
     },
-    [payments, t],
+    [payments, subscriber, t],
   );
 
   const confirmCheckout = useCallback(async () => {
@@ -196,10 +208,10 @@ export function BillingSection() {
         return;
       }
       const subscriptionId = checkout.purchase.subscription?._id;
-      if (subscriptionId && result.paymentIntent?.id) {
+      if (subscriptionId && result.paymentIntent?.id && subscriber) {
         await payments.confirmStripePayment({
           subscriptionId,
-          subscriberType: 'USER',
+          subscriberType: subscriber.type,
           stripePaymentIntentId: result.paymentIntent.id,
         });
       }
@@ -210,7 +222,7 @@ export function BillingSection() {
     } finally {
       setBusyOfferId(null);
     }
-  }, [payments, checkout, t]);
+  }, [payments, checkout, subscriber, t]);
 
   return (
     <SectionCard title={t('settings.billing.title')} help={t('settings.billing.help')}>
@@ -244,7 +256,7 @@ export function BillingSection() {
             <button
               type="button"
               style={settingsButton}
-              disabled={busyOfferId === offer.offerId}
+              disabled={!subscriber || busyOfferId === offer.offerId}
               onClick={() => void startCheckout(offer)}
             >
               {busyOfferId === offer.offerId ? t('settings.billing.working') : t('settings.billing.buy')}
