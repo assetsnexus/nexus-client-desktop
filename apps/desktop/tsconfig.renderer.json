@@ -15,5 +15,9 @@
       ]
     }
   },
-  "include": ["src/renderer/**/*.ts", "src/renderer/**/*.tsx", "src/shared/**/*.ts"]
+  "include": ["src/renderer/**/*.ts", "src/renderer/**/*.tsx", "src/shared/**/*.ts"],
+  "exclude": [
+    "src/renderer/model-picker/model-picker-columns.spec.ts",
+    "src/renderer/model-picker/real-rows.evidence.spec.ts"
+  ]
 }
